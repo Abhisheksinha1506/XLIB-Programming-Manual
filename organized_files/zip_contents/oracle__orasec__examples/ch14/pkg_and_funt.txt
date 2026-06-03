@@ -1,0 +1,74 @@
+The mg_usr package body:
+
+REM The package body supplies the code to be executed.  Mg_user has a private package body
+
+PACKAGE BODY mg_usr
+IS
+  cid     INTEGER;
+  stmt    VARCHAR2(200);
+
+FUNCTION cr_usr (un IN VARCHAR2, pw IN VARCHAR2)
+   RETURN NUMBER
+IS
+BEGIN
+   cid   := DMBS_SQL.OPEN_CURSOR;
+   stmt  := 'create user '||un||' identified by '||pw;
+   DBMS_SQL.PARSE(cid, stmt, 2); 
+   DBMS_SQL.CLOSE_CURSOR(cid);  RETURN 0;
+EXCEPTION
+   WHEN OTHERS
+   THEN
+     RETURN 1;
+END cr_usr;
+
+
+FUNCTION dr_usr (un IN VARCHAR2, casc IN BOOLEAN DEFAULT FALSE)
+   RETURN NUMBER
+IS
+BEGIN
+   cid   := DMBS_SQL.OPEN_CURSOR;
+   stmt  :=  'drop user '||un;
+   IF casc
+   THEN
+      stmt := stmt||' cascade';
+   END IF;
+   DBMS_SQL.PARSE(cid, stmt, 2);
+   DBMS_SQL.CLOSE_CURSOR(cid);  RETURN 0;
+EXCEPTION
+   WHEN OTHERS
+   THEN
+     RETURN 1;
+END dr_usr;
+
+FUNCTION cg_usr (un IN VARCHAR2, action IN VARCHAR2, value IN VARCHAR2)
+   RETURN NUMBER
+IS
+BEGIN
+   cid   := DMBS_SQL.OPEN_CURSOR;
+   stmt  :=  'alter user '||un;
+   IF UPPER(action) = 'PWD'
+   THEN
+      stmt  :=  stmt||' identified by '||value;
+   ELSIF UPPER(action) = 'DEFTS'
+   THEN
+      stmt  :=  stmt||' default tablespace '||value;
+   ELSIF UPPER(action) = 'TMPTS'
+   THEN
+      stmt  :=  stmt||' temporary tablespace '||value;
+   ELSIF UPPER(action) = 'DROP'
+   THEN
+      stmt  := 'drop user '||un||' cascade';
+   ELSE
+      MESSAGE('Unknown action:  '||action); RETURN 1;
+   END IF;
+   DBMS_SQL.PARSE(cid, stmt, 2);
+   DBMS_SQL.CLOSE_CURSOR(cid);  RETURN 0;
+EXCEPTION
+   WHEN OTHERS
+   THEN
+      RETURN 1;
+END cg_usr;
+
+END;
+
+

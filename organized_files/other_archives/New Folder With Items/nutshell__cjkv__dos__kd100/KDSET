@@ -1,0 +1,22 @@
+# csh
+# Shell script to set terminal characteristics for KD + MS-Kermit.
+# You may have to do "source kdset" to set environment vars correctly.
+# Tested with 4.3BSD and SunOS 4.0.   Will not work under SYSV.
+#
+#	CGA:      12
+#	EGA:      20 \____ Customizable via "kd.ini" file.
+#	VGA:	  28 /
+#	Hercules: 21
+#
+#         VV------ Edit this to reflect # of text lines.
+set Nrows=28
+#
+set noglob; eval `tset -sn -Q -e vt100`;
+stty rows $Nrows 
+echo "[1;"$Nrows"r"
+echo "["$Nrows";1H"
+#
+setenv TERM vt100 ;
+setenv TERMCAP 'd0|vt100|vt100-am|vt100am:do=^J:co#80:li#'$Nrows':cl=50\E[;H\E[2J:sf=2*\ED:le=^H:bs:am:cm=5\E[%i%d;%dH:nd=2\E[C:up=2\E[A:ce=3\E[K:cd=50\E[J:so=2\E[7m:se=2\E[m:us=2\E[4m:ue=2\E[m:md=2\E[1m:mr=2\E[7m:mb=2\E[5m:me=2\E[m:is=\E[1;'$Nrows'r\E['$Nrows';1H:rf=/usr/lib/tabset/vt100:rs=\E>\E[?3l\E[?4l\E[?5l\E[?7h\E[?8h:ks=\E[?1h\E=:ke=\E[?1l\E>:ku=\EOA:kd=\EOB:kr=\EOC:kl=\EOD:kb=^H:ho=\E[H:k1=\EOP:k2=\EOQ:k3=\EOR:k4=\EOS:pt:sr=2*\EM:vt#3:xn:sc=\E7:rc=\E8:cs=\E[%i%d;%dr:';
+echo "Set tty for KD --- vt100 with "$Nrows" text lines."
+unset Nrows noglob

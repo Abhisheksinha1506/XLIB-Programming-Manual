@@ -1,0 +1,7 @@
+module HelloApp
+{
+    interface hello
+    {
+        string sayHello();
+    };
+};

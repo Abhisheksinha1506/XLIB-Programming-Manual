@@ -1,0 +1,19 @@
+<%
+
+' Dimension local variables. 
+Dim fsoObject	' FileSystemObject
+Dim filObject	' File Object
+
+' Instantiate the FileSystemObject variable.
+Set fsoObject = Server.CreateObject("Scripting.FileSystemObject")
+' Using the GetFile method of fsoObject, initialize the File object.
+Set filObject = _
+fsoObject.GetFile("d:\docs\test.txt")
+
+' Copy the file to a temporary directory.
+filObject.Copy "e:\storage\temp\test_copy.txt", True
+.
+.
+.
+
+%>

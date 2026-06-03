@@ -1,0 +1,21 @@
+' <<<<<<<<<<<<<<< FROM GLOBAL.ASA >>>>>>>>>>>>>>>>>>
+' This code resides in the GLOBAL.ASA file at the
+' root of the current application. The following
+' procedure is only processed once for the current
+' application.
+' See Chapter 11 10 for more details on the GLOBAL.ASA file.
+
+<SCRIPT LANGUAGE="VBScript" RUNAT=Server> 
+Sub Application_OnEnd
+
+   ' This code will run on the server when
+   ' the application stops.
+   ' This code saves the final count of an application
+   ' use counter to a file.
+   Set filsysObj1 = CreateObject("Scripting.FileSystemObject")
+   Set tsObj1 = filsysObj1.CreateTextFile("c:\usrcount.txt", True)
+   tsObj1.WriteLine(Application.Contents("AppUserCount"))
+   tsObj1.Close
+
+End Sub 
+</SCRIPT> 

@@ -1,0 +1,30 @@
+<%
+
+' Declare local variables.
+Dim objPermChkr
+Dim blnPermission
+
+' Instantiate a Permission Checker object.
+Set objPermChkr = Server.CreateObject("IISSample.PermissionChecker")
+
+' Determine whether the current user has access to the 
+' security page using a virtual path.
+blnPermission = objPermChkr.HasAccess("/Apps/SecPage.asp")
+
+' Determine whether the current user has access to the 
+' security page using a physical path.
+blnPermission = _
+	objPermChkr.HasAccess ("c:\inetpub\wwwroot\Apps\SecPage.asp")
+.
+.
+.
+' You can then use the results of these tests to determine whether or
+' not to create a hyperlink to the restricted page.
+If blnPermission Then
+%>
+	Congratulations, you have access to the security page.
+	<A HREF = "/Apps/SecPage.asp">Security Page</A>
+<%
+End If
+%>
+

@@ -1,0 +1,12 @@
+Micky Mouse	555-2345
+Donald Duck	555-2342
+Pluto		555-4564
+James T. Kirk	555-2342
+Fred Flintstone	555-2342
+Spider Man	555-2345
+Bat Man		555-2342
+George Jettson	555-2342          
+Peter Pan	555-4312
+John Doe	555-8888
+Charlie Brown	555-2374
+

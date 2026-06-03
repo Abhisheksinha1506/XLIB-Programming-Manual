@@ -1,0 +1,61 @@
+<HTML>
+<HEAD>
+<TITLE>Discount Supplies</TITLE>
+<SCRIPT LANGUAGE="vbscript">
+Dim lastX, lastY
+
+Sub menu_MouseMove(s,b,x,y)
+  lastX = x
+  lastY = y
+  If (OverIcon(x, y,  0, 0, 36, 41)=true) Then 
+      DisplayLink "Back to Home Page"
+  ElseIf (OverIcon(x, y, 37, 0, 91, 41)=true) Then 
+      DisplayLink "Discounted Plumbing Supplies"
+  ElseIf (OverIcon(x, y,  92, 0, 132, 41)=true) Then 
+      DisplayLink "Join in this years Plumber of the Year Awards"
+  ElseIf (OverIcon(x, y,  133, 0, 187, 41)=true) Then 
+      DisplayLink "Join in our International Plumbers Forum"
+  ElseIf (OverIcon(x, y,  188, 0, 222, 41)=true) Then 
+      DisplayLink "Links to Tool Manufacturers and Suppliers"
+  Else 
+      DisplayLink ""
+  End If
+End Sub
+
+
+Sub menu_OnClick()
+ If OverIcon(lastX, lastY,  0, 0, 36, 41) Then 
+     location.href = "plumber.html"
+ ElseIf OverIcon(lastX, lastY,  37, 0, 91, 41) then 
+     location.href = "plumb2.html"
+ ElseIf OverIcon(lastX, lastY,  92, 0, 132, 41) then 
+     location.href = "plumb1.html"
+ ElseIf OverIcon(lastX, lastY,  133, 0, 187, 41) then 
+     location.href = "plumb3.html"
+ ElseIf OverIcon(lastX, lastY,  188, 0, 222, 41) then 
+     location.href = "plumb4.html"
+ End If
+End Sub
+
+
+Function OverIcon(x, y, rx1, ry1, rx2, ry2)
+    OverIcon =  x>=rx1 AND x<=rx2 AND y>=ry1 AND y<=ry2
+End Function
+
+Sub DisplayLink(text)
+    Status = text
+    tID = SetTimeOut("status=''", 4000)
+End Sub
+
+
+</SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white">
+<CENTER>
+<A ID="menu" HREF="">
+<IMG SRC="menubar.gif" BORDER=0>
+</A>
+<P>
+<h2>Discounted Plumbing Supplies</H2>
+</BODY>
+</HTML>

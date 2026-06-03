@@ -1,0 +1,86 @@
+#
+#
+# Build PHNBK2 client and server for Windows NT
+#
+#
+!INCLUDE <ntwin32.mak>
+
+includes =  -I.
+
+all : phnbk2.exe phnbk2d.exe
+
+#
+# Link client
+#
+phnbk2.exe: client.obj phnbk2_c.obj phnbk2_x.obj
+    $(link) $(linkdebug) $(conflags) -out:phnbk2.exe \
+      client.obj phnbk2_c.obj phnbk2_x.obj \
+      rpcrt4.lib rpcns4.lib rpcndr.lib $(conlibs)
+
+#
+# Link server
+#
+phnbk2d.exe: server.obj manager.obj phnbk2_s.obj phnbk2_y.obj
+    $(link) $(linkdebug) $(conflags) -out:phnbk2d.exe \
+      server.obj manager.obj phnbk2_s.obj phnbk2_y.obj \
+      rpcrt4.lib rpcns4.lib rpcndr.lib $(conlibs)
+
+#
+# Compile client source code
+#
+client.obj: client.c phnbk2.h
+   $(cc) $(cflags) $(cvars) $(scall) $(includes) client.c
+
+#
+# Compile server source code
+#
+server.obj: server.c phnbk2.h
+   $(cc) $(cflags) $(cvars) $(scall) $(includes) server.c
+
+manager.obj: manager.c phnbk2.h
+   $(cc) $(cflags) $(cvars) $(scall) $(includes) manager.c
+
+
+#
+# Compile client stubs
+#
+phnbk2_c.obj : phnbk2_c.c
+    $(cc) $(cflags) $(cvars) $(scall) $(includes) phnbk2_c.c
+
+phnbk2_x.obj : phnbk2_x.c
+    $(cc) $(cflags) $(cvars) $(scall) $(includes) phnbk2_x.c
+
+#
+# Compile server stubs
+#
+phnbk2_s.obj : phnbk2_s.c
+    $(cc) $(cflags) $(cvars) $(scall) $(includes) phnbk2_s.c
+
+phnbk2_y.obj : phnbk2_y.c
+    $(cc) $(cflags) $(cvars) $(scall) $(includes) phnbk2_y.c
+
+#
+# Generate stubs and header file from interface definition
+#
+phnbk2.h : phnbk2.idl phnbk2.acf
+    midl phnbk2.idl
+
+
+#
+# Clean up for fresh build
+#
+clean :
+    del phnbk2_*.*
+    del *.obj
+    del phnbk2.h
+
+#
+# Clean up all byproducts of build
+#
+clobber : clean
+    del phnbk2.exe
+    del phnbk2d.exe
+
+
+
+

@@ -1,0 +1,31 @@
+<HTML>
+<HEAD>
+<TITLE>Calculating Dates</TITLE>
+<SCRIPT LANGUAGE="vbscript">
+<!--
+Sub cmdButton1_OnClick
+
+ If Not IsDate(Document.frmForm1.inputdate.Value) Then
+     Alert "Not A Valid Date"
+     Exit Sub
+ End If
+
+ y = Document.frmForm1.days.Value
+ x = DateValue(Document.frmForm1.inputdate.Value)
+
+ Alert DateSerial(Year(x), Month(x), Day(x) + y)
+
+End Sub
+-->
+</SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white">
+<FORM NAME="frmForm1">
+<CENTER>
+Enter a Date <INPUT TYPE="text" NAME="inputdate"><BR>
+Enter No of Days to Add <INPUT TYPE="text" NAME="days" SIZE=10><BR>
+<INPUT TYPE="button" NAME="cmdButton1" VALUE="CALCULATE">
+</FORM>
+</CENTER>
+</BODY>
+</HTML>

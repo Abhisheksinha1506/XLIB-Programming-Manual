@@ -1,0 +1,30 @@
+<HTML>
+<HEAD>
+<TITLE>On the Fly 2</TITLE>
+<SCRIPT LANGUAGE="vbscript">
+Sub DoScriptedLine(i)
+ Document.Write "<H3>Scripted Line " & i & "</H3>"
+End Sub
+</SCRIPT>
+</HEAD>
+
+<BODY BGCOLOR="white">
+<FONT FACE="arial" SIZE=2>
+<CENTER>
+<H2>On the Fly</H2>
+<P>
+
+<SCRIPT LANGUAGE="vbscript">
+ Call DoScriptedLine(1)
+</SCRIPT>
+
+<P>
+<H3>Fixed Line 1</H3>
+
+<SCRIPT LANGUAGE="vbscript">
+ Call DoScriptedLine(2)
+</SCRIPT>
+
+</CENTER>
+</BODY>
+</HTML>

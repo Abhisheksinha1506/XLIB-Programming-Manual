@@ -1,0 +1,23 @@
+<%
+
+' Dimension local variables.
+Dim objNewMail
+Dim strRecipList
+
+' Instantiate a NewMail object.
+Set objNewMail = Server.CreateObject("CDONTS.NewMail")
+
+' Set the MailFormat property to plain text (although
+' this isn't strictly necessary as it is the default).
+objNewMail.MailFormat = cdoMailFormatText
+
+' Set the body string for the message.
+objNewMail.Body = _
+	"Wow, this message takes just a few lines of code."
+
+' Send the message. For details about the Send method,
+' see the section on this chapter.
+objNewMail.Send("me@here.com","you@there.com", _
+	"This is the subject",,cdoHigh)  
+
+%>

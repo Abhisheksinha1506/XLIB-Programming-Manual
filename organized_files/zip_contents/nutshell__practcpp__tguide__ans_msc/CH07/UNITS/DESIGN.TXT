@@ -1,0 +1,39 @@
+			Code Design
+
+There are a lot of different units out there.  Chances are
+that we won't put every possible conversion in this program
+so one of the main goals of the code design is easy expandability.
+
+The program is table driven.  There are two arrays: 
+	
+	unit_names -- specifies the names of the units we are using
+
+	conversion -- specifies the conversion factors
+
+The unit_names array contains the names of the units in pairs.
+For example the entry:
+
+	"kilograms",	"pounds"
+
+is used for both converting kilograms to pounds and pounds to 
+kilograms.  There is one conversion in the conversion array
+for this pair.  Multiplying the first unit (kg.) by this
+conversion yields the second unit (lb.).  Division reverses
+the process thus converting the second unit (lb.) to the first
+(kg.)
+
+
+The pseudo code for the main loop is:
+
+   Loop
+      Display conversion pairs forward and backward.
+
+      Get conversion number and verify it.
+      Get from value.
+
+      Check which direction and multiple or divide to create
+      to_value.  
+
+      Display results
+   End-Loop
+

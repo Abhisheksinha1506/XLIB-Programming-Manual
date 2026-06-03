@@ -1,0 +1,41 @@
+// ATLCyberComposite.idl : IDL source for ATLCyberComposite.dll
+//
+
+// This file will be processed by the MIDL tool to
+// produce the type library (ATLCyberComposite.tlb) and marshalling code.
+
+import "oaidl.idl";
+import "ocidl.idl";
+#include "olectl.h"
+	
+
+	[
+		object,
+		uuid(34DEBD7E-6D5D-11D2-87D3-006008CDD9AE),
+		dual,
+		helpstring("IATLCyberGUI Interface"),
+		pointer_default(unique)
+	]
+	interface IATLCyberGUI : IDispatch
+	{
+	};
+
+[
+	uuid(34DEBD71-6D5D-11D2-87D3-006008CDD9AE),
+	version(1.0),
+	helpstring("ATLCyberComposite 1.0 Type Library")
+]
+library ATLCYBERCOMPOSITELib
+{
+	importlib("stdole32.tlb");
+	importlib("stdole2.tlb");
+
+	[
+		uuid(34DEBD7F-6D5D-11D2-87D3-006008CDD9AE),
+		helpstring("ATLCyberGUI Class")
+	]
+	coclass ATLCyberGUI
+	{
+		[default] interface IATLCyberGUI;
+	};
+};

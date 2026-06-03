@@ -1,0 +1,144 @@
+
+/* Copyright (c) 1988 by the Oracle Corporation */
+
+
+SQL*FORMS_VERSION = 03.00.16.03.04
+TERSE = ON
+
+DEFINE FORM
+
+   COMMENT = <<<
+   XRay Vision, the Better Debugger for SQL*Forms V3
+   >>>
+
+   NAME = xvinfo
+   TITLE = Information About XRay Vision
+
+   DEFINE BLOCK
+
+      NAME = about_xray
+      ROWS_DISPLAYED = 1
+      BASE_LINE = 1
+      LINES_PER_ROW = 0
+      ARRAY_SIZE = 0
+
+      DEFINE TRIGGER
+
+         NAME = KEY-NXTFLD
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         EXIT_FORM;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-OTHERS
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         EXIT_FORM;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE FIELD
+
+         NAME = place_holder
+         DATATYPE = CHAR
+         LENGTH = 1
+         DISPLAY_LENGTH = 1
+         QUERY_LENGTH = 1
+         BASE_TABLE = OFF
+         PAGE = 1
+         LINE = 22
+         COLUMN = 69
+         ECHO = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+   ENDDEFINE BLOCK
+
+
+   DEFINE SCREEN
+
+      DEFINE PAGE
+
+         PAGE = 1
+         POPUP = ON
+         PAGE_XS = 0
+         PAGE_YS = 0
+         PAGE_PX0 = 0
+         PAGE_PY0 = 0
+         PAGE_PXS = 70
+         PAGE_PYS = 23
+         PAGE_SX0 = 6
+         PAGE_SY0 = 1
+         MODE = TEXT
+         LINE = 2
+         BOILER = <<<
+               About XRay Vision, The Better Debugger for SQL*Forms V1.1
+         >>>
+         LINE = 4
+         BOILER = <<<
+            Author: Steven Feuerstein                 Copyright 1992 ArtForms
+         >>>
+         LINE = 6
+         BOILER = <<<
+              XRay Vision is the Better Debugger for SQL*Forms. It is built
+           entirely in SQL*Forms itself and provides a very flexible and
+           powerful alternative to SQL*Forms' own Debug Mode and BREAK
+           procedure. All supporting documentation for XRay Vision can be
+           found in the accompanying User's Guide.
+         >>>
+         LINE = 12
+         BOILER = <<<
+              Please do not duplicate or distribute this software without the
+           express permission of ArtForms. If you modify the source code for
+           any of the XRay Vision forms, your support agreement is voided.
+         >>>
+         LINE = 16
+         BOILER = <<<
+              ArtForms provides advanced, technical resources for the
+           Oracle Cooperative Development Environment, and full array of
+           application development tools. For more information on ArtForms
+           resources, training, and strategic consulting, please contact:
+         >>>
+         LINE = 21
+         BOILER = <<<
+                                 ArtForms, 312-262-8138
+                      6759 North Maplewood Ave, Chicago IL 60645
+         >>>
+         MODE = BOX
+         BOILER = <<<
+         p--------------------------------------------------------------------q
+         |                                                                    |
+         (--------------------------------------------------------------------)
+         |                                                                    |
+         (--------------------------------------------------------------------)
+         |                                                                    |
+         |                                                                    |
+         |                                                                    |
+         |                                                                    |
+         |                                                                    |
+         |                                                                    |
+         |                                                                    |
+         |                                                                    |
+         |                                                                    |
+         |                                                                    |
+         |                                                                    |
+         |                                                                    |
+         |                                                                    |
+         |                                                                    |
+         (--------------------------------------------------------------------)
+         |                                                                    |
+         |                                                                    |
+         b--------------------------------------------------------------------d
+         >>>
+
+      ENDDEFINE PAGE
+
+   ENDDEFINE SCREEN
+
+ENDDEFINE FORM

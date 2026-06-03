@@ -1,0 +1,45 @@
+<!doctype html public "-//IETF//DTD HTML//EN">
+<HTML>
+<HEAD>
+<TITLE>Unauthorized Windows 95: DYNLNK32</TITLE>
+</HEAD>
+<BODY>
+<IMG SRC="unautiny.gif">
+<H2><I>Unauthorized Windows 95</I> Update -- DYNLNK32</H2>
+<HR>
+
+<UL>
+<LI><A href="dynlnk32.c">DYNLNK32.C</A> -- Source code for a small
+Win32 program which demonstrates how to call the undocumented
+<I>LoadLibrary16</I> and <I>GetProcAddress16</I> APIs provided by
+KERNEL32.  This version is corrected from the version that appears 
+in <I>Unauthorized Windows 95</I>.<BR>
+
+After the book was written, KERNEL32.DLL stopped exporting the
+undocumented <I>LoadLibrary16</I>, <I>GetProcAddress16</I>, and
+<I>FreeLibrary16</I> Win32 functions by name. These functions
+<I>are</I> still present, and are exported -- but by number, not
+name. (<I>LoadLibrary16</I> is KERNEL32.35, <I>FreeLibrary16</I>
+is KERNEL32.36, and <I>GetProcAddress16</I> is KERNEL32.37.) However,
+KERNEL32 does not allow imports by ordinal. To access these functions,
+DYNLNK32.C now uses the <I>GetK32ProcAddress</I> function from
+<A href="k32exp.html">K32EXP.C</A>.<BR>
+<LI><A href="dynlnk32.exe">DYNLNK32.EXE</A> -- A small Win32 program
+which demonstrates run-time dynamic linking to Win16 APIs. Sample
+output (note the program shows linking, but not thunk calling):
+<PRE>
+C:\BOOKS\UNAUTHW\NEW>dynlnk32 kernel getprocaddress
+LoadLibrary16 @ BFF97E6Eh
+GetProcAddress16 @ BFF97A7Eh
+LoadLibrary16("kernel") ==> 0x0000012F
+GetProcAddress16(0x0000012F, "getprocaddress") ==> 0x011F002C
+kernel!getprocaddress at 011F:002C
+</PRE>
+</UL>
+<HR>
+<P>
+<A HREF="http://www.ora.com/windows/">The O'Reilly Windows Center</A> 
+<P>
+<A href="schulman.html"><I>Unauthorized Windows 95</I> Update</A> 
+</BODY>
+</HTML>

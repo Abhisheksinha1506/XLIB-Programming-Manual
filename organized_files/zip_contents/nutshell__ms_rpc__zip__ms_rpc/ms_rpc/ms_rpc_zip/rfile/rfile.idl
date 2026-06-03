@@ -1,0 +1,27 @@
+/* FILE NAME: rfile.idl */
+[
+uuid(A61E4024-A53F-101A-B1AF-08002B2E5B76),
+version(1.0),
+pointer_default(unique)
+]
+interface rfile               /* file manipulation on a remote system  */
+{
+   typedef [context_handle] void *filehandle;
+   typedef                  byte buffer[];
+
+filehandle remote_open(        /* open for write                       */
+   [in] handle_t binding_h,   /* explicit primitive binding handle     */
+   [in, string] char name[],  /* if name is null, use stdout in server */
+   [in, string] char mode[]   /* values can be "r", "w", or "a"        */
+);
+
+long remote_send(
+   [in] filehandle fh,
+   [in, max_is(max)] buffer buf,
+   [in] long max
+);
+
+void remote_close(
+   [in,out] filehandle *fh
+);
+}

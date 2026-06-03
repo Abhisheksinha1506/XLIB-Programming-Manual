@@ -1,0 +1,306 @@
+<HEAD>
+<TITLE>Java Power Reference</TITLE>
+<META NAME="Author" CONTENT="David Flanagan">
+<META NAME="Copyright" CONTENT="Copyright (c) 1999 O'Reilly & Associates">
+<META NAME="Description" CONTENT="Java Power Reference">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html;CHARSET=iso-8859-1">
+</HEAD>
+
+<!-- If we don't have any javascript support at all, display this message -->
+<noscript>
+Java in a Nutshell Programmer's Supplement requires a JavaScript-enabled
+browser for some of its features.  If you are using a non-JavaScript
+browser, or if you prefer to have JavaScript turned off, please follow
+<a href="packages.htm">this link</a>.  You may want to bookmark the
+package list page it takes you to.
+</noscript>
+
+<!-- First, deal with JavaScript 1.0-level browsers -->
+<script language="javascript1.1">var js11=true;</script>
+<script>if (js11 == null) document.location = "packages.html"</script>
+
+<!-- Okay, we know we've got JavaScript 1.1 now -->
+<script language="javascript1.1">
+
+// The root directory we are loaded from
+var root = location.pathname;
+if (root.lastIndexOf('\\') != -1) 
+  root = root.substring(0, root.lastIndexOf('\\')) + '\\';
+else
+  root = root.substring(0, root.lastIndexOf('/')) + '/';
+
+function forceSearch(target) {
+  top.frames[1].document.forms[0].search.value = target;
+  startsearch();
+}
+
+function startsearch() {
+  var target = top.frames[1].document.forms[0].search.value;
+  top.frames[0].document.location.replace(root + 
+	                                  "ref/search/SEARCH.htm#" + target);
+}
+
+function printSearchResultsTitle() {
+  var doctitle = "Search Results: " + 
+	top.frames[0].location.hash.substring(1);
+  
+  var out = top.frames[2].document;
+
+  out.writeln('<head>');
+  out.writeln('<title>' + doctitle + '</title>');
+  out.writeln('<style type="text/css">A {text-decoration: none;}</style>');
+  out.writeln('</head>');
+  out.writeln('<body bgcolor="#ffffff" link="#e2000c" vlink="#e2000c">');
+  out.writeln('<font face=helvetica size=5><b>' + doctitle + '</b></font>');
+  out.writeln('<hr size=3 width=100% noshade>');
+  out.writeln('<font face=helvetica>');
+}
+
+function displayResults(results) {
+  // If we've got results, then we're done with hiddenframe
+  // So set its location to something harmless, so that Reload 
+  // doesn't mess us up!
+  top.frames[0].location.replace("about:blank");
+
+  if (typeof results == "string") {
+    var pos = results.indexOf("@");
+    var href = results.substring(pos+1);
+
+    if (href != "") {
+      // XXX Requires JS 1.1 to do replace()
+      top.frames[2].document.location = root + href;
+    }
+    else {
+      top.frames[2].document.writeln(results.substring(1) + "<br>")
+    }
+  }
+  else {
+    printSearchResultsTitle();
+    results.sort();
+    var lastfirstchar = '';
+    for(var i = 0; i < results.length; i++) {
+      // Skip duplicate entries.  Since the array is sorted, duplicates
+      // will be adjacent.
+      if ((i == 0) || (results[i] != results[i-1])) {
+	var result = results[i];
+	var firstchar = result.charAt(0);
+	result = result.substring(1);
+	var pos = result.indexOf('@');
+	var title = result.substring(0, pos);
+	var href = result.substring(pos+1);
+	
+	if (firstchar != lastfirstchar) {
+	  lastfirstchar = firstchar;
+	  var heading = null;
+	  if (firstchar=='b') heading = "Packages";
+	  else if (firstchar=='c') heading = "Classes";
+	  else if (firstchar=='d') heading = "Methods";
+	  else if (firstchar=='e') heading = "Fields";
+
+	  if (heading != null) 
+ 	    top.frames[2].document.writeln('<p><table width=100% border=0 cellspacing=0 cellpadding=2><tr bgcolor=black><td><font face=helvetica size=+1 color=white><b>' +
+	                            heading + 
+				    '</b></font></td></tr></table>');
+	}
+	
+	if (href != "")
+	  top.frames[2].document.writeln('<a href="' + root + href + '">' + 
+		                         title + '</a><br>');
+	else
+	  top.frames[2].document.writeln(title + "<br>");
+	
+      }
+    }
+    top.frames[2].document.writeln('</font></body>');
+    top.frames[2].document.close();
+  }
+
+  // Finally, once we've sucessfully completed the search and
+  // displayed the results, clear the search field.
+  top.frames[1].document.forms[0].search.value = "";
+}
+
+function search(index, dispatchTable, dispatchCharPos) {
+  var rawtarget = top.frames[0].location.hash.substring(1);
+  var target = rawtarget.toLowerCase();
+  var doingInternalWordSearch = false;
+  if (target.charAt(0) == '*') {
+    doingInternalWordSearch = true;
+    target = target.substring(1);
+  }
+
+  var prefixesMatch = false;
+  var result = null;
+
+  if (target.charAt(target.length-1) == '*') {
+    prefixesMatch = true;
+    target = target.substring(0, target.length-1);
+  }
+
+  var didDispatch = false;
+  if (target.length > dispatchCharPos) {
+    var dispatchChar = target.charAt(dispatchCharPos);
+    var dispatchLocation = dispatchTable[dispatchChar];
+    if (dispatchLocation != null) {
+      // We have to set a flag because this code doesn't stop running
+      // right away after we call replace()
+      didDispatch = true;
+      var url = root + "ref/search/" + dispatchLocation + ".htm#" + rawtarget ;
+      top.frames[0].document.location.replace(url);
+    }
+  }
+
+  if (!didDispatch) {
+    // If we are not doing a prefix match, then we only have to look
+    // at one property.  Or, if we are maching internal words, we also
+    // look for the internal word property, which has a special suffix.
+    if (!prefixesMatch) {
+      var result1 = null, result2 = null;
+      result1 = index[target];
+      if (doingInternalWordSearch) result2 = index[target + '*'];
+
+      if ((result1 != null) && (result2 != null)) {
+	result = new Array();
+	if (typeof result1 == "string")
+	  result[result.length] = result1;
+	else {
+	  for(i = 0, j=result.length; i < result1.length; i++, j++)
+	    result[j] = result1[i];
+	}
+
+	if (typeof result2 == "string")
+	  result[result.length] = result2;
+	else {
+	  for(i = 0, j=result.length; i < result2.length; i++, j++)
+	    result[j] = result2[i];
+	}
+      }
+      else if (result2 == null) result = result1;
+      else if (result1 == null) result = result2;
+    }
+    else {
+      // Otherwise, if we are doing a prefix match, scan all properties of the
+      // index object, looking for any that the search target is a prefix of.
+      // If we're doing an intenal word match, scan the properties twice,
+      // looking for internal words the second time.
+      var targetlen = target.length;
+      results = new Array();
+
+      // If we're here, it means that the target search string is shorter
+      // than number of characters that have already been dispatched on
+      // this search.  This is a problem for prefix matches.  For example,
+      // if the user types get*, they wouldn't find any matches, since 
+      // all the interesting stuff is in oter files that get dispatched to.
+      // Therefore, we need to output a message here containing links
+      // to other prefix searches that might yield better results for 
+      // the user.
+      if (target.length <= dispatchCharPos) {
+	var t2 = target;
+	if (doingInternalWordSearch) t2 = "*" + t2;
+	
+	var othersearches = "";
+	var first = true;
+	for(var prop in dispatchTable) {
+	  if (first) first = false;
+	  else othersearches += ", ";
+	  othersearches += '<a href="" ' +
+	    'onclick="top.forceSearch(\'' + t2 + prop + '*\');' +
+	    'return false;">' +
+	    t2 + prop + '*</a>';
+	}
+	
+	if (othersearches.length > 0) {
+	  var message = "a<p><font face=Helvetica>The search string '" + t2 +
+	    "*' is too short" +
+	    " to find a full set of matches." +
+	    " You may also want to try one of " +
+	    " the following searches: " + othersearches + ".</font>@";
+	  results[results.length] = message;
+	}
+      }
+
+      // XXX
+      // On a related note, when a method index entry maps to multiple
+      // classes, we don't have to print these one to a line.  We could also
+      // do something like:
+      //    indexOf(): String, List, AbstractList, LinkedList
+      // Same for fields, although that case occurs much less.
+
+      for (var propname in index) {
+	var isInternalWord = false;
+	if (propname.charAt(propname.length-1) == '*') isInternalWord = true;
+
+	if (!isInternalWord) {
+	  var prefix = propname.substring(0, targetlen);
+	  if (prefix == target) {
+	    var someresults = index[propname];
+	    if (typeof someresults == "string") {
+	      results[results.length] = someresults;
+	    }
+	    else {
+	      for(var i=0, j=results.length; i < someresults.length; i++, j++)
+		results[j] = someresults[i];
+	    }
+	  }
+	}
+      }
+
+      if (doingInternalWordSearch) {
+	for (var propname in index) {
+	  var isInternalWord = false;
+	  if (propname.charAt(propname.length-1) == '*') isInternalWord = true;
+
+	  if (isInternalWord) {
+	    var prefix = propname.substring(0, targetlen);
+	    if (prefix == target) {
+
+	      var someresults = index[propname];
+	      if (typeof someresults == "string") {
+		results[results.length] = someresults;
+	      }
+	      else {
+		for(var i=0,j=results.length; i < someresults.length; i++,j++)
+		  results[j] = someresults[i];
+	      }
+	    }
+	  }
+	}
+      }
+
+      if (results.length > 0) result = results;
+    }  
+
+    // We've got to make one last check.  If result is a string, and 
+    // it begins with an 'a', then it is a message, not a link that we
+    // can go directly to, so we need to store it in an array, so that
+    // displayResults can display it correctly.
+    if ((typeof result == "string") && (result.charAt(0) == 'a')) {
+      var tmp = result;
+      result = new Array();
+      result[0] = tmp;
+    }
+
+    // Now that we've found the search results, display them.
+    if (result != null) displayResults(result);
+    else notfound();
+  }
+}
+
+function notfound() { 
+  // We're done searching so we're done with hiddenframe.
+  // Set its location to something harmless, so that Reload 
+  // doesn't mess us up!
+  top.frames[0].location.replace("about:blank");
+
+  printSearchResultsTitle();
+  top.frames[2].document.writeln("No matches found");
+  top.frames[2].document.close();
+}
+</script>
+
+<!-- These frames must stay in the order they are in here -->
+<frameset rows="0,115,*" frameborder=no border=0>
+<frame name="hiddenframe" src="about:blank">
+<frame name="headerframe" src="header.htm">
+<frame name="output" src="packages.htm">
+</frameset>

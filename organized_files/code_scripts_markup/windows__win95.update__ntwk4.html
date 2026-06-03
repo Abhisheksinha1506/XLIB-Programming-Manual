@@ -1,0 +1,382 @@
+<!doctype html public "-//IETF//DTD HTML//EN">
+<HTML>
+<HEAD>
+<TITLE>Microsoft Deliberately Limiting NT Workstation 4.0 as a Web Server</TITLE>
+</HEAD>
+<BODY BACKGROUND="back.gif">
+<I>But first, a word from our sponsor, O'Reilly & Associates...<BR>
+<A HREF="http://www.ora.com/www/info/wj">
+<IMG ALT="[The World Wide Web Journal]" WIDTH=257 HEIGHT=90
+SRC="w3j.gif"></A><BR>
+A publication of the World Wide Web Consortium (W3C)
+</I><HR>
+
+<H1>Microsoft Deliberately Limiting NT Workstation 4.0 as a Web Server</H1>
+<I>This page last updated September 17, 1996<BR>
+<A HREF="ftp://ftp.ora.com/pub/examples/windows/win95.update/schulman.html">Andrew Schulman</A><BR>
+Senior Editor, O'Reilly & Associates<BR>
+<A HREF="mailto:andrew@ora.com">andrew@ora.com</A></I><BR>
+<HR><P>
+
+Exactly what limit has Microsoft placed on the use of NT Workstation
+(NTW) as a web server? At this point, the answer is totally
+confusing.<P>
+
+The End-User License Agreement (EULA) for NTW 4.0 states:
+
+<BLOCKQUOTE>
+"you may permit a maximum of ten (10) computers to connect to the
+Workstation Computer to access and use services of the software
+product, such as file and print <I>and peer Web services.</I> The
+ten-connection maximum includes any indirect connections made through
+software or hardware that pools or aggregates connections." [emphasis
+added]
+</BLOCKQUOTE>
+
+The explicit inclusion of "peer Web services" seems at first to refer
+to Microsoft's own "Peer Web Services" (PWS), a web server that comes
+bundled with NTW. (Incidentally, it turns out that PWS is identical
+to the Internet-Information-Server [IIS] that comes with NT Server
+[NTS]: the identical files use <A
+HREF="ftp://ftp.ora.com/pub/examples/windows/win95.update/ntnodiff.html#iis_pws">
+registry settings</A> to decide whether to come up as PWS or IIS.)<P>
+
+So it would seem from this that, if you're using NTW 4.0 to run a
+non-Microsoft web server, such as WebSite from O'Reilly, or one of
+Netscape's line of web servers for NT, you're fine.<P>
+
+Unfortunately, Microsoft has made it clear that it interprets "and
+peer Web services" to mean <I>any</I> web serving on NTW. For
+example, Microsoft's lawyers have sent email to Netscape, complaining
+about a <A
+HREF="http://home.netscape.com/comprod/server_central/MS_comp.html#chart">price
+comparison chart</A> at Netscape's web site. According to <A
+HREF="http://www.infoworld.com/cgi-bin/displayStory.pl?96087.legallet.htm">Microsoft's
+letter</A> (July 30):
+
+<BLOCKQUOTE>
+The price comparison is unfair and deceptive because the cost on the
+Netscape side of the ledger erroneously assumes the user can run the
+Netscape Web server software on Windows NT Workstation and make
+unlimited connections to a Web site without violating the Windows NT
+Workstation license agreement and without additional charge.  That is
+not the case. The end user license agreement for Windows NT
+Workstation only permits up to ten connections. If the user wishes to
+utilize more than the ten connections, the user must license Windows
+NT Server. Windows NT Server is designed and optimized to provide
+maximum performance to support server services.
+</BLOCKQUOTE>
+
+So Microsoft views the NTW 4.0 EULA as a prohibition on ten
+web-server connections. And Microsoft had during the NTW 4.0 beta
+attempted to <I>physically</I> prohibit more than ten connections,
+from any web server (indeed, from almost any program that uses
+TCP/IP). Microsoft backed off from this physical prohibition. But it
+maintains the limitation in the NTW 4.0 EULA. This is spelled out in
+a Microsoft document, <A
+HREF="http://www.microsoft.com/ntworkstation/connect.htm">
+"Connection Limits in Windows NT Workstation 4.0"</A> (August 16).<P>
+
+In other words, if you want to run a serious web server on NT 4.0,
+you must get NT Server, which costs about $800 more than NTW. Given
+the actual <A
+HREF="ftp://ftp.ora.com/pub/examples/windows/win95.update/ntnodiff.html">
+minimal technical differences between NTS and NTW</A>, and given in
+particular the irrelevance of these differences to those running web
+servers, we regard this price difference as little more than a <A
+HREF="ftp://ftp.ora.com/pub/examples/windows/win95.update/ntnodiff.html#webtax">
+web tax</A>.
+
+Yet, Microsoft's position is actually not so clear. Look at the
+company's KnowledgeBase article, <A
+HREF="http/://www.microsoft.com/kb/bussys/winnt/q122920.htm">"Maximum
+Number of Inbound Connections in Windows NT 3.5x"</A> (ID Q122920,
+revised August 28, 1996). Despite only mentioning NT 3.5x in the
+title, the article starts off:
+
+<BLOCKQUOTE>
+"The information in this article applies to:<BR>
+ - Microsoft Windows NT Workstation version 3.5 and 3.51<BR>
+ - Microsoft Windows NT Workstation version 4.0<P>
+
+Ten is the maximum number of users that can simultaneously connect to
+Windows NT Workstation 3.5, 3.51 and 4.0 over the network."
+</BLOCKQUOTE>
+
+The article goes on to say that this connection limit applies to File
+Server connections, Print Server connections, Named Pipe connections,
+and certain types of Mailslot messages.<P>
+
+Not only is there no mention of "peer Web services," but if you read
+down, you find this nice, encouraging paragraph:
+
+<BLOCKQUOTE>
+"Essentially, the limit is the number of simultaneous user sessions
+the server allows. However, this limit does not affect the number of
+simultaneous null sessions that are used by many services and some of
+the administrative tools. In addition, the limit <I>does not apply</I> to
+anything that does not use the server and runs directly over the
+transport, <I>such as Windows Sockets</I>." [emphasis added]
+</BLOCKQUOTE>
+
+Sounds good, right? Web servers run on top of WinSock, which is the
+Windows version of Berkeley sockets. It makes sense that MS wouldn't
+include use of these within its NTW limits, especially since
+Microsoft didn't invent, and doesn't own, sockets, or even WinSock.<P>
+
+Unfortunately, it's not so simple. This Q122920 document has been
+around for quite a while (mid-1995), with exactly the same "...the
+limit does not apply to ... WinSock" exemption. Given the Microsoft
+lawyer's threatening letter to Netscape, this exemption apparently
+did not apply to Netscape, nor to anyone else wanting to run a web
+server on NTW 4.0. And the EULA language still stands.<P>
+
+So, at this point it's hard to know what Microsoft's intentions are.
+Perhaps you can get some guidance from <A
+HREF="mailto:ntbug@microsoft.com">ntbug@microsoft.com</A>.<P>
+
+<B>Background</B>:<P>
+
+<A HREF="ftp://ftp.ora.com/pub/examples/windows/win95.update/ntwks4.html">NT
+Workstation 4.0 Limit on IP Connections</A>. A letter from Tim
+O'Reilly about a serious <I>reduction</I> in functionality that
+Microsoft plans for NT Workstation 4.0.<BR>
+
+<P><B>Microsoft has backed down:</B>
+<UL>
+
+<LI><A HREF="http://biz.yahoo.com/bin/jumpi?/prnews/96/07/19/msft_2.html+prnews+96+07+19">
+Microsoft press release</A>
+
+<LI><A HREF="http://www.pcmag.com/news/trends/t960719c.htm">
+<I>PC Magazine</I> Online article</A>
+
+<LI><A HREF="http://www.infoworld.com/cgi-bin/displayStory.pl?960719.netweb.htm">
+<I>InfoWorld</I> article</A>
+</UL>
+<B>Hmm, they really haven't backed down</B>:<BR>
+<UL>
+
+<LI><A HREF="ftp://ftp.ora.com/pub/examples/windows/win95.update/ntwks4_2.html">MS NT Workstation 4.0 Maintaining Limitations</A><BR>
+
+<LI><A HREF="http://www.pcweek.com/news/0729/31eorel.html">O'Reilly cries foul, again, 
+over IP restrictions in NT 4.0</A> (<I>PC Week</I> Online, July 31)
+
+<LI><A HREF="http://www.pcweek.com/news/0805/05isv.html">NT integrations worry ISVs</A> (<I>PC Week</I> Online, August 5)
+
+<LI><A HREF="ftp://ftp.ora.com/pub/examples/windows/win95.update/tim_doj.txt">Letter from Tim O'Reilly to US Dept. of Justice Antitrust Division</A> (August 16)
+
+<LI><A HREF="http://www.microsoft.com/ntworkstation/connect.htm">
+Connection Limits in Windows NT Workstation 4.0</A> (Microsoft Windows NT
+Workstation 4.0 Market Bulletin, Summer 1996).
+
+<LI><A HREF="http://www.program.com/edlin/">John Fricker of
+program.com</A> has made the excellent point that "Microsoft has
+claimed that the new EULA just represents something that has always
+been a legal restriction yet this Q article proves otherwise":
+<A HREF="http://207.68.137.43:80/kb/bussys/winnt/q122920.htm">
+Maximum Number of Inbound Connections in Windows NT 3.5x</A>
+(Microsoft KnowledgeBase Article Q122920, last revised August 28, 1996).
+
+</UL>
+
+<B>Netscape jumps into the fray</B>:<BR>
+<UL>
+
+<LI><A HREF="http://home.netscape.com/comprod/server_central/MS_comp.html#chart">Netscape's price comparison</A>
+
+<LI><A HREF="http://www.infoworld.com/cgi-bin/displayStory.pl?96087.legallet.htm">Transcripts of Microsoft and Netscape letters</A>
+
+<LI><A HREF="http://www.nytimes.com/library/cyber/week/0807microsoft.html">
+Netscape Notifies Justice Dept. of Complaint Against Microsoft on NT</A> by
+John Markoff (<I>New York Times</I>, August 7)
+
+<LI><A HREF="http://www.sjmercury.com/business/netsc806.htm">Netscape 
+accuses Microsoft</A> by Michelle Quinn (<I>San Jose Mercury News</I>,
+August 7)
+
+<LI><A HREF="http://www.infoworld.com/cgi-bin/displayStory.pl?96087.legal.htm">Netscape-Microsoft rivalry threatens to erupt into legal fracas</A> (<I>InfoWorld</I> Electric, August 7): According to Microsoft, 
+"NT Server is several times faster than NT Workstation on Web server functions -- seven times faster." 
+
+<LI>But according to <A HREF="http://www.dc3.com">Bob Denny</A>, "Our experience at O'Reilly is not the same. At under 2,000,000 hits a
+day (the design envelope for WebSite), we cannot see any significant
+difference between Server and Workstation. Both can fill a T-1 line
+using a P-90 and WebSite." 
+
+<LI>So where's the "seven times faster" figure come from?
+Interestingly, Microsoft's document on <A
+HREF="http://www.microsoft.com/ntworkstation/ntwvnts.htm">Differences
+Between Windows NT Workstation 4.0 and Windows NT Server 4.0</A> has
+a chart showing "Client Response Time" for Workstation vs. Server. It
+is clear from the context that the chart refers to LAN connections,
+not web connections. The right-hand side of the chart shows that,
+with 50 connections, Workstation yields a client response time of
+1400 ms, while Server yields a response time of 200. In other words,
+"seven times faster"!<BR>
+
+It seems likely that the Microsoft product manager quoted above
+looked at this document, and didn't understand the difference between
+LAN clients and web clients. If so, this would reflect what seems to
+be a widespread confusion at Microsoft. For all the company's claim
+of being "hard core" about the Internet, its 10-connection limit in
+Workstation reflects a deep misunderstanding about how the web
+differs from the old days of PC LAN. The 10-connection limit is
+instructive for anyone wondering whether Microsoft really "gets" the
+web. 
+
+<LI><A HREF="http://www.cnet.com/Content/News/Files/0,16,2072,00.html">Netscape says MS plays dirty</A> (c|net news, August 7)
+
+<LI><A HREF="http://www.infoworld.com/pageone/opinions/petrel/petreltwo.htm">Netscape goes to jail, does not collect $200</A> (Nicholas Petreley, <I>InfoWorld</I>, August 7)
+
+<LI><A HREF="http://www1.sjmercury.com/business/gillmor/dg081196.htm">Net strategy at Netscape is puzzling</A> by Dan Gillmor (<I>San Jose Mercury News</I>, August 11)
+
+<LI><A HREF="http://www.pcweek.com/opinion/0812/12week.html">Microsoft: Remove connection ceiling</A> by John Dodge (<I>PC Week</I> Online, August 12)
+
+<LI><A HREF="http://www.pcweek.com/news/0819/19edoj.html">Netscape to present DOJ with Microsoft antitrust info</A> (<I>PC Week</I> Online, August 19)
+
+<LI><A HREF="http://cnnfn.com/digitaljam/9608/20/netscape/index.htm">Netscape knocks Microsoft</A> (cnnfn, August 20)
+
+<LI><A HREF="http://www.sjmercury.com/business/netsc820.htm">Netscape goes public with its Microsoft letter</A> (<I>San Jose Mercury News</I>, August 21)
+
+<LI><A HREF="http://www.sjmercury.com/business/netscptx820.htm">Text of Netscape's letter to Justice Dept.</A> (Gary Reback)
+
+<LI><A HREF="http://www.pcweek.com/news/0819/21adoj.html">Netscape, Microsoft escalate war of words</A> (<I>PC Week</I> Online, August 21)
+
+<LI><A HREF="http://www.infoworld.com/cgi-bin/displayStory.pl?960820.justice.htm">Market-leader Netscape charges Microsoft with anti-competitive browser practices</A> (<I>InfoWorld</I>, August 20)
+
+<LI><A HREF="http://www.sjmercury.com/business/netsc821.htm">Netscape's complaint against Microsoft will collect dust, analysts say</A> (<I>San Jose Mercury News</I>, August 22)
+</UL>
+<B>Microsoft responds</B>, claiming that "The crux of this issue is that NT Workstation and NT Server are two very different products intended for two
+very different functions":
+<UL>
+
+<LI><A HREF="http://biz.yahoo.com/bin/jump?/finance/96/08/07/msft_3.html+nscp+96+08">Microsoft Corp dismisses Netscape complaints</A>
+
+<LI><A HREF="http://www.pcweek.com/news/0812/16mweb.html">Netscape-Microsoft deadline passes without incident</A> (<I>PC Week</I> Online, August 16) 
+
+</UL>
+
+<B>So what exactly <I>are</I> the differences</B> between NT Server
+and NT Workstation? NT Server comes with a lot more bundled apps, but
+I mean what are the differences between the OSes themselves? <B>Mark
+Russinovich</B> has found the answer to this question, and the answer
+is quite interesting: see <A HREF="ftp://ftp.ora.com/pub/examples/windows/win95.update/ntnodiff.html">Differences Between
+NT Server and Workstation are Minimal: Registry Settings Used
+to Force Use of Microsoft Web Server</A>. Here are some other
+discussions of this topic:
+
+<UL>
+
+<LI><A
+HREF="http://www.zdnet.com/anchordesk/story/story_311.html">Microsoft
+Deliberately Crippled NT Workstation, Says Rival Firm</A> (Jesse
+Berst, ZD Net AnchorDesk, September 9; includes "Backtalk" online
+discussion)
+
+<LI><A HREF="http://www.pcweek.com/news/0902/06ent.html">Simple way found
+to turn NT Workstation into Server</A> (Eamonn Sullivan, <I>PC Week</I>
+Online, September 6)
+
+<LI><A HREF="http://techweb.cmp.com/techweb/crn/dailies/weekending091396/nw2.html">NT Licensing Terms Questioned</A>
+(Barbara Darrow, <I>Computer Reseller News</I> Online, September 9)
+
+<LI><A HREF="http://www.pcweek.com/news/0826/26lic.html">NT 4.0 license, not
+speed, is key</A> (Eamonn Sullivan, <I>PC Week</I> Online, August 26)
+
+<LI><A HREF="http://www.pcweek.com/news/0909/10mnt.html">Microsoft:
+"significant differences" between NTS, NTW</A> (Norvin Leach, <I>PC Week</I>
+Online, September 10)
+
+<LI><A
+HREF="http://www.infoworld.com/cgi-bin/displayNew.pl?/petrel/petrel.htm">When it comes to judging Microsoft products, the devil is in the details</A>
+(Nicholas Petreley, <I>InfoWorld</I>, September 16)
+
+<LI><A HREF="http://techweb.cmp.com/cw/current/news0911.htm#st3">
+How Different Are NT Workstation And NT Server?</A> (Marcia Jacobs, 
+<I>CommunicationsWeek</I>, September 11)
+
+<LI><A HREF="http://www.zdnet.com/uk/news/ns-322.html">MS protests
+O'Reilly NT claims</A> (Martin Veitch, <I>PC Daily News</I> [UK],
+September 11)
+
+<LI><A HREF="http://www.microsoft.com/ntworkstation/ntwvnts.htm">Differences Between Windows NT Workstation 4.0 and Windows NT Server 4.0</A> (Microsoft Windows NT 4.0 Market Bulletin, Summer 1996)
+
+<LI><A HREF="http://www.microsoft.com/kb/bussys/winnt/q129593.htm">Windows NT Workstation and Server Optimized For Different Roles</A> (Microsoft Knowledge Base, NT 3.5, May 8, 1995)  
+
+<LI><A HREF="http://www.zdnet.com/zdi/special/windnt/ntreport.html"><I>PC Week</I> Special Report on NT 4.0</A> (August 13)
+
+<LI>According to one reader, a course on NT internals at WinDev East '96 by <A HREF="http://www.solsem.com">David Solomon</A> stated that:
+
+<BLOCKQUOTE>
+The same NTOSKRNL.EXE image is used for both NT Workstation
+and NT Server. MMIsThisAnNtasSystem() is the decider. It is
+used at boot time to make resource sizing decisions, and
+also at runtime for certain policy decisions. 
+</BLOCKQUOTE>
+ 
+
+<LI>Another reader writes that:
+
+<BLOCKQUOTE>
+In the "early days" of NT, version 3.1, there were essentially no
+software differences between NT/W and NT/S. The differences that did
+exist were mainly which way the OS was tuned. Workstations needed to
+be more responsive for interactive tasks, and servers needed to suck
+files off the disk and pump 'em out the network port; so servers were
+tuned for less memory for processes and more for disk caching, as
+well as having far less "priority boost" for the foreground process.<BR>
+
+In fact, they were <I>so</I> identical, that many bright people
+bought NT/W instead of NT/S, and retuned it themselves. They'd crank
+down the "priority boost" and redistribute the machine's memory.
+This netted the same result and saved them the $600 price difference
+between the NT/W and NT/S licenses.<BR>
+
+NT 3.5 introduced some artificial distinctions between the two (NT/W 3.5
+had new software limits, like it would only allow ten simultaneous
+NetBEUI connections), and history goes on from there.
+</BLOCKQUOTE>
+
+<LI>Microsoft Executive VP Steve Ballmer has one perspective (quoted in 
+<A HREF="http://www.pcweek.com/news/0812/16mweb.html">PC Week</A>) 
+on the difference between NT Server and NT Workstation:
+
+<BLOCKQUOTE>
+"It is a serious thing for us," said Ballmer. "We did about a billion [dollars] in server revenue. What is the difference in price between the two--maybe 800 dollars. One of them costs 35 percent of what the other does. So if a billion dollars goes to $350 million--that is a big hit to this company."
+</BLOCKQUOTE>
+</UL>
+<B>Further Microsoft response to Netscape</B>:
+<UL>
+
+<LI><A HREF="http://www.microsoft.com/ie/press/paulresp.htm">E-Mail from Microsoft to Netscape</A> (Paul Maritz,
+August 15)
+
+<LI><A HREF="http://www.microsoft.com/ie/press/nscresp.htm">Microsoft
+Responds to Netscape Letter to Justice Department</A> (August 22)
+
+<LI><A HREF="http://www.techweb.com/crn/dailies/weekending083096/aug26digD.html">Microsoft Fires Back</A>
+(Jodi Mardesich, <I>Computer Reseller News</I>, August 23)
+</UL>
+<HR>
+
+<b>For more information, visit these other O'Reilly online areas:</b>
+<P>
+<A HREF="http://www.ora.com/">
+<IMG WIDTH=48 HEIGHT=66 ALT="[O'Reilly Home]"
+SRC="http://www.ora.com/graphics/ora-nav.gif"></A>
+<b><A HREF="http://www.ora.com/">Our homepage</A></b>, 
+with product information, feature articles, and more.
+<P>
+<A HREF="http://software.ora.com">
+<IMG WIDTH=66 HEIGHT=66 ALT="[WebSite Home Page]"
+SRC="http://software.ora.com/images/homeicon.gif"></A>
+<b><A HREF="http://website.ora.com">WebSite Central</A></b>, 
+home of O'Reilly's hot, new, Windows Web server.
+<P>
+<A HREF="ftp://ftp.ora.com/pub/examples/windows/win95.update/schulman.html">
+<IMG WIDTH=48 HEIGHT=66 ALT="[O'Reilly Windows Center]"
+SRC="http://www.ora.com/win/graphics/win-nav.gif"></A>
+<b><A HREF="ftp://ftp.ora.com/pub/examples/windows/win95.update/schulman.html">The O'Reilly Windows Center</A></b> 
+has Win 95 and NT programming information, articles, and links.
+</BODY></HTML>
+

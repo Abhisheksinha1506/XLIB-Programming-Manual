@@ -1,0 +1,1416 @@
+<HTML>
+<HEAD>
+<TITLE>
+Installing Configuration Software
+</TITLE>
+</HEAD>
+<BODY>
+<H1>Software Portability with imake</H1>
+<H2>
+Installing Configuration Software
+</H2>
+<UL>
+<LI><A HREF="#section1">Distribution Layout</A>
+<LI><A HREF="#section2">Finding out What You Already Have</A>
+<LI><A HREF="#section3">Preparing To Install the Distribution</A>
+<UL>
+<LI><A HREF="#section4">Installing with Limited Privileges</A>
+</UL>
+<LI><A HREF="#section5">Building the Distribution--Quick Instructions</A>
+<LI><A HREF="#section6">Installing the Software</A>
+<LI><A HREF="#section7">Building the Distribution--Detailed Instructions</A>
+<UL>
+<LI><A HREF="#section8">Writing the Vendor Block</A>
+<LI><A HREF="#section9">Writing the Vendor File</A>
+<LI><A HREF="#section10">Configuring imake</A>
+<UL>
+<LI><A HREF="#section11">imakemdep.h--Part 1 (for ccimake)</A>
+<LI><A HREF="#section12">imakemdep.h--Part 2 (for imake)</A>
+<LI><A HREF="#section13">imakemdep.h--Part 3 (for makedepend)</A>
+</UL>
+<LI><A HREF="#section14">Building imake</A>
+<LI><A HREF="#section15">Building the Rest of the Distribution</A>
+</UL>
+</UL>
+<P>
+[
+This document consists of the text of Appendix B of
+<I>Software Portability with imake</I>, by Paul DuBois.
+Copyright (c) 1996 O'Reilly and Associates, Inc.
+All rights reserved.
+Permission is granted to copy this document for personal use only.
+This copyright notice must be retained in all copies.
+]
+<P>
+This appendix describes how to build and install <I>imake</I> and related
+configuration software if you do not already have it on your machine.
+The software (referred to here as "the distribution")
+is available as <I>itools.tar.gz</I> or <I>itools.tar.Z</I>
+from the archive sites listed in
+Appendix A, <I>Obtaining Configuration Software</I>.
+<P>
+The essential programs you will need for working your way through this book are:
+<P>
+<I>imake</I>
+<BR>
+<I>Makefile</I>
+generator
+<P>
+<I>xmkmf</I>
+<BR>
+Bootstrapper that uses the X11 configuration files
+<P>
+<I>imboot</I>
+<BR>
+General purpose bootstrapper
+<P>
+<I>makedepend</I>
+<BR>
+Header file dependency generator
+<P>
+<I>mkdirhier</I>
+<BR>
+Directory creation tool
+<P>
+Some of these may be new to you, particularly if
+you are looking at this appendix without reading the rest of the book first.
+<I>imake</I>, of course, is discussed throughout the book.
+<I>xmkmf</I>, <I>makedepend</I>, and <I>mkdirhier</I> are discussed in
+Chapter 2, <I>A Tour of imake</I>.
+<I>imboot</I> is discussed in
+Chapter 10, <I>Coordinating Sets of Configuration Files</I>,
+and
+Chapter 15, <I>Designing Extensible Configuration Files</I>.
+<P>
+The distribution also includes the X11
+configuration files and some miscellaneous programs like
+<I>msub</I> and <I>imdent</I>.
+<P>
+Most of the distribution is based on the current release of X11
+(X11R6.1, public patch 1 at the time of writing), but some programs
+are not part of the standard X11 distribution, e.g.,
+<I>imboot</I>, <I>msub</I>, and <I>imdent</I>.
+<P>
+<H2>
+<A NAME="section1">Distribution Layout</A>
+</H2>
+The software is distributed as a <I>gzip</I>ed or
+<I>compress</I>ed <I>tar</I> file <I>itools.tar.gz</I> or
+<I>itools.tar.Z</I>.  Retrieve the distribution and unpack it according
+to the instructions in Appendix A.  This will create an
+<I>itools</I> directory and several subdirectories.  You should then
+familiarize yourself with the distribution's structure and contents.
+Move into the distribution root so you can look around:
+<PRE>
+   % cd itools
+</PRE>
+The distribution root directory contains an <I>include</I> subdirectory
+in which some header files needed to compile <I>imake</I> and
+<I>makedepend</I> are located.  The <I>itools</I> directory also
+contains a <I>config</I> subdirectory under which the rest of the
+configuration software is located.  <I>config</I> is divided into the
+following subdirectories:
+<P>
+<I>cf</I>
+<BR>
+The X11 configuration files.
+<P>
+<I>imake</I>
+<BR>
+The source for <I>imake</I>.
+<P>
+<I>makedepend</I>
+<BR>
+Source for the C version of <I>makedepend</I>.  Several programs go
+by this name; the version included here is intended for use with
+<I>imake</I> and is written by Todd Brunhoff, <I>imake</I>'s author.
+<P>
+<I>util</I>
+<BR>
+Source for <I>xmkmf</I>, <I>mkdirhier</I>, <I>bsdinst</I>,
+<I>install.sh</I>, <I>lndir</I>, <I>mkshadow</I>, and some other
+miscellaneous scripts, such as <I>which</I> and a script version of
+<I>makedepend</I> (if you can't get the C version to work).
+<P>
+<I>extras</I>
+<BR>
+Source for <I>imboot</I>, <I>msub</I>, and <I>imdent</I>.
+<P>
+<I>misc</I>
+<BR>
+Miscellaneous bits and pieces: portions of the X11 Release Notes that
+pertain to <I>imake</I>; any errors that have been found in this
+appendix since publication; troubleshooting information too detailed
+or specialized to be included in this appendix; reader-contributed
+notes about porting <I>imake</I> to systems not covered by the
+distribution, etc.
+<P>
+<H2>
+<A NAME="section2">Finding out What You Already Have</A>
+</H2>
+Survey the landscape of your system,
+since some or all of the software you need
+may already be present on your machine.
+For instance, if you are using a workstation
+running X11, there is a good chance the configuration files and some of the
+programs are already installed, because X11 itself is configured with
+<I>imake</I>.
+<P>
+To find programs, use the <I>which</I> command.
+It will tell you either where a program is located, or, if it couldn't
+find it, which directories it looked in (usually the directories named
+in your <TT>PATH</TT> variable).
+In the following example, <I>which</I> tells you that
+<I>imake</I> is installed in <I>/usr/local/bin</I>:
+<PRE>
+   % which imake
+   /usr/local/bin/imake
+</PRE>
+On the other hand, if <I>which</I> can't find <I>imake</I>,
+you'll get a result like this:
+<PRE>
+   % which imake
+   no imake in . /usr/local/bin /usr/bin/X11 /usr/ucb /bin /usr/bin
+</PRE>
+If you don't have <I>which</I>, you can use either of the scripts
+<I>which.sh</I> or <I>which.csh</I> supplied in the <I>util</I>
+directory.  If <I>which</I> doesn't find <I>imake</I>, try looking in
+<I>/usr/local/bin</I>, <I>/usr/bin</I>, <I>/usr/bin/X11</I>, or in any
+<I>/usr/X11R</I>n/bin directory you may have.  You can also
+look in <I>/var/X11R</I>n/bin,
+<I>/opt/X11R</I>n/bin, or
+<I>/local/X11R</I>n/bin.  If you have OpenWindows, look
+for <I>/usr/ openwin/bin</I>.
+<P>
+In many instances, if you discover that a program included in the
+distribution is already installed, you don't need to install it.
+However, you should make exceptions when you have out-of-date or
+broken versions of programs:
+<UL>
+<LI>
+Use the X11R6.1 version of <I>imake</I> if you have an earlier version.
+<LI>
+The current versions of <I>makedepend</I> and <I>xmkmf</I> each
+understand a <I>-a</I> option.  Older versions (distributed prior to
+X11R5) do not.  The current version of <I>makedepend</I> also has
+improved parsing of <I>cpp</I> preprocessor conditional directives,
+which results in more accurate results than with earlier versions.
+Install the versions in the distribution to update your system.
+<LI>
+The versions of <I>imake</I> and <I>xmkmf</I> distributed with Sun
+systems are nonstandard and modified specially for use with
+OpenWindows.  If the pathnames for your versions of <I>imake</I> and
+<I>xmkmf</I> have <I>openwin</I> in them (e.g.,
+<I>/usr/openwin/bin/imake</I>), you may be better off installing the
+standard X11 versions because the OpenWindows versions do not work
+very well to configure non-OpenWindows software.  See Appendix
+J, <I>Using imake with OpenWindows</I>, for further discussion of this
+issue.
+</UL>
+In addition to the programs, you need a copy of the X11 configuration files,
+because
+many examples throughout this book assume they are available to play with.
+The default location for the X11 files is usually
+<I>/usr/X11R6.1/lib/X11/config</I>,
+<I>/usr/X11R6/lib/X11/config</I>, or
+<I>/usr/lib/X11/config</I> for X11R6.1, X11R6, or X11R5.
+If you can't find the X11 files but you have <I>xmkmf</I>
+installed, look at it to see where it expects to find the files.
+<P>
+<H2>
+<A NAME="section3">Preparing To Install the Distribution</A>
+</H2>
+The first thing you should do is read through the <I>README</I> file in
+the <I>itools</I> directory.  Then, before building the distribution,
+you must decide where you will install the software to avoid
+misconfiguring the programs.  Some installation locations are built
+in.  The defaults are:
+<P><TABLE BORDER CELLPADDING=2>
+<TR>
+<TD>/usr/X11R6.1/bin</TD>
+<TD>Location of programs</TD>
+</TR>
+<TR>
+<TD>/usr/X11R6.1/lib/X11/config</TD>
+<TD>Location of the X11 configuration files</TD>
+</TR>
+<TR>
+<TD>/usr/local/lib/config</TD>
+<TD>Location of the <I>imboot</I> configuration root directory</TD>
+</TR>
+</TABLE><P>
+You can change the default installation locations if you like.
+If you do, then whenever you
+see the defaults in examples elsewhere in this book, you must substitute
+the locations you have chosen.
+<P>
+Suppose you want to install programs in <I>/usr/local/bin</I>
+and the X11 configuration files in
+<I>/var/X11R6.1/lib/X11/config</I>,
+and that you want to use
+<I>/var/lib/config</I>
+for the <I>imboot</I> configuration root.
+Make the changes as follows:
+<UL>
+<LI>
+To change the program installation directory,
+add the following to the second half of
+<I>config/cf/site.def</I>:
+<PRE>
+   #ifndef BinDir
+   #define BinDir /usr/local/bin
+   #endif
+</PRE>
+<LI>
+To change the X11 configuration file installation directory,
+add the following to the second half of
+<I>config/cf/site.def</I>:
+<PRE>
+   #ifndef ConfigDir
+   #define ConfigDir /var/X11R6.1/lib/X11/config
+   #endif
+</PRE>
+<LI>
+To change the configuration root directory used by
+<I>imboot</I>,
+edit this line in
+<I>config/extras/Imakefile</I>:
+<PRE>
+   CONFIGROOTDIR = /usr/local/lib/config
+</PRE>
+Change it to this:
+<PRE>
+   CONFIGROOTDIR = /var/lib/config
+</PRE>
+</UL>
+The <I>imdent</I> script is built assuming that <I>perl</I>
+is installed as <I>/usr/local/bin/perl</I> on your system.
+If that is incorrect, edit the <I>Imakefile</I> in <I>config/extras</I> to have
+the correct value for <TT>PERLPATH</TT>.
+<P>
+<H3>
+<A NAME="section4">Installing with Limited Privileges</A>
+</H3>
+If you have insufficient privileges to install software on
+your machine wherever you like,
+try to convince a sympathetic site administrator to install
+files that need to go in system directories.\**
+Yes, I know that "sympathetic site administrator" is oxymoronic.
+If that is not possible, install everything under your own account
+(use the instructions just given for changing the default locations).
+If the path to your home directory is <I>/u/you</I>,
+I suggest the following installation directories:
+<P><TABLE BORDER CELLPADDING=2>
+<TR>
+<TD>/u/you/bin</TD>
+<TD>Location of programs</TD>
+</TR>
+<TR>
+<TD>/u/you/lib/config/X11R6.1</TD>
+<TD>Location of the X11 configuration files</TD>
+</TR>
+<TR>
+<TD>/u/you/lib/config</TD>
+<TD>Location of the <I>imboot</I> configuration root directory</TD>
+</TR>
+</TABLE><P>
+<P>
+<H2>
+<A NAME="section5">Building the Distribution--Quick Instructions</A>
+</H2>
+This section contains quick instructions for building the distribution.
+If they don't work, read the section
+"Building the Distribution--Detailed Instructions."
+<P>
+Change into the <I>config/cf</I> directory and look around;
+you'll see the configuration files listed below:
+<PRE>
+   % cd config/cf
+   % ls
+   Amoeba.cf     Server.tmpl   hp.cf         necLib.rules  site.def
+   DGUX.cf       Threads.tmpl  hpLib.rules   necLib.tmpl   site.sample
+   FreeBSD.cf    Win32.cf      hpLib.tmpl    noop.rules    sony.cf
+   Imake.cf      Win32.rules   ibm.cf        oldlib.rules  sun.cf
+   Imake.rules   WinLib.tmpl   ibmLib.rules  osf1.cf       sunLib.rules
+   Imake.tmpl    apollo.cf     ibmLib.tmpl   osfLib.rules  sunLib.tmpl
+   Imakefile     bsd.cf        linux.cf      osfLib.tmpl   sv4Lib.rules
+   Library.tmpl  bsdLib.rules  lnxLib.rules  pegasus.cf    sv4Lib.tmpl
+   Makefile      bsdLib.tmpl   lnxLib.tmpl   sco.cf        svr4.cf
+   Mips.cf       bsdi.cf       luna.cf       scoLib.rules  ultrix.cf
+   NetBSD.cf     convex.cf     macII.cf      sequent.cf    usl.cf
+   Oki.cf        cray.cf       moto.cf       sgi.cf        x386.cf
+   Project.tmpl  fujitsu.cf    ncr.cf        sgiLib.rules  xf86.rules
+   README        generic.cf    nec.cf        sgiLib.tmpl   xfree86.cf
+</PRE>
+Find a vendor-specific configuration file that applies to your machine.
+This will be one of the files named with a <I>.cf</I> suffix.
+For Sun machines, use <I>sun.cf</I>, for Silicon Graphics machines, use
+<I>sgi.cf</I>, etc.
+If you find no vendor file for your
+system, you may need to write one using the detailed instructions.
+(First look in the <I>config/misc</I> directory, though.
+It contains instructions for some systems that aren't supported in the
+standard X11 distribution.)
+<P>
+Find the definitions of
+<TT>OSMajorVersion</TT>,
+<TT>OSMinorVersion</TT>,
+and
+<TT>OSTeenyVersion</TT>
+in your vendor file.
+They represent the major, minor, and subminor release numbers for your
+operating system.
+Check that they are correct, and change them if they are not.
+Suppose
+<I>linux.cf</I>
+specifies Linux 1.2.11:
+<PRE>
+   #ifndef OSMajorVersion
+   #define OSMajorVersion		1
+   #endif
+   #ifndef OSMinorVersion
+   #define OSMinorVersion		2
+   #endif
+   #ifndef OSTeenyVersion
+   #define OSTeenyVersion		11
+   #endif
+</PRE>
+If you're running Linux 1.2.8,
+the major and minor numbers are correct, but you must change the subminor
+number to 8:
+<PRE>
+   #ifndef OSTeenyVersion
+   #define OSTeenyVersion		8
+   #endif
+</PRE>
+If your OS release is defined only by major and minor numbers, your vendor
+file may not contain any definition for
+<TT>OSTeenyVersion</TT>.
+<P>
+Look over <I>site.def</I> to see whether you want to change anything.
+In particular, to use <I>gcc</I> (version 2.x.x) as your C compiler, define
+<TT>HasGcc2</TT>
+as <TT>YES</TT> by uncommenting the <TT>#define</TT> that is already there.
+<P>
+The distribution should build on many systems at this point.
+In the distribution root (the <I>itools</I>
+directory) execute the following command:
+<PRE>
+   % make World &gt;&amp; world.log
+</PRE>
+The command just shown uses <I>csh</I> redirection.  If you are using a
+shell from the Bourne shell family (<I>sh</I>, <I>ksh</I>, <I>bash</I>),
+use this command instead:
+<PRE>
+   $ make World &gt; world.log 2&gt;&amp;1
+</PRE>
+For Windows NT, use this command:
+<PRE>
+   nmake World.Win32 &gt; world.log
+</PRE>
+When the command terminates, look through <I>world.log</I> to see
+whether or not the <TT>World</TT> operation completed without error.
+If everything looks okay, go to the next section, "Installing the
+Software."  Otherwise you may need to specify
+<TT>BOOTSTRAPCFLAGS</TT>.
+Look in Table B-1 and find the bootstrap flags for your
+system.  If the value is <I>varies</I>, several values are possible and
+you must examine the vendor file and figure out which value is
+appropriate for your machine.  If your system is not listed, the
+distribution hasn't been ported to it and you need to use the detailed
+instructions.
+<P>
+<B>Bootstrap Flags for Various Systems</B>
+<P><TABLE BORDER CELLPADDING=2>
+<TR>
+<TD>Vendor File</TD>
+<TD>Bootstrap Flags</TD>
+<TD>Remark</TD>
+</TR>
+<P>
+<P>
+<TR>
+<TD>Amoeba.cf</TD>
+<TD>-DAMOEBA -DCROSS_i80386 -DCROSS_COMPILE</TD>
+<TD>For i80386 architecture</TD>
+</TR>
+<TR>
+<TD><BR></TD>
+<TD>-DAMOEBA -DCROSS_mc68000 -DCROSS_COMPILE</TD>
+<TD>For Sun 3 architecture</TD>
+</TR>
+<TR>
+<TD><BR></TD>
+<TD>-DAMOEBA -DCROSS_sparc -DCROSS_COMPILE</TD>
+<TD>For SPARC architecture</TD>
+</TR>
+<TR>
+<TD>DGUX.cf</TD>
+<TD>-DDGUX</TD>
+<TD><BR></TD>
+</TR>
+<TR>
+<TD>FreeBSD.cf</TD>
+<TD>-D__FreeBSD__</TD>
+<TD><BR></TD>
+</TR>
+<TR>
+<TD>Mips.cf</TD>
+<TD>-DMips</TD>
+<TD><BR></TD>
+</TR>
+<TR>
+<TD>NetBSD.cf</TD>
+<TD>-D__NetBSD__</TD>
+<TD><BR></TD>
+</TR>
+<TR>
+<TD>Oki.cf</TD>
+<TD>-DOki</TD>
+<TD><BR></TD>
+</TR>
+<TR>
+<TD>Win32.cf</TD>
+<TD>-DWIN32</TD>
+<TD><BR></TD>
+</TR>
+<TR>
+<TD>apollo.cf</TD>
+<TD>-Dapollo</TD>
+<TD><BR></TD>
+</TR>
+<TR>
+<TD>bsd.cf</TD>
+<TD>-DNOSTDHDRS</TD>
+<TD><BR></TD>
+</TR>
+<TR>
+<TD>bsdi.cf</TD>
+<TD>-D__bsdi__</TD>
+<TD><BR></TD>
+</TR>
+<TR>
+<TD>convex.cf</TD>
+<TD>-D__convex__ -tm c1</TD>
+<TD><BR></TD>
+</TR>
+<TR>
+<TD>cray.cf</TD>
+<TD>-DCRAY</TD>
+<TD>possibly <TT>-D_CRAY</TT>?</TD>
+</TR>
+<TR>
+<TD>fujitsu.cf</TD>
+<TD>-D__uxp__</TD>
+<TD>For SPARC architecture</TD>
+</TR>
+<TR>
+<TD><BR></TD>
+<TD>-D__sxg__</TD>
+<TD>For mc68000 architecture</TD>
+</TR>
+<TR>
+<TD>hp.cf</TD>
+<TD>-Dhpux</TD>
+<TD><BR></TD>
+</TR>
+<TR>
+<TD>ibm.cf</TD>
+<TD><I>varies</I></TD>
+<TD>Will include <TT>-Dibm</TT></TD>
+</TR>
+<TR>
+<TD>linux.cf</TD>
+<TD>-Dlinux</TD>
+<TD><BR></TD>
+</TR>
+<TR>
+<TD>luna.cf</TD>
+<TD>-Dluna</TD>
+<TD><BR></TD>
+</TR>
+<TR>
+<TD>macII.cf</TD>
+<TD>-DmacII</TD>
+<TD><BR></TD>
+</TR>
+<TR>
+<TD>moto.cf</TD>
+<TD>-DMOTOROLA -DSVR4</TD>
+<TD>If SVR4 conformant</TD>
+</TR>
+<TR>
+<TD><BR></TD>
+<TD>-DMOTOROLA -DSYSV</TD>
+<TD>If not SVR4 conformant</TD>
+</TR>
+<TR>
+<TD>ncr.cf</TD>
+<TD>-DNCR</TD>
+<TD><BR></TD>
+</TR>
+<TR>
+<TD>nec.cf</TD>
+<TD>-DNEC</TD>
+<TD><BR></TD>
+</TR>
+<TR>
+<TD>osf1.cf</TD>
+<TD>-D__osf__</TD>
+<TD><BR></TD>
+</TR>
+<TR>
+<TD>pegasus.cf</TD>
+<TD>-DM4310 -DUTEK</TD>
+<TD><BR></TD>
+</TR>
+<TR>
+<TD>sco.cf</TD>
+<TD><I>none</I></TD>
+<TD><BR></TD>
+</TR>
+<TR>
+<TD>sequent.cf</TD>
+<TD>-Dsequent</TD>
+<TD>For Dynix 3</TD>
+</TR>
+<TR>
+<TD><BR></TD>
+<TD>-D_SEQUENT_</TD>
+<TD>For Dynix Ptx</TD>
+</TR>
+<TR>
+<TD>sgi.cf</TD>
+<TD>-DSYSV</TD>
+<TD>For IRIX 3.x, 4.x</TD>
+</TR>
+<TR>
+<TD><BR></TD>
+<TD>-DSVR4</TD>
+<TD>For IRIX 5.x and up</TD>
+</TR>
+<TR>
+<TD>sony.cf</TD>
+<TD>-Dsony</TD>
+<TD><BR></TD>
+</TR>
+<TR>
+<TD>sun.cf</TD>
+<TD>-Dsun -DNOSTDHDRS</TD>
+<TD>For SunOS before 4.1</TD>
+</TR>
+<TR>
+<TD><BR></TD>
+<TD>-Dsun</TD>
+<TD>For SunOS 4.1 up to 5.0</TD>
+</TR>
+<TR>
+<TD><BR></TD>
+<TD>-Dsun -DSVR4</TD>
+<TD>For SunOS 5.0 and up</TD>
+</TR>
+<TR>
+<TD>svr4.cf</TD>
+<TD>-DSVR4 -Di386</TD>
+<TD>For i386 architecture</TD>
+</TR>
+<TR>
+<TD><BR></TD>
+<TD>-DSVR4 </TD>
+<TD>For non-i386 architecture</TD>
+</TR>
+<TR>
+<TD>ultrix.cf</TD>
+<TD>-Dultrix</TD>
+<TD><BR></TD>
+</TR>
+<TR>
+<TD>usl.cf</TD>
+<TD>-DUSL</TD>
+<TD><BR></TD>
+</TR>
+<TR>
+<TD>x386.cf</TD>
+<TD><I>varies</I></TD>
+<TD>Will include <TT>-DSYSV386</TT></TD>
+</TR>
+<P>
+</TABLE><P>
+You should also
+look in the <I>config/misc</I>
+directory to see if there are any files pertaining to your system.
+Some patches to make the distribution build on older releases
+of OSes are contained there, and you may need to apply one of them.
+<P>
+In the distribution root,
+execute the following command, replacing
+flags
+with the appropriate bootstrap flags for your system:
+<PRE>
+   % make World BOOTSTRAPCFLAGS="flags" &gt;&amp; world.log
+</PRE>
+Examples:
+<PRE>
+   % make World BOOTSTRAPCFLAGS="-Dsun -DSVR4" &gt;&amp; world.log
+   % make World BOOTSTRAPCFLAGS="-Dhpux" &gt;&amp; world.log
+</PRE>
+When the command terminates, look through
+<I>world.log</I> to see whether or not the <TT>World</TT>
+operation completed without error.
+If it failed, use the detailed instructions.
+Otherwise, go ahead and install the software.
+<P>
+<H2>
+<A NAME="section6">Installing the Software</A>
+</H2>
+If you want to install everything, use the following
+command in the distribution root directory (you may need to be <I>root</I>
+to do this):
+<PRE>
+   % make install
+</PRE>
+Otherwise, change into individual directories under the <I>config</I>
+directory and
+install only those files in which you are interested.
+The instructions below show how to do this;
+leave out the parts for the files you don't want to install.
+<UL>
+<LI>
+In <I>cf</I>, install the X11 configuration files:
+<PRE>
+   % make install.cffiles
+</PRE>
+<LI>
+In <I>imake</I>, install <I>imake</I>:
+<PRE>
+   % make install.imake
+</PRE>
+Do not install <I>ccimake</I>;
+it is only needed for compiling <I>imake</I>.
+<LI>
+In <I>makedepend</I>, if
+you built the compiled version of <I>makedepend</I>
+(the default on most systems), install it:
+<PRE>
+   % make install.makedepend
+</PRE>
+If you did not build the compiled version, the script version will be
+installed from the <I>util</I> directory.
+<LI>
+In <I>util</I>, install various scripts:
+<PRE>
+   % make install.xmkmf
+   % make install.mkdirhier
+</PRE>
+If you have a System V version of
+<I>install</I>
+instead of a BSD-compatible one, the distribution contains two scripts
+<I>bsdinst</I> and <I>install.sh</I> that
+you can use instead.
+Some systems use one, others use the other.
+You can tell which one to install by watching what commands
+<I>make</I> has been executing as you've been installing the software
+above:
+<PRE>
+   % make install.bsdinst		<I>(or)</I>
+   % make install.install.sh
+</PRE>
+If you built the script version of <I>makedepend</I>, install it:
+<PRE>
+   % make install.makedepend
+</PRE>
+<LI>
+In <I>extras</I>, install <I>imboot</I>, <I>msub</I>, and <I>imdent</I>:
+<PRE>
+   % make install.imboot
+   % make install.msub
+   % make install.imdent
+</PRE>
+</UL>
+<P>
+<H2>
+<A NAME="section7">Building the Distribution--Detailed Instructions</A>
+</H2>
+This section contains detailed instructions for building <I>imake</I>.
+You're probably reading it either because <I>imake</I>
+hasn't been ported to your type of system, or because you just tried
+the quick instructions and they didn't work on your machine.
+In the first case, you need to modify your copy of the distribution
+according to the following instructions.
+In the second case, you should look for discrepancies between how the
+distribution expects your system to be set up and how it actually is
+set up.
+Make sure you've read through the quick instructions first
+because they contain information you will need here.
+You might also find it helpful to read
+Chapter 3, <I>Understanding Configuration Files</I>,
+to get some idea of how <I>imake</I> works.
+That will help you understand the result you're trying to produce.
+<P>
+If you're porting <I>imake</I> to a system on which it's not currently
+supported, use one of the following locators to see if there's any
+information for your type of system:
+<PRE>
+   http://www.primate.wisc.edu/software/imake-stuff/OS
+   ftp://ftp.primate.wisc.edu/software/imake-stuff/OS
+</PRE>
+If you're not running UNIX, you should also read
+Chapter 18, <I>Using imake on Non-UNIX Systems</I>.
+<P>
+When
+<I>imake</I>
+runs, it invokes
+<I>cpp</I>
+to process the configuration files.
+Default values for most configuration parameters are defined in
+<I>Imake.tmpl</I>,
+<I>Project.tmpl</I>,
+etc.
+Also included among the configuration files are many vendor files, each of
+which contains parameter values that
+override any defaults that are inappropriate for a particular vendor's systems.
+Since there are several different vendor files from which to choose, <I>cpp</I>
+has to figure out which is the right one for the machine you are actually using.
+<I>cpp</I> does this by checking various
+symbols known to identify different types of systems.
+The one that is defined determines the current system type.
+<P>
+The symbol that identifies your system can come from a couple of sources.
+Some vendors ship a <I>cpp</I>
+that predefines a symbol unique to that vendor's systems.
+For instance, on Ultrix, <I>cpp</I> predefines <TT>ultrix</TT>,
+which makes it easy to ascertain the system type:
+<PRE>
+   #ifdef ultrix
+   	/* it's Ultrix, all right... */
+   #endif
+</PRE>
+Unfortunately, some vendor-supplied symbols aren't useful for system
+identification because they are ambiguous (or have become so).
+For instance, at one time (in the days of X11R3) the <TT>mips</TT>
+symbol unambiguously indicated a true Mips Computers, Inc. machine, but
+the symbol later became ambiguous when several other OS's
+written to run on Mips processors also defined <TT>mips</TT>
+(Ultrix, NEWS OS, IRIX, etc.).
+In the absence of a unique
+predefined vendor symbol, it is necessary to make up an identifier symbol
+and to tell <I>imake</I> to define it when starting up <I>cpp</I>.
+Thus, to signify true Mips machines, the "artificial" symbol
+<TT>Mips</TT> is now used.
+<P>
+It might even be that your preprocessor predefines no useful
+system-indicating symbols at all.
+ANSI C takes a dim view of most predefined symbols, so ANSI
+<I>cpp</I>s tend to provide few symbols that can be used to determine
+the system type.
+Here, too, you invent an identifier symbol and make sure
+<I>imake</I> defines it so <I>cpp</I> can determine which vendor file to use.
+<P>
+Thus, to port
+<I>imake</I>
+to your machine, you must satisfy three requirements:
+<UL>
+<LI>
+The configuration files must contain a block of code
+that "recognizes" your system type and selects the correct vendor file.
+The block is called the vendor block
+and the system-identifier symbol that activates it is called the
+trigger symbol.
+In the X11 configuration files, the vendor blocks are located in the
+<I>Imake.cf</I> file.
+<LI>
+You need
+a vendor file that describes your system and contains any information
+needed to override default values of parameters specified in the other
+configuration files.
+<LI>
+<I>imake</I>
+must make sure the trigger symbol is defined when
+<I>cpp</I>
+starts up if
+<I>cpp</I>
+doesn't predefine it.
+</UL>
+We'll discuss how to meet these requirements by porting
+<I>imake</I>
+to systems built by the hypothetical vendor Brand XYZ,
+as well as what to look for if
+<I>imake</I>
+has already been ported to your type of system but you can't get it to work
+on your machine.
+<P>
+<H3>
+<A NAME="section8">Writing the Vendor Block</A>
+</H3>
+The vendor block for your system goes in the
+<I>Imake.cf</I> file and is activated by the trigger symbol.
+You should examine that file for examples of how to write a
+vendor block.
+The Linux block is relatively simple:
+<PRE>
+   #ifdef linux 
+   # define MacroIncludeFile &lt;linux.cf&gt;
+   # define MacroFile linux.cf
+   # undef linux
+   # define LinuxArchitecture
+   # define i386Architecture
+   # undef i386
+   #endif /* linux */
+</PRE>
+The SunOS block is more complex:
+<PRE>
+   #ifdef sun
+   # define MacroIncludeFile &lt;sun.cf&gt;
+   # define MacroFile sun.cf
+   # ifdef SVR4
+   #  undef SVR4
+   #  define SVR4Architecture
+   # endif
+   # ifdef sparc
+   #  undef sparc
+   # define SparcArchitecture
+   # endif
+   # ifdef mc68000
+   #  undef mc68000
+   # define Sun3Architecture
+   # endif
+   # ifdef i386
+   #  undef i386
+   #  define i386Architecture
+   # endif
+   # undef sun
+   # define SunArchitecture
+   #endif /* sun */
+</PRE>
+The first line of each block tests the trigger symbol.
+If it is undefined, the block is skipped.
+Otherwise, the block does three things:
+<UL>
+<LI>
+It defines the name of the vendor file.
+The name is defined two different ways because it is used in
+different contexts later.
+<LI>
+It undefines the trigger symbol and any other OS- or processor-specific
+symbols that <I>cpp</I> might have predefined.
+<LI>
+It defines a vendor-specific OS architecture symbol.
+If the OS runs on more than one type of processor, a processor-specific
+architecture symbol is usually defined, too (e.g.,
+<TT>SparcArchitecture</TT>,
+<TT>Sun3Architecture</TT>, and
+<TT>i386Architecture</TT>
+in the SunOS vendor block).
+Architecture symbols are useful in Imakefiles when it is necessary to
+know the OS or hardware type.
+</UL>
+Following this model, you can write the vendor block for Brand XYZ systems
+using <TT>brandxyz</TT> as the trigger symbol and
+<TT>BrandXYZArchitecture</TT> as the architecture symbol:
+<PRE>
+   #ifdef brandxyz
+   # define MacroIncludeFile &lt;brandxyz.cf&gt;
+   # define MacroFile brandxyz.cf
+   # undef brandxyz
+   # define BrandXYZArchitecture
+   #endif
+</PRE>
+After you write the vendor block,
+document the trigger symbol that identifies your system type
+by putting a definition for
+<TT>BootstrapCFlags</TT>
+in your vendor file.
+The following line goes in
+<I>brandxyz.cf</I>:
+<PRE>
+   #define BootstrapCFlags -Dbrandxyz
+</PRE>
+<P>
+<H3>
+<A NAME="section9">Writing the Vendor File</A>
+</H3>
+For a new port of
+<I>imake</I>,
+you have to write the vendor file from scratch.
+For Brand XYZ systems, we'll write a file
+<I>brandxyz.cf</I>.
+If there is already a vendor file for your system type,
+you need to fix the vendor file you do have.
+<P>
+There are a few symbols you must define in the vendor file:
+<UL>
+<LI>
+Define the major and minor release numbers for your operating system, and,
+if necessary, the subminor number.
+For instance, if your OS is at release 3.4.1, write this:
+<PRE>
+   #ifndef OSMajorVersion
+   #define OSMajorVersion 3
+   #endif
+   #ifndef OSMinorVersion
+   #define OSMinorVersion 4
+   #endif
+   #ifndef OSTeenyVersion
+   #define OSTeenyVersion 1
+   #endif
+</PRE>
+The OS numbers are used when you need to select parameter values that vary
+for different releases of the system.
+Define them even if you don't use them anywhere else in the vendor file,
+because <I>Imakefile</I> writers sometimes need to know the release numbers.
+<LI>
+If your system is based on System V Release 2 or 3, define
+<TT>SystemV</TT>:
+<PRE>
+   #define SystemV YES
+</PRE>
+If your system is based on System V Release 4, define
+<TT>SystemV4</TT>:
+<PRE>
+   #define SystemV4 YES
+</PRE>
+If your system isn't based on System V, don't define either symbol.
+</UL>
+The remaining contents of the vendor file are largely determined according
+to whether or not the
+default parameter values provided in the template and project files are
+appropriate for your system.
+Provide override values in the vendor file for those that are not.
+<P>
+To some extent, you find out which defaults to override
+by trial and error:
+write a minimal vendor file containing only the symbols described
+above, then try to build the distribution.
+If the build fails because a parameter value is incorrect,
+put the correct value in the vendor file and try again.
+However, you can minimize trial and error by taking advantage of the
+experience of those who've gone before you.
+Existing vendor files serve as a guide to
+help you figure out what should go in your own vendor file by giving you
+some idea of the parameters most likely to need special treatment.
+If any existing files are for operating systems that are similar to yours,
+your vendor file is likely to be similar to those files.
+<P>
+You now have the vendor block and the vendor file written;
+all you need is <I>imake</I>.
+<P>
+<H3>
+<A NAME="section10">Configuring imake</A>
+</H3>
+The source for <I>imake</I> is in the <I>imake</I> directory.
+<I>imake</I> is compiled using a minimal hand-written file
+<I>Makefile.ini</I>.
+(You want the
+<I>Makefile.ini</I>
+that is in the
+<I>imake</I>
+directory, not the one in the distribution root directory.)
+If you see a <I>Makefile</I> in the <I>imake</I> directory,
+ignore it, as it was not configured on your machine.
+<P>
+<I>Makefile.ini</I> builds <I>imake</I> in two steps because
+some systems require special flags to ensure proper
+compilation of all but the most trivial programs.
+<I>imake</I>
+isn't especially complex, but it isn't trivial, either, so a small helper
+program <I>ccimake</I> is compiled first.
+<I>ccimake</I>
+is designed to be simple enough to compile with no special treatment, and it
+figures out any extra flags needed to get <I>imake</I>
+to compile without error on your platform.
+Those flags are added to the <I>imake</I>-building command.
+<P>
+To build <I>ccimake</I> and <I>imake</I>, you'll run the following <I>make</I>
+command (but don't run it yet; we won't be ready for a few pages):
+<PRE>
+   % make -f Makefile.ini BOOTSTRAPCFLAGS="flags"
+   cc -o ccimake -O -I../../include ccimake.c
+   cc -c -O -I../../include `./ccimake` imake.c
+   cc -o imake imake.o
+</PRE>
+The trigger is specified in the value of
+<TT>BOOTSTRAPCFLAGS</TT>.
+For existing ports, determine
+flags
+from Table B-1.
+For new ports, use
+<I>-D</I>trigger
+(e.g.,
+<I>-Dbrandxyz</I>
+for Brand XYZ systems).\**
+If your
+<I>cpp</I>
+predefines the trigger,
+<TT>BOOTSTRAPCFLAGS</TT>
+can be empty:
+<PRE>
+   % make -f Makefile.ini BOOTSTRAPCFLAGS=""
+</PRE>
+However, it doesn't hurt to specify the trigger explicitly.
+<P>
+<I>Makefile.ini</I> incorporates the value of <TT>BOOTSTRAPCFLAGS</TT>
+into <TT>CFLAGS</TT> and generates the three commands just shown.
+The first compiles <I>ccimake</I>.
+The second invokes <I>ccimake</I>
+and includes the result in the arguments passed to the command that compiles
+<I>imake.o</I>.
+The third produces the <I>imake</I> executable.
+<P>
+The trigger symbol passed in through <TT>BOOTSTRAPCFLAGS</TT>
+is used to determine the platform type, but in different ways for each program.
+The key to understanding trigger use is <I>imakemdep.h</I> in
+the <I>config/imake</I> directory.
+This header file is included by the source for <I>ccimake</I> and
+<I>imake</I> and has one part for each.
+(It is also used by <I>makedepend</I>
+and has a third part for that program;
+we'll get to that shortly.)
+<P>
+The contents of <I>imakemdep.h</I> are organized like this:
+<PRE>
+   #ifdef CCIMAKE
+   		/* part 1 (for ccimake) */
+   #else
+   # ifndef MAKEDEPEND
+   		/* part 2 (for imake) */
+   # else
+   		/* part 3 (for makedepend) */
+   # endif
+   #endif
+</PRE>
+The source for <I>ccimake</I> defines <TT>CCIMAKE</TT> before including
+<I>imakemdep.h</I>, so that part 1 is processed.
+<I>makedepend</I> source defines <TT>MAKEDEPEND</TT>,
+so that part 3 is processed.
+<I>imake</I> source doesn't define either symbol, so part 2 is processed.
+<P>
+For a new port of <I>imake</I>,
+you must add the proper information for your system
+to each part of <I>imakemdep.h</I>.
+For existing ports
+you need to verify that the information already there is correct, and fix it
+if it isn't.
+The following discussion shows how to set up each part of
+<I>imakemdep.h</I>.
+<P>
+<H4>
+<A NAME="section11">imakemdep.h--Part 1 (for ccimake)</A>
+</H4>
+The first part of
+<I>imakemdep.h</I>
+consists of a bunch of
+<TT>#ifdef/#endif</TT>
+blocks.
+Each of them defines
+<TT>imake_ccflags</TT>
+as a string containing the flags needed to get
+<I>imake</I>
+to compile on a particular platform.
+The proper definition is selected according to the trigger symbol that is
+defined when
+<I>ccimake</I>
+is compiled.
+<P>
+Some flags commonly specified in the definition of
+<TT>imake_ccflags</TT>
+are
+<TT>-DSYSV</TT>
+(System V Release 2 or 3),
+<TT>-DSVR4</TT>
+(System V Release 4), or
+<TT>-DUSG</TT>
+to indicate USG systems.
+For instance,
+if Brand XYZ systems are based on System V Release 4, specify the following:
+<PRE>
+   #ifdef brandxyz
+   #define imake_ccflags "-DSVR4"
+   #endif
+</PRE>
+You might need more than one flag (see the
+<TT>hpux</TT>
+block for a particularly unpleasant example).
+Note that all flags are specified in a single string.
+<P>
+If no special flags are necessary to compile
+<I>imake</I>,
+there need not be any block for your system, and
+<TT>imake_ccflags</TT>
+is given a default definition
+(currently
+<TT>-O</TT>).
+<P>
+If you don't know whether or not <I>ccimake</I>
+needs to produce any special flags,
+experiment by trying to compile <I>imake</I> by hand.
+Once you figure out how to do it, make your knowledge explicit by defining
+<TT>imake_ccflags</TT>
+appropriately in
+<I>imakemdep.h</I>.
+<P>
+<H4>
+<A NAME="section12">imakemdep.h--Part 2 (for imake)</A>
+</H4>
+The second part of <I>imakemdep.h</I> contains four sections.
+Each of them poses a question:
+<UL>
+<LI>
+Do you have a working <I>dup2()</I> system call?
+If not, define a work-around for it.
+<LI>
+Does your <I>cpp</I> collapse tabs in macro expansions?
+If not, define <TT>FIXUP_CPP_WHITESPACE</TT>
+or your Makefiles
+will not have tabs where necessary and the
+<TT></TT>
+sequences will not be stripped out properly.
+<LI>
+Do you want to use the default preprocessor <I>/lib/cpp</I>?
+If not, choose an alternate by defining <TT>DEFAULT_CPP</TT>.
+The value of <TT>DEFAULT_CPP</TT>
+must be a full pathname and only a pathname (no arguments).
+You can specify an alternate preprocessor at <I>imake</I>
+runtime by setting the <TT>IMAKECPP</TT>
+environment variable, but it is better to compile it in using
+<TT>DEFAULT_CPP</TT> so <I>imake</I> knows the correct value automatically.
+This may sound nonportable, and it is.
+But that's okay, because on the particular machine where you're
+building <I>imake</I>, you want it to know exactly where <I>cpp</I> is
+so you don't have to tell it.
+<LI>
+Are there arguments you want <I>imake</I> to pass to <I>cpp</I>
+automatically?
+This section initializes a string array
+<TT>cpp_argv[]</TT>
+with those arguments.
+The most important entry is a definition for the trigger symbol used to select
+the correct vendor block in
+<I>Imake.tmpl</I>,
+but other entries may be necessary, too.
+</UL>
+Of the four sections of
+<I>imakemdep.h</I>
+that apply to
+<I>imake</I>,
+the one that sets up the string array
+<TT>cpp_argv[]</TT>
+is the most complex.
+It contains a set of
+<TT>#ifdef/#endif</TT>
+blocks that adds
+entries to the array.
+The most common construction looks like this:
+<PRE>
+   #ifdef trigger
+   	"-Dtrigger",
+   #endif
+</PRE>
+If
+trigger
+is defined when
+<I>imake</I>
+is compiled, it causes a definition of itself to be passed to
+<I>cpp</I>
+when
+<I>imake</I>
+executes.
+(If your
+<I>cpp</I>
+predefines the trigger, you may not see an instance of this construction for
+your system, but there is no harm in adding one explicitly.)
+<P>
+For Brand XYZ systems, add the following entry to
+<TT>cpp_argv[]</TT>:
+<PRE>
+   #ifdef brandxyz
+   	"-Dbrandxyz",
+   #endif
+</PRE>
+This causes
+<I>imake</I>
+to pass
+<I>-Dbrandxyz</I>
+to
+<I>cpp</I>,
+allowing
+<I>cpp</I>
+to select the Brand XYZ vendor block as it processes the configuration files.
+<P>
+If you need to pass more than one argument to
+<I>cpp</I>,
+add the definitions for each argument as separate strings:
+<PRE>
+   #ifdef brandxyz
+   	"-Dbrandxyz",
+   	"-DSVR4",
+   #endif
+</PRE>
+<P>
+<H4>
+<A NAME="section13">imakemdep.h--Part 3 (for makedepend)</A>
+</H4>
+The third part of
+<I>imakemdep.h</I>
+applies to the compiled version of
+<I>makedepend</I>.
+(This has nothing to do with compiling
+<I>imake</I>,
+but since we're talking about
+<I>imakemdep.h</I>,
+we might as well cover it here.)
+<P>
+This part of
+<I>imakemdep.h</I>
+puts entries in the
+<TT>predefs[]</TT>
+string array based on which of various system- and compiler-related definitions
+are predefined by
+<I>cpp</I>.
+<I>makedepend</I>
+uses this information to be smart about which header files to pay attention to
+when it generates header file dependencies.
+Consider the following C program fragment:
+<PRE>
+   #ifdef ultrix
+   #include "headera.h"
+   #else
+   #include "headerb.h"
+   #endif
+</PRE>
+<I>makedepend</I> knows to generate a dependency for
+<I>headera.h</I> and not <I>headerb.h</I> if <TT>ultrix</TT>
+is defined, and the other way around if it is undefined;
+a dumb dependency generator
+has to assume dependencies on both files in either case.
+<P>
+For existing ports, you can leave this part of
+<I>imakemdep.h</I>
+alone.
+For a new port, add symbols appropriate for your system if they are
+not already listed among the
+<TT>predefs[]</TT>
+initializers.
+First, find the lines that end the
+<TT>predefs[]</TT>
+initialization:
+<PRE>
+   	/* add any additional symbols before this line */
+   	{NULL, NULL}
+</PRE>
+Then add new entries before
+those lines for any symbols predefined by your
+<I>cpp</I>:
+<PRE>
+   #ifdef sym1
+   	{"sym1", "1"},
+   #endif
+   #ifdef sym2
+   	{"sym2", "1"},
+   #endif
+   	/* add any additional symbols before this line */
+   	{NULL, NULL}
+</PRE>
+<P>
+<H3>
+<A NAME="section14">Building imake</A>
+</H3>
+You're ready to build <I>imake</I>.
+This should be simple if you have set up the vendor block, vendor file, and
+<I>imakemdep.h</I> correctly.
+First remove the remains of any previous failed build attempts:
+<PRE>
+   % make -f Makefile.ini clean
+   rm -f ccimake imake.o imake
+   rm -f *.CKP *.ln *.BAK *.bak *.o core errs ,* *~ *.a tags TAGS make.log \#*
+</PRE>
+Then build
+<I>ccimake</I>
+and
+<I>imake</I>,
+substituting the bootstrap flags
+for your system into the following command:
+<PRE>
+   % make -f Makefile.ini BOOTSTRAPCFLAGS="flags"
+</PRE>
+For Brand XYZ, the command looks like this:
+<PRE>
+   % make -f Makefile.ini BOOTSTRAPCFLAGS="-Dbrandxyz"
+   making imake with BOOTSTRAPCFLAGS=-Dbrandxyz
+   cc -o ccimake -Dbrandxyz -O -I../../include ccimake.c
+   cc -c -Dbrandxyz -O -I../../include `./ccimake` imake.c
+   cc -o imake imake.o
+</PRE>
+After you build
+<I>imake</I>,
+test whether it is configured correctly, using
+<I>imake</I>'s
+<I>-v</I> option to tell it to echo the <I>cpp</I>
+command it executes.
+The normal input and output files are of no interest here, so we use
+<I>-T/dev/null</I> and <I>-f/dev/null</I> to provide an empty input
+template and target description file, and
+<I>-s/dev/null</I> to throw away the output:
+<PRE>
+   % imake -v -T/dev/null -f/dev/null -s/dev/null
+   cpp -I. -Uunix -Dbrandxyz Imakefile.c
+</PRE>
+If you see a definition for your trigger symbol in the
+<I>cpp</I> command echoed by <I>imake</I>
+(<I>-Dbrandxyz</I> in the example above),
+<I>imake</I> is properly configured.
+If you don't see the definition, <I>imake</I>
+should still be okay if <I>cpp</I> predefines the trigger.
+Use the following command to check whether that is so
+(assuming the preprocessor <I>imake</I> uses is <I>/lib/cpp</I>):
+<PRE>
+   % echo "trigger" | /lib/cpp
+</PRE>
+If the trigger doesn't appear in the output or turns into "1",
+<I>cpp</I> predefines it.
+If you see the trigger string literally in the output,
+<I>cpp</I> doesn't predefine it, and you need to reconfigure
+<I>imake</I> to pass <I>-D</I>trigger to <I>cpp</I> explicitly.
+<P>
+<H3>
+<A NAME="section15">Building the Rest of the Distribution</A>
+</H3>
+Now that you have the configuration files properly set up to build
+<I>imake</I>,
+you should be able to execute the
+<TT>World</TT>
+operation.
+In the distribution root directory, run this command:
+<PRE>
+   % make World BOOTSTRAPCFLAGS="flags" &gt;&amp; world.log
+</PRE>
+This will rebuild
+<I>imake</I>
+and also build the rest of the distribution.
+After it finishes, see the section
+"Installing the Software"
+for installation instructions.
+<P>
+If you can build <I>imake</I> but <I>make</I> <I>World</I>
+still fails, try building the distribution in stages to get an idea of where
+the problem lies.
+First, build the Makefiles from the distribution root:
+<PRE>
+   % ./config/imake/imake -I./config/cf
+   % make Makefiles
+</PRE>
+If that works, try the following:
+<PRE>
+   % make clean
+   % make depend
+   % make
+</PRE>
+If <I>make</I> <I>depend</I> fails while trying to compile
+<I>makedepend</I>, skip it and try the step following it.
+You can go back later and try to figure out why
+<I>makedepend</I> doesn't build.
+<P>
+If you can't get any of this to work, read
+<I>misc/Porting</I>
+to see if it contains any helpful advice.
+</BODY>
+</HTML>

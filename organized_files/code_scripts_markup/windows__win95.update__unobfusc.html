@@ -1,0 +1,45 @@
+<!doctype html public "-//IETF//DTD HTML//EN">
+<HTML>
+<HEAD>
+<TITLE>Unauthorized Windows 95: UNOBFUSC</TITLE>
+</HEAD>
+<BODY>
+<IMG SRC="unautiny.gif">
+<H2><I>Unauthorized Windows 95</I> Update -- UNOBFUSC</H2>
+<HR>
+
+<UL>
+<LI><A name="unobfusc" href="unobfusc.c">UNOBFUSC.C</A> -- Code to
+de-obfuscate process and thread IDs in Win95. This is a brand-new
+file, not included with <I>Unauthorized Win95.</I><BR>
+
+See Matt Pietrek's book <A HREF="dirty.html#obfusc"><I>Windows
+95 System Programming Secrets</I></A> for further details on
+obfuscated IDs in Win95.
+
+<LI><A href="unobfusc.h">UNOBFUSC.H</A> -- Header file, including
+the process data structure (thanks, Thuan!!). Again, this is a
+brand-new file, not included with <I>Unauthorized Win95.</I>
+
+<LI><A href="unobfusc.exe">UNOBFUSC.EXE</A> -- A small, standalone
+demonstration of the UNOBFUSC code. Sample output:
+<PRE>
+GetCurrentProcessID ==> FFFDA44Dh
+PIDToPDB ==>            815335B4h
+XOR pattern ==>         7EAE91F9h
+PSP: 2BAFh
+Mem Context: C10919ECh
+Win16 TDB: 0BC6h
+
+GetCurrentThreadID ==>  FFFCF4E1h
+TIDToTDB ==>            81526518h
+XOR pattern ==>         7EAE91F9h
+<PRE>
+</UL>
+<HR>
+<P>
+<A HREF="http://www.ora.com/windows/">The O'Reilly Windows Center</A> 
+<P>
+<A href="schulman.html"><I>Unauthorized Windows 95</I> Update</A> 
+</BODY>
+</HTML>

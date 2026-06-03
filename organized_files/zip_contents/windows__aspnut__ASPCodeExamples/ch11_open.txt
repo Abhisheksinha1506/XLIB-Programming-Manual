@@ -1,0 +1,29 @@
+<%@ LANGUAGE="VBSCRIPT" %>
+<% Response.Buffer = True %>
+<HTML>
+<HEAD>
+<TITLE>ADO Examples</TITLE>
+</HEAD>
+<BODY>
+<%
+' Include the ADOVBS.INC so we can use the ADO constants.
+%>
+<!-- #include virtual = "/bc_SSIncludes/adovbs.inc" -->
+<%
+' Instantiate an ADO Connection object.
+Set objDBConn = Server.CreateObject("ADODB.Connection") 
+
+' Construct the connection string for the Connection object.
+' For more details as to what each element of this string
+' represents, see the section of this chapter that covers
+' the ConnectionString property.
+strConn = "driver={SQL Server};;uid=sa;pwd=;database=SalesDB"
+
+' Using the connection string, open the connection.
+objDBConn.Open strConn
+
+
+' You can now use this Connection object to execute commands
+' against the underlying data source.
+.
+.

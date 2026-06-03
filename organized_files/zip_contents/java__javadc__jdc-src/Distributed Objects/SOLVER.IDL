@@ -1,0 +1,35 @@
+/**
+ * Source code from "Java Distributed Computing", by Jim Farley.
+ *
+ * Interfaces: ProblemSet, Solver
+ * Example: 3-4
+ * Description: IDL interfaces for the Solver and ProblemSet objects.
+ */
+
+module DCJ {
+  module examples {
+
+    interface ProblemSet {
+      double getValue();
+      void setValue(in double v);
+      double getSolution();
+      void setSolution(in double s);
+    };
+
+    interface Solver {
+      // Solve the current problem set
+      boolean solveCurrent();
+
+      // Solve the given problem set
+      boolean solve(inout ProblemSet s, in long numIters);
+
+      // Get/set current problem
+      ProblemSet getProblem();
+      void setProblem(inout ProblemSet p);
+
+      // Get/set current iteration setting
+      unsigned long getNumIterations();
+      void setNumIterations(in unsigned long i);
+    };
+  };
+};

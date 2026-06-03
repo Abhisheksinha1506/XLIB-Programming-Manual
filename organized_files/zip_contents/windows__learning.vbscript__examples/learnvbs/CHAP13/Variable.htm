@@ -1,0 +1,80 @@
+<HTML>
+<HEAD>
+<TITLE>The everyday Web page</TITLE>
+</HEAD>
+
+<SCRIPT LANGUAGE="vbscript">
+Dim days(7)
+Dim backs(7)
+dim forec(7)
+dim varlinks(7,4)
+
+dim iToday
+
+days(1) = "Sunday"
+days(2) = "Monday"
+days(3) = "Tuesday"
+days(4) = "Wednesday"
+days(5) = "Thursday"
+days(6) = "Friday"
+days(7) = "Saturday"
+
+backs(1) = "white"
+backs(2) = "aqua"
+backs(3) = "green"
+backs(4) = "orange"
+backs(5) = "red"
+backs(6) = "teal"
+backs(7) = "yellow"
+
+forec(1) = "aqua"
+forec(2) = "green"
+forec(3) = "yellow"
+forec(4) = "teal"
+forec(5) = "white"
+forec(6) = "red"
+forec(7) = "orange"
+
+varlinks(1,1) = "<A HREF=a.html>Sunday Link One</A><P>"
+varlinks(1,2) = "<A HREF=a.html>Sunday Link Two</A><P>"
+varlinks(1,3) = "<A HREF=a.html>Sunday Link Three</A><P>"
+varlinks(1,4) = "<A HREF=a.html>Sunday Link Four</A><P>"
+varlinks(2,1) = "<A HREF=a.html> Monday Link One</A><P>"
+varlinks(2,2) = "<A HREF=a.html>Monday Link Two</A><P>"
+varlinks(2,3) = "<A HREF=a.html>Monday Link Three</A><P>"
+varlinks(2,4) = "<A HREF=a.html>Monday Link Four</A><P>"
+varlinks(3,1) = "<A HREF=a.html>Tuesday Link One</A><P>"
+varlinks(3,2) = "<A HREF=a.html>Tuesday Link Two</A><P>"
+varlinks(3,3) = "<A HREF=a.html>Tuesday Link Three</A><P>"
+varlinks(3,4) = "<A HREF=a.html>Tuesday Link Four</A><P>"
+varlinks(4,1) = "<A HREF=a.html>Wednesday Link One</A><P>"
+varlinks(4,2) = "<A HREF=a.html>Wednesday Link Two</A><P>"
+varlinks(4,3) = "<A HREF=a.html>Wednesday Link Three</A><P>"
+varlinks(4,4) = "<A HREF=a.html>Wednesday Link Four</A><P>"
+varlinks(5,1) = "<A HREF=a.html>Thursday Link One</A><P>"
+varlinks(5,2) = "<A HREF=a.html>Thursday Link Two</A><P>"
+varlinks(5,3) = "<A HREF=a.html>Thursday Link Three</A><P>"
+varlinks(5,4) = "<A HREF=a.html>Thursday Link Four</A><P>"
+varlinks(6,1) = "<A HREF=a.html>Friday Link One</A><P>"
+varlinks(6,2) = "<A HREF=a.html>Friday Link Two</A><P>"
+varlinks(6,3) = "<A HREF=a.html>Friday Link Three</A><P>"
+varlinks(6,4) = "<A HREF=a.html>Friday Link Four</A><P>"
+varlinks(7,1) = "<A HREF=a.html>Saturday Link One</A><P>"
+varlinks(7,2) = "<A HREF=a.html>Saturday Link Two</A><P>"
+varlinks(7,3) = "<A HREF=a.html>Saturday Link Three</A><P>"
+varlinks(7,4) = "<A HREF=a.html>Saturday Link Four</A><P>"
+
+iToday = Weekday(Now())
+
+Document.Write "<BODY BGCOLOR=" & backs(iToday) & ">"
+Document.Write "<FONT FACE=arial SIZE=2 COLOR=" & forec(iToday) & ">"
+Document.Write "<CENTER><H2>Welcome to the "
+Document.Write days(iToday)
+Document.Write " Page</H2><P>"
+For i = 1 to 4
+ Document.Write varlinks(iToday,i)
+next 
+Document.Write "</CENTER></BODY>"
+
+</SCRIPT>
+</HTML>

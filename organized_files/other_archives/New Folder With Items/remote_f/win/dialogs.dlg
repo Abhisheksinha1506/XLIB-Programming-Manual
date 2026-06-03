@@ -1,0 +1,40 @@
+/*
+ * Copyright Gradient Technologies, Inc. (1991, 1992, 1993, 1994)
+ */
+DLGINCLUDE RCDATA DISCARDABLE
+BEGIN
+    "DIALOGS.H\0"
+END
+
+ID_REMOTE_SERVER DIALOG 105, 74, 220, 69
+STYLE DS_MODALFRAME | WS_MINIMIZEBOX | WS_POPUP | WS_VISIBLE | WS_CAPTION | 
+    WS_SYSMENU
+CAPTION "PC-DCE Remote File Server Program"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "START", IDOK, 160, 30, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 160, 50, 50, 14
+    LISTBOX         ID_STATUS, 3, 20, 143, 47, WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Server message log:", 104, 3, 8, 77, 8
+    LTEXT           "Only RPCD is needed", 105, 145, 11, 72, 8
+    LTEXT           "NOTE:", TARGET_NODE, 145, 2, 24, 8
+END
+
+ID_REMOTE_CLIENT DIALOG 64, 34, 150, 150
+STYLE DS_MODALFRAME | WS_MINIMIZEBOX | WS_POPUP | WS_VISIBLE | WS_CAPTION | 
+    WS_SYSMENU
+CAPTION "PC-DCE Remote File Client"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        LOCAL_FILE_NAME, 6, 28, 73, 13, ES_AUTOHSCROLL
+    EDITTEXT        TARGET_NODE, 6, 58, 73, 13, ES_AUTOHSCROLL | WS_GROUP
+    EDITTEXT        TARGET_FILE_NAME, 6, 88, 73, 13, ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "START", IDOK, 94, 12, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 94, 92, 50, 14
+    LISTBOX         ID_STATUS, 3, 121, 143, 29, WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Client message log:", 104, 3, 108, 77, 8
+    LTEXT           "Target node name", 203, 5, 48, 63, 8
+    LTEXT           "Local File to Send", 205, 6, 17, 66, 8
+    LTEXT           "Target File Name", 206, 4, 79, 72, 8
+    GROUPBOX        "File Information:", 207, 3, 1, 84, 105
+END

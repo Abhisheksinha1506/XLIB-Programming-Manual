@@ -1,0 +1,26 @@
+<HTML>
+<HEAD>
+<TITLE>Countdown to New Year</TITLE>
+</HEAD>
+
+<BODY BGCOLOR="white">
+<CENTER>
+<IMG SRC="oldtime.jpg"><P>
+<H2>There are only 
+<SCRIPT LANGUAGE="vbscript">
+x = DateValue("12/31")
+y = Now()
+z = int(x - y)
+Document.Write z
+</SCRIPT>
+
+days of 
+<SCRIPT LANGUAGE="vbscript">
+Document.Write Year(Now())
+</SCRIPT>
+ left
+</H2>
+</CENTER>
+</BODY>
+</HTML>
+

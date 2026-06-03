@@ -1,0 +1,35 @@
+/*
+ * Copyright Gradient Technologies, Inc. (1991, 1992, 1993, 1994)
+ */
+/*
+ */
+/*
+ * 
+ * 
+ */
+/* FILE NAME: remote_file.idl */
+[
+uuid(016B2B80-F9B4-11C9-B31A-08002B111685),
+version(1.0)
+]
+interface remote_file         /* file manipulation on a remote system  */
+{
+   typedef [context_handle] void *filehandle;  /**/
+   typedef                  byte buffer[];
+
+filehandle remote_open(        /* open for write */
+   [in] handle_t binding_h,   /* explicit primitive binding handle     */
+   [in, string] char name[],  /* if name is null, use stdout in server */
+   [in, string] char mode[]   /* values can be "r", "w", or "a"        */
+);
+
+long remote_send(
+   [in] filehandle fh,                         /**/                       
+   [in, max_is(max)] buffer buf,
+   [in] long max
+);
+
+void remote_close(
+   [in,out] filehandle *fh                     /**/
+);
+}

@@ -1,0 +1,16 @@
+These files are for Windows 95/97 publications from O'Reilly & Associates, Inc.
+The subdirectories and contents are listed below:
+
+The directory names end with a slash (/):
+
+Index              Contains
+
+access.design/	   Examples from "Access Database Design & Programming"
+devel.messages     Help files for "Developing Windows Error Messages"
+excel.annoy/	   Examples from "Excel 97 Annoyances"
+learning.vbscript/ Examples from "Learning VBScript"
+win95.update/      Updates to the book "Unauthorized Windows 95"
+winreg/		   Programs and PowerPoint slides from NT and Intranet
+		   Solutions Presentation about the Windows Registry
+winsnmp/	   Examples from "Windows NT SNMP"
+word.annoy/	   Examples from "Word 97 Annoyances"

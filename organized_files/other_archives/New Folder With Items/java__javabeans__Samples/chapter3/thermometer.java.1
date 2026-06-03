@@ -1,0 +1,69 @@
+// This example is from the book Developing Java Beans by Robert Englander. 
+// Copyright (c) 1997 O'Reilly & Associates.
+// You may study, use, modify, and distribute this example for any purpose.
+// This example is provided WITHOUT WARRANTY either expressed or implied.
+
+// Chapter 3 -- The first version of class Thermometer
+
+package BeansBook.Simulator;
+
+public class Thermometer
+{
+   // references to the two temperature objects that we are monitoring
+   protected Temperature theTemperature1;
+   protected Temperature theTemperature2;
+
+   // the temperature change adapters
+   protected TemperatureAdapter1 tempAdapter1;
+   protected TemperatureAdapter2 tempAdapter2;
+
+   // the first adapter class
+   class TemperatureAdapter1 extends TemperatureAdapter
+   {
+      TemperatureAdapter1(Temperature t)
+      {
+         super(t);
+      }
+
+      public void tempChanged(TempChangedEvent evt)
+      {
+         temperature1Changed(evt.getTemperature()); 
+      }
+   }
+
+   // the second adapter class
+   class TemperatureAdapter2 extends TemperatureAdapter
+   {
+      TemperatureAdapter2(Temperature t)
+      {
+         super(t);
+      }
+
+      public void tempChanged(TempChangedEvent evt)
+      {
+         temperature2Changed(evt.getTemperature()); 
+      }
+   }
+
+   // constructor
+   Thermometer(Temperature temperature1, Temperature temperature2)
+   {
+      // save references to the temperature objects
+      theTemperature1 = temperature1;
+      theTemperature2 = temperature2;
+
+      // create the adapters
+      tempAdapter1 = new TemperatureAdapter1();
+      tempAdapter2 = new TemperatureAdapter2();
+   }
+
+   // handle changes to Temperature object 1
+   protected void temperature1Changed(double newTemp)
+   {
+   }
+
+   // handle changes to Temperature object 2
+   protected void temperature2Changed(double newTemp)
+   {
+   }
+}

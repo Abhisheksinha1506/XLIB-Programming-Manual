@@ -1,0 +1,26 @@
+/* FILE NAME: transfer_data.idl */
+[
+uuid(A6876974-F555-11CA-BAE1-08002B245A28),
+version(1.0) 
+]
+interface transfer_data   /* data transfer to and from a remote system */
+{
+   const long NAME_LENGTH = 200;
+
+   typedef [handle] struct {          /* a customized handle type */
+      char host[NAME_LENGTH+1];
+      char filename[NAME_LENGTH+1];
+   } file_spec; 
+
+   typedef pipe float pipe_type;      /* a pipe data type            */
+
+void send_floats(       /* send pipe of floats to a file on the server */
+   [in] file_spec  cust_binding_h,    /* customized binding for server */
+   [in] pipe_type data                /* input pipe of float data    */
+);
+
+void receive_floats(   /* get pipe of floats from a file on the server */
+   [in] file_spec  cust_binding_h,    /* customized binding for server */
+   [out] pipe_type *data              /* output pipe of float data   */
+);
+}

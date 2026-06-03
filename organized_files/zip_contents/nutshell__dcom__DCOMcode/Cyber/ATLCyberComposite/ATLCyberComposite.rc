@@ -1,0 +1,176 @@
+//Microsoft Developer Studio generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "winres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.S.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+#endif //_WIN32
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#include ""winres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "1 TYPELIB ""ATLCyberComposite.tlb""\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+#ifndef _MAC
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version
+//
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,0,0,1
+ PRODUCTVERSION 1,0,0,1
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x4L
+ FILETYPE 0x2L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "\0"
+            VALUE "FileDescription", "ATLCyberComposite Module\0"
+            VALUE "FileVersion", "1, 0, 0, 1\0"
+            VALUE "InternalName", "ATLCyberComposite\0"
+            VALUE "LegalCopyright", "Copyright 1998\0"
+            VALUE "OriginalFilename", "ATLCyberComposite.DLL\0"
+            VALUE "ProductName", "ATLCyberComposite Module\0"
+            VALUE "ProductVersion", "1, 0, 0, 1\0"
+            VALUE "OLESelfRegister", "\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
+
+#endif    // !_MAC
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Bitmap
+//
+
+IDB_ATLCYBERGUI         BITMAP  DISCARDABLE     "atlcyber.bmp"
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// REGISTRY
+//
+
+IDR_ATLCYBERGUI         REGISTRY DISCARDABLE    "ATLCyberGUI.rgs"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_ATLCYBERGUI DIALOGEX 0, 0, 322, 203
+STYLE WS_CHILD
+EXSTYLE WS_EX_CONTROLPARENT
+FONT 8, "MS Sans Serif"
+BEGIN
+    PUSHBUTTON      "View",IDC_BUTTON_VIEW_IMAGE,6,6,50,14
+    PUSHBUTTON      "FitBest",IDC_BUTTON_FIT_BEST,58,6,50,14
+    PUSHBUTTON      "FitWidth",IDC_BUTTON_FIT_WIDTH,110,6,50,14
+    PUSHBUTTON      "Zoom",IDC_BUTTON_ZOOM,162,6,50,14
+    PUSHBUTTON      "Rotate",IDC_BUTTON_ROTATE,214,6,50,14
+    PUSHBUTTON      "OCR",IDC_BUTTON_OCR,266,6,50,14
+    LTEXT           "Server Name",IDC_STATIC,6,30,42,8
+    LTEXT           "Image Location",IDC_STATIC,6,49,50,8
+    EDITTEXT        IDC_EDIT_SERVER_NAME,63,28,252,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_IMAGE_LOCATION,63,47,252,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_TEXT,6,151,310,46,ES_MULTILINE | ES_AUTOHSCROLL | 
+                    WS_VSCROLL | WS_HSCROLL
+    CONTROL         "",IDC_IMAGE_EDIT,"{6D940280-9F11-11CE-83FD-02608C3EC08A}",
+                    WS_TABSTOP,5,68,311,76
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog Info
+//
+
+IDD_ATLCYBERGUI DLGINIT
+BEGIN
+    IDC_IMAGE_EDIT, 0x376, 87, 0
+0x0000, 0x0000, 0x0000, 0x0001, 0x3044, 0x0000, 0x0cd1, 0x0000, 0x0060, 
+0x0000, 0x0001, 0x0001, 0x0000, 0x0000, 0x0800, 0x6d49, 0x4567, 0x6964, 
+0x3174, 0x0001, 0x0100, 0x0000, 0x0000, 0xc800, 0x0042, 0x0200, 0xff00, 
+0x0000, 0xff00, 0x00ff, 0x0000, 0xff00, 0x0000, 0xff00, 0x0000, 0x0000, 
+0x0000, 0x0001, 0x0000, 0x0000, 0x0100, 0x0000, 0x01ff, "\001" 
+    0
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_PROJNAME            "ATLCyberComposite"
+END
+
+#endif    // English (U.S.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+1 TYPELIB "ATLCyberComposite.tlb"
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

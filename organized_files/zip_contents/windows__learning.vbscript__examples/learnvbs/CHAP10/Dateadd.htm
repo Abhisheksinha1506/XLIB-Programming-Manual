@@ -1,0 +1,69 @@
+<HTML>
+<HEAD>
+    <SCRIPT LANGUAGE="vbscript">
+OPTION EXPLICIT
+
+   dim vDateOption
+
+   Sub cmdButton1_onClick
+	frmForm1.txtText1.Value = dateAdd(vDateOption, frmForm1.txtDiffValue.Value, Now())      
+   End Sub
+    </SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white">
+<FONT FACE="arial" SIZE=2>
+<CENTER>
+<H3>DateAdd</H3>
+    <FORM NAME="frmForm1">
+Enter a value to add (or use a negative value to subtract)<BR>
+from today's date.<BR>
+<INPUT TYPE="text" NAME="txtDiffValue"><BR><BR>
+Then select a date/time unit to perform the calculation on<BR>
+<TABLE>
+  <TR>
+    <TD><INPUT LANGUAGE="vbscript" TYPE=radio VALUE="yyyy" ONCLICK="vDateOption = &quot;yyyy&quot;" NAME="rdoOption"></TD>
+    <TD><FONT SIZE=2>Year</TD>
+    <TD><INPUT LANGUAGE="vbscript" TYPE=radio VALUE="q" ONCLICK="vDateOption = &quot;q&quot;" NAME="rdoOption"></TD>
+    <TD><FONT SIZE=2>Quarter</TD>
+  </TR>
+
+  <TR>
+    <TD><INPUT LANGUAGE="vbscript" TYPE=radio VALUE="m" ONCLICK="vDateOption = &quot;m&quot;" NAME="rdoOption"></TD>
+    <TD><FONT SIZE=2>Month</TD>
+    <TD><INPUT LANGUAGE="vbscript" TYPE=radio VALUE="y" ONCLICK="vDateOption = &quot;y&quot;" NAME="rdoOption"></TD>
+    <TD><FONT SIZE=2>Day of year</TD>
+  </TR>
+
+  <TR>
+    <TD><INPUT LANGUAGE="vbscript" TYPE=radio VALUE="d" ONCLICK="vDateOption = &quot;d&quot;" NAME="rdoOption"></TD>
+    <TD><FONT SIZE=2>Day</TD>
+    <TD><INPUT LANGUAGE="vbscript" TYPE=radio VALUE="w" ONCLICK="vDateOption = &quot;w&quot;" NAME="rdoOption"></TD> 
+    <TD><FONT SIZE=2>Weekday</TD>
+  </TR>
+
+  <TR>
+    <TD><INPUT LANGUAGE="vbscript" TYPE=radio VALUE="ww" ONCLICK="vDateOption = &quot;ww&quot;" NAME="rdoOption"></TD>
+    <TD><FONT SIZE=2>Week of year</TD>
+    <TD><INPUT LANGUAGE="vbscript" TYPE=radio VALUE="h" ONCLICK="vDateOption = &quot;h&quot;" NAME="rdoOption"></TD>
+    <TD><FONT SIZE=2>Hour</TD>
+  </TR>
+
+  <TR>
+    <TD><INPUT LANGUAGE="vbscript" TYPE=radio VALUE="n" ONCLICK="vDateOption = &quot;n&quot;" NAME="rdoOption"></TD>
+    <TD><FONT SIZE=2>Minute</TD>
+    <TD><INPUT LANGUAGE="vbscript" TYPE=radio VALUE="s" ONCLICK="vDateOption = &quot;s&quot;" NAME="rdoOption"></TD>
+    <TD><FONT SIZE=2>Second</TD>
+  </TR>
+
+
+</TABLE>
+ <INPUT TYPE=button VALUE="Click me" NAME="cmdButton1">
+<BR><BR>
+Result.... <INPUT TYPE=text NAME="txtText1">
+<BR><BR><BR>
+<B>Note: The MS Documentation for the VBScript DateAdd() function<BR>
+ incorrectly shows minute as "m" - it should be "n".
+</BODY>
+</HTML>
+    </FORM>
+</BODY>

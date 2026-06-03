@@ -1,0 +1,4689 @@
+%%BoundingBox: (atend)
+%%Pages: (atend)
+%%DocumentFonts: (atend)
+%%EndComments
+%
+%
+/FMversion (3.0) def 
+	/FMPrintInColor systemdict /colorimage known
+		systemdict /currentcolortransfer known or def
+/FrameDict 195 dict def 
+systemdict /errordict known not {/errordict 10 dict def
+		errordict /rangecheck {stop} put} if
+FrameDict /tmprangecheck errordict /rangecheck get put 
+errordict /rangecheck {FrameDict /bug true put} put 
+FrameDict /bug false put 
+mark 
+currentfile 5 string readline
+00
+0000000000
+cleartomark 
+errordict /rangecheck FrameDict /tmprangecheck get put 
+FrameDict /bug get { 
+	/readline {
+		/gstring exch def
+		/gfile exch def
+		/gindex 0 def
+		{
+			gfile read pop 
+			dup 10 eq {exit} if 
+			dup 13 eq {exit} if 
+			gstring exch gindex exch put 
+			/gindex gindex 1 add def 
+		} loop
+		pop 
+		gstring 0 gindex getinterval true 
+		} def
+	} if
+/FMVERSION {
+	FMversion ne {
+		/Times-Roman findfont 18 scalefont setfont
+		100 100 moveto
+		(FrameMaker version does not match postscript_prolog!)
+		dup =
+		show showpage
+		} if
+	} def 
+/FMLOCAL {
+	FrameDict begin
+	0 def 
+	end 
+	} def 
+	/gstring FMLOCAL
+	/gfile FMLOCAL
+	/gindex FMLOCAL
+	/orgxfer FMLOCAL
+	/orgproc FMLOCAL
+	/organgle FMLOCAL
+	/orgfreq FMLOCAL
+	/yscale FMLOCAL
+	/xscale FMLOCAL
+	/manualfeed FMLOCAL
+	/paperheight FMLOCAL
+	/paperwidth FMLOCAL
+/FMDOCUMENT { 
+	array /FMfonts exch def 
+	/#copies exch def
+	FrameDict begin
+	0 ne dup {setmanualfeed} if
+	/manualfeed exch def
+	/paperheight exch def
+	/paperwidth exch def
+	/yscale exch def
+	/xscale exch def
+	currenttransfer cvlit /orgxfer exch def
+	currentscreen cvlit /orgproc exch def
+	/organgle exch def /orgfreq exch def
+	setpapername 
+	manualfeed {true} {papersize} ifelse 
+	{manualpapersize} {false} ifelse 
+	{desperatepapersize} if
+	end 
+	} def 
+	/pagesave FMLOCAL
+	/orgmatrix FMLOCAL
+	/landscape FMLOCAL
+/FMBEGINPAGE { 
+	FrameDict begin 
+	/pagesave save def
+	3.86 setmiterlimit
+	/landscape exch 0 ne def
+	landscape { 
+		90 rotate 0 exch neg translate pop 
+		}
+		{pop pop}
+		ifelse
+	xscale yscale scale
+	/orgmatrix matrix def
+	gsave 
+	} def 
+/FMENDPAGE {
+	grestore 
+	pagesave restore
+	end 
+	showpage
+	} def 
+/FMFONTDEFINE { 
+	FrameDict begin
+	findfont 
+	ReEncode 
+	1 index exch 
+	definefont 
+	FMfonts 3 1 roll 
+	put
+	end 
+	} def 
+/FMFILLS {
+	FrameDict begin
+	array /fillvals exch def
+	end 
+	} def 
+/FMFILL {
+	FrameDict begin
+	 fillvals 3 1 roll put
+	end 
+	} def 
+/FMNORMALIZEGRAPHICS { 
+	newpath
+	0.0 0.0 moveto
+	1 setlinewidth
+	0 setlinecap
+	0 0 0 sethsbcolor
+	0 setgray 
+	} bind def
+	/fx FMLOCAL
+	/fy FMLOCAL
+	/fh FMLOCAL
+	/fw FMLOCAL
+	/llx FMLOCAL
+	/lly FMLOCAL
+	/urx FMLOCAL
+	/ury FMLOCAL
+/FMBEGINEPSF { 
+	end 
+	/FMEPSF save def 
+	/showpage {} def 
+	FMNORMALIZEGRAPHICS 
+	[/fy /fx /fh /fw /ury /urx /lly /llx] {exch def} forall 
+	fx fy translate 
+	rotate
+	fw urx llx sub div fh ury lly sub div scale 
+	llx neg lly neg translate 
+	} bind def
+/FMENDEPSF {
+	FMEPSF restore
+	FrameDict begin 
+	} bind def
+FrameDict begin 
+/setmanualfeed {
+%%BeginFeature *ManualFeed True
+	 statusdict /manualfeed true put
+%%EndFeature
+	} def
+/max {2 copy lt {exch} if pop} bind def
+/min {2 copy gt {exch} if pop} bind def
+/inch {72 mul} def
+/pagedimen { 
+	paperheight sub abs 16 lt exch 
+	paperwidth sub abs 16 lt and
+	{/papername exch def} {pop} ifelse
+	} def
+	/papersizedict FMLOCAL
+/setpapername { 
+	/papersizedict 14 dict def 
+	papersizedict begin
+	/papername /unknown def 
+		/Letter 8.5 inch 11.0 inch pagedimen
+		/LetterSmall 7.68 inch 10.16 inch pagedimen
+		/Tabloid 11.0 inch 17.0 inch pagedimen
+		/Ledger 17.0 inch 11.0 inch pagedimen
+		/Legal 8.5 inch 14.0 inch pagedimen
+		/Statement 5.5 inch 8.5 inch pagedimen
+		/Executive 7.5 inch 10.0 inch pagedimen
+		/A3 11.69 inch 16.5 inch pagedimen
+		/A4 8.26 inch 11.69 inch pagedimen
+		/A4Small 7.47 inch 10.85 inch pagedimen
+		/B4 10.125 inch 14.33 inch pagedimen
+		/B5 7.16 inch 10.125 inch pagedimen
+	end
+	} def
+/papersize {
+	papersizedict begin
+		/Letter {lettertray letter} def
+		/LetterSmall {lettertray lettersmall} def
+		/Tabloid {11x17tray 11x17} def
+		/Ledger {ledgertray ledger} def
+		/Legal {legaltray legal} def
+		/Statement {statementtray statement} def
+		/Executive {executivetray executive} def
+		/A3 {a3tray a3} def
+		/A4 {a4tray a4} def
+		/A4Small {a4tray a4small} def
+		/B4 {b4tray b4} def
+		/B5 {b5tray b5} def
+		/unknown {unknown} def
+	papersizedict dup papername known {papername} {/unknown} ifelse get
+	end
+	/FMdicttop countdictstack 1 add def 
+	statusdict begin stopped end 
+	countdictstack -1 FMdicttop {pop end} for 
+	} def
+/manualpapersize {
+	papersizedict begin
+		/Letter {letter} def
+		/LetterSmall {lettersmall} def
+		/Tabloid {11x17} def
+		/Ledger {ledger} def
+		/Legal {legal} def
+		/Statement {statement} def
+		/Executive {executive} def
+		/A3 {a3} def
+		/A4 {a4} def
+		/A4Small {a4small} def
+		/B4 {b4} def
+		/B5 {b5} def
+		/unknown {unknown} def
+	papersizedict dup papername known {papername} {/unknown} ifelse get
+	end
+	stopped 
+	} def
+/desperatepapersize {
+	statusdict /setpageparams known
+		{
+		paperwidth paperheight 0 1 
+		statusdict begin
+		{setpageparams} stopped pop 
+		end
+		} if
+	} def
+/savematrix {
+	orgmatrix currentmatrix pop
+	} bind def
+/restorematrix {
+	orgmatrix setmatrix
+	} bind def
+/dmatrix matrix def
+/dpi    72 0 dmatrix defaultmatrix dtransform
+    dup mul exch   dup mul add   sqrt def
+/freq dpi 18.75 div 8 div round dup 0 eq {pop 1} if 8 mul dpi exch div def
+/sangle 1 0 dmatrix defaultmatrix dtransform exch atan def
+/DiacriticEncoding [
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /space /exclam /quotedbl
+/numbersign /dollar /percent /ampersand /quotesingle /parenleft
+/parenright /asterisk /plus /comma /hyphen /period /slash /zero /one
+/two /three /four /five /six /seven /eight /nine /colon /semicolon
+/less /equal /greater /question /at /A /B /C /D /E /F /G /H /I /J /K
+/L /M /N /O /P /Q /R /S /T /U /V /W /X /Y /Z /bracketleft /backslash
+/bracketright /asciicircum /underscore /grave /a /b /c /d /e /f /g /h
+/i /j /k /l /m /n /o /p /q /r /s /t /u /v /w /x /y /z /braceleft /bar
+/braceright /asciitilde /.notdef /Adieresis /Aring /Ccedilla /Eacute
+/Ntilde /Odieresis /Udieresis /aacute /agrave /acircumflex /adieresis
+/atilde /aring /ccedilla /eacute /egrave /ecircumflex /edieresis
+/iacute /igrave /icircumflex /idieresis /ntilde /oacute /ograve
+/ocircumflex /odieresis /otilde /uacute /ugrave /ucircumflex
+/udieresis /dagger /.notdef /cent /sterling /section /bullet
+/paragraph /germandbls /registered /copyright /trademark /acute
+/dieresis /.notdef /AE /Oslash /.notdef /.notdef /.notdef /.notdef
+/yen /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/ordfeminine /ordmasculine /.notdef /ae /oslash /questiondown
+/exclamdown /logicalnot /.notdef /florin /.notdef /.notdef
+/guillemotleft /guillemotright /ellipsis /.notdef /Agrave /Atilde
+/Otilde /OE /oe /endash /emdash /quotedblleft /quotedblright
+/quoteleft /quoteright /.notdef /.notdef /ydieresis /Ydieresis
+/fraction /currency /guilsinglleft /guilsinglright /fi /fl /daggerdbl
+/periodcentered /quotesinglbase /quotedblbase /perthousand
+/Acircumflex /Ecircumflex /Aacute /Edieresis /Egrave /Iacute
+/Icircumflex /Idieresis /Igrave /Oacute /Ocircumflex /.notdef /Ograve
+/Uacute /Ucircumflex /Ugrave /dotlessi /circumflex /tilde /macron
+/breve /dotaccent /ring /cedilla /hungarumlaut /ogonek /caron
+] def
+/ReEncode { 
+	dup 
+	length 
+	dict begin 
+	{
+	1 index /FID ne 
+		{def} 
+		{pop pop} ifelse 
+	} forall 
+	0 eq {/Encoding DiacriticEncoding def} if 
+	currentdict 
+	end 
+	} bind def
+/graymode true def
+	/bwidth FMLOCAL
+	/bpside FMLOCAL
+	/bstring FMLOCAL
+	/onbits FMLOCAL
+	/offbits FMLOCAL
+	/xindex FMLOCAL
+	/yindex FMLOCAL
+	/x FMLOCAL
+	/y FMLOCAL
+/setpattern {
+	 /bwidth  exch def
+	 /bpside  exch def
+	 /bstring exch def
+	 /onbits 0 def  /offbits 0 def
+	 freq sangle landscape {90 add} if 
+		{/y exch def
+		 /x exch def
+		 /xindex x 1 add 2 div bpside mul cvi def
+		 /yindex y 1 add 2 div bpside mul cvi def
+		 bstring yindex bwidth mul xindex 8 idiv add get
+		 1 7 xindex 8 mod sub bitshift and 0 ne
+		 {/onbits  onbits  1 add def 1}
+		 {/offbits offbits 1 add def 0}
+		 ifelse
+		}
+		setscreen
+	 {} settransfer
+	 offbits offbits onbits add div FMsetgray
+	/graymode false def
+	} bind def
+/grayness {
+	FMsetgray
+	graymode not {
+		/graymode true def
+		orgxfer cvx settransfer
+		orgfreq organgle orgproc cvx setscreen
+		} if
+	} bind def
+	/HUE FMLOCAL
+	/SAT FMLOCAL
+	/BRIGHT FMLOCAL
+	/Colors FMLOCAL
+FMPrintInColor 
+	
+	{
+	/HUE 0 def
+	/SAT 0 def
+	/BRIGHT 0 def
+	% array of arrays Hue and Sat values for the separations [HUE BRIGHT]
+	/Colors   
+	[[0    0  ]    % black
+	 [0    0  ]    % white
+	 [0.00 1.0]    % red
+	 [0.37 1.0]    % green
+	 [0.60 1.0]    % blue
+	 [0.50 1.0]    % cyan
+	 [0.83 1.0]    % magenta
+	 [0.16 1.0]    % comment / yellow
+	 ] def
+      
+	/BEGINBITMAPCOLOR { 
+		BITMAPCOLOR} def
+	/BEGINBITMAPCOLORc { 
+		BITMAPCOLORc} def
+	/BEGINBITMAPTRUECOLOR { 
+		BITMAPTRUECOLOR } def
+	/BEGINBITMAPCOLORc { 
+		BITMAPTRUECOLORc } def
+	/K { 
+		Colors exch get dup
+		0 get /HUE exch store 
+		1 get /BRIGHT exch store
+		  HUE 0 eq BRIGHT 0 eq and
+			{1.0 SAT sub setgray}
+			{HUE SAT BRIGHT sethsbcolor} 
+		  ifelse
+		} def
+	/FMsetgray { 
+		/SAT exch 1.0 exch sub store 
+		  HUE 0 eq BRIGHT 0 eq and
+			{1.0 SAT sub setgray}
+			{HUE SAT BRIGHT sethsbcolor} 
+		  ifelse
+		} bind def
+	}
+	
+	{
+	/BEGINBITMAPCOLOR { 
+		BITMAPGRAY} def
+	/BEGINBITMAPCOLORc { 
+		BITMAPGRAYc} def
+	/BEGINBITMAPTRUECOLOR { 
+		BITMAPTRUEGRAY } def
+	/BEGINBITMAPTRUECOLORc { 
+		BITMAPTRUEGRAYc } def
+	/FMsetgray {setgray} bind def
+	/K { 
+		pop
+		} def
+	}
+ifelse
+/normalize {
+	transform round exch round exch itransform
+	} bind def
+/dnormalize {
+	dtransform round exch round exch idtransform
+	} bind def
+/lnormalize { 
+	0 dtransform exch cvi 2 idiv 2 mul 1 add exch idtransform pop
+	} bind def
+/H { 
+	lnormalize setlinewidth
+	} bind def
+/Z {
+	setlinecap
+	} bind def
+	/fillvals FMLOCAL
+/X { 
+	fillvals exch get
+	dup type /stringtype eq
+	{8 1 setpattern} 
+	{grayness}
+	ifelse
+	} bind def
+/V { 
+	gsave eofill grestore
+	} bind def
+/N { 
+	stroke
+	} bind def
+/M {newpath moveto} bind def
+/E {lineto} bind def
+/D {curveto} bind def
+/O {closepath} bind def
+	/n FMLOCAL
+/L { 
+ 	/n exch def
+	newpath
+	normalize
+	moveto 
+	2 1 n {pop normalize lineto} for
+	} bind def
+/Y { 
+	L 
+	closepath
+	} bind def
+	/x1 FMLOCAL
+	/x2 FMLOCAL
+	/y1 FMLOCAL
+	/y2 FMLOCAL
+	/rad FMLOCAL
+/R { 
+	/y2 exch def
+	/x2 exch def
+	/y1 exch def
+	/x1 exch def
+	x1 y1
+	x2 y1
+	x2 y2
+	x1 y2
+	4 Y 
+	} bind def
+/RR { 
+	/rad exch def
+	normalize
+	/y2 exch def
+	/x2 exch def
+	normalize
+	/y1 exch def
+	/x1 exch def
+	newpath
+	x1 y1 rad add moveto
+	x1 y2 x2 y2 rad arcto
+	x2 y2 x2 y1 rad arcto
+	x2 y1 x1 y1 rad arcto
+	x1 y1 x1 y2 rad arcto
+	closepath
+	16 {pop} repeat
+	} bind def
+/C { 
+	grestore
+	gsave
+	R 
+	clip
+	} bind def
+	/FMpointsize FMLOCAL
+/F { 
+	FMfonts exch get
+	FMpointsize scalefont
+	setfont
+	} bind def
+/Q { 
+	/FMpointsize exch def
+	F 
+	} bind def
+/T { 
+	moveto show
+	} bind def
+/RF { 
+	rotate
+	0 ne {-1 1 scale} if
+	} bind def
+/TF { 
+	gsave
+	moveto 
+	RF
+	show
+	grestore
+	} bind def
+/P { 
+	moveto
+	0 32 3 2 roll widthshow
+	} bind def
+/PF { 
+	gsave
+	moveto 
+	RF
+	0 32 3 2 roll widthshow
+	grestore
+	} bind def
+/S { 
+	moveto
+	0 exch ashow
+	} bind def
+/SF { 
+	gsave
+	moveto
+	RF
+	0 exch ashow
+	grestore
+	} bind def
+/B { 
+	moveto
+	0 32 4 2 roll 0 exch awidthshow
+	} bind def
+/BF { 
+	gsave
+	moveto
+	RF
+	0 32 4 2 roll 0 exch awidthshow
+	grestore
+	} bind def
+/G { 
+	gsave
+	newpath
+	normalize translate 0.0 0.0 moveto 
+	dnormalize scale 
+	0.0 0.0 1.0 5 3 roll arc 
+	closepath fill
+	grestore
+	} bind def
+/A { 
+	gsave
+	savematrix
+	newpath
+	2 index 2 div add exch 3 index 2 div sub exch 
+	normalize 2 index 2 div sub exch 3 index 2 div add exch 
+	translate 
+	scale 
+	0.0 0.0 1.0 5 3 roll arc 
+	restorematrix
+	stroke
+	grestore
+	} bind def
+	/x FMLOCAL
+	/y FMLOCAL
+	/w FMLOCAL
+	/h FMLOCAL
+	/xx FMLOCAL
+	/yy FMLOCAL
+	/ww FMLOCAL
+	/hh FMLOCAL
+	/FMsaveobject FMLOCAL
+	/FMoptop FMLOCAL
+	/FMdicttop FMLOCAL
+/BEGINPRINTCODE { 
+	/FMdicttop countdictstack 1 add def 
+	/FMoptop count 4 sub def 
+	/FMsaveobject save def
+	userdict begin 
+	/showpage {} def 
+	FMNORMALIZEGRAPHICS 
+	3 index neg 3 index neg translate
+	} bind def
+/ENDPRINTCODE {
+	count -1 FMoptop {pop pop} for 
+	countdictstack -1 FMdicttop {pop end} for 
+	FMsaveobject restore 
+	} bind def
+/gn { 
+	0 
+	{	46 mul 
+		cf read pop 
+		32 sub 
+		dup 46 lt {exit} if 
+		46 sub add 
+		} loop
+	add 
+	} bind def
+	/str FMLOCAL
+/cfs { 
+	/str sl string def 
+	0 1 sl 1 sub {str exch val put} for 
+	str def 
+	} bind def
+/ic [ 
+	0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0223
+	0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0223
+	0
+	{0 hx} {1 hx} {2 hx} {3 hx} {4 hx} {5 hx} {6 hx} {7 hx} {8 hx} {9 hx}
+	{10 hx} {11 hx} {12 hx} {13 hx} {14 hx} {15 hx} {16 hx} {17 hx} {18 hx}
+	{19 hx} {gn hx} {0} {1} {2} {3} {4} {5} {6} {7} {8} {9} {10} {11} {12}
+	{13} {14} {15} {16} {17} {18} {19} {gn} {0 wh} {1 wh} {2 wh} {3 wh}
+	{4 wh} {5 wh} {6 wh} {7 wh} {8 wh} {9 wh} {10 wh} {11 wh} {12 wh}
+	{13 wh} {14 wh} {gn wh} {0 bl} {1 bl} {2 bl} {3 bl} {4 bl} {5 bl} {6 bl}
+	{7 bl} {8 bl} {9 bl} {10 bl} {11 bl} {12 bl} {13 bl} {14 bl} {gn bl}
+	{0 fl} {1 fl} {2 fl} {3 fl} {4 fl} {5 fl} {6 fl} {7 fl} {8 fl} {9 fl}
+	{10 fl} {11 fl} {12 fl} {13 fl} {14 fl} {gn fl}
+	] def
+	/sl FMLOCAL
+	/val FMLOCAL
+	/ws FMLOCAL
+	/im FMLOCAL
+	/bs FMLOCAL
+	/cs FMLOCAL
+	/len FMLOCAL
+	/pos FMLOCAL
+/ms { 
+	/sl exch def 
+	/val 255 def 
+	/ws cfs 
+	/im cfs 
+	/val 0 def 
+	/bs cfs 
+	/cs cfs 
+	} bind def
+400 ms 
+/ip { 
+	is 
+	0 
+	cf cs readline pop 
+	{	ic exch get exec 
+		add 
+		} forall 
+	pop 
+	
+	} bind def
+/wh { 
+	/len exch def 
+	/pos exch def 
+	ws 0 len getinterval im pos len getinterval copy pop
+	pos len 
+	} bind def
+/bl { 
+	/len exch def 
+	/pos exch def 
+	bs 0 len getinterval im pos len getinterval copy pop
+	pos len 
+	} bind def
+/s1 1 string def
+/fl { 
+	/len exch def 
+	/pos exch def 
+	/val cf s1 readhexstring pop 0 get def
+	pos 1 pos len add 1 sub {im exch val put} for
+	pos len 
+	} bind def
+/hx { 
+	3 copy getinterval 
+	cf exch readhexstring pop pop 
+	} bind def
+	/h FMLOCAL
+	/w FMLOCAL
+	/d FMLOCAL
+	/lb FMLOCAL
+	/bitmapsave FMLOCAL
+	/is FMLOCAL
+	/cf FMLOCAL
+/wbytes { 
+	dup 
+	8 eq {pop} {1 eq {7 add 8 idiv} {3 add 4 idiv} ifelse} ifelse
+	} bind def
+/BEGINBITMAPBWc { 
+	1 {} COMMONBITMAPc
+	} bind def
+/BEGINBITMAPGRAYc { 
+	8 {} COMMONBITMAPc
+	} bind def
+/BEGINBITMAP2BITc { 
+	2 {} COMMONBITMAPc
+	} bind def
+/COMMONBITMAPc { 
+	/r exch def
+	/d exch def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/lb w d wbytes def 
+	sl lb lt {lb ms} if 
+	/bitmapsave save def 
+	r                    
+	/is im 0 lb getinterval def 
+	ws 0 lb getinterval is copy pop 
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{ip} image 
+	bitmapsave restore 
+	grestore
+	} bind def
+/BEGINBITMAPBW { 
+	1 {} COMMONBITMAP
+	} bind def
+/BEGINBITMAPGRAY { 
+	8 {} COMMONBITMAP
+	} bind def
+/BEGINBITMAP2BIT { 
+	2 {} COMMONBITMAP
+	} bind def
+/COMMONBITMAP { 
+	/r exch def
+	/d exch def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/bitmapsave save def 
+	r                    
+	/is w d wbytes string def
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{cf is readhexstring pop} image
+	bitmapsave restore 
+	grestore
+	} bind def
+	/proc1 FMLOCAL
+	/proc2 FMLOCAL
+	/newproc FMLOCAL
+/Fmcc {
+    /proc2 exch cvlit def
+    /proc1 exch cvlit def
+    /newproc proc1 length proc2 length add array def
+    newproc 0 proc1 putinterval
+    newproc proc1 length proc2 putinterval
+    newproc cvx
+} bind def
+/ngrayt 256 array def
+/nredt 256 array def
+/nbluet 256 array def
+/ngreent 256 array def
+	/gryt FMLOCAL
+	/blut FMLOCAL
+	/grnt FMLOCAL
+	/redt FMLOCAL
+	/indx FMLOCAL
+	/cynu FMLOCAL
+	/magu FMLOCAL
+	/yelu FMLOCAL
+	/k FMLOCAL
+	/u FMLOCAL
+/colorsetup {
+	currentcolortransfer
+	/gryt exch def
+	/blut exch def
+	/grnt exch def
+	/redt exch def
+	0 1 255 {
+		/indx exch def
+		/cynu 1 red indx get 255 div sub def
+		/magu 1 green indx get 255 div sub def
+		/yelu 1 blue indx get 255 div sub def
+		/k cynu magu min yelu min def
+		/u k currentundercolorremoval exec def
+		nredt indx 1 0 cynu u sub max sub redt exec put
+		ngreent indx 1 0 magu u sub max sub grnt exec put
+		nbluet indx 1 0 yelu u sub max sub blut exec put
+		ngrayt indx 1 k currentblackgeneration exec sub gryt exec put
+	} for
+	{255 mul cvi nredt exch get}
+	{255 mul cvi ngreent exch get}
+	{255 mul cvi nbluet exch get}
+	{255 mul cvi ngrayt exch get}
+	setcolortransfer
+	{pop 0} setundercolorremoval
+	{} setblackgeneration
+	} bind def
+	/tran FMLOCAL
+/fakecolorsetup {
+	/tran 256 string def
+	0 1 255 {/indx exch def 
+		tran indx
+		red indx get 77 mul
+		green indx get 151 mul
+		blue indx get 28 mul
+		add add 256 idiv put} for
+	currenttransfer
+	{255 mul cvi tran exch get 255.0 div}
+	exch Fmcc settransfer
+} bind def
+/BITMAPCOLOR { 
+	/d 8 def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/bitmapsave save def 
+	colorsetup
+	/is w d wbytes string def
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{cf is readhexstring pop} {is} {is} true 3 colorimage 
+	bitmapsave restore 
+	grestore
+	} bind def
+/BITMAPCOLORc { 
+	/d 8 def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/lb w d wbytes def 
+	sl lb lt {lb ms} if 
+	/bitmapsave save def 
+	colorsetup
+	/is im 0 lb getinterval def 
+	ws 0 lb getinterval is copy pop 
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{ip} {is} {is} true 3 colorimage
+	bitmapsave restore 
+	grestore
+	} bind def
+/BITMAPTRUECOLORc { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        
+        /is w string def
+        
+        ws 0 w getinterval is copy pop 
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        {ip} {gip} {bip} true 3 colorimage
+        bitmapsave restore 
+        grestore
+        } bind def
+/BITMAPTRUECOLOR { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        /is w string def
+        /gis w string def
+        /bis w string def
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        { cf is readhexstring pop } 
+        { cf gis readhexstring pop } 
+        { cf bis readhexstring pop } 
+        true 3 colorimage 
+        bitmapsave restore 
+        grestore
+        } bind def
+/BITMAPTRUEGRAYc { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        
+        /is w string def
+        
+        ws 0 w getinterval is copy pop 
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        {ip gip bip w gray} image
+        bitmapsave restore 
+        grestore
+        } bind def
+/ww FMLOCAL
+/r FMLOCAL
+/g FMLOCAL
+/b FMLOCAL
+/i FMLOCAL
+/gray { 
+        /ww exch def
+        /b exch def
+        /g exch def
+        /r exch def
+        0 1 ww 1 sub { /i exch def r i get .299 mul g i get .587 mul
+			b i get .114 mul add add r i 3 -1 roll floor cvi put } for
+        r
+        } bind def
+/BITMAPTRUEGRAY { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        /is w string def
+        /gis w string def
+        /bis w string def
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        { cf is readhexstring pop 
+          cf gis readhexstring pop 
+          cf bis readhexstring pop w gray}  image
+        bitmapsave restore 
+        grestore
+        } bind def
+/BITMAPGRAY { 
+	8 {fakecolorsetup} COMMONBITMAP
+	} bind def
+/BITMAPGRAYc { 
+	8 {fakecolorsetup} COMMONBITMAPc
+	} bind def
+/ENDBITMAP {
+	} bind def
+end 
+	/ALDsave FMLOCAL
+	/ALDmatrix matrix def ALDmatrix currentmatrix pop
+/StartALD {
+	/ALDsave save def
+	 savematrix
+	 ALDmatrix setmatrix
+	} bind def
+/InALD {
+	 restorematrix
+	} bind def
+/DoneALD {
+	 ALDsave restore
+	} bind def
+%%EndProlog
+%%BeginSetup
+(3.0) FMVERSION
+1 1 612 792 0 1 18 FMDOCUMENT
+0 0 /Times-Bold FMFONTDEFINE
+1 0 /Times-Roman FMFONTDEFINE
+2 0 /Times-Italic FMFONTDEFINE
+3 0 /Courier FMFONTDEFINE
+4 0 /Courier-Oblique FMFONTDEFINE
+5 1 /Symbol FMFONTDEFINE
+6 0 /Courier-Bold FMFONTDEFINE
+32 FMFILLS
+0 0 FMFILL
+1 0.1 FMFILL
+2 0.3 FMFILL
+3 0.5 FMFILL
+4 0.7 FMFILL
+5 0.9 FMFILL
+6 0.97 FMFILL
+7 1 FMFILL
+8 <0f1e3c78f0e1c387> FMFILL
+9 <0f87c3e1f0783c1e> FMFILL
+10 <cccccccccccccccc> FMFILL
+11 <ffff0000ffff0000> FMFILL
+12 <8142241818244281> FMFILL
+13 <03060c183060c081> FMFILL
+14 <c06030180c060381> FMFILL
+16 1 FMFILL
+17 0.9 FMFILL
+18 0.7 FMFILL
+19 0.5 FMFILL
+20 0.3 FMFILL
+21 0.1 FMFILL
+22 0.03 FMFILL
+23 0 FMFILL
+24 <f0e1c3870f1e3c78> FMFILL
+25 <f0783c1e0f87c3e1> FMFILL
+26 <3333333333333333> FMFILL
+27 <0000ffff0000ffff> FMFILL
+28 <7ebddbe7e7dbbd7e> FMFILL
+29 <fcf9f3e7cf9f3f7e> FMFILL
+30 <3f9fcfe7f3f9fc7e> FMFILL
+%%EndSetup
+%%Page: "115" 1
+%%BeginPaperSize: Letter
+%%EndPaperSize
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(control.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(115) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+1 96 Q
+(Chapter - 6) 185.06 620 T
+(Decision and) 149.07 512 T
+(Control) 254.32 416 T
+(Statements) 190.34 320 T
+FMENDPAGE
+%%EndPage: "115" 2
+%%Page: "116" 2
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(control.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(116) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(What ar) 164.68 660 T
+(e decision and contr) 293 660 T
+(ol) 599.32 660 T
+(statements) 314.04 618 T
+1 18 Q
+0.68 (W) 108 582 P
+0.68 (e\325ve been working on linear programs. That is we start the program and exe-) 123.54 582 P
+(cute each statement in a straight line until we reach the end.) 108 558 T
+(Decision and control statements allow us to change the \337ow of the program.) 108 510 T
+2 F
+-0.3 (Branching statements) 108 462 P
+1 F
+-0.3 ( cause one section of code to be executed or not depending) 264.11 462 P
+(on a) 108 438 T
+2 F
+(conditional clause) 142.97 438 T
+1 F
+(.) 275.4 438 T
+2 F
+0.39 (Looping statements) 108 390 P
+1 F
+0.39 ( allow a section of code to be repeated a number of times or) 248.82 390 P
+(until a condition occurs.) 108 366 T
+FMENDPAGE
+%%EndPage: "116" 3
+%%Page: "117" 3
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(control.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(117) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(\322if\323 Statement) 284.54 660 T
+1 18 Q
+(General form:) 108 624 T
+3 12 Q
+(if) 144 604 T
+(\050) 165.59 604 T
+4 F
+(condition) 172.78 604 T
+3 F
+(\051) 237.55 604 T
+4 F
+(statement;) 172.78 580 T
+1 18 Q
+(If the condition is true \050non-zero\051, the statement is executed.) 108 552 T
+(If the condition is false \050zero\051, the statement is not executed.) 108 528 T
+(Example:) 108 480 T
+3 12 Q
+(if) 144 460 T
+(\050total_owed) 165.59 460 T
+(<=) 251.94 460 T
+(0\051) 273.53 460 T
+(cout << "You) 172.78 436 T
+(owe) 266.33 436 T
+(nothing.\134n";) 295.12 436 T
+FMENDPAGE
+%%EndPage: "117" 4
+%%Page: "118" 4
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(control.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(118) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Relational Operators) 229.04 660 T
+1 18 Q
+(Example:) 108 484.53 T
+3 12 Q
+(if \050oper_char == 'Q'\051) 144 464.53 T
+(cout << "Quit\134n";) 172.78 440.53 T
+1 14 Q
+(Operator) 112 621.67 T
+(Meaning) 169.73 621.67 T
+(<=) 112 601.46 T
+(Less than or equal to.) 169.73 601.46 T
+(<) 112 584.88 T
+(Less than.) 169.73 584.88 T
+(>) 112 568.3 T
+(Greater than.) 169.73 568.3 T
+(>=) 112 551.72 T
+(Greater than or equal to.) 169.73 551.72 T
+(==) 112 535.14 T
+(Equal.) 169.73 535.14 T
+(!=) 112 518.56 T
+(Not equal.) 169.73 518.56 T
+165.73 636 165.73 514.4 2 L
+V
+0.25 H
+0 Z
+N
+108 614 310.11 614 2 L
+V
+N
+108 514.53 310.11 514.53 2 L
+V
+N
+FMENDPAGE
+%%EndPage: "118" 5
+%%Page: "119" 5
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(control.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(119) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Logical Operators) 255.53 660 T
+1 18 Q
+(Example:) 108 519.57 T
+3 12 Q
+(if) 144 499.57 T
+(\050total_owed) 165.59 499.57 T
+(<=) 251.94 499.57 T
+(0\051) 273.53 499.57 T
+({) 295.12 499.57 T
+(++zero_count;) 172.78 475.57 T
+(cout << "You) 172.78 451.57 T
+(owe) 266.33 451.57 T
+(nothing.\134n";) 295.12 451.57 T
+(}) 144 427.57 T
+1 18 Q
+0.89 (Note the use of curly braces \050{}\051 to group multiple statements together so they) 108 399.57 P
+(are treated as a single statement.) 108 375.57 T
+1 14 Q
+(Operator) 112 621.67 T
+(Usage) 211.4 621.67 T
+(Meaning) 325.54 621.67 T
+(logical or \050) 112 601.46 T
+3 F
+(||) 173.4 601.46 T
+1 F
+(\051) 190.19 601.46 T
+(\050) 211.4 601.43 T
+2 F
+(expr1) 216.06 601.43 T
+1 F
+(\051) 247.92 601.43 T
+3 F
+(||) 256.08 601.43 T
+1 F
+( \050) 272.87 601.43 T
+2 F
+(expr2) 281.02 601.43 T
+1 F
+(\051) 312.88 601.43 T
+(True if) 325.54 601.43 T
+2 F
+(expr1) 367.51 601.43 T
+1 F
+( or) 399.37 601.43 T
+2 F
+(expr2) 418.02 601.43 T
+1 F
+( is true) 449.88 601.43 T
+(logical and \050) 112 584.85 T
+3 F
+(&&) 181.95 584.85 T
+1 F
+(\051) 198.74 584.85 T
+(\050) 211.4 584.82 T
+2 F
+(expr1) 216.06 584.82 T
+1 F
+(\051) 247.92 584.82 T
+3 F
+(&&) 256.08 584.82 T
+1 F
+( \050) 272.87 584.82 T
+2 F
+(expr2) 281.02 584.82 T
+1 F
+(\051) 312.88 584.82 T
+(True if) 325.54 584.82 T
+2 F
+(expr1) 367.51 584.82 T
+1 F
+( or) 399.37 584.82 T
+2 F
+(expr2) 418.02 584.82 T
+1 F
+( is true) 449.88 584.82 T
+(logical not \050) 112 568.24 T
+3 F
+(!) 179.63 568.24 T
+1 F
+(\051) 188.02 568.24 T
+3 F
+(!) 211.4 568.21 T
+1 F
+(\050) 219.79 568.21 T
+2 F
+(expr) 224.45 568.21 T
+1 F
+(\051) 249.32 568.21 T
+(Returns false if) 325.54 568.21 T
+2 F
+(expr) 414.54 568.21 T
+1 F
+( is true) 439.4 568.21 T
+(Returns true if) 325.54 553.61 T
+2 F
+(expr) 409.88 553.61 T
+1 F
+( is false) 434.74 553.61 T
+207.4 636 207.4 549.45 2 L
+V
+0.25 H
+0 Z
+N
+321.54 636 321.54 549.45 2 L
+V
+N
+108 614 491.97 614 2 L
+V
+N
+108 549.57 491.97 549.57 2 L
+V
+N
+FMENDPAGE
+%%EndPage: "119" 6
+%%Page: "120" 6
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(control.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(120) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Else Statement) 281.53 660 T
+1 18 Q
+(General form:) 108 624 T
+3 12 Q
+(if) 144 604 T
+(\050) 165.59 604 T
+4 F
+(condition) 172.78 604 T
+3 F
+(\051) 237.55 604 T
+4 F
+(statement) 172.78 580 T
+3 F
+(;) 237.55 580 T
+(else) 144 556 T
+4 F
+(statement) 172.78 532 T
+3 F
+(;) 237.55 532 T
+1 18 Q
+(Example:) 108 504 T
+3 12 Q
+(if) 144 484 T
+(\050total_owed) 165.59 484 T
+(<=) 251.94 484 T
+(0\051) 273.53 484 T
+(cout << "You) 172.78 460 T
+(owe) 266.33 460 T
+(nothing.\134n";) 295.12 460 T
+(else) 144 436 T
+(cout << "You) 172.78 412 T
+(owe) 266.33 412 T
+(" << total_owed << ") 295.12 412 T
+(dollars\134n";) 446.23 412 T
+FMENDPAGE
+%%EndPage: "120" 7
+%%Page: "121" 7
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(control.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(121) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+-0.41 (Question: Which \322if\323 does the \322else\323) 114.53 660 P
+(belong to?) 316.5 618 T
+3 12 Q
+(if) 144 586 T
+(\050count) 165.59 586 T
+(<) 215.96 586 T
+(10\051) 230.35 586 T
+(//) 287.92 586 T
+(if) 309.51 586 T
+(#1) 331.1 586 T
+(if) 172.78 562 T
+(\050\050count) 194.37 562 T
+(%) 251.94 562 T
+(4\051) 266.33 562 T
+(==) 287.92 562 T
+(2\051) 309.51 562 T
+(//) 345.49 562 T
+(if) 367.08 562 T
+(#2) 388.67 562 T
+(cout << "Condition:White\134n";) 201.57 538 T
+(else   // \050Indentation is wrong\051) 158.39 514 T
+(cout << "Condition:Tan\134n";) 187.18 490 T
+1 18 Q
+(a. It belongs to) 108 462 T
+0 F
+(if) 219.43 462 T
+1 F
+( #1.) 230.42 462 T
+(b. It belongs to) 108 438 T
+0 F
+(if) 220.44 438 T
+1 F
+( #2.) 231.43 438 T
+-0.03 (c. Y) 108 414 P
+-0.03 (ou don\325) 136.14 414 P
+-0.03 (t have to worry about this situation if you never write code like this.) 191.25 414 P
+FMENDPAGE
+%%EndPage: "121" 8
+%%Page: "122" 8
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(control.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(122) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(How not to use) 212.23 660 T
+3 F
+(strcmp) 450.19 660 T
+1 18 Q
+0.35 (The logic of the following code appears to be simple, yet it confuses many pro-) 108 624 P
+(grammers.) 108 600 T
+3 12 Q
+(if) 172.78 580 T
+(\050strcmp\050string1,) 194.37 580 T
+(string2\051\051) 316.7 580 T
+(cout << "......";) 201.57 556 T
+1 18 Q
+(Does the) 108 528 T
+3 F
+(cout) 175.95 528 T
+1 F
+( statement executes if the strings are equal or not equal.) 219.13 528 T
+(A better use of) 108 480 T
+3 F
+(strcmp) 218.91 480 T
+1 F
+( is:) 283.67 480 T
+3 12 Q
+(//) 172.78 460 T
+(Check) 194.37 460 T
+(for) 237.55 460 T
+(Equal) 266.33 460 T
+(if) 172.78 436 T
+(\050strcmp\050string1,) 194.37 436 T
+(string2\051) 316.7 436 T
+(==) 381.47 436 T
+(0\051) 403.06 436 T
+(cout << "Strings) 194.37 412 T
+(equal\134n";) 316.7 412 T
+(else) 172.78 388 T
+(cout <<"Strings) 194.37 364 T
+(not) 309.51 364 T
+(equal\134n";) 338.29 364 T
+FMENDPAGE
+%%EndPage: "122" 9
+%%Page: "123" 9
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(control.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(123) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(While Statement) 267.53 660 T
+1 18 Q
+(General format:) 108 624 T
+3 12 Q
+(while) 144 604 T
+(\050) 187.18 604 T
+4 F
+(condition) 194.37 604 T
+3 F
+(\051) 259.14 604 T
+4 F
+(statement) 172.78 580 T
+3 F
+(;) 237.55 580 T
+1 18 Q
+(Example:) 108 552 T
+3 12 Q
+(counter = 0;) 144 532 T
+(while \050counter < 5\051 {) 144 508 T
+(total += balance[counter];) 172.78 484 T
+(counter++;) 172.78 460 T
+(}) 144 436 T
+FMENDPAGE
+%%EndPage: "123" 10
+%%Page: "124" 10
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(control.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(124) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Fibonacci Sequence) 244.51 660 T
+1 18 Q
+(The Fibonacci sequence is:) 108 624 T
+3 12 Q
+(1) 144 604 T
+(1) 158.39 604 T
+(2) 172.78 604 T
+(3) 187.18 604 T
+(5) 201.57 604 T
+(8 . . .) 215.96 604 T
+1 18 Q
+(The terms are computed from the equations:) 108 576 T
+3 12 Q
+(1) 144 556 T
+(1) 144 532 T
+(2) 144 508 T
+(=) 158.39 508 T
+(1) 172.78 508 T
+(+) 187.18 508 T
+(1) 201.57 508 T
+(3) 144 484 T
+(=) 158.39 484 T
+(1) 172.78 484 T
+(+) 187.18 484 T
+(2) 201.57 484 T
+(5) 144 460 T
+(=) 158.39 460 T
+(3) 172.78 460 T
+(+) 187.18 460 T
+(2) 201.57 460 T
+(etc.) 144 436 T
+1 18 Q
+(In general terms this is:) 108 408 T
+108 288 684 684 C
+239.92 333 552.08 402 C
+2 18 Q
+0 X
+0 K
+(f) 345.3 382.5 T
+2 14 Q
+(n) 350.76 376.73 T
+2 18 Q
+(f) 376.34 382.5 T
+2 14 Q
+(n) 381.8 376.73 T
+1 F
+(1) 398.23 376.73 T
+5 9 Q
+(-) 391.05 376.73 T
+2 18 Q
+(f) 417.81 382.5 T
+2 14 Q
+(n) 423.28 376.73 T
+1 F
+(2) 439.71 376.73 T
+5 9 Q
+(-) 432.52 376.73 T
+5 12 Q
+(+) 408.23 382.5 T
+(=) 363.76 382.5 T
+108 288 684 684 C
+0 180 792 792 C
+FMENDPAGE
+%%EndPage: "124" 11
+%%Page: "125" 11
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(control.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(125) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Fibonacci execution) 243.52 660 T
+108 288 684 684 C
+108 297 684 648 C
+0 1 1 361 196 544.31 294.84 120.1 322.08 FMBEGINEPSF
+%%BeginDocument: /mount_c/book/cpp/teach.raw/slides/fig/C++.06.01.eps
+%%BoundingBox: 1 1 361 196
+/InitDictCount countdictstack def
+gsave
+save
+mark
+newpath
+/showpage {} def
+%%BoundingBox: 1 1 361 196
+/InitDictCount countdictstack def
+gsave
+save
+mark
+newpath
+/showpage {} def
+%%BoundingBox: 1 1 361 196
+/InitDictCount countdictstack def
+gsave
+save
+mark
+newpath
+/showpage {} def
+%%BoundingBox: 1 1 361 196
+/InitDictCount countdictstack def
+gsave
+save
+mark
+newpath
+/showpage {} def
+%%Title: C++.06.01
+%%Creator: Freehand 5.0
+%%CreationDate: 7/16/95 3:31 PM
+%%BoundingBox: 0 0 361 195
+%%FHPathName:cjr700:Active.Books:Practical.C++:C++.06.01
+%%FHPageNum:1
+%%DocumentSuppliedResources: procset Altsys_header 4 0
+%%ColorUsage: Color
+%%DocumentProcessColors: Cyan Magenta Yellow Black
+%%DocumentNeededResources: font Symbol
+%%+ font Courier-Bold
+%%+ font Courier
+%%+ font Helvetica-Bold
+%%+ font Courier-Bold
+%%DocumentFonts: Symbol
+%%+ Courier-Bold
+%%+ Courier
+%%+ Helvetica-Bold
+%%+ Courier-Bold
+%%DocumentNeededFonts: Symbol
+%%+ Courier-Bold
+%%+ Courier
+%%+ Helvetica-Bold
+%%+ Courier-Bold
+%%EndComments
+%%BeginAGDEmbeddedDoc: version 1.0
+%%EndAGDEmbeddedDoc
+%%BeginResource: procset Altsys_header 4 0
+userdict begin /AltsysDict 245 dict def end
+AltsysDict begin
+/bdf{bind def}bind def
+/xdf{exch def}bdf
+/defed{where{pop true}{false}ifelse}bdf
+/ndf{1 index where{pop pop pop}{dup xcheck{bind}if def}ifelse}bdf
+/d{setdash}bdf
+/h{closepath}bdf
+/H{}bdf
+/J{setlinecap}bdf
+/j{setlinejoin}bdf
+/M{setmiterlimit}bdf
+/n{newpath}bdf
+/N{newpath}bdf
+/q{gsave}bdf
+/Q{grestore}bdf
+/w{setlinewidth}bdf
+/sepdef{
+ dup where not
+ {
+AltsysSepDict
+ }
+ if 
+ 3 1 roll exch put
+}bdf
+/st{settransfer}bdf
+/colorimage defed /_rci xdf
+/_NXLevel2 defed { 
+ _NXLevel2 not {   
+/colorimage where {
+userdict eq {
+/_rci false def 
+} if
+} if
+ } if
+} if
+/md defed{ 
+ md type /dicttype eq {  
+/colorimage where { 
+md eq { 
+/_rci false def 
+}if
+}if
+/settransfer where {
+md eq {
+/st systemdict /settransfer get def
+}if
+}if
+ }if 
+}if
+/setstrokeadjust defed
+{
+ true setstrokeadjust
+ /C{curveto}bdf
+ /L{lineto}bdf
+ /m{moveto}bdf
+}
+{
+ /dr{transform .25 sub round .25 add 
+exch .25 sub round .25 add exch itransform}bdf
+ /C{dr curveto}bdf
+ /L{dr lineto}bdf
+ /m{dr moveto}bdf
+ /setstrokeadjust{pop}bdf 
+}ifelse
+/rectstroke defed /xt xdf
+xt {/yt save def} if
+/privrectpath { 
+ 4 -2 roll m
+ dtransform round exch round exch idtransform 
+ 2 copy 0 lt exch 0 lt xor
+ {dup 0 exch rlineto exch 0 rlineto neg 0 exch rlineto}
+ {exch dup 0 rlineto exch 0 exch rlineto neg 0 rlineto}
+ ifelse
+ closepath
+}bdf
+/rectclip{newpath privrectpath clip newpath}def
+/rectfill{gsave newpath privrectpath fill grestore}def
+/rectstroke{gsave newpath privrectpath stroke grestore}def
+xt {yt restore} if
+/_fonthacksave false def
+/currentpacking defed 
+{
+ /_bfh {/_fonthacksave currentpacking def false setpacking} bdf
+ /_efh {_fonthacksave setpacking} bdf
+}
+{
+ /_bfh {} bdf
+ /_efh {} bdf
+}ifelse
+/packedarray{array astore readonly}ndf
+/` 
+{ 
+ false setoverprint  
+ 
+ 
+ /-save0- save def
+ 5 index concat
+ pop
+ storerect left bottom width height rectclip
+ pop
+ 
+ userdict begin
+ 
+ /showpage {} def
+ 
+ 0 setgray 0 setlinecap 1 setlinewidth
+ 0 setlinejoin 10 setmiterlimit [] 0 setdash newpath
+ 
+} bdf
+/currentpacking defed{true setpacking}if
+/min{2 copy gt{exch}if pop}bdf
+/max{2 copy lt{exch}if pop}bdf
+/xformfont { currentfont exch makefont setfont } bdf
+/fhnumcolors 1 
+ statusdict begin
+/processcolors defed 
+{
+pop processcolors
+}
+{
+/deviceinfo defed {
+deviceinfo /Colors known {
+pop deviceinfo /Colors get
+} if
+} if
+} ifelse
+ end 
+def
+/printerRes 
+ gsave
+ matrix defaultmatrix setmatrix
+ 72 72 dtransform
+ abs exch abs
+ max
+ grestore
+ def
+/graycalcs
+[
+ {Angle Frequency}   
+ {GrayAngle GrayFrequency} 
+ {0 Width Height matrix defaultmatrix idtransform 
+dup mul exch dup mul add sqrt 72 exch div} 
+ {0 GrayWidth GrayHeight matrix defaultmatrix idtransform 
+dup mul exch dup mul add sqrt 72 exch div} 
+] def
+/calcgraysteps {
+ forcemaxsteps
+ {
+maxsteps
+ }
+ {
+/currenthalftone defed
+{currenthalftone /dicttype eq}{false}ifelse
+{
+currenthalftone begin
+HalftoneType 4 le
+{graycalcs HalftoneType 1 sub get exec}
+{
+HalftoneType 5 eq
+{
+Default begin
+{graycalcs HalftoneType 1 sub get exec}
+end
+}
+{0 60} 
+ifelse
+}
+ifelse
+end
+}
+{
+currentscreen pop exch 
+}
+ifelse
+ 
+printerRes 300 max exch div exch 
+2 copy 
+sin mul round dup mul 
+3 1 roll 
+cos mul round dup mul 
+add 1 add 
+dup maxsteps gt {pop maxsteps} if 
+ }
+ ifelse
+} bdf
+/nextrelease defed { 
+ /languagelevel defed not {    
+/framebuffer defed { 
+0 40 string framebuffer 9 1 roll 8 {pop} repeat
+dup 516 eq exch 520 eq or
+{
+/fhnumcolors 3 def
+/currentscreen {60 0 {pop pop 1}}bdf
+/calcgraysteps {maxsteps} bdf
+}if
+}if
+ }if
+}if
+fhnumcolors 1 ne {
+ /calcgraysteps {maxsteps} bdf
+} if
+/currentpagedevice defed {
+ 
+ 
+ currentpagedevice /PreRenderingEnhance known
+ {
+currentpagedevice /PreRenderingEnhance get
+{
+/calcgraysteps 
+{
+forcemaxsteps 
+{maxsteps}
+{256 maxsteps min}
+ifelse
+} def
+} if
+ } if
+} if
+/gradfrequency 144 def
+printerRes 1000 lt {
+ /gradfrequency 72 def
+} if
+/adjnumsteps {
+ 
+ dup dtransform abs exch abs max  
+ 
+ printerRes div       
+ 
+ gradfrequency mul      
+ round        
+ 5 max       
+ min        
+}bdf
+/goodsep {
+ spots exch get 4 get dup sepname eq exch (_vc_Registration) eq or
+}bdf
+/BeginGradation defed
+{/bb{BeginGradation}bdf}
+{/bb{}bdf}
+ifelse
+/EndGradation defed
+{/eb{EndGradation}bdf}
+{/eb{}bdf}
+ifelse
+/bottom -0 def 
+/delta -0 def 
+/frac -0 def 
+/height -0 def 
+/left -0 def 
+/numsteps1 -0 def 
+/radius -0 def 
+/right -0 def 
+/top -0 def 
+/width -0 def 
+/xt -0 def 
+/yt -0 def 
+/df currentflat def 
+/tempstr 1 string def 
+/clipflatness currentflat def 
+/inverted? 
+ 0 currenttransfer exec .5 ge def
+/tc1 [0 0 0 1] def 
+/tc2 [0 0 0 1] def 
+/storerect{/top xdf /right xdf /bottom xdf /left xdf 
+/width right left sub def /height top bottom sub def}bdf
+/concatprocs{
+ systemdict /packedarray known 
+ {dup type /packedarraytype eq 2 index type /packedarraytype eq or}{false}ifelse
+ { 
+/proc2 exch cvlit def /proc1 exch cvlit def
+proc1 aload pop proc2 aload pop
+proc1 length proc2 length add packedarray cvx
+ }
+ { 
+/proc2 exch cvlit def /proc1 exch cvlit def
+/newproc proc1 length proc2 length add array def
+newproc 0 proc1 putinterval newproc proc1 length proc2 putinterval
+newproc cvx
+ }ifelse
+}bdf
+/i{dup 0 eq
+ {pop df dup} 
+ {dup} ifelse 
+ /clipflatness xdf setflat
+}bdf
+version cvr 38.0 le
+{/setrgbcolor{
+currenttransfer exec 3 1 roll
+currenttransfer exec 3 1 roll
+currenttransfer exec 3 1 roll
+setrgbcolor}bdf}if
+/vms {/vmsv save def} bdf
+/vmr {vmsv restore} bdf
+/vmrs{vmsv restore /vmsv save def}bdf
+/eomode{ 
+ {/filler /eofill load def /clipper /eoclip load def}
+ {/filler /fill load def /clipper /clip load def}
+ ifelse
+}bdf
+/normtaper{}bdf
+/logtaper{9 mul 1 add log}bdf
+/CD{
+ /NF exch def 
+ {    
+exch dup 
+/FID ne 1 index/UniqueID ne and
+{exch NF 3 1 roll put}
+{pop pop}
+ifelse
+ }forall 
+ NF
+}bdf
+/MN{
+ 1 index length   
+ /Len exch def 
+ dup length Len add  
+ string dup    
+ Len     
+ 4 -1 roll    
+ putinterval   
+ dup     
+ 0      
+ 4 -1 roll   
+ putinterval   
+}bdf
+/RC{4 -1 roll /ourvec xdf 256 string cvs(|______)anchorsearch
+ {1 index MN cvn/NewN exch def cvn
+ findfont dup maxlength dict CD dup/FontName NewN put dup
+ /Encoding ourvec put NewN exch definefont pop}{pop}ifelse}bdf
+/RF{ 
+ dup      
+ FontDirectory exch   
+ known     
+ {pop 3 -1 roll pop}  
+ {RC}
+ ifelse
+}bdf
+/FF{dup 256 string cvs(|______)exch MN cvn dup FontDirectory exch known
+ {exch pop findfont 3 -1 roll pop}
+ {pop dup findfont dup maxlength dict CD dup dup
+ /Encoding exch /Encoding get 256 array copy 7 -1 roll 
+ {3 -1 roll dup 4 -2 roll put}forall put definefont}
+ ifelse}bdf
+/RFJ{ 
+ dup      
+ FontDirectory exch   
+ known     
+ {pop 3 -1 roll pop  
+ FontDirectory /Ryumin-Light-83pv-RKSJ-H known 
+ {pop pop /Ryumin-Light-83pv-RKSJ-H dup}if  
+ }      
+ {RC}
+ ifelse
+}bdf
+/FFJ{dup 256 string cvs(|______)exch MN cvn dup FontDirectory exch known
+ {exch pop findfont 3 -1 roll pop}
+ {pop
+dup FontDirectory exch known not 
+ {FontDirectory /Ryumin-Light-83pv-RKSJ-H known 
+{pop /Ryumin-Light-83pv-RKSJ-H}if 
+ }if            
+ dup findfont dup maxlength dict CD dup dup
+ /Encoding exch /Encoding get 256 array copy 7 -1 roll 
+ {3 -1 roll dup 4 -2 roll put}forall put definefont}
+ ifelse}bdf
+/fps{
+ currentflat   
+ exch     
+ dup 0 le{pop 1}if 
+ {
+dup setflat 3 index stopped
+{1.3 mul dup 3 index gt{pop setflat pop pop stop}if} 
+{exit} 
+ifelse
+ }loop 
+ pop setflat pop pop
+}bdf
+/fp{100 currentflat fps}bdf
+/clipper{clip}bdf 
+/W{/clipper load 100 clipflatness dup setflat fps}bdf
+userdict begin /BDFontDict 29 dict def end
+BDFontDict begin
+/bu{}def
+/bn{}def
+/setTxMode{av 70 ge{pop}if pop}def
+/gm{m}def
+/show{pop}def
+/gr{pop}def
+/fnt{pop pop pop}def
+/fs{pop}def
+/fz{pop}def
+/lin{pop pop}def
+/:M {pop pop} def
+/sf {pop} def
+/S {pop} def
+/@b {pop pop pop pop pop pop pop pop} def
+/_bdsave /save load def
+/_bdrestore /restore load def
+/save { dup /fontsave eq {null} {_bdsave} ifelse } def
+/restore { dup null eq { pop } { _bdrestore } ifelse } def
+/fontsave null def
+end
+/MacVec 256 array def 
+MacVec 0 /Helvetica findfont
+/Encoding get 0 128 getinterval putinterval
+MacVec 127 /DEL put MacVec 16#27 /quotesingle put MacVec 16#60 /grave put
+/NUL/SOH/STX/ETX/EOT/ENQ/ACK/BEL/BS/HT/LF/VT/FF/CR/SO/SI
+/DLE/DC1/DC2/DC3/DC4/NAK/SYN/ETB/CAN/EM/SUB/ESC/FS/GS/RS/US
+MacVec 0 32 getinterval astore pop
+/Adieresis/Aring/Ccedilla/Eacute/Ntilde/Odieresis/Udieresis/aacute
+/agrave/acircumflex/adieresis/atilde/aring/ccedilla/eacute/egrave
+/ecircumflex/edieresis/iacute/igrave/icircumflex/idieresis/ntilde/oacute
+/ograve/ocircumflex/odieresis/otilde/uacute/ugrave/ucircumflex/udieresis
+/dagger/degree/cent/sterling/section/bullet/paragraph/germandbls
+/registered/copyright/trademark/acute/dieresis/notequal/AE/Oslash
+/infinity/plusminus/lessequal/greaterequal/yen/mu/partialdiff/summation
+/product/pi/integral/ordfeminine/ordmasculine/Omega/ae/oslash 
+/questiondown/exclamdown/logicalnot/radical/florin/approxequal/Delta/guillemotleft
+/guillemotright/ellipsis/nbspace/Agrave/Atilde/Otilde/OE/oe
+/endash/emdash/quotedblleft/quotedblright/quoteleft/quoteright/divide/lozenge
+/ydieresis/Ydieresis/fraction/currency/guilsinglleft/guilsinglright/fi/fl
+/daggerdbl/periodcentered/quotesinglbase/quotedblbase
+/perthousand/Acircumflex/Ecircumflex/Aacute
+/Edieresis/Egrave/Iacute/Icircumflex/Idieresis/Igrave/Oacute/Ocircumflex
+/apple/Ograve/Uacute/Ucircumflex/Ugrave/dotlessi/circumflex/tilde
+/macron/breve/dotaccent/ring/cedilla/hungarumlaut/ogonek/caron
+MacVec 128 128 getinterval astore pop
+end %. AltsysDict
+%%EndResource
+%%EndProlog
+%%BeginSetup
+AltsysDict begin
+_bfh
+%%IncludeResource: font Symbol
+_efh
+0 dict dup begin
+end 
+/f0 /Symbol FF def
+_bfh
+%%IncludeResource: font Courier-Bold
+_efh
+0 dict dup begin
+end 
+/f1 /Courier-Bold FF def
+_bfh
+%%IncludeResource: font Courier
+_efh
+MacVec 256 array copy
+/f2 /|______Courier dup RF findfont def
+_bfh
+%%IncludeResource: font Helvetica-Bold
+_efh
+MacVec 256 array copy
+/f3 /|______Helvetica-Bold dup RF findfont def
+_bfh
+%%IncludeResource: font Courier-Bold
+_efh
+MacVec 256 array copy
+/f4 /|______Courier-Bold dup RF findfont def
+end %. AltsysDict
+%%EndSetup
+AltsysDict begin 
+/onlyk4{false}ndf
+/ccmyk{dup 5 -1 roll sub 0 max exch}ndf
+/cmyk2gray{
+ 4 -1 roll 0.3 mul 4 -1 roll 0.59 mul 4 -1 roll 0.11 mul
+ add add add 1 min neg 1 add
+}bdf
+/setcmykcolor{1 exch sub ccmyk ccmyk ccmyk pop setrgbcolor}ndf
+/maxcolor { 
+ max max max  
+} ndf
+/maxspot {
+ pop
+} ndf
+/setcmykcoloroverprint{4{dup -1 eq{pop 0}if 4 1 roll}repeat setcmykcolor}ndf
+/findcmykcustomcolor{5 packedarray}ndf
+/setcustomcolor{exch aload pop pop 4{4 index mul 4 1 roll}repeat setcmykcolor pop}ndf
+/setseparationgray{setgray}ndf
+/setoverprint{pop}ndf 
+/currentoverprint false ndf
+/cmykbufs2gray{
+ 0 1 2 index length 1 sub
+ { 
+4 index 1 index get 0.3 mul 
+4 index 2 index get 0.59 mul 
+4 index 3 index get 0.11 mul 
+4 index 4 index get 
+add add add cvi 255 min
+255 exch sub
+2 index 3 1 roll put
+ }for
+ 4 1 roll pop pop pop
+}bdf
+/colorimage{
+ pop pop
+ [
+5 -1 roll/exec cvx 
+6 -1 roll/exec cvx 
+7 -1 roll/exec cvx 
+8 -1 roll/exec cvx
+/cmykbufs2gray cvx
+ ]cvx 
+ image
+}
+version cvr 47.1 le 
+statusdict /product get (Lino) anchorsearch{pop pop true}{pop false}ifelse
+and{userdict begin bdf end}{ndf}ifelse
+fhnumcolors 1 ne {/yt save def} if
+/customcolorimage{
+ aload pop
+ (_vc_Registration) eq 
+ {
+pop pop pop pop separationimage
+ }
+ {
+/ik xdf /iy xdf /im xdf /ic xdf
+ic im iy ik cmyk2gray /xt xdf
+currenttransfer
+{dup 1.0 exch sub xt mul add}concatprocs
+st 
+image
+ }
+ ifelse
+}ndf
+fhnumcolors 1 ne {yt restore} if
+fhnumcolors 3 ne {/yt save def} if
+/customcolorimage{
+ aload pop 
+ (_vc_Registration) eq 
+ {
+pop pop pop pop separationimage
+ }
+ {
+/ik xdf /iy xdf /im xdf /ic xdf
+1.0 dup ic ik add min sub 
+1.0 dup im ik add min sub 
+1.0 dup iy ik add min sub 
+/ic xdf /iy xdf /im xdf
+currentcolortransfer
+4 1 roll 
+{dup 1.0 exch sub ic mul add}concatprocs 4 1 roll 
+{dup 1.0 exch sub iy mul add}concatprocs 4 1 roll 
+{dup 1.0 exch sub im mul add}concatprocs 4 1 roll 
+setcolortransfer
+{/dummy xdf dummy}concatprocs{dummy}{dummy}true 3 colorimage
+ }
+ ifelse
+}ndf
+fhnumcolors 3 ne {yt restore} if
+fhnumcolors 4 ne {/yt save def} if
+/customcolorimage{
+ aload pop
+ (_vc_Registration) eq 
+ {
+pop pop pop pop separationimage
+ }
+ {
+/ik xdf /iy xdf /im xdf /ic xdf
+currentcolortransfer
+{1.0 exch sub ik mul ik sub 1 add}concatprocs 4 1 roll
+{1.0 exch sub iy mul iy sub 1 add}concatprocs 4 1 roll
+{1.0 exch sub im mul im sub 1 add}concatprocs 4 1 roll
+{1.0 exch sub ic mul ic sub 1 add}concatprocs 4 1 roll
+setcolortransfer
+{/dummy xdf dummy}concatprocs{dummy}{dummy}{dummy}
+true 4 colorimage
+ }
+ ifelse
+}ndf
+fhnumcolors 4 ne {yt restore} if
+/separationimage{image}ndf
+/newcmykcustomcolor{6 packedarray}ndf
+/inkoverprint false ndf
+/setinkoverprint{pop}ndf 
+/setspotcolor { 
+ spots exch get
+ dup 4 get (_vc_Registration) eq
+ {pop 1 exch sub setseparationgray}
+ {0 5 getinterval exch setcustomcolor}
+ ifelse
+}ndf
+/currentcolortransfer{currenttransfer dup dup dup}ndf
+/setcolortransfer{st pop pop pop}ndf
+/fas{}ndf
+/sas{}ndf
+/fhsetspreadsize{pop}ndf
+/filler{fill}bdf 
+/F{gsave {filler}fp grestore}bdf
+/f{closepath F}bdf
+/S{gsave {stroke}fp grestore}bdf
+/s{closepath S}bdf
+/bc4 [0 0 0 0] def 
+/_lfp4 {
+ /iosv inkoverprint def
+ /cosv currentoverprint def
+ /yt xdf       
+ /xt xdf       
+ /ang xdf      
+ storerect
+ /taperfcn xdf
+ /k2 xdf /y2 xdf /m2 xdf /c2 xdf
+ /k1 xdf /y1 xdf /m1 xdf /c1 xdf
+ c1 c2 sub abs
+ m1 m2 sub abs
+ y1 y2 sub abs
+ k1 k2 sub abs
+ maxcolor      
+ calcgraysteps mul abs round  
+ height abs adjnumsteps   
+ dup 2 lt {pop 1} if    
+ 1 sub /numsteps1 xdf
+ currentflat mark    
+ currentflat clipflatness  
+ /delta top bottom sub numsteps1 1 add div def 
+ /right right left sub def  
+ /botsv top delta sub def  
+ {
+{
+W
+xt yt translate 
+ang rotate
+xt neg yt neg translate 
+dup setflat 
+/bottom botsv def
+0 1 numsteps1 
+{
+numsteps1 dup 0 eq {pop 0.5 } { div } ifelse 
+taperfcn /frac xdf
+bc4 0 c2 c1 sub frac mul c1 add put
+bc4 1 m2 m1 sub frac mul m1 add put
+bc4 2 y2 y1 sub frac mul y1 add put
+bc4 3 k2 k1 sub frac mul k1 add put
+bc4 vc
+1 index setflat 
+{ 
+mark {newpath left bottom right delta rectfill}stopped
+{cleartomark exch 1.3 mul dup setflat exch 2 copy gt{stop}if}
+{cleartomark exit}ifelse
+}loop
+/bottom bottom delta sub def
+}for
+}
+gsave stopped grestore
+{exch pop 2 index exch 1.3 mul dup 100 gt{cleartomark setflat stop}if}
+{exit}ifelse
+ }loop
+ cleartomark setflat
+ iosv setinkoverprint
+ cosv setoverprint
+}bdf
+/bcs [0 0] def 
+/_lfs4 {
+ /iosv inkoverprint def
+ /cosv currentoverprint def
+ /yt xdf       
+ /xt xdf       
+ /ang xdf      
+ storerect
+ /taperfcn xdf
+ /tint2 xdf      
+ /tint1 xdf      
+ bcs exch 1 exch put    
+ tint1 tint2 sub abs    
+ bcs 1 get maxspot    
+ calcgraysteps mul abs round  
+ height abs adjnumsteps   
+ dup 2 lt {pop 2} if    
+ 1 sub /numsteps1 xdf
+ currentflat mark    
+ currentflat clipflatness  
+ /delta top bottom sub numsteps1 1 add div def 
+ /right right left sub def  
+ /botsv top delta sub def  
+ {
+{
+W
+xt yt translate 
+ang rotate
+xt neg yt neg translate 
+dup setflat 
+/bottom botsv def
+0 1 numsteps1 
+{
+numsteps1 div taperfcn /frac xdf
+bcs 0
+1.0 tint2 tint1 sub frac mul tint1 add sub
+put bcs vc
+1 index setflat 
+{ 
+mark {newpath left bottom right delta rectfill}stopped
+{cleartomark exch 1.3 mul dup setflat exch 2 copy gt{stop}if}
+{cleartomark exit}ifelse
+}loop
+/bottom bottom delta sub def
+}for
+}
+gsave stopped grestore
+{exch pop 2 index exch 1.3 mul dup 100 gt{cleartomark setflat stop}if}
+{exit}ifelse
+ }loop
+ cleartomark setflat
+ iosv setinkoverprint
+ cosv setoverprint
+}bdf
+/_rfs4 {
+ /iosv inkoverprint def
+ /cosv currentoverprint def
+ /tint2 xdf      
+ /tint1 xdf      
+ bcs exch 1 exch put    
+ /radius xdf      
+ /yt xdf       
+ /xt xdf       
+ tint1 tint2 sub abs    
+ bcs 1 get maxspot    
+ calcgraysteps mul abs round  
+ radius abs adjnumsteps   
+ dup 2 lt {pop 2} if    
+ 1 sub /numsteps1 xdf
+ radius numsteps1 div 2 div /halfstep xdf 
+ currentflat mark    
+ currentflat clipflatness  
+ {
+{
+dup setflat 
+W 
+0 1 numsteps1 
+{
+dup /radindex xdf
+numsteps1 div /frac xdf
+bcs 0
+tint2 tint1 sub frac mul tint1 add
+put bcs vc
+1 index setflat 
+{ 
+newpath mark xt yt radius 1 frac sub mul halfstep add 0 360
+{ arc
+radindex numsteps1 ne 
+{
+xt yt 
+radindex 1 add numsteps1 
+div 1 exch sub 
+radius mul halfstep add
+dup xt add yt moveto 
+360 0 arcn 
+} if
+fill
+}stopped
+{cleartomark exch 1.3 mul dup setflat exch 2 copy gt{stop}if}
+{cleartomark exit}ifelse
+}loop
+}for
+}
+gsave stopped grestore
+{exch pop 2 index exch 1.3 mul dup 100 gt{cleartomark setflat stop}if}
+{exit}ifelse
+ }loop
+ cleartomark setflat
+ iosv setinkoverprint
+ cosv setoverprint
+}bdf
+/_rfp4 {
+ /iosv inkoverprint def
+ /cosv currentoverprint def
+ /k2 xdf /y2 xdf /m2 xdf /c2 xdf
+ /k1 xdf /y1 xdf /m1 xdf /c1 xdf
+ /radius xdf      
+ /yt xdf       
+ /xt xdf       
+ c1 c2 sub abs
+ m1 m2 sub abs
+ y1 y2 sub abs
+ k1 k2 sub abs
+ maxcolor      
+ calcgraysteps mul abs round  
+ radius abs adjnumsteps   
+ dup 2 lt {pop 1} if    
+ 1 sub /numsteps1 xdf
+ radius numsteps1 dup 0 eq {pop} {div} ifelse 
+ 2 div /halfstep xdf 
+ currentflat mark    
+ currentflat clipflatness  
+ {
+{
+dup setflat 
+W 
+0 1 numsteps1 
+{
+dup /radindex xdf
+numsteps1 dup 0 eq {pop 0.5 } { div } ifelse 
+/frac xdf
+bc4 0 c2 c1 sub frac mul c1 add put
+bc4 1 m2 m1 sub frac mul m1 add put
+bc4 2 y2 y1 sub frac mul y1 add put
+bc4 3 k2 k1 sub frac mul k1 add put
+bc4 vc
+1 index setflat 
+{ 
+newpath mark xt yt radius 1 frac sub mul halfstep add 0 360
+{ arc
+radindex numsteps1 ne 
+{
+xt yt 
+radindex 1 add 
+numsteps1 dup 0 eq {pop} {div} ifelse 
+1 exch sub 
+radius mul halfstep add
+dup xt add yt moveto 
+360 0 arcn 
+} if
+fill
+}stopped
+{cleartomark exch 1.3 mul dup setflat exch 2 copy gt{stop}if}
+{cleartomark exit}ifelse
+}loop
+}for
+}
+gsave stopped grestore
+{exch pop 2 index exch 1.3 mul dup 100 gt{cleartomark setflat stop}if}
+{exit}ifelse
+ }loop
+ cleartomark setflat
+ iosv setinkoverprint
+ cosv setoverprint
+}bdf
+/lfp4{_lfp4}ndf
+/lfs4{_lfs4}ndf
+/rfs4{_rfs4}ndf
+/rfp4{_rfp4}ndf
+/cvc [0 0 0 1] def 
+/vc{
+ AltsysDict /cvc 2 index put 
+ aload length 4 eq
+ {setcmykcolor}
+ {setspotcolor}
+ ifelse
+}bdf 
+/origmtx matrix currentmatrix def
+/ImMatrix matrix currentmatrix def
+0 setseparationgray
+/imgr {0 0 540 684 } def 
+/bleed 0 def 
+/clpr {0 0 540 684 } def 
+/xs 1 def 
+/ys 1 def 
+/botx 0 def 
+/overlap 0 def 
+/wdist 18 def 
+0 2 mul fhsetspreadsize 
+0 0 ne {/df 0 def /clipflatness 0 def} if 
+/maxsteps 256 def 
+/forcemaxsteps false def 
+-35 -71 translate
+/currentpacking defed{false setpacking}if 
+/spots[
+1 0 0 0 (Process Cyan) false newcmykcustomcolor
+0 1 0 0 (Process Magenta) false newcmykcustomcolor
+0 0 1 0 (Process Yellow) false newcmykcustomcolor
+0 0 0 1 (Process Black) false newcmykcustomcolor
+]def
+/textopf false def
+/curtextmtx{}def
+/otw .25 def
+/msf{dup/curtextmtx xdf makefont setfont}bdf
+/makesetfont/msf load def
+/curtextheight{.707104 .707104 curtextmtx dtransform
+ dup mul exch dup mul add sqrt}bdf
+/ta2{ 
+tempstr 2 index gsave exec grestore 
+cwidth cheight rmoveto 
+4 index eq{5 index 5 index rmoveto}if 
+2 index 2 index rmoveto 
+}bdf
+/ta{exch systemdict/cshow known
+{{/cheight xdf/cwidth xdf tempstr 0 2 index put ta2}exch cshow} 
+{{tempstr 0 2 index put tempstr stringwidth/cheight xdf/cwidth xdf ta2}forall} 
+ifelse 6{pop}repeat}bdf
+/sts{/textopf currentoverprint def vc setoverprint
+/ts{awidthshow}def exec textopf setoverprint}bdf
+/stol{/xt currentlinewidth def 
+ setlinewidth vc newpath 
+ /ts{{false charpath stroke}ta}def exec 
+ xt setlinewidth}bdf 
+ 
+/strk{/textopf currentoverprint def vc setoverprint
+ /ts{{false charpath stroke}ta}def exec 
+ textopf setoverprint
+ }bdf 
+n
+[] 0 d
+3.863708 M
+1 w
+0 j
+0 J
+false setoverprint
+0 i
+false eomode
+[0 0 0 1] vc
+vms
+36 266.4 m
+396 266.4 L
+396 72 L
+36 72 L
+36 266.4 L
+0.5 w
+3.863693 M
+s 
+n
+96.7446 238.6111 m
+104.5127 245.6941 L
+104.5127 242.5173 L
+132.7983 242.5173 L
+132.7983 234.7048 L
+104.5127 234.7048 L
+104.5127 231.5281 L
+96.7446 238.6111 L
+h
+[0 0 0 0]  vc
+0 0 0 0 0 0 0 0.2 /normtaper load
+ 107.6885 220.5842 121.8544 256.6379  -90 114.7715 238.6111 lfp4
+n
+126.45 159.8695 m
+140.85 170.6695 L
+0.25 w
+1 J
+1 j
+[0 0 0 1]  vc
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+140.85 170.6695 m
+140.85 186.4111 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+140.85 170.6695 m
+155.25 170.6695 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+140.85 186.4111 m
+140.8812 197.2111 L
+169.65 197.2111 L
+169.65 170.6695 L
+155.25 170.6695 L
+0.5 w
+S 
+n
+202.05 159.8695 m
+216.45 170.6695 L
+0.25 w
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+216.45 170.6695 m
+216.45 186.4111 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+216.45 170.6695 m
+230.85 170.6695 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+216.45 186.4111 m
+216.4812 197.2111 L
+245.25 197.2111 L
+245.25 170.6695 L
+230.85 170.6695 L
+0.5 w
+S 
+n
+277.65 159.8695 m
+292.05 170.6695 L
+0.25 w
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+292.05 170.6695 m
+292.05 186.4111 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+292.05 170.6695 m
+306.45 170.6695 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+292.05 186.4111 m
+292.0812 197.2111 L
+320.85 197.2111 L
+320.85 170.6695 L
+306.45 170.6695 L
+0.5 w
+S 
+n
+126.45 80.8695 m
+140.85 91.6695 L
+0.25 w
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+140.85 91.6695 m
+140.85 107.4111 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+140.85 91.6695 m
+155.25 91.6695 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+140.85 107.4111 m
+140.8812 118.2111 L
+169.65 118.2111 L
+169.65 91.6695 L
+155.25 91.6695 L
+0.5 w
+S 
+n
+202.05 80.8695 m
+216.45 91.6695 L
+0.25 w
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+216.45 91.6695 m
+216.45 107.4111 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+vmrs
+216.45 91.6695 m
+230.85 91.6695 L
+0.25 w
+1 J
+1 j
+3.863693 M
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+216.5771 107.4111 m
+216.4813 118.2111 L
+245.25 118.2111 L
+245.25 91.6695 L
+230.85 91.6695 L
+0.5 w
+S 
+n
+277.55 80.8695 m
+291.95 91.6695 L
+0.25 w
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+291.95 91.6695 m
+291.95 107.4111 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+291.95 91.6695 m
+306.35 91.6695 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+291.95 107.4111 m
+291.9813 118.2111 L
+320.75 118.2111 L
+320.75 91.6695 L
+306.35 91.6695 L
+0.5 w
+S 
+n
+true eomode
+223.9402 168.5192 m
+220.7198 171.1486 L
+220.7198 183.8553 L
+223.9402 181.2259 L
+223.9402 168.5192 L
+223.9402 168.5192 L
+[0.3134 0.3134 0.3134 0.1567]  vc
+f 
+n
+222.2012 180.8709 m
+218.9809 183.5003 L
+218.9809 187.3126 L
+222.2012 184.6832 L
+222.2012 180.8709 L
+222.2012 180.8709 L
+[0.3134 0.3134 0.3134 0.1567]  vc
+f 
+n
+222.2012 184.6832 m
+218.9809 187.3126 L
+225.0988 188.5614 L
+228.3192 185.932 L
+222.2012 184.6832 L
+222.2012 184.6832 L
+[0.2696 0.2696 0.2696 0.1348]  vc
+f 
+n
+228.3192 169.4131 m
+223.9402 168.5192 L
+223.9402 181.2259 L
+222.2012 180.8709 L
+222.2012 184.6832 L
+228.3192 185.932 L
+228.3192 169.4131 L
+228.3192 169.4131 L
+[0.3893 0.3893 0.3893 0.1947]  vc
+f 
+n
+299.4402 168.5192 m
+296.2198 171.1486 L
+296.2198 183.8553 L
+299.4402 181.2259 L
+299.4402 168.5192 L
+299.4402 168.5192 L
+[0.3134 0.3134 0.3134 0.1567]  vc
+f 
+n
+297.7012 180.8709 m
+294.4809 183.5003 L
+294.4809 187.3126 L
+297.7012 184.6832 L
+297.7012 180.8709 L
+297.7012 180.8709 L
+[0.3134 0.3134 0.3134 0.1567]  vc
+f 
+n
+297.7012 184.6832 m
+294.4809 187.3126 L
+300.5988 188.5614 L
+303.8192 185.932 L
+297.7012 184.6832 L
+297.7012 184.6832 L
+[0.2696 0.2696 0.2696 0.1348]  vc
+f 
+n
+303.8192 169.4131 m
+299.4402 168.5192 L
+299.4402 181.2259 L
+297.7012 180.8709 L
+297.7012 184.6832 L
+303.8192 185.932 L
+303.8192 169.4131 L
+303.8192 169.4131 L
+[0.3893 0.3893 0.3893 0.1947]  vc
+f 
+n
+299.4402 89.0192 m
+296.2198 91.6486 L
+296.2198 104.3553 L
+299.4402 101.7259 L
+299.4402 89.0192 L
+299.4402 89.0192 L
+[0 0 0 0.2]  vc
+f 
+n
+297.7012 101.3709 m
+294.4809 104.0003 L
+294.4809 107.8126 L
+297.7012 105.1832 L
+297.7012 101.3709 L
+297.7012 101.3709 L
+f 
+n
+297.7012 105.1832 m
+294.4809 107.8126 L
+300.5988 109.0614 L
+303.8192 106.432 L
+297.7012 105.1832 L
+297.7012 105.1832 L
+[0 0 0 0.4]  vc
+f 
+n
+303.8192 89.9131 m
+299.4402 89.0192 L
+299.4402 101.7259 L
+297.7012 101.3709 L
+297.7012 105.1832 L
+303.8192 106.432 L
+303.8192 89.9131 L
+303.8192 89.9131 L
+[0 0 0 0.1]  vc
+f 
+n
+vmrs
+true eomode
+224.4402 89.5192 m
+221.2198 92.1486 L
+221.2198 104.8553 L
+224.4402 102.2259 L
+224.4402 89.5192 L
+224.4402 89.5192 L
+[0 0 0 0.2]  vc
+f 
+n
+222.7012 101.8709 m
+219.4809 104.5003 L
+219.4809 108.3126 L
+222.7012 105.6832 L
+222.7012 101.8709 L
+222.7012 101.8709 L
+f 
+n
+222.7012 105.6832 m
+219.4809 108.3126 L
+225.5988 109.5614 L
+228.8192 106.932 L
+222.7012 105.6832 L
+222.7012 105.6832 L
+[0 0 0 0.4]  vc
+f 
+n
+228.8192 90.4131 m
+224.4402 89.5192 L
+224.4402 102.2259 L
+222.7012 101.8709 L
+222.7012 105.6832 L
+228.8192 106.932 L
+228.8192 90.4131 L
+228.8192 90.4131 L
+[0 0 0 0.1]  vc
+f 
+n
+155.25 159.8695 m
+169.65 170.6695 L
+0.5 w
+1 J
+1 j
+3.863693 M
+[0 0 0 1]  vc
+S 
+n
+126.45 186.4111 m
+140.85 197.2111 L
+S 
+n
+155.25 186.4111 m
+169.65 197.2111 L
+S 
+n
+230.85 159.8695 m
+245.25 170.6695 L
+S 
+n
+202.05 186.4111 m
+216.45 197.2111 L
+S 
+n
+230.85 186.4111 m
+245.25 197.2111 L
+S 
+n
+306.45 159.8695 m
+320.85 170.6695 L
+S 
+n
+277.65 186.4111 m
+292.05 197.2111 L
+S 
+n
+306.45 186.4111 m
+320.85 197.2111 L
+S 
+n
+155.25 80.8695 m
+169.65 91.6695 L
+S 
+n
+126.45 107.4111 m
+140.85 118.2111 L
+S 
+n
+155.25 107.4111 m
+169.65 118.2111 L
+S 
+n
+230.85 80.8695 m
+245.25 91.6695 L
+S 
+n
+202.05 107.4111 m
+216.45 118.2111 L
+S 
+n
+vmrs
+230.85 107.4111 m
+245.25 118.2111 L
+0.5 w
+1 J
+1 j
+3.863693 M
+S 
+n
+306.35 80.8695 m
+320.75 91.6695 L
+S 
+n
+277.55 107.4111 m
+291.95 118.2111 L
+S 
+n
+306.35 107.4111 m
+320.75 118.2111 L
+S 
+n
+153.7597 199.7969 m
+163.9847 204.3202 168.9437 209.5938 179.9777 211.3952 C
+183.2408 211.928 185.1168 212.151 188.4232 212.1341 C
+199.7927 212.0763 205.2593 206.4086 216.0233 202.748 C
+0 j
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+159.4545 205.6058 m
+168.4301 209.7068 172.8796 213.7946 182.469 216.1213 C
+185.6819 216.9009 187.5619 217.0194 190.8181 217.5935 C
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+151.9802 113.1413 m
+159.2047 120.3658 168.2507 128.3858 181.4066 130.4979 C
+185.6559 131.1801 188.1359 131.1954 192.4324 130.9501 C
+200.3814 130.4963 205.8588 129.5935 212.2667 126.1155 C
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+true eomode
+212.0091 126.2524 m
+212.8307 127.7975 L
+215.872 124.1985 L
+211.1876 124.7072 L
+212.0091 126.2524 L
+f 
+n
+231.8237 113.1413 m
+239.0481 120.3658 248.0941 128.3858 261.25 130.4979 C
+265.4993 131.1801 267.9793 131.1954 272.2758 130.9501 C
+280.2248 130.4963 285.7022 129.5935 292.1101 126.1155 C
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+291.8526 126.2524 m
+292.6741 127.7975 L
+295.7154 124.1985 L
+291.031 124.7072 L
+291.8526 126.2524 L
+f 
+n
+223.9235 110.0615 m
+226.3526 111.4371 L
+226.3994 111.3884 L
+223.9703 110.0128 L
+223.9235 110.0615 L
+223.9235 110.0615 L
+[0 0 0 0.5397]  vc
+f 
+n
+221.4373 118.0954 m
+223.8664 119.4709 L
+223.8891 118.812 L
+221.46 117.4364 L
+221.4373 118.0954 L
+221.4373 118.0954 L
+[0 0 0 0.723]  vc
+f 
+n
+221.4373 118.0954 m
+223.8664 119.4709 L
+n
+223.8664 119.4709 m
+223.8891 118.812 L
+221.46 117.4364 L
+221.4373 118.0954 L
+n
+223.9703 110.0128 m
+226.3994 111.3884 L
+228.6962 111.4707 L
+226.2671 110.0952 L
+223.9703 110.0128 L
+223.9703 110.0128 L
+[0 0 0 0.6163]  vc
+f 
+n
+223.9703 110.0128 m
+226.3994 111.3884 L
+228.6962 111.4707 L
+n
+228.6962 111.4707 m
+226.2671 110.0952 L
+n
+226.2671 110.0952 m
+223.9703 110.0128 L
+n
+222.0408 120.1241 m
+224.4699 121.4997 L
+224.1813 121.3363 224.0255 120.9874 223.9441 120.603 C
+221.5151 119.2275 L
+221.5964 119.6118 221.7522 119.9607 222.0408 120.1241 C
+222.0408 120.1241 L
+[0 0 0 0.7746]  vc
+f 
+n
+221.5151 119.2275 m
+223.9442 120.6031 L
+223.9102 120.4425 223.8892 120.2757 223.877 120.1136 C
+221.4479 118.7381 L
+221.4601 118.9001 221.4811 119.0669 221.515 119.2274 C
+221.5151 119.2275 L
+[0 0 0 0.7492]  vc
+f 
+n
+vmrs
+true eomode
+221.448 118.7381 m
+223.877 120.1137 L
+223.86 119.8879 223.86 119.6713 223.8656 119.4935 C
+221.4365 118.1179 L
+221.4309 118.2957 221.4309 118.5123 221.4479 118.7381 C
+221.448 118.7381 L
+[0 0 0 0.7238]  vc
+f 
+n
+221.4366 118.118 m
+223.8656 119.4935 L
+223.8659 119.4859 223.8661 119.4784 223.8664 119.4709 C
+221.4373 118.0954 L
+221.437 118.1028 221.4368 118.1103 221.4365 118.1179 C
+221.4366 118.118 L
+[0 0 0 0.6984]  vc
+f 
+n
+226.2671 110.0952 m
+228.6962 111.4707 L
+230.5924 111.4028 L
+228.1633 110.0272 L
+226.2671 110.0952 L
+226.2671 110.0952 L
+[0 0 0 0.5998]  vc
+f 
+n
+226.2671 110.0952 m
+228.6962 111.4707 L
+n
+228.6962 111.4707 m
+230.5924 111.4028 L
+228.1633 110.0272 L
+226.2671 110.0952 L
+n
+228.1633 110.0272 m
+230.5924 111.4028 L
+230.7336 107.3079 L
+228.3045 105.9323 L
+228.1633 110.0272 L
+228.1633 110.0272 L
+[0 0 0 0.723]  vc
+f 
+n
+219.5573 123.4994 m
+221.9864 124.875 L
+222.004 124.8849 222.0217 124.8948 222.0395 124.9046 C
+219.6104 123.529 L
+219.5926 123.5192 219.5749 123.5093 219.5573 123.4993 C
+219.5573 123.4994 L
+[0 0 0 0.7238]  vc
+f 
+n
+219.6105 123.5291 m
+222.0396 124.9046 L
+222.2101 124.9984 222.3878 125.0826 222.5724 125.1568 C
+220.1433 123.7813 L
+219.9587 123.707 219.781 123.6228 219.6104 123.529 C
+219.6105 123.5291 L
+[0 0 0 0.6984]  vc
+f 
+n
+220.1433 123.7813 m
+222.5724 125.1569 L
+222.7453 125.2264 222.9242 125.2872 223.1089 125.3388 C
+220.6798 123.9632 L
+220.4951 123.9116 220.3162 123.8508 220.1432 123.7812 C
+220.1433 123.7813 L
+[0 0 0 0.673]  vc
+f 
+n
+220.6798 123.9633 m
+223.1089 125.3388 L
+223.2932 125.3903 223.4833 125.4327 223.6788 125.4655 C
+221.2497 124.09 L
+221.0542 124.0571 220.8642 124.0148 220.6798 123.9632 C
+220.6798 123.9633 L
+[0 0 0 0.6476]  vc
+f 
+n
+221.2498 124.09 m
+223.6788 125.4655 L
+223.8827 125.4998 224.0925 125.5236 224.3078 125.5367 C
+221.8787 124.1611 L
+221.6633 124.148 221.4536 124.1242 221.2497 124.0899 C
+221.2498 124.09 L
+[0 0 0 0.6222]  vc
+f 
+n
+221.8788 124.1611 m
+224.3078 125.5367 L
+224.5141 125.5492 224.7256 125.5518 224.9418 125.544 C
+222.5127 124.1684 L
+222.2964 124.1762 222.085 124.1736 221.8787 124.1611 C
+221.8788 124.1611 L
+[0 0 0 0.5968]  vc
+f 
+n
+222.5127 124.1684 m
+224.9418 125.544 L
+224.9701 125.543 224.9982 125.5418 225.0263 125.5404 C
+222.5971 124.1648 L
+222.5691 124.1662 222.541 124.1674 222.5127 124.1684 C
+222.5127 124.1684 L
+f 
+n
+222.5972 124.1648 m
+225.0263 125.5404 L
+225.272 125.5282 225.5118 125.5014 225.7452 125.4609 C
+223.3162 124.0854 L
+223.0827 124.1259 222.8429 124.1526 222.5972 124.1648 C
+222.5972 124.1648 L
+[0 0 0 0.5714]  vc
+f 
+n
+223.3162 124.0854 m
+225.7453 125.4609 L
+226.0315 125.4113 226.308 125.3409 226.5741 125.2515 C
+224.1451 123.8759 L
+223.879 123.9654 223.6024 124.0357 223.3161 124.0853 C
+223.3162 124.0854 L
+[0 0 0 0.546]  vc
+f 
+n
+224.1451 123.876 m
+226.5742 125.2515 L
+227.5087 124.9374 228.3132 124.3873 228.9474 123.6675 C
+226.5183 122.2919 L
+225.8842 123.0117 225.0797 123.5618 224.1451 123.8759 C
+224.1451 123.876 L
+[0 0 0 0.5206]  vc
+f 
+n
+226.5184 122.292 m
+228.9474 123.6675 L
+229.1224 123.4689 229.2843 123.2575 229.4325 123.0345 C
+227.0034 121.6589 L
+226.8552 121.8819 226.6932 122.0934 226.5183 122.2919 C
+226.5184 122.292 L
+[0 0 0 0.546]  vc
+f 
+n
+vmrs
+true eomode
+227.0035 121.659 m
+229.4325 123.0345 L
+229.5499 122.8579 229.6586 122.674 229.7582 122.4836 C
+227.3291 121.1081 L
+227.2295 121.2985 227.1208 121.4823 227.0034 121.6589 C
+227.0035 121.659 L
+[0 0 0 0.5714]  vc
+f 
+n
+227.3292 121.1081 m
+229.7582 122.4837 L
+229.8495 122.3092 229.9332 122.1293 230.0089 121.9444 C
+227.5798 120.5688 L
+227.504 120.7537 227.4204 120.9336 227.3291 121.1081 C
+227.3292 121.1081 L
+[0 0 0 0.5968]  vc
+f 
+n
+227.5798 120.5688 m
+230.0089 121.9444 L
+230.0817 121.7664 230.1472 121.5839 230.2051 121.3973 C
+227.776 120.0217 L
+227.7181 120.2084 227.6526 120.3909 227.5797 120.5688 C
+227.5798 120.5688 L
+[0 0 0 0.6222]  vc
+f 
+n
+227.776 120.0218 m
+230.2051 121.3973 L
+230.2631 121.21 230.3135 121.0186 230.3558 120.8235 C
+227.9267 119.448 L
+227.8844 119.6431 227.834 119.8344 227.776 120.0217 C
+227.776 120.0218 L
+[0 0 0 0.6476]  vc
+f 
+n
+227.9268 119.448 m
+230.3559 120.8236 L
+230.3999 120.6207 230.4353 120.4139 230.4617 120.2037 C
+228.0327 118.8281 L
+228.0062 119.0383 227.9708 119.2451 227.9267 119.448 C
+227.9268 119.448 L
+[0 0 0 0.673]  vc
+f 
+n
+228.0327 118.8282 m
+230.4618 120.2037 L
+230.4892 119.9854 230.5071 119.7634 230.5148 119.5382 C
+230.5151 119.5297 230.5154 119.5212 230.5156 119.5127 C
+228.0865 118.1371 L
+228.0863 118.1456 228.086 118.1541 228.0857 118.1627 C
+228.078 118.3878 228.0602 118.6098 228.0327 118.8281 C
+228.0327 118.8282 L
+[0 0 0 0.6984]  vc
+f 
+n
+228.0866 118.1371 m
+230.5156 119.5127 L
+230.5241 119.2411 230.5176 118.9736 230.4975 118.7102 C
+228.0685 117.3347 L
+228.0885 117.598 228.095 117.8655 228.0865 118.1371 C
+228.0866 118.1371 L
+[0 0 0 0.7238]  vc
+f 
+n
+228.0685 117.3347 m
+230.4976 118.7103 L
+230.4713 118.3665 230.4218 118.0299 230.3517 117.7003 C
+227.9226 116.3248 L
+227.9927 116.6543 228.0422 116.991 228.0684 117.3347 C
+228.0685 117.3347 L
+[0 0 0 0.7492]  vc
+f 
+n
+227.9227 116.3248 m
+230.3517 117.7003 L
+229.8172 115.1868 228.0853 113.0883 226.3526 111.4371 C
+223.9235 110.0615 L
+225.6561 111.7127 227.388 113.8112 227.9226 116.3248 C
+227.9227 116.3248 L
+[0 0 0 0.7746]  vc
+f 
+n
+217.013 117.5958 m
+216.9688 118.2322 L
+216.8462 121.7859 219.0591 124.2922 222.5127 124.1684 C
+225.7409 124.0527 227.9729 121.4342 228.0857 118.1627 C
+228.201 114.8209 226.0628 112.1003 223.9235 110.0615 C
+223.9703 110.0128 L
+226.2671 110.0952 L
+228.1633 110.0272 L
+228.3045 105.9323 L
+216.5665 106.353 L
+220.8435 112.4286 L
+222.0467 114.1483 223.6626 116.3234 223.5839 118.6063 C
+223.5604 119.2886 223.2587 120.1929 222.4686 120.2212 C
+221.4753 120.2568 221.4121 118.825 221.4373 118.0954 C
+221.46 117.4364 L
+217.013 117.5958 L
+217.013 117.5958 L
+[0 0 0 0.4879]  vc
+f 
+n
+299.4402 102.1192 m
+296.2198 104.7487 L
+296.2198 117.4553 L
+299.4402 114.8259 L
+299.4402 102.1192 L
+299.4402 102.1192 L
+[0.3134 0.3134 0.3134 0.1567]  vc
+f 
+n
+297.7012 114.4709 m
+294.4809 117.1004 L
+294.4809 120.9126 L
+297.7012 118.2832 L
+297.7012 114.4709 L
+297.7012 114.4709 L
+[0.3134 0.3134 0.3134 0.1567]  vc
+f 
+n
+297.7012 118.2832 m
+294.4809 120.9126 L
+300.5988 122.1614 L
+303.8192 119.532 L
+297.7012 118.2832 L
+297.7012 118.2832 L
+[0.2696 0.2696 0.2696 0.1348]  vc
+f 
+n
+303.8192 103.0131 m
+299.4402 102.1192 L
+299.4402 114.8259 L
+297.7012 114.4709 L
+297.7012 118.2832 L
+303.8192 119.532 L
+303.8192 103.0131 L
+303.8192 103.0131 L
+[0.3893 0.3893 0.3893 0.1947]  vc
+f 
+n
+148.3235 93.8615 m
+150.7526 95.2371 L
+150.7994 95.1884 L
+148.3703 93.8128 L
+148.3235 93.8615 L
+148.3235 93.8615 L
+[0 0 0 0.5397]  vc
+f 
+n
+145.8373 101.8953 m
+148.2664 103.2709 L
+148.2891 102.612 L
+145.86 101.2364 L
+145.8373 101.8953 L
+145.8373 101.8953 L
+[0 0 0 0.723]  vc
+f 
+n
+145.8373 101.8953 m
+148.2664 103.2709 L
+n
+vmrs
+148.2664 103.2709 m
+148.2891 102.612 L
+145.86 101.2364 L
+145.8373 101.8953 L
+n
+true eomode
+148.3703 93.8128 m
+150.7994 95.1884 L
+153.0962 95.2707 L
+150.6671 93.8951 L
+148.3703 93.8128 L
+148.3703 93.8128 L
+[0 0 0 0.6163]  vc
+f 
+n
+148.3703 93.8128 m
+150.7994 95.1884 L
+153.0962 95.2707 L
+n
+153.0962 95.2707 m
+150.6671 93.8951 L
+n
+150.6671 93.8951 m
+148.3703 93.8128 L
+n
+146.4408 103.9241 m
+148.8699 105.2996 L
+148.5813 105.1362 148.4254 104.7873 148.3441 104.403 C
+145.915 103.0275 L
+145.9964 103.4118 146.1522 103.7606 146.4408 103.9241 C
+146.4408 103.9241 L
+[0 0 0 0.7746]  vc
+f 
+n
+145.9151 103.0275 m
+148.3441 104.403 L
+148.3102 104.2424 148.2892 104.0757 148.277 103.9136 C
+145.8479 102.5381 L
+145.8601 102.7001 145.881 102.8669 145.915 103.0274 C
+145.9151 103.0275 L
+[0 0 0 0.7492]  vc
+f 
+n
+145.8479 102.5381 m
+148.277 103.9137 L
+148.26 103.6879 148.26 103.4712 148.2656 103.2935 C
+145.8365 101.9179 L
+145.8309 102.0956 145.8309 102.3122 145.8479 102.5381 C
+145.8479 102.5381 L
+[0 0 0 0.7238]  vc
+f 
+n
+145.8365 101.9179 m
+148.2656 103.2935 L
+148.2658 103.2859 148.2661 103.2784 148.2664 103.2709 C
+145.8373 101.8953 L
+145.837 101.9028 145.8367 101.9103 145.8365 101.9179 C
+145.8365 101.9179 L
+[0 0 0 0.6984]  vc
+f 
+n
+150.6671 93.8951 m
+153.0962 95.2707 L
+154.9924 95.2028 L
+152.5632 93.8272 L
+150.6671 93.8951 L
+150.6671 93.8951 L
+[0 0 0 0.5998]  vc
+f 
+n
+150.6671 93.8951 m
+153.0962 95.2707 L
+n
+153.0962 95.2707 m
+154.9924 95.2028 L
+152.5632 93.8272 L
+150.6671 93.8951 L
+n
+152.5632 93.8272 m
+154.9924 95.2028 L
+155.1335 91.1079 L
+152.7044 89.7323 L
+152.5632 93.8272 L
+152.5632 93.8272 L
+[0 0 0 0.723]  vc
+f 
+n
+143.9573 107.2994 m
+146.3864 108.6749 L
+146.404 108.6849 146.4217 108.6948 146.4395 108.7046 C
+144.0104 107.329 L
+143.9926 107.3192 143.9749 107.3093 143.9572 107.2993 C
+143.9573 107.2994 L
+[0 0 0 0.7238]  vc
+f 
+n
+144.0105 107.329 m
+146.4395 108.7046 L
+146.6101 108.7984 146.7878 108.8826 146.9723 108.9568 C
+144.5433 107.5812 L
+144.3587 107.507 144.181 107.4227 144.0104 107.329 C
+144.0105 107.329 L
+[0 0 0 0.6984]  vc
+f 
+n
+144.5433 107.5813 m
+146.9724 108.9568 L
+147.1453 109.0264 147.3242 109.0872 147.5088 109.1387 C
+145.0798 107.7632 L
+144.8951 107.7116 144.7161 107.6508 144.5432 107.5812 C
+144.5433 107.5813 L
+[0 0 0 0.673]  vc
+f 
+n
+vmrs
+true eomode
+145.0798 107.7632 m
+147.5089 109.1388 L
+147.6932 109.1903 147.8833 109.2327 148.0788 109.2655 C
+145.6497 107.89 L
+145.4542 107.8571 145.2641 107.8147 145.0798 107.7632 C
+145.0798 107.7632 L
+[0 0 0 0.6476]  vc
+f 
+n
+145.6497 107.89 m
+148.0788 109.2655 L
+148.2827 109.2997 148.4924 109.3236 148.7078 109.3366 C
+146.2787 107.9611 L
+146.0633 107.948 145.8535 107.9241 145.6497 107.8899 C
+145.6497 107.89 L
+[0 0 0 0.6222]  vc
+f 
+n
+146.2788 107.9611 m
+148.7078 109.3367 L
+148.9141 109.3492 149.1255 109.3517 149.3418 109.344 C
+146.9127 107.9684 L
+146.6964 107.9762 146.485 107.9736 146.2787 107.9611 C
+146.2788 107.9611 L
+[0 0 0 0.5968]  vc
+f 
+n
+146.9127 107.9684 m
+149.3418 109.344 L
+149.37 109.343 149.3982 109.3418 149.4262 109.3403 C
+146.9971 107.9648 L
+146.9691 107.9662 146.9409 107.9674 146.9127 107.9684 C
+146.9127 107.9684 L
+f 
+n
+146.9972 107.9648 m
+149.4262 109.3403 L
+149.672 109.3281 149.9118 109.3013 150.1452 109.2608 C
+147.7161 107.8853 L
+147.4827 107.9258 147.2428 107.9526 146.9971 107.9648 C
+146.9972 107.9648 L
+[0 0 0 0.5714]  vc
+f 
+n
+147.7162 107.8853 m
+150.1452 109.2609 L
+150.4314 109.2112 150.708 109.1409 150.9741 109.0515 C
+148.545 107.6759 L
+148.2789 107.7654 148.0023 107.8356 147.7161 107.8853 C
+147.7162 107.8853 L
+[0 0 0 0.546]  vc
+f 
+n
+148.5451 107.6759 m
+150.9741 109.0515 L
+151.9087 108.7374 152.7132 108.1872 153.3474 107.4675 C
+150.9183 106.0919 L
+150.2841 106.8117 149.4796 107.3618 148.545 107.6759 C
+148.5451 107.6759 L
+[0 0 0 0.5206]  vc
+f 
+n
+150.9184 106.0919 m
+153.3474 107.4675 L
+153.5223 107.2689 153.6843 107.0575 153.8324 106.8345 C
+151.4034 105.4589 L
+151.2552 105.6819 151.0932 105.8933 150.9183 106.0919 C
+150.9184 106.0919 L
+[0 0 0 0.546]  vc
+f 
+n
+151.4034 105.459 m
+153.8325 106.8345 L
+153.9499 106.6579 154.0586 106.474 154.1582 106.2836 C
+151.7291 104.9081 L
+151.6294 105.0984 151.5207 105.2823 151.4034 105.4589 C
+151.4034 105.459 L
+[0 0 0 0.5714]  vc
+f 
+n
+151.7291 104.9081 m
+154.1582 106.2836 L
+154.2495 106.1092 154.3331 105.9292 154.4088 105.7443 C
+151.9798 104.3688 L
+151.904 104.5537 151.8203 104.7336 151.729 104.9081 C
+151.7291 104.9081 L
+[0 0 0 0.5968]  vc
+f 
+n
+151.9798 104.3688 m
+154.4089 105.7444 L
+154.4817 105.5664 154.5472 105.3839 154.605 105.1973 C
+152.176 103.8217 L
+152.1181 104.0083 152.0526 104.1909 151.9797 104.3688 C
+151.9798 104.3688 L
+[0 0 0 0.6222]  vc
+f 
+n
+152.176 103.8217 m
+154.6051 105.1973 L
+154.6631 105.01 154.7135 104.8186 154.7558 104.6235 C
+152.3267 103.248 L
+152.2843 103.443 152.234 103.6344 152.1759 103.8217 C
+152.176 103.8217 L
+[0 0 0 0.6476]  vc
+f 
+n
+152.3268 103.248 m
+154.7558 104.6235 L
+154.7999 104.4207 154.8353 104.2139 154.8617 104.0037 C
+152.4326 102.6281 L
+152.4062 102.8383 152.3708 103.0451 152.3267 103.2479 C
+152.3268 103.248 L
+[0 0 0 0.673]  vc
+f 
+n
+152.4327 102.6282 m
+154.8617 104.0037 L
+154.8892 103.7854 154.907 103.5633 154.9148 103.3382 C
+154.9151 103.3297 154.9154 103.3212 154.9156 103.3126 C
+152.4865 101.937 L
+152.4863 101.9456 152.486 101.9541 152.4857 101.9626 C
+152.4779 102.1877 152.4601 102.4098 152.4326 102.6281 C
+152.4327 102.6282 L
+[0 0 0 0.6984]  vc
+f 
+n
+152.4866 101.9371 m
+154.9156 103.3126 L
+154.924 103.041 154.9176 102.7735 154.8975 102.5102 C
+152.4684 101.1347 L
+152.4885 101.398 152.4949 101.6655 152.4865 101.937 C
+152.4866 101.9371 L
+[0 0 0 0.7238]  vc
+f 
+n
+152.4685 101.1347 m
+154.8975 102.5103 L
+154.8713 102.1665 154.8218 101.8298 154.7517 101.5003 C
+152.3226 100.1247 L
+152.3927 100.4543 152.4422 100.7909 152.4684 101.1346 C
+152.4685 101.1347 L
+[0 0 0 0.7492]  vc
+f 
+n
+152.3226 100.1248 m
+154.7517 101.5003 L
+154.2171 98.9868 152.4852 96.8883 150.7526 95.2371 C
+148.3235 93.8615 L
+150.0561 95.5127 151.788 97.6112 152.3226 100.1247 C
+152.3226 100.1248 L
+[0 0 0 0.7746]  vc
+f 
+n
+141.413 101.3958 m
+141.3687 102.0322 L
+141.2462 105.5859 143.4591 108.0922 146.9127 107.9684 C
+150.1408 107.8527 152.3729 105.2342 152.4857 101.9626 C
+152.6009 98.6208 150.4628 95.9002 148.3235 93.8615 C
+148.3703 93.8128 L
+150.6671 93.8951 L
+152.5632 93.8272 L
+152.7044 89.7323 L
+140.9664 90.153 L
+145.2435 96.2286 L
+146.4467 97.9483 148.0626 100.1234 147.9839 102.4062 C
+147.9603 103.0885 147.6587 103.9929 146.8685 104.0212 C
+145.8752 104.0568 145.8121 102.625 145.8373 101.8953 C
+145.86 101.2364 L
+141.413 101.3958 L
+141.413 101.3958 L
+[0 0 0 0.4879]  vc
+f 
+n
+vmrs
+true eomode
+148.3235 183.6615 m
+150.7526 185.0371 L
+150.7994 184.9884 L
+148.3703 183.6128 L
+148.3235 183.6615 L
+148.3235 183.6615 L
+[0 0 0 0.5397]  vc
+f 
+n
+145.8373 191.6954 m
+148.2664 193.0709 L
+148.2891 192.412 L
+145.86 191.0364 L
+145.8373 191.6954 L
+145.8373 191.6954 L
+[0 0 0 0.723]  vc
+f 
+n
+145.8373 191.6954 m
+148.2664 193.0709 L
+n
+148.2664 193.0709 m
+148.2891 192.412 L
+145.86 191.0364 L
+145.8373 191.6954 L
+n
+148.3703 183.6128 m
+150.7994 184.9884 L
+153.0962 185.0707 L
+150.6671 183.6952 L
+148.3703 183.6128 L
+148.3703 183.6128 L
+[0 0 0 0.6163]  vc
+f 
+n
+148.3703 183.6128 m
+150.7994 184.9884 L
+153.0962 185.0707 L
+n
+153.0962 185.0707 m
+150.6671 183.6952 L
+n
+150.6671 183.6952 m
+148.3703 183.6128 L
+n
+146.4408 193.7241 m
+148.8699 195.0997 L
+148.5813 194.9362 148.4254 194.5874 148.3441 194.203 C
+145.915 192.8275 L
+145.9964 193.2118 146.1522 193.5607 146.4408 193.7241 C
+146.4408 193.7241 L
+[0 0 0 0.7746]  vc
+f 
+n
+145.9151 192.8275 m
+148.3441 194.2031 L
+148.3102 194.0425 148.2892 193.8757 148.277 193.7136 C
+145.8479 192.3381 L
+145.8601 192.5001 145.881 192.6669 145.915 192.8274 C
+145.9151 192.8275 L
+[0 0 0 0.7492]  vc
+f 
+n
+145.8479 192.3381 m
+148.277 193.7137 L
+148.26 193.4879 148.26 193.2713 148.2656 193.0935 C
+145.8365 191.7179 L
+145.8309 191.8957 145.8309 192.1123 145.8479 192.3381 C
+145.8479 192.3381 L
+[0 0 0 0.7238]  vc
+f 
+n
+145.8365 191.7179 m
+148.2656 193.0935 L
+148.2658 193.0859 148.2661 193.0784 148.2664 193.0709 C
+145.8373 191.6954 L
+145.837 191.7028 145.8367 191.7103 145.8365 191.7179 C
+145.8365 191.7179 L
+[0 0 0 0.6984]  vc
+f 
+n
+150.6671 183.6952 m
+153.0962 185.0707 L
+154.9924 185.0028 L
+152.5632 183.6272 L
+150.6671 183.6952 L
+150.6671 183.6952 L
+[0 0 0 0.5998]  vc
+f 
+n
+150.6671 183.6952 m
+153.0962 185.0707 L
+n
+153.0962 185.0707 m
+154.9924 185.0028 L
+152.5632 183.6272 L
+150.6671 183.6952 L
+n
+vmrs
+true eomode
+152.5632 183.6272 m
+154.9924 185.0028 L
+155.1335 180.9079 L
+152.7044 179.5323 L
+152.5632 183.6272 L
+152.5632 183.6272 L
+[0 0 0 0.723]  vc
+f 
+n
+143.9573 197.0994 m
+146.3864 198.475 L
+146.404 198.4849 146.4217 198.4948 146.4395 198.5046 C
+144.0104 197.129 L
+143.9926 197.1192 143.9749 197.1093 143.9572 197.0993 C
+143.9573 197.0994 L
+[0 0 0 0.7238]  vc
+f 
+n
+144.0105 197.1291 m
+146.4395 198.5046 L
+146.6101 198.5984 146.7878 198.6826 146.9723 198.7568 C
+144.5433 197.3813 L
+144.3587 197.307 144.181 197.2228 144.0104 197.129 C
+144.0105 197.1291 L
+[0 0 0 0.6984]  vc
+f 
+n
+144.5433 197.3813 m
+146.9724 198.7569 L
+147.1453 198.8264 147.3242 198.8872 147.5088 198.9388 C
+145.0798 197.5632 L
+144.8951 197.5116 144.7161 197.4508 144.5432 197.3812 C
+144.5433 197.3813 L
+[0 0 0 0.673]  vc
+f 
+n
+145.0798 197.5633 m
+147.5089 198.9388 L
+147.6932 198.9903 147.8833 199.0327 148.0788 199.0655 C
+145.6497 197.69 L
+145.4542 197.6571 145.2641 197.6147 145.0798 197.5632 C
+145.0798 197.5633 L
+[0 0 0 0.6476]  vc
+f 
+n
+145.6497 197.69 m
+148.0788 199.0655 L
+148.2827 199.0998 148.4924 199.1236 148.7078 199.1366 C
+146.2787 197.7611 L
+146.0633 197.748 145.8535 197.7242 145.6497 197.6899 C
+145.6497 197.69 L
+[0 0 0 0.6222]  vc
+f 
+n
+146.2788 197.7611 m
+148.7078 199.1367 L
+148.9141 199.1492 149.1255 199.1517 149.3418 199.144 C
+146.9127 197.7684 L
+146.6964 197.7762 146.485 197.7736 146.2787 197.7611 C
+146.2788 197.7611 L
+[0 0 0 0.5968]  vc
+f 
+n
+146.9127 197.7684 m
+149.3418 199.144 L
+149.37 199.143 149.3982 199.1418 149.4262 199.1404 C
+146.9971 197.7648 L
+146.9691 197.7662 146.9409 197.7674 146.9127 197.7684 C
+146.9127 197.7684 L
+f 
+n
+146.9972 197.7648 m
+149.4262 199.1404 L
+149.672 199.1281 149.9118 199.1014 150.1452 199.0609 C
+147.7161 197.6853 L
+147.4827 197.7258 147.2428 197.7526 146.9971 197.7648 C
+146.9972 197.7648 L
+[0 0 0 0.5714]  vc
+f 
+n
+147.7162 197.6854 m
+150.1452 199.0609 L
+150.4314 199.0112 150.708 198.9409 150.9741 198.8515 C
+148.545 197.4759 L
+148.2789 197.5654 148.0023 197.6357 147.7161 197.6853 C
+147.7162 197.6854 L
+[0 0 0 0.546]  vc
+f 
+n
+148.5451 197.476 m
+150.9741 198.8515 L
+151.9087 198.5374 152.7132 197.9873 153.3474 197.2675 C
+150.9183 195.8919 L
+150.2841 196.6117 149.4796 197.1618 148.545 197.4759 C
+148.5451 197.476 L
+[0 0 0 0.5206]  vc
+f 
+n
+150.9184 195.892 m
+153.3474 197.2675 L
+153.5223 197.0689 153.6843 196.8575 153.8324 196.6345 C
+151.4034 195.2589 L
+151.2552 195.4819 151.0932 195.6933 150.9183 195.8919 C
+150.9184 195.892 L
+[0 0 0 0.546]  vc
+f 
+n
+151.4034 195.259 m
+153.8325 196.6345 L
+153.9499 196.4579 154.0586 196.274 154.1582 196.0836 C
+151.7291 194.7081 L
+151.6294 194.8985 151.5207 195.0823 151.4034 195.2589 C
+151.4034 195.259 L
+[0 0 0 0.5714]  vc
+f 
+n
+151.7291 194.7081 m
+154.1582 196.0837 L
+154.2495 195.9092 154.3331 195.7292 154.4088 195.5443 C
+151.9798 194.1688 L
+151.904 194.3537 151.8203 194.5336 151.729 194.7081 C
+151.7291 194.7081 L
+[0 0 0 0.5968]  vc
+f 
+n
+151.9798 194.1688 m
+154.4089 195.5444 L
+154.4817 195.3664 154.5472 195.1839 154.605 194.9973 C
+152.176 193.6217 L
+152.1181 193.8083 152.0526 193.9909 151.9797 194.1688 C
+151.9798 194.1688 L
+[0 0 0 0.6222]  vc
+f 
+n
+152.176 193.6217 m
+154.6051 194.9973 L
+154.6631 194.81 154.7135 194.6186 154.7558 194.4235 C
+152.3267 193.048 L
+152.2843 193.243 152.234 193.4344 152.1759 193.6217 C
+152.176 193.6217 L
+[0 0 0 0.6476]  vc
+f 
+n
+152.3268 193.048 m
+154.7558 194.4236 L
+154.7999 194.2207 154.8353 194.0139 154.8617 193.8037 C
+152.4326 192.4281 L
+152.4062 192.6383 152.3708 192.8451 152.3267 193.0479 C
+152.3268 193.048 L
+[0 0 0 0.673]  vc
+f 
+n
+152.4327 192.4282 m
+154.8617 193.8037 L
+154.8892 193.5854 154.907 193.3633 154.9148 193.1382 C
+154.9151 193.1297 154.9154 193.1212 154.9156 193.1127 C
+152.4865 191.7371 L
+152.4863 191.7456 152.486 191.7541 152.4857 191.7626 C
+152.4779 191.9878 152.4601 192.2098 152.4326 192.4281 C
+152.4327 192.4282 L
+[0 0 0 0.6984]  vc
+f 
+n
+152.4866 191.7371 m
+154.9156 193.1127 L
+154.924 192.841 154.9176 192.5735 154.8975 192.3102 C
+152.4684 190.9347 L
+152.4885 191.198 152.4949 191.4655 152.4865 191.7371 C
+152.4866 191.7371 L
+[0 0 0 0.7238]  vc
+f 
+n
+vmrs
+true eomode
+152.4685 190.9347 m
+154.8975 192.3103 L
+154.8713 191.9665 154.8218 191.6299 154.7517 191.3003 C
+152.3226 189.9247 L
+152.3927 190.2543 152.4422 190.5909 152.4684 190.9347 C
+152.4685 190.9347 L
+[0 0 0 0.7492]  vc
+f 
+n
+152.3226 189.9248 m
+154.7517 191.3003 L
+154.2171 188.7868 152.4852 186.6883 150.7526 185.0371 C
+148.3235 183.6615 L
+150.0561 185.3127 151.788 187.4112 152.3226 189.9247 C
+152.3226 189.9248 L
+[0 0 0 0.7746]  vc
+f 
+n
+141.413 191.1958 m
+141.3687 191.8322 L
+141.2462 195.3859 143.4591 197.8922 146.9127 197.7684 C
+150.1408 197.6527 152.3729 195.0342 152.4857 191.7626 C
+152.6009 188.4209 150.4628 185.7003 148.3235 183.6615 C
+148.3703 183.6128 L
+150.6671 183.6952 L
+152.5632 183.6272 L
+152.7044 179.5323 L
+140.9664 179.953 L
+145.2435 186.0286 L
+146.4467 187.7483 148.0626 189.9234 147.9839 192.2063 C
+147.9603 192.8885 147.6587 193.7929 146.8685 193.8212 C
+145.8752 193.8568 145.8121 192.425 145.8373 191.6954 C
+145.86 191.0364 L
+141.413 191.1958 L
+141.413 191.1958 L
+[0 0 0 0.4879]  vc
+f 
+n
+54.45 258.4111 m
+94.05 258.4111 L
+94.05 218.8111 L
+54.45 218.8111 L
+54.45 258.4111 L
+0.5 w
+3.863693 M
+[0 0 0 1]  vc
+s 
+n
+false eomode
+59.85 254.811 m
+88.65 254.811 L
+89.6441 254.811 90.45 254.0051 90.45 253.011 C
+90.45 224.211 L
+90.45 223.2169 89.6441 222.411 88.65 222.411 C
+59.85 222.411 L
+58.8559 222.411 58.05 223.2169 58.05 224.211 C
+58.05 253.011 L
+58.05 254.0051 58.8559 254.811 59.85 254.811 C
+f 
+S 
+n
+124.2997 238.6111 m
+105.8028 238.6111 L
+0.75 w
+1 J
+S 
+n
+true eomode
+106.157 238.6111 m
+106.157 236.4861 L
+100.8445 238.6111 L
+106.157 240.7361 L
+106.157 238.6111 L
+f 
+n
+126.45 186.4111 m
+155.25 186.4111 L
+155.25 159.8695 L
+126.45 159.8695 L
+126.45 186.4111 L
+0.5 w
+1 j
+s 
+n
+202.05 186.4111 m
+230.85 186.4111 L
+230.85 159.8695 L
+202.05 159.8695 L
+202.05 186.4111 L
+s 
+n
+277.65 186.4111 m
+306.45 186.4111 L
+306.45 159.8695 L
+277.65 159.8695 L
+277.65 186.4111 L
+s 
+n
+126.45 107.4111 m
+155.25 107.4111 L
+155.25 80.8695 L
+126.45 80.8695 L
+126.45 107.4111 L
+s 
+n
+202.05 107.4111 m
+230.85 107.4111 L
+230.85 80.8695 L
+202.05 80.8695 L
+202.05 107.4111 L
+s 
+n
+277.55 107.4111 m
+306.35 107.4111 L
+306.35 80.8695 L
+277.55 80.8695 L
+277.55 107.4111 L
+s 
+n
+353.3069 244.0111 m
+126.45 244.0111 L
+126.45 223.6963 L
+353.3069 223.6963 L
+353.3069 244.0111 L
+n
+q
+_bfh
+%%IncludeResource: font Courier-Bold
+_efh
+{
+f1 [9 0 0 9 0 0] makesetfont
+126.449997 236.811188 m
+0 0 32 0 0 (\(void\) printf \(\322%d\\n\323, current_number\);) ts
+}
+true
+[0 0 0 1]sts
+{
+f1 [9 0 0 9 0 0] makesetfont
+126.449997 226.911133 m
+0 0 32 0 0 (next_number = current_number + old_number;) ts
+}
+true
+[0 0 0 1]sts
+Q
+373.1019 146.8111 m
+54.45 146.8111 L
+54.45 136.3963 L
+373.1019 136.3963 L
+373.1019 146.8111 L
+n
+q
+_bfh
+%%IncludeResource: font Courier-Bold
+_efh
+{
+f1 [9 0 0 9 0 0] makesetfont
+54.449997 139.611191 m
+0 0 32 0 0 (old_number = current_number; current_number = next_number;) ts
+}
+true
+[0 0 0 1]sts
+Q
+66.4708 251.2111 m
+61.65 251.2111 L
+61.65 241.8424 L
+66.4708 241.8424 L
+66.4708 251.2111 L
+n
+q
+_bfh
+%%IncludeResource: font Courier
+_efh
+{
+f2 [8 0 0 8 0 0] makesetfont
+61.649994 244.811188 m
+0 0 32 -0.841797 0 (1) ts
+}
+dup
+true
+[0 0 0 1]sts
+1 w
+0 J
+0 j
+3.863708 M
+false
+[0 0 0 0] strk Q
+66.3163 251.2111 m
+61.4955 251.2111 L
+61.4955 241.8424 L
+66.3163 241.8424 L
+66.3163 251.2111 L
+n
+q
+_bfh
+%%IncludeResource: font Courier-Bold
+_efh
+{
+f1 [8 0 0 8 0 0] makesetfont
+61.495499 244.811188 m
+0 0 32 -0.841797 0 (1) ts
+}
+dup
+true
+[0 0 0 1]sts
+1 w
+0 J
+0 j
+3.863708 M
+false
+[0 0 0 0] strk Q
+151.0475 167.3111 m
+137.2525 167.3111 L
+137.2525 160.1111 L
+151.0475 160.1111 L
+151.0475 167.3111 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica-Bold
+_efh
+{
+f3 [8 0 0 8 0 0] makesetfont
+137.252472 160.911194 m
+0 0 32 0 0 (next) ts
+}
+true
+[0 0 0 1]sts
+Q
+231.0848 167.4111 m
+208.4152 167.4111 L
+208.4152 160.2111 L
+231.0848 160.2111 L
+231.0848 167.4111 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica-Bold
+_efh
+{
+f3 [8 0 0 8 0 0] makesetfont
+208.415161 161.011185 m
+0.070419 0 32 -0.070419 0 (current) ts
+}
+true
+[0 0 0 1]sts
+Q
+vmrs
+300.4719 167.9111 m
+290.228 167.9111 L
+290.228 160.7111 L
+300.4719 160.7111 L
+300.4719 167.9111 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica-Bold
+_efh
+{
+f3 [8 0 0 8 0 0] makesetfont
+290.228043 161.511185 m
+0 0 32 0 0 (old) ts
+}
+true
+[0 0 0 1]sts
+Q
+300.3719 88.8111 m
+290.1281 88.8111 L
+290.1281 81.6111 L
+300.3719 81.6111 L
+300.3719 88.8111 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica-Bold
+_efh
+{
+f3 [8 0 0 8 0 0] makesetfont
+290.128067 82.411194 m
+0 0 32 0 0 (old) ts
+}
+true
+[0 0 0 1]sts
+Q
+231.0848 88.2111 m
+208.4152 88.2111 L
+208.4152 81.0111 L
+231.0848 81.0111 L
+231.0848 88.2111 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica-Bold
+_efh
+{
+f3 [8 0 0 8 0 0] makesetfont
+208.415176 81.811188 m
+0.070419 0 32 -0.070419 0 (current) ts
+}
+true
+[0 0 0 1]sts
+Q
+151.0475 88.3111 m
+137.2525 88.3111 L
+137.2525 81.1111 L
+151.0475 81.1111 L
+151.0475 88.3111 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica-Bold
+_efh
+{
+f3 [8 0 0 8 0 0] makesetfont
+137.252472 81.911194 m
+0 0 32 0 0 (next) ts
+}
+true
+[0 0 0 1]sts
+Q
+187.6717 182.8111 m
+176.85 182.8111 L
+176.85 162.9816 L
+187.6717 162.9816 L
+187.6717 182.8111 L
+n
+q
+_bfh
+%%IncludeResource: font Courier-Bold
+_efh
+{
+f4 [18 0 0 18 0 0] makesetfont
+176.849991 168.411301 m
+0 0 32 0 0 (=) ts
+}
+true
+[0 0 0 1]sts
+Q
+266.8717 182.8111 m
+256.05 182.8111 L
+256.05 162.9816 L
+266.8717 162.9816 L
+266.8717 182.8111 L
+n
+q
+_bfh
+%%IncludeResource: font Courier-Bold
+_efh
+{
+f4 [18 0 0 18 0 0] makesetfont
+256.050003 168.411301 m
+0 0 32 0 0 (+) ts
+}
+true
+[0 0 0 1]sts
+Q
+vmr
+end
+%%Trailer
+%%DocumentNeededResources: font Symbol
+%%+ font Courier-Bold
+%%+ font Courier
+%%+ font Helvetica-Bold
+%%+ font Courier-Bold
+%%DocumentFonts: Symbol
+%%+ Courier-Bold
+%%+ Courier
+%%+ Helvetica-Bold
+%%+ Courier-Bold
+%%DocumentNeededFonts: Symbol
+%%+ Courier-Bold
+%%+ Courier
+%%+ Helvetica-Bold
+%%+ Courier-Bold
+countdictstack InitDictCount sub { end } repeat
+cleartomark
+restore
+grestore
+countdictstack InitDictCount sub { end } repeat
+cleartomark
+restore
+grestore
+countdictstack InitDictCount sub { end } repeat
+cleartomark
+restore
+grestore
+countdictstack InitDictCount sub { end } repeat
+cleartomark
+restore
+grestore
+
+%%EndDocument
+FMENDEPSF
+108 288 684 684 C
+0 180 792 792 C
+FMENDPAGE
+%%EndPage: "125" 12
+%%Page: "126" 12
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(control.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(126) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Fibonacci Pr) 247.86 660 T
+(ogram) 444.18 660 T
+3 12 Q
+([File: f) 108 628 T
+(ib/f) 165.57 628 T
+(ib.cc]) 194.35 628 T
+(#include) 108 614 T
+(<iostream.h>) 172.76 614 T
+(int) 108 600 T
+(old_number;) 151.18 600 T
+(//) 266.31 600 T
+(previous) 287.9 600 T
+(Fibonacci) 352.67 600 T
+(number) 424.63 600 T
+(int) 108 586 T
+(current_number;) 151.18 586 T
+(//) 266.31 586 T
+(current) 287.9 586 T
+(Fibonacci) 345.47 586 T
+(number) 417.43 586 T
+(int) 108 572 T
+(next_number;) 151.18 572 T
+(//) 266.31 572 T
+(next) 287.9 572 T
+(number) 323.88 572 T
+(in) 374.25 572 T
+(the) 395.84 572 T
+(series) 424.63 572 T
+(main\050\051) 108 544 T
+({) 108 530 T
+(//) 136.78 516 T
+(start) 158.37 516 T
+(things) 201.55 516 T
+(out) 251.92 516 T
+(old_number) 136.78 502 T
+(=) 215.94 502 T
+(1;) 230.33 502 T
+(current_number) 136.78 488 T
+(=) 244.73 488 T
+(1;) 259.12 488 T
+(cout) 136.78 460 T
+(<<) 172.76 460 T
+("1\134n";) 194.35 460 T
+(//) 244.73 460 T
+(Print) 266.31 460 T
+(f) 309.49 460 T
+(irst) 316.68 460 T
+(number) 352.67 460 T
+(while) 136.78 432 T
+(\050current_number) 179.96 432 T
+(<) 295.1 432 T
+(100\051) 309.49 432 T
+({) 345.47 432 T
+(cout) 165.57 404 T
+(<<) 201.55 404 T
+(current_number) 223.14 404 T
+(<<) 331.08 404 T
+('\134n';) 352.67 404 T
+(next_number) 165.57 390 T
+(=) 251.92 390 T
+(current_number) 266.31 390 T
+(+) 374.25 390 T
+(old_number;) 388.65 390 T
+(old_number) 165.57 362 T
+(=) 244.73 362 T
+(current_number;) 259.12 362 T
+(current_number) 165.57 348 T
+(=) 273.51 348 T
+(next_number;) 287.9 348 T
+(}) 136.78 334 T
+(return) 136.78 320 T
+(\0500\051;) 187.16 320 T
+(}) 108 306 T
+FMENDPAGE
+%%EndPage: "126" 13
+%%Page: "127" 13
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(control.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(127) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Br) 266.87 660 T
+(eak Statement) 306.21 660 T
+1 18 Q
+(The) 108 624 T
+0 F
+(br) 140.47 624 T
+(eak) 158.14 624 T
+1 F
+( statement causes the program to exit the innermost loop.) 185.12 624 T
+(Example:) 108 600 T
+3 12 Q
+(if) 172.78 580 T
+(\050item) 194.37 580 T
+(==) 237.55 580 T
+(0\051) 259.14 580 T
+(break;) 208.76 556 T
+FMENDPAGE
+%%EndPage: "127" 14
+%%Page: "128" 14
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(control.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(128) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Br) 276.84 660 T
+(eak Example) 316.18 660 T
+3 12 Q
+([File: total/total.cc]) 108 628 T
+(#include) 108 614 T
+(<iostream.h>) 172.76 614 T
+(int) 108 600 T
+(total;) 151.18 600 T
+(//) 208.74 600 T
+(Running) 230.33 600 T
+(total) 287.9 600 T
+(of) 331.08 600 T
+(all) 352.67 600 T
+(numbers) 381.45 600 T
+(so) 439.02 600 T
+(far) 460.61 600 T
+(int) 108 586 T
+(item;) 151.18 586 T
+(//) 208.74 586 T
+(next) 230.33 586 T
+(item) 266.31 586 T
+(to) 302.29 586 T
+(add) 323.88 586 T
+(to) 352.67 586 T
+(the) 374.25 586 T
+(list) 403.04 586 T
+(main\050\051) 108 558 T
+({) 108 544 T
+(total) 136.78 530 T
+(=) 179.96 530 T
+(0;) 194.35 530 T
+(while) 136.78 516 T
+(\0501\051) 179.96 516 T
+({) 208.74 516 T
+(cout) 165.57 502 T
+(<<) 201.55 502 T
+("Enter) 223.14 502 T
+(#) 273.51 502 T
+(to) 287.9 502 T
+(add) 309.49 502 T
+(\134n";) 338.27 502 T
+(cout) 165.57 488 T
+(<<) 201.55 488 T
+(") 223.14 488 T
+(or) 244.73 488 T
+(0) 266.31 488 T
+(to) 280.7 488 T
+(stop:";) 302.29 488 T
+(cin) 165.57 474 T
+(>>) 194.35 474 T
+(item;) 215.94 474 T
+(if) 165.57 446 T
+(\050item) 187.16 446 T
+(==) 230.33 446 T
+(0\051) 251.92 446 T
+(break;) 194.35 432 T
+(total) 165.57 404 T
+(+=) 208.74 404 T
+(item;) 230.33 404 T
+(cout) 165.57 390 T
+(<<) 201.55 390 T
+("Total:) 223.14 390 T
+(") 280.7 390 T
+(<<) 295.1 390 T
+(total) 316.68 390 T
+(<<) 359.86 390 T
+('\134n';) 381.45 390 T
+(}) 136.78 376 T
+(cout) 136.78 362 T
+(<<) 172.76 362 T
+("Final) 194.35 362 T
+(total) 244.73 362 T
+(") 287.9 362 T
+(<<) 302.29 362 T
+(total) 323.88 362 T
+(<<) 367.06 362 T
+('\134n';) 388.65 362 T
+(return) 136.78 348 T
+(\0500\051;) 187.16 348 T
+(}) 108 334 T
+FMENDPAGE
+%%EndPage: "128" 15
+%%Page: "129" 15
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(control.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(129) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Assignment Anywher) 134.89 660 T
+(e Side Effect) 465.18 660 T
+1 18 Q
+(In C++ you can use assignment statements almost anyplace.) 108 624 T
+3 12 Q
+(//) 144 604 T
+(don't) 165.59 604 T
+(program) 208.76 604 T
+(like) 266.33 604 T
+(this) 302.31 604 T
+(average) 144 580 T
+(=) 201.57 580 T
+(total_value) 215.96 580 T
+(/) 302.31 580 T
+(\050number_of_entries) 316.7 580 T
+(=) 453.43 580 T
+(last) 467.82 580 T
+(-) 503.8 580 T
+(f) 518.19 580 T
+(irst\051;) 525.39 580 T
+1 18 Q
+(This is the equivalent of saying:) 108 552 T
+3 12 Q
+(//) 144 532 T
+(program) 165.59 532 T
+(like) 223.16 532 T
+(this) 259.14 532 T
+(number_of_entries) 144 508 T
+(=) 273.53 508 T
+(last) 287.92 508 T
+(-) 323.9 508 T
+(f) 338.29 508 T
+(irst;) 345.49 508 T
+(average) 144 460 T
+(=) 201.57 460 T
+(total_value) 215.96 460 T
+(/) 302.31 460 T
+(number_of_entries;) 316.7 460 T
+1 18 Q
+(Y) 108 432 T
+(ou can even put an assignment statement in a conditional.) 119.19 432 T
+2 F
+(Please don\325) 538.41 432 T
+(t!!) 621.85 432 T
+3 12 Q
+(//) 144 412 T
+(do) 165.59 412 T
+(not) 187.18 412 T
+(program) 215.96 412 T
+(like) 273.53 412 T
+(this) 309.51 412 T
+(while) 144 388 T
+(\050\050current_number) 187.18 388 T
+(=) 309.51 388 T
+(last_number) 323.9 388 T
+(+) 410.25 388 T
+(old_number\051) 424.65 388 T
+(<) 511 388 T
+(100\051) 525.39 388 T
+(cout << "Term) 172.78 364 T
+(" << current_number << '\134n';) 273.53 364 T
+FMENDPAGE
+%%EndPage: "129" 16
+%%Page: "130" 16
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(control.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(130) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Question: Why does everyone owe 0) 119.56 660 T
+(dollars?) 334 618 T
+3 12 Q
+([File: balance/balance.cc]) 108 586 T
+(#include) 108 572 T
+(<iostream.h>) 172.76 572 T
+(int) 108 558 T
+(balance_owed;) 151.18 558 T
+(//) 280.7 558 T
+(amount) 302.29 558 T
+(owed) 352.67 558 T
+(main\050\051) 108 530 T
+({) 108 516 T
+(cout) 136.78 502 T
+(<<) 172.76 502 T
+("Enter) 194.35 502 T
+(number) 244.73 502 T
+(of) 295.1 502 T
+(dollars) 316.68 502 T
+(owed:";) 374.25 502 T
+(cin) 136.78 488 T
+(>>) 165.57 488 T
+(balance_owed;) 187.16 488 T
+(if) 136.78 460 T
+(\050balance_owed) 158.37 460 T
+(=) 259.12 460 T
+(0\051) 273.51 460 T
+(cout) 165.57 446 T
+(<<) 201.55 446 T
+("You) 223.14 446 T
+(owe) 259.12 446 T
+(nothing.\134n";) 287.9 446 T
+(else) 136.78 432 T
+(cout) 165.57 418 T
+(<<) 201.55 418 T
+("You) 223.14 418 T
+(owe) 259.12 418 T
+(") 287.9 418 T
+(<<) 302.29 418 T
+(balance_owed) 323.88 418 T
+(<<) 417.43 418 T
+(") 439.02 418 T
+(dollars.\134n";) 453.41 418 T
+(return) 136.78 390 T
+(\0500\051;) 187.16 390 T
+(}) 108 376 T
+1 18 Q
+(Sample output) 108 358 T
+3 12 Q
+(Enter) 108 338 T
+(number) 151.18 338 T
+(of) 201.55 338 T
+(dollars) 223.14 338 T
+(owed:) 280.7 338 T
+6 F
+(12) 323.88 338 T
+3 F
+(You) 108 324 T
+(owe) 136.78 324 T
+(0) 165.57 324 T
+(dollars.) 179.96 324 T
+FMENDPAGE
+%%EndPage: "130" 17
+%%Trailer
+%%BoundingBox: 0 0 612 792
+%%Pages: 16 1
+%%DocumentFonts: Times-Bold
+%%+ Times-Roman
+%%+ Times-Italic
+%%+ Courier
+%%+ Courier-Oblique
+%%+ Symbol
+%%+ Courier-Bold

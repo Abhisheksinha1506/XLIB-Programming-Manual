@@ -1,0 +1,29 @@
+<% Response.Buffer = True%>
+<HTML>
+<HEAD><TITLE>Response Flush Method Example</TITLE></HEAD>
+<BODY>
+<%
+' Suppose for this example that this first part of the
+' script retrieves some information from a database and
+' that retrieval takes a long time; say 30 seconds.
+' (Don't worry about the details of the ActiveX Data Object
+' calls. They are covered later in the book and server only
+' as an example here of something that might take a long
+' time).
+Set adoCon = Server.CreateObject("ADODB.Connection")
+adoCon.Open MyDatabase
+Set adoRec = adoCon.Execute([BIG SQL STATEMENT])
+
+' Rather than continue to the second part of the script in
+' which a second slow SQL statement (say another 15 seconds)
+' first we'll use the Flush method of the Response object to 
+' force the first part of the script results to the client. 
+' This way the user can be looking at the results of the first
+' query while waiting for the second.
+Response.Flush
+
+' [Second LONG SQL statement.]
+Set adoRec2 = adoCon.Execute([BIG SQL STATEMENT])
+
+%>
+</BODY></HTML>

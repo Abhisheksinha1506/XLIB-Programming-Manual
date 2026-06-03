@@ -1,0 +1,20 @@
+<HTML>
+ <HEAD>
+  <SCRIPT LANGUAGE="vbscript">
+   Sub cmdMyButton_OnClick
+    Dim Var1, Var2
+    Var1 = 1
+    Var2 = 50000000.2658
+    Var1 = Var1 + Var2
+    Document.myForm.txtText1.Value = Var1
+   End Sub
+  </SCRIPT>
+ </HEAD>
+
+ <BODY BGCOLOR="white">
+   <FORM NAME="myForm">
+    <INPUT TYPE="text" NAME="txtText1">
+    <INPUT TYPE="button" NAME="cmdMyButton" VALUE = "Click Me">
+   </FORM>
+ </BODY>
+</HTML>

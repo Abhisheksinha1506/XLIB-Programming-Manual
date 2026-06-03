@@ -1,0 +1,77 @@
+<HTML>
+<HEAD>
+<TITLE>
+Learning VBScript - &copy; O'Reilly & Associates
+</TITLE>
+    <SCRIPT LANGUAGE="vbscript">
+   <!--
+   Sub Window_OnLoad()
+      Top.Details.Document.Open
+      Top.Details.Document.Write "<HTML>"
+      Top.Details.Document.Write "<BODY BGCOLOR=" & chr(34) & "white" & chr(34) & ">"
+      Top.Details.Document.Write "</BODY></HTML>"
+      Top.Details.Document.Close
+   End Sub
+
+   Sub Window_OnUnLoad()
+      Top.Details.Document.Open
+      Top.Details.Document.Write "<HTML>"
+      Top.Details.Document.Write "<BODY BGCOLOR=" & chr(34) & "white" & chr(34) & ">"
+      Top.Details.Document.Write "</BODY></HTML>"
+      Top.Details.Document.Close
+   End Sub
+
+   Sub CommandButton1_Click()
+          Dim sKey
+          sKey = cboSearch.List(cboSearch.ListIndex)
+          Parent.Title.ShowSearch(sKey)
+   End sub
+   -->
+    </SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white">
+<FONT SIZE=2><B>
+&nbsp;&nbsp;
+Subjects:</B></FONT><BR>
+<CENTER>
+    <OBJECT ID="cboSearch" NAME="cboSearch" WIDTH=170 HEIGHT=24
+     CLASSID="CLSID:8BD21D30-EC42-11CE-9E0D-00AA006002F3">
+        <PARAM NAME="VariousPropertyBits" VALUE="679479323">
+        <PARAM NAME="DisplayStyle" VALUE="7">
+        <PARAM NAME="Size" VALUE="4798;635">
+        <PARAM NAME="BoundColumn" VALUE="0">
+        <PARAM NAME="MatchEntry" VALUE="0">
+        <PARAM NAME="ShowDropButtonWhen" VALUE="2">
+        <PARAM NAME="FontCharSet" VALUE="0">
+        <PARAM NAME="FontPitchAndFamily" VALUE="2">
+        <PARAM NAME="FontWeight" VALUE="0">
+    </OBJECT>
+<BR><BR>
+    <OBJECT ID="CommandButton1" WIDTH=96 HEIGHT=32
+     CLASSID="CLSID:D7053240-CE69-11CD-A777-00DD01143C57">
+        <PARAM NAME="Caption" VALUE="Find Examples">
+        <PARAM NAME="Size" VALUE="2540;846">
+        <PARAM NAME="FontCharSet" VALUE="0">
+        <PARAM NAME="FontPitchAndFamily" VALUE="2">
+        <PARAM NAME="ParagraphAlign" VALUE="3">
+        <PARAM NAME="FontWeight" VALUE="0">
+    </OBJECT>
+    <SCRIPT LANGUAGE="VBScript">
+   dim strKeys, strItem
+
+   strKeys = Parent.Title.sKeyList()
+   for each strItem in strKeys
+      cboSearch.AddItem strItem
+   next  
+   cboSearch.ListIndex = 0
+    </SCRIPT>
+<BR>
+<B>
+<FONT SIZE=1>
+Requires VBScript 2.0
+<BR><BR>
+&copy; O'Reilly & Associates, 1997
+</FONT>
+</CENTER>
+</BODY>
+</HTML>

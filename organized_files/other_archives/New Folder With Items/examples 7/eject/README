@@ -1,0 +1,22 @@
+This little program will eject CD-ROMs (assuming your drive supports
+the CDROMEJECT ioctl). It also allows setting the autoeject feature,
+currently supported by a number of the Linux CD-ROM drivers. See the
+file /usr/src/linux/drivers/block/README.sbpcd (or
+/usr/src/linux/Documentation/cdrom/sbpcd depending on your kernel
+version) for more information on the autoeject feature. You need
+version 2.7 or later of the sbpcd driver for this.
+
+It should also work for ejecting floppy disks on Linux systems that
+support software ejectable floppies (e.g. the Sun SPARC version of
+Linux), but this has not been tested.
+
+It is loosely based on the SunOS eject command.
+
+Build it by running 'make', and then run 'make install' as root. Check
+the make file to be sure it puts the binary and man page where you
+want them.
+
+If you have any problems or suggestions, drop me a line.
+
+Jeff Tranter
+Jeff_Tranter@Mitel.COM

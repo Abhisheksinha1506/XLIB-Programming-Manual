@@ -1,0 +1,28 @@
+<%
+
+' Dimension local variables.
+Dim objNewMail
+Dim strBodyContent
+
+' Instantiate a NewMail object.
+Set objNewMail = Server.CreateObject("CDONTS.NewMail")
+
+' Set the body string for the message.
+strBodyContent = _
+	"<HTML><HEAD><TITLE>My HTML Content</TITLE></HEAD><BODY>"
+strBodyContent = strBodyContent & _
+	"Wow, this message takes just a few lines of code.</BODY>"
+
+' Set the BodyFormat so that the NewMail object
+' treats the body contents as HTML.
+objNewMail.BodyFormat = cdoBodyFormatHTML
+
+' Set the bosy content string for the NewMail object.
+objNewMail.Body = strBodyContent
+
+' Send the message. For details about the Send method,
+' see the section on this chapter.
+objNewMail.Send("me@here.com","you@there.com", _
+	"This is the subject",,cdoHigh)  
+
+%>

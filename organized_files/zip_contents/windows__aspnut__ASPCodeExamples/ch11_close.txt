@@ -1,0 +1,42 @@
+<%@ LANGUAGE="VBSCRIPT" %>
+<% Response.Buffer = True %>
+<HTML>
+<HEAD>
+<TITLE>ADO Examples</TITLE>
+</HEAD>
+<BODY>
+<%
+' Include the ADOVBS.INC so we can use the ADO constants.
+%>
+<!-- #include virtual = "/MySSIncludes/adovbs.inc" -->
+<%
+Dim astrFieldNames()
+Dim astrFieldValues()
+
+' Instantiate an ADO Connection object.
+Set objDBConn = Server.CreateObject("ADODB.Connection") 
+
+' Construct the connection string for the Connection object.
+strConn = "driver={SQL Server};;uid=sa;pwd=;database=SalesDB"
+
+' Using the connection string, open the connection.
+objDBConn.Open strConn
+
+' Instantiate two ADO Recordset object.
+Set rsSales 		= Server.CreateObject("ADODB.Recordset")
+
+' Open the Sales table.
+rsSales.Open "Sales", objDBConn, , , adCmdTable
+
+' Close the Recordset and Connection - in that order!
+rsSales.Close
+objDBConn.Close
+
+' The objects still reside in memory here.
+' To release the memory consumed by objects, we must set
+' the object variables to the keyword Nothing.
+Set rsSales = Nothing
+Set objDBConn = Nothing
+%>
+</BODY>
+</HTML>

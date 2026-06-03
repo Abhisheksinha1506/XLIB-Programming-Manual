@@ -1,0 +1,20 @@
+<HTML>
+ <HEAD>
+  <SCRIPT LANGUAGE="vbscript">
+   Sub cmdOpenIt_OnClick
+    dim strOptions
+     
+    strOptions = "toolbar=No, location=No, directories=Yes, "
+    strOptions = strOptions & "status=Yes, menubar=Yes, scrollbars=No, "
+    strOptions = strOptions & "resizable=Yes, width=200, height=200"
+    Window.Open "http://www.vbscripts.com/examples/opened.htm", _
+                "myNewWindow", strOptions
+   End Sub
+  </SCRIPT>
+ </HEAD>
+
+
+ <BODY BGCOLOR="white">
+   <INPUT TYPE="button" NAME="cmdOpenIt" VALUE="Open New Window">
+ </BODY>
+</HTML>

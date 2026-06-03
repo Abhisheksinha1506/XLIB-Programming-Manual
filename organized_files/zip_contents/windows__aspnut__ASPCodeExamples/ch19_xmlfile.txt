@@ -1,0 +1,55 @@
+<XML>
+<PersonalName>A. Keyton Weissinger</>
+<PersonalAddress>Addr1</>
+<PersonalPhone>Phone1</>
+<PersonalMail>Mail1</>
+<PersonalWords>Words1</>
+<CompanyName>CompName1</>
+<CompanyAddress>CompAddr1</>
+<MyInfo1></>
+<AdRot1></>
+<Addr1></>
+<Phone1></>
+<Mail1></>
+<Words1></>
+<CompName1></>
+<CompAddr1></>
+<objprop></>
+</XML>
+
+
+
+
+
+<XML>
+<theme>journal</>
+<ranWizard>-1</>
+<sync></>
+<guestbook>0</>
+<messages>-1</>
+<title>Keyton's Home Homepage</>
+<name>Keyton Weissinger</>
+<Email>keyton@home.com</>
+<Phone>555-1000</>
+<faxPhone>555-1001</>
+<Department>AtHome Books</>
+<Address1>123 Main Street</>
+<Address2>USA</>
+<Address3></>
+<Address4></>
+<Heading1>Here's a little about me:</>
+<Words1>I enjoy spending time with my family, programming, reading Patrick O'Brian novels, and Age of Sail history.</>
+<Heading2></>
+<Words2></>
+<Heading3></>
+<Words3></>
+<Heading4></>
+<Words4></>
+<intUrl>1</>
+<checkEmail></>
+<url1>http://www.avault.com</>
+<urlWords1>Adrenaline Vault</>
+<urlWords0>null</>
+<url0>null</>
+<favoriteLinks>-1</>
+</XML>

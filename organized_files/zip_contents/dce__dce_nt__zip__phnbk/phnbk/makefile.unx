@@ -1,0 +1,60 @@
+#
+#
+# Build PHNBK client and server for ULTRIX
+#
+#
+ALPHA_LIBFLAGS  = -ldce -lpthreads -lmach -lc_r
+LIBS            = -ldce -lcma -ldnet -li
+CFLAGS          = -I. -c 
+
+all: phnbk phnbkd
+
+#
+# Link simple client
+#
+phnbk: client.o phnbk_cstub.o
+	$(CC) -o phnbk client.o phnbk_cstub.o $(LIBS)
+
+#
+# Link server
+#
+phnbkd: server.o manager.o phnbk_sstub.o
+	$(CC) -o phnbkd server.o manager.o phnbk_sstub.o $(LIBS)
+
+#
+# Compile client source code
+#
+client.o: client.c phnbk.h
+	$(CC) $(CFLAGS) client.c
+
+#
+# Compile server source code
+#
+server.o: server.c phnbk.h
+	$(CC) $(CFLAGS) server.c
+
+manager.o: manager.c phnbk.h
+	$(CC) $(CFLAGS) manager.c
+
+#
+# Generate stubs and header file from interface definition
+#
+phnbk.h: phnbk.idl phnbk.acf
+	idl phnbk.idl
+
+#
+# Clean up for fresh build
+#
+clean:
+	rm -f *.o
+	rm -f phnbk.h
+	rm -f *ub.c
+#
+# Clean up all byproducts of build
+#
+clobber: clean
+	rm -f phnbk
+	rm -f phnbkd
+
+
+

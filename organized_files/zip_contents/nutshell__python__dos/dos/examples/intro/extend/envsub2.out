@@ -1,0 +1,13 @@
+% python
+>>> import os
+>>> from envsub2 import Env
+>>> os.environ['USER']
+'mark'
+>>> Env.get('USER')
+'mark'
+>>> Env.put('USER', 'professor')
+>>> os.environ['USER']
+'professor'
+>>> Env.get('USER')
+'professor'
+

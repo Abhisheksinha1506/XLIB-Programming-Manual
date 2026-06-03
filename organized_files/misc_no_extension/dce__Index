@@ -1,0 +1,7 @@
+In these directories reside examples from books about the OSF
+Distributed Computing Environment (DCE)
+
+applic_guide/       "Guide to Writing DCE Applications"
+dce_nt/             "Distributing Applications Across DCE and Windows NT"
+security/	    "DCE Security Programming"
+

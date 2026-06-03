@@ -1,0 +1,61 @@
+<HTML>
+ <HEAD>
+  <SCRIPT LANGUAGE="vbscript">
+   Sub cmdButton1_OnClick
+    Dim CRLF
+    Dim strProperties
+    CRLF = Chr(13) & Chr(10)
+     strProperties = "Name: "
+     strProperties = strProperties & Document.frmMyForm.txtTestText1.Name & CRLF
+     strProperties = strProperties & "Form Elements: "
+     If InStr(1, navigator.useragent, "MSIE 3") > 0 Then
+        strProperties = strProperties & Document.frmMyForm.txtTestText1.Form.Elements.Count & CRLF
+     Else
+        strProperties = strProperties & Document.frmMyForm.txtTestText1.Form.Elements.Length & CRLF
+     End If
+     strProperties = strProperties & "Value: "
+     strProperties = strProperties & Document.frmMyForm.txtTestText1.Value
+     x = MsgBox(strProperties,0,"Test Box 1 Properties")
+   End Sub 
+
+   Sub cmdButton2_OnClick
+     Document.frmMyForm.txtTestText2.Focus
+   End Sub 
+
+   Sub cmdButton3_OnClick
+     Document.frmMyForm.txtTestText1.Select
+   End Sub 
+
+   Sub txtTestText1_OnChange
+     Alert "I've changed"
+   End Sub 
+
+   Sub txtTestText1_OnBlur
+     Document.frmMyForm.txtTestText2.Value = Document.frmMyForm.txtTestText1.Value
+   End Sub 
+
+   Sub txtTestText1_OnSelect
+     Alert "I'm selected"
+   End Sub 
+
+   Sub txtTestText1_OnFocus
+     Alert "I've got the Focus"
+   End Sub 
+
+  </SCRIPT>
+  
+ </HEAD>
+
+
+ <BODY BGCOLOR="white">
+  <FORM NAME="frmMyForm">
+   Test Text 1<INPUT TYPE="text" NAME="txtTestText1"><BR>
+   Test Text 2<INPUT TYPE="text" NAME="txtTestText2"><BR>
+   <INPUT TYPE="button" NAME="cmdButton1" Value="Display Text Box 1 Properties"><P>
+   <INPUT TYPE="button" NAME="cmdButton2" Value="Focus to Text Box 1"><P>
+   <INPUT TYPE="button" NAME="cmdButton3" Value="Select Text Box 1"><P>
+  </FORM>
+
+
+ </BODY>
+</HTML>

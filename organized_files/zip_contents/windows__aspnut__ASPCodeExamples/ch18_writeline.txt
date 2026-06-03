@@ -1,0 +1,30 @@
+<%
+
+' Dimension local variables. 
+Dim fsoObject	' FileSystemObject
+Dim filObject	' File Object
+Dim strEnding
+' Declare file access constants.
+Const ForAppending = 8
+Const TristateFalse = 0
+
+' Initialize string variable. This string will be written to the
+' end of the file opened below.
+strEnding = "This is the end, my only friend, the end..."
+' Instantiate the FileSystemObject variable.
+Set fsoObject = Server.CreateObject("Scripting.FileSystemObject")
+' Using the GetFile method of fsoObject, initialize the File object.
+Set filObject = _
+fsoObject.GetFile("d:\docs\test.txt")
+
+' Use the OpenAsTextStream method to open the file for appending and
+' in Unicode format.
+filObject.OpenAsTextStream(ForAppending, TristateFalse)
+' Use the WriteLine a short string plus a newline character to the
+' end of the opened file.
+filObject.WriteLine strEnding
+.
+.
+.
+
+%>

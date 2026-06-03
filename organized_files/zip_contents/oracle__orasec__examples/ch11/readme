@@ -1,0 +1,27 @@
+Chapter 11 
+
+
+audit_display.txt
+  SQL code used in SQL*ReportWriter or Oracle Reports to make 
+an audit report.
+
+procedures.txt
+  Creates packages and procedures for auditing.
+
+sequences.txt
+  Sequences used to generate unique record IDs for each new
+row in the data table (first script). In the second script,
+the SEQ_AUDIT sequence generator is called from the before-
+delete and after-update triggers.
+
+sql_gen_sql.txt
+  Audit trail before-insert trigger creation script generator.
+
+tables.txt
+  AUDIT_ROW (one row per transaction) and AUDIT_COLUMN (one
+row per changed column) and AUDIT_DELETE (one row per deleted
+row) tables.
+
+triggers.txt
+  Creates before-insert, after-update, and after-delete) triggers.
+

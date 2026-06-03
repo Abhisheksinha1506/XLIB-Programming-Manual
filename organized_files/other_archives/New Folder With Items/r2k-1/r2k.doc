@@ -1,0 +1,301 @@
+\a
+r2k (roomaji to kanji) Copyright (c) 1993 John Flanagan
+
+Version:  0.7 (beta)
+
+NOTICE:  This software is freely redistributable.  Use it, modify it,
+but don't sell it.  Only reasonable media and handling costs may be
+charged for redistributing this code.  This code may only be
+incorporated into other freely-redistributable code.  No commercial
+ventures, please.  See GNU Copyleft for the spirit of what I am aiming
+at here.  This doc file must accompany the source code in
+redistribution, and the copyright notice must remain intact in the
+doc, source and binary files.
+
+
+Usage:  r2k  <inputfile  >outputfile
+
+Where:   inputfile  contains roomaji input
+
+        outputfile  receives Shift-JIS output
+
+
+Summary:
+--------
+
+r2k is text filter which takes roomaji (ASCII) as its input, and
+generates kanji (Shift-JIS) as its output.  The input text is
+processed in different modes, which are set via the character sequence
+'\<x>', where <x> is:
+
+	a	for ASCII mode
+	h	for Hiragana mode
+	k	for Katakana mode
+	H	for Half-width katakana mode (not yet implemented)
+	x	for Hex mode
+
+The text following each of these mode specifiers is interpreted as
+follows:
+
+ASCII mode:	Text entered in ascii mode is passed straight through.
+
+Hiragana mode:	This is the default mode if no mode is specified in
+		the text.
+
+		Text entered in hiragana mode is treated as roomaji,
+		and converted to hiragana.  The romanization used is 
+		similar to that used in "Japanese:  The Spoken
+		Language" (JSL)(Jorden/Noda), with some changes:
+
+		"Small tu" is given by an underscore:    _  (->  \h_\a)
+		"n" is given by either a capital <N>:    N  (->  \hN\a)
+		                       or <n><space>:   `n '(->\h`n '\a)
+
+		The particle "wa" is given either as:   ha  (->  \hha\a)
+		          or as <space><w><a><space>: ` wa '(->\h` wa '\a)
+		The particle "(w)o" is given as <w><o>: wo  (->  \hwo\a)
+		               or as <space><o><space>:` o '(->\h` o '\a)
+		The particle "e" is given either as:    he  (->  \hhe\a)
+		            or as <space><e><space>:   ` e '(->\h` e '\a)
+
+		Note: Because these last three particles could cause
+		      confusion when the vowels "o" and "e" and mora
+		      "wa" are desired surrounded by spaces, the
+		      following extra assignments are made:
+
+		      The vowel "o" is given either as:  o (->  \ho\a)
+		                                 or as:  O (->  \hO\a)
+		      The vowel "e" is given either as:  e (->  \he\a)
+		                                 or as:  E (->  \hE\a)
+		      The mora "wa" is given either as: wa (->  \hwa\a)
+		                                 or as: WA (->  \hWA\a)
+
+		Additionally,
+
+		"hu" is given either as <h><u>:         hu  (->  \hhu\a)
+		                  or as <f><u>:         fu  (->  \hfu\a)
+		"tu" is given either as <t><u>:         tu  (->  \htu\a)
+		               or as <t><s><u>:        tsu  (->  \htsu\a)
+		"ti" is given either as <t><i>:         ti  (->  \hti\a)
+		               or as <c><h><i>:        chi  (->  \hchi\a)
+		"tya" is given either as <t><y><a>:    tya  (->  \htya\a)
+		                   or as <c><h><a>:    cha  (->  \hcha\a)
+		"tyu" is given either as <t><y><u>:    tyu  (->  \htyu\a)
+		                   or as <c><h><u>:    chu  (->  \hchu\a)
+		"tyo" is given either as <t><y><o>:    tyo  (->  \htyo\a)
+		                   or as <c><h><o>:    cho  (->  \hcho\a)
+
+		All other hiragana input text must be in lower-case.
+		
+		The lower-case JIS kana are available by prefacing the
+		character with a slash.  See below for examples.
+		Double-vowel and -consonant combinations are not
+		interpreted according to the JSL rules.  You have to
+		put in the appropriate vowel-lengthener and small-tu
+		explicitly.  Examples:
+
+		             (JSL) tokee  -> \htokee\a  (oops!)
+		             (r2k) tokei  -> \htokei\a  (ok)
+
+		             (JSL) tyotto -> \htyotto\a  (oops!)
+		             (r2k) tyo_to -> \htyo_to\a  (ok)
+
+		A few puctuation characters are recognized and converted
+		to their JIS equivalents.  See below under "Punctuation."
+		Spaces are thrown away, but tabs and carriage-returns
+		are passed through (they're just treated as
+		unrecognized characters).
+
+
+
+Katakana mode:	Similar to hiragana, except that a couple extra letter
+		combinations are recognized.  See below.
+		Use '*' to get the centered dot, '-' to get the
+		vowel-lengthener.
+		Examples:
+
+		   April Fool:  e-puru*hu-ru -> \ke-puru*hu-ru\a
+		       U-turn:  yu-*ta-n     -> \kyu-*ta-n \a
+		                       (^ note the <space> after the <n>!)
+
+Hex mode:	Directly enter 4 hexadecimal digits representing the
+		desired kanji.  Some examples are given below.
+		After a backslash-x pair, 4 digits are parsed, and the
+		program automatically reverts to whatever mode it was
+		in previous to entering hex mode.
+
+
+In general, anything which the program can't parse gets passed through
+unchanged.
+
+
+Examples:
+---------
+
+Run this file through r2k, and display it to see how the following
+examples are handled.
+
+
+
+\a ASCII:           =>             \h \aHiragana:
+\a ------                          \h \a---------
+\a /a/i/u/e/o                      \h /a/i/u/e/o
+\a aiueo                           \h aiueo      
+\a kakikukeko                      \h kakikukeko 
+\a sasisuseso                      \h sasisuseso 
+\a tatituteto                      \h tatituteto 
+\a naninuneno                      \h naninuneno 
+\a hahihuheho                      \h hahihuheho 
+\a mamimumemo                      \h mamimumemo 
+\a rarirurero                      \h rarirurero 
+\a                                 \h            
+\a /ya/yu/yo                       \h /ya/yu/yo
+\a yayuyo                          \h yayuyo
+\a /wa                             \h /wa
+\a wawiwewo                        \h wawiwewo   
+\a WA wa                           \h WA wa 
+\a OE oe o e Nn (<note spaces)     \h OE oe o e Nn \a
+\a _/tu                            \h _/tu     
+\a                                 \h            
+\a gagigugego                      \h gagigugego 
+\a zazizuzezo                      \h zazizuzezo 
+\a dadidudedo                      \h dadidudedo 
+\a babibubebo                      \h babibubebo 
+\a papipupepo                      \h papipupepo 
+\a                                 \h            
+\a kyakyukyo                       \h kyakyukyo  
+\a syasyusyo                       \h syasyusyo  
+\a tyatyutyo                       \h tyatyutyo  
+\a nyanyunyo                       \h nyanyunyo  
+\a hyahyuhyo                       \h hyahyuhyo  
+\a myamyumyo                       \h myamyumyo  
+\a ryaryuryo                       \h ryaryuryo  
+\a gyagyugyo                       \h gyagyugyo  
+\a zyazyuzyo                       \h zyazyuzyo  
+\a byabyubyo                       \h byabyubyo  
+\a pyapyupyo                       \h pyapyupyo  
+
+\a ji                              \h ji
+\a jajujo                          \h jajujo
+\a chi                             \h chi
+\a chachucho                       \h chachucho
+\a futsu                           \h futsu
+
+\a              Punctuation:			 
+\a              ------------			 
+\a                , => \h,			 
+\a                . => \h.			 
+\a                * => \h*			 
+\a                - => \h-			 
+\a                ~ => \h~			 
+\a                ` => \h`			 
+\a                ' => \h'			 
+\a                Y => \hY
+\a               // => \h//
+
+\a watasi wa hon ya e ikimasu.     \h watasi wa hon ya e ikimasu.
+\a hon o kaitai n desu.            \h hon o kaitai n desu.
+
+
+						 
+\a ASCII:           =>             \k \aKatakana:
+\a ------                          \k \a---------
+\a /a/i/u/e/o                      \k /a/i/u/e/o
+\a aiueo                           \k aiueo      
+\a kakikukeko                      \k kakikukeko 
+\a sasisuseso                      \k sasisuseso 
+\a tatituteto                      \k tatituteto 
+\a naninuneno                      \k naninuneno 
+\a hahihuheho                      \k hahihuheho 
+\a mamimumemo                      \k mamimumemo 
+\a rarirurero                      \k rarirurero 
+\a                                 \k            
+\a /ya/yu/yo                       \k /ya/yu/yo
+\a yayuyo                          \k yayuyo     
+\a /wa                             \k /wa
+\a wawiwewo                        \k wawiwewo   
+\a WA wa                           \k WA wa 
+\a OE oe o e Nn (<note spaces)     \k OE oe o e Nn \a
+\a _/tu                            \k _/tu     
+\a                                 \k            
+\a gagigugego                      \k gagigugego 
+\a zazizuzezo                      \k zazizuzezo 
+\a dadidudedo                      \k dadidudedo 
+\a babibubebo                      \k babibubebo 
+\a papipupepo                      \k papipupepo 
+\a                                 \k            
+\a kyakyukyo                       \k kyakyukyo  
+\a syasyusyo                       \k syasyusyo  
+\a tyatyutyo                       \k tyatyutyo  
+\a nyanyunyo                       \k nyanyunyo  
+\a hyahyuhyo                       \k hyahyuhyo  
+\a myamyumyo                       \k myamyumyo  
+\a ryaryuryo                       \k ryaryuryo  
+\a gyagyugyo                       \k gyagyugyo  
+\a zyazyuzyo                       \k zyazyuzyo  
+\a byabyubyo                       \k byabyubyo  
+\a pyapyupyo                       \k pyapyupyo  
+                                                                
+\a chi                             \k chi
+\a chachucho                       \k chachucho
+\a ji                              \k ji
+\a jajujo                          \k jajujo
+\a futsu                           \k futsu
+						 
+\a              Punctuation:
+\a              ------------
+\a                , => \k,
+\a                . => \k.
+\a                * => \k*
+\a                - => \k-
+\a                ~ => \k~
+\a                ` => \k`
+\a                ' => \k'
+\a                Y => \kY
+\a               // => \k//
+
+\a       Katakana-only combinations:
+\a       ---------------------------
+\a              /ka => \k/ka
+\a              /ke => \k/ke
+
+\a
+Hex  => Kanji:
+--------------
+Note:  Hex mode automatically reverts to previous mode after receiving
+4 hexadecimal digits.
+
+
+             889f => \x889f
+             88a1 => \x88a1
+             88a2 => \x88a2
+             88a3 => \x88a3
+             88a4 => \x88a4
+             88a5 => \x88a5
+             88a6 => \x88a6
+             88a7 => \x88a7
+             88a8 => \x88a8
+             88a9 => \x88a9
+             88aa => \x88aa
+             88ab => \x88ab
+             88ac => \x88ac
+             88ad => \x88ad
+             88ae => \x88ae
+
+(See hexcodes.doc for complete collection of Shift-JIS kanji hexcodes.)
+
+
+Send suggestions and bug reports to:
+
+John Flanagan                          
+johnf@uhheph.phys.hawaii.edu           
+U. of Hawaii, Dept. of Physics & Astro.
+2505 Correa Rd., Honolulu, HI 96822    
+
+
+TO BE DONE:
+
+ * TBD:  Add \n (number mode) 12345... -> kanji.
+ *       Rewrite parser to be more general-purpose, 
+ *               to allow personalized mappings.
+ *       Add [, ], (, ), {, }, <, >, other punctuation

@@ -1,0 +1,36 @@
+<%@ LANGUAGE="VBSCRIPT" %>
+<% Response.Buffer = True %>
+<HTML>
+<HEAD>
+<TITLE>ADO Examples</TITLE>
+</HEAD>
+<BODY>
+<%
+' Include the ADOVBS.INC so we can use the ADO constants.
+%>
+<!-- #include virtual = "/bc_SSIncludes/adovbs.inc" -->
+<%
+' Instantiate an ADO Connection object.
+Set objDBConn = Server.CreateObject("ADODB.Connection") 
+
+' Construct the connection string for the Connection object.
+' For more details as to what each element of this string
+' represents, see the section of this chapter that covers
+' the ConnectionString property.
+strConn = "driver={SQL Server};;uid=sa;pwd=;database=SalesDB"
+
+' Using the connection string, open the connection.
+objDBConn.Open strConn
+
+' Instantiate a Recordset object.
+Set rsSales = Server.CreateObject("ADODB.Recordset")
+
+' Set the ActiveConnection property and initialize the
+' string that will be used as the Source parameter.
+rsSales.ActiveConnection = objDBConn
+strSource = "SELECT COUNT(*) FROM Sales WHERE Price > 23000"
+
+' Open the Recordset...
+rsSales.open strSource,,adOpenDynamic, adLockOptimistic, adCmdText
+.
+.

@@ -1,0 +1,26 @@
+<HTML>
+<BODY BGCOLOR="white">
+
+<SCRIPT LANGUAGE="vbscript">
+  Sub DoAScript
+      Alert document.myForm.myTextA.value
+  End Sub
+</SCRIPT>
+
+<SCRIPT LANGUAGE="javascript">
+  function DoAScript()
+  {
+      var myValue
+      myValue = document.myForm.myTextA.value;
+      document.forms[0].myTextB.value = myValue;
+  }
+</SCRIPT>
+
+
+ <FORM NAME=myForm>
+  <INPUT TYPE=text NAME=myTextA><BR>
+  <INPUT TYPE=text NAME=myTextB><BR>
+  <INPUT TYPE=button NAME=myButton Value="Click Me" OnClick=DoAScript()>
+ </FORM>
+</BODY>
+</HTML>

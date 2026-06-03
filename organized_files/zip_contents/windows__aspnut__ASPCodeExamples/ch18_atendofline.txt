@@ -1,0 +1,29 @@
+<%
+
+' Set up constants.
+Const constForReading		= 1 
+Const constTristateFalse 	= 0
+
+' Dimension local variables. 
+Dim fsoObject	' FileSystemObject
+Dim tsObject	' TextStream Object
+Dim strReturned	' String variable to hold read contents.
+
+' Instantiate the FileSystemObject variable.
+Set fsoObject = Server.CreateObject("Scripting.FileSystemObject")
+' Using the CreateTextFile method of fsoObject,
+' create a text file.
+Set tsObject = _
+fsoObject.OpenTextFile("d:\docs\test.txt", constForReading, _
+constTristateFalse)
+
+' Read one character at a time until the end of the line has
+' been reached.
+Do While Not tsObject.AtEndOfLine
+StrReturned = strReturned & tsObject.Read(1)
+Loop
+.
+.
+.
+
+%>

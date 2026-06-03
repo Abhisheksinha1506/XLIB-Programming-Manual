@@ -1,0 +1,30 @@
+;
+; Copyright Gradient Technologies, Inc. (1991, 1992, 1993, 1994)
+;
+
+; 
+; 
+; 
+; 
+;
+; Module definition file for the Better Banking server program
+;
+
+NAME         Better_Server 
+
+DESCRIPTION  'PC-DCE Better Banking Server Application'
+
+EXETYPE      WINDOWS
+
+STUB         'WINSTUB.EXE'
+
+CODE         PRELOAD MOVEABLE DISCARDABLE
+DATA         PRELOAD MOVEABLE
+
+HEAPSIZE     1024
+STACKSIZE    16384
+
+EXPORTS
+             MainWndProc     @1
+             BetterDlgProc   @2
+

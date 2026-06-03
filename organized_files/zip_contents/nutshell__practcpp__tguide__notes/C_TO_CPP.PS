@@ -1,0 +1,1826 @@
+%!
+%%BoundingBox: (atend)
+%%Pages: (atend)
+%%DocumentFonts: (atend)
+%%EndComments
+%
+% FrameMaker PostScript Prolog 3.0, for use with FrameMaker 3.0
+% Copyright (c) 1986,87,89,90,91 by Frame Technology Corporation.
+% All rights reserved.
+%
+% Known Problems:
+%	Due to bugs in Transcript, the 'PS-Adobe-' is omitted from line 1
+/FMversion (3.0) def 
+% Set up Color vs. Black-and-White
+	/FMPrintInColor systemdict /colorimage known
+		systemdict /currentcolortransfer known or def
+% Uncomment this line to force b&w on color printer
+%   /FMPrintInColor false def
+/FrameDict 195 dict def 
+systemdict /errordict known not {/errordict 10 dict def
+		errordict /rangecheck {stop} put} if
+% The readline in 23.0 doesn't recognize cr's as nl's on AppleTalk
+FrameDict /tmprangecheck errordict /rangecheck get put 
+errordict /rangecheck {FrameDict /bug true put} put 
+FrameDict /bug false put 
+mark 
+% Some PS machines read past the CR, so keep the following 3 lines together!
+currentfile 5 string readline
+00
+0000000000
+cleartomark 
+errordict /rangecheck FrameDict /tmprangecheck get put 
+FrameDict /bug get { 
+	/readline {
+		/gstring exch def
+		/gfile exch def
+		/gindex 0 def
+		{
+			gfile read pop 
+			dup 10 eq {exit} if 
+			dup 13 eq {exit} if 
+			gstring exch gindex exch put 
+			/gindex gindex 1 add def 
+		} loop
+		pop 
+		gstring 0 gindex getinterval true 
+		} def
+	} if
+/FMVERSION {
+	FMversion ne {
+		/Times-Roman findfont 18 scalefont setfont
+		100 100 moveto
+		(FrameMaker version does not match postscript_prolog!)
+		dup =
+		show showpage
+		} if
+	} def 
+/FMLOCAL {
+	FrameDict begin
+	0 def 
+	end 
+	} def 
+	/gstring FMLOCAL
+	/gfile FMLOCAL
+	/gindex FMLOCAL
+	/orgxfer FMLOCAL
+	/orgproc FMLOCAL
+	/organgle FMLOCAL
+	/orgfreq FMLOCAL
+	/yscale FMLOCAL
+	/xscale FMLOCAL
+	/manualfeed FMLOCAL
+	/paperheight FMLOCAL
+	/paperwidth FMLOCAL
+/FMDOCUMENT { 
+	array /FMfonts exch def 
+	/#copies exch def
+	FrameDict begin
+	0 ne dup {setmanualfeed} if
+	/manualfeed exch def
+	/paperheight exch def
+	/paperwidth exch def
+	/yscale exch def
+	/xscale exch def
+	currenttransfer cvlit /orgxfer exch def
+	currentscreen cvlit /orgproc exch def
+	/organgle exch def /orgfreq exch def
+	setpapername 
+	manualfeed {true} {papersize} ifelse 
+	{manualpapersize} {false} ifelse 
+	{desperatepapersize} if
+	end 
+	} def 
+	/pagesave FMLOCAL
+	/orgmatrix FMLOCAL
+	/landscape FMLOCAL
+/FMBEGINPAGE { 
+	FrameDict begin 
+	/pagesave save def
+	3.86 setmiterlimit
+	/landscape exch 0 ne def
+	landscape { 
+		90 rotate 0 exch neg translate pop 
+		}
+		{pop pop}
+		ifelse
+	xscale yscale scale
+	/orgmatrix matrix def
+	gsave 
+	} def 
+/FMENDPAGE {
+	grestore 
+	pagesave restore
+	end 
+	showpage
+	} def 
+/FMFONTDEFINE { 
+	FrameDict begin
+	findfont 
+	ReEncode 
+	1 index exch 
+	definefont 
+	FMfonts 3 1 roll 
+	put
+	end 
+	} def 
+/FMFILLS {
+	FrameDict begin
+	array /fillvals exch def
+	end 
+	} def 
+/FMFILL {
+	FrameDict begin
+	 fillvals 3 1 roll put
+	end 
+	} def 
+/FMNORMALIZEGRAPHICS { 
+	newpath
+	0.0 0.0 moveto
+	1 setlinewidth
+	0 setlinecap
+	0 0 0 sethsbcolor
+	0 setgray 
+	} bind def
+	/fx FMLOCAL
+	/fy FMLOCAL
+	/fh FMLOCAL
+	/fw FMLOCAL
+	/llx FMLOCAL
+	/lly FMLOCAL
+	/urx FMLOCAL
+	/ury FMLOCAL
+/FMBEGINEPSF { 
+	end 
+	/FMEPSF save def 
+	/showpage {} def 
+	FMNORMALIZEGRAPHICS 
+	[/fy /fx /fh /fw /ury /urx /lly /llx] {exch def} forall 
+	fx fy translate 
+	rotate
+	fw urx llx sub div fh ury lly sub div scale 
+	llx neg lly neg translate 
+	} bind def
+/FMENDEPSF {
+	FMEPSF restore
+	FrameDict begin 
+	} bind def
+FrameDict begin 
+/setmanualfeed {
+%%BeginFeature *ManualFeed True
+	 statusdict /manualfeed true put
+%%EndFeature
+	} def
+/max {2 copy lt {exch} if pop} bind def
+/min {2 copy gt {exch} if pop} bind def
+/inch {72 mul} def
+/pagedimen { 
+	paperheight sub abs 16 lt exch 
+	paperwidth sub abs 16 lt and
+	{/papername exch def} {pop} ifelse
+	} def
+	/papersizedict FMLOCAL
+/setpapername { 
+	/papersizedict 14 dict def 
+	papersizedict begin
+	/papername /unknown def 
+		/Letter 8.5 inch 11.0 inch pagedimen
+		/LetterSmall 7.68 inch 10.16 inch pagedimen
+		/Tabloid 11.0 inch 17.0 inch pagedimen
+		/Ledger 17.0 inch 11.0 inch pagedimen
+		/Legal 8.5 inch 14.0 inch pagedimen
+		/Statement 5.5 inch 8.5 inch pagedimen
+		/Executive 7.5 inch 10.0 inch pagedimen
+		/A3 11.69 inch 16.5 inch pagedimen
+		/A4 8.26 inch 11.69 inch pagedimen
+		/A4Small 7.47 inch 10.85 inch pagedimen
+		/B4 10.125 inch 14.33 inch pagedimen
+		/B5 7.16 inch 10.125 inch pagedimen
+	end
+	} def
+/papersize {
+	papersizedict begin
+		/Letter {lettertray letter} def
+		/LetterSmall {lettertray lettersmall} def
+		/Tabloid {11x17tray 11x17} def
+		/Ledger {ledgertray ledger} def
+		/Legal {legaltray legal} def
+		/Statement {statementtray statement} def
+		/Executive {executivetray executive} def
+		/A3 {a3tray a3} def
+		/A4 {a4tray a4} def
+		/A4Small {a4tray a4small} def
+		/B4 {b4tray b4} def
+		/B5 {b5tray b5} def
+		/unknown {unknown} def
+	papersizedict dup papername known {papername} {/unknown} ifelse get
+	end
+	/FMdicttop countdictstack 1 add def 
+	statusdict begin stopped end 
+	countdictstack -1 FMdicttop {pop end} for 
+	} def
+/manualpapersize {
+	papersizedict begin
+		/Letter {letter} def
+		/LetterSmall {lettersmall} def
+		/Tabloid {11x17} def
+		/Ledger {ledger} def
+		/Legal {legal} def
+		/Statement {statement} def
+		/Executive {executive} def
+		/A3 {a3} def
+		/A4 {a4} def
+		/A4Small {a4small} def
+		/B4 {b4} def
+		/B5 {b5} def
+		/unknown {unknown} def
+	papersizedict dup papername known {papername} {/unknown} ifelse get
+	end
+	stopped 
+	} def
+/desperatepapersize {
+	statusdict /setpageparams known
+		{
+		paperwidth paperheight 0 1 
+		statusdict begin
+		{setpageparams} stopped pop 
+		end
+		} if
+	} def
+/savematrix {
+	orgmatrix currentmatrix pop
+	} bind def
+/restorematrix {
+	orgmatrix setmatrix
+	} bind def
+/dmatrix matrix def
+/dpi    72 0 dmatrix defaultmatrix dtransform
+    dup mul exch   dup mul add   sqrt def
+/freq dpi 18.75 div 8 div round dup 0 eq {pop 1} if 8 mul dpi exch div def
+/sangle 1 0 dmatrix defaultmatrix dtransform exch atan def
+/DiacriticEncoding [
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /space /exclam /quotedbl
+/numbersign /dollar /percent /ampersand /quotesingle /parenleft
+/parenright /asterisk /plus /comma /hyphen /period /slash /zero /one
+/two /three /four /five /six /seven /eight /nine /colon /semicolon
+/less /equal /greater /question /at /A /B /C /D /E /F /G /H /I /J /K
+/L /M /N /O /P /Q /R /S /T /U /V /W /X /Y /Z /bracketleft /backslash
+/bracketright /asciicircum /underscore /grave /a /b /c /d /e /f /g /h
+/i /j /k /l /m /n /o /p /q /r /s /t /u /v /w /x /y /z /braceleft /bar
+/braceright /asciitilde /.notdef /Adieresis /Aring /Ccedilla /Eacute
+/Ntilde /Odieresis /Udieresis /aacute /agrave /acircumflex /adieresis
+/atilde /aring /ccedilla /eacute /egrave /ecircumflex /edieresis
+/iacute /igrave /icircumflex /idieresis /ntilde /oacute /ograve
+/ocircumflex /odieresis /otilde /uacute /ugrave /ucircumflex
+/udieresis /dagger /.notdef /cent /sterling /section /bullet
+/paragraph /germandbls /registered /copyright /trademark /acute
+/dieresis /.notdef /AE /Oslash /.notdef /.notdef /.notdef /.notdef
+/yen /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/ordfeminine /ordmasculine /.notdef /ae /oslash /questiondown
+/exclamdown /logicalnot /.notdef /florin /.notdef /.notdef
+/guillemotleft /guillemotright /ellipsis /.notdef /Agrave /Atilde
+/Otilde /OE /oe /endash /emdash /quotedblleft /quotedblright
+/quoteleft /quoteright /.notdef /.notdef /ydieresis /Ydieresis
+/fraction /currency /guilsinglleft /guilsinglright /fi /fl /daggerdbl
+/periodcentered /quotesinglbase /quotedblbase /perthousand
+/Acircumflex /Ecircumflex /Aacute /Edieresis /Egrave /Iacute
+/Icircumflex /Idieresis /Igrave /Oacute /Ocircumflex /.notdef /Ograve
+/Uacute /Ucircumflex /Ugrave /dotlessi /circumflex /tilde /macron
+/breve /dotaccent /ring /cedilla /hungarumlaut /ogonek /caron
+] def
+/ReEncode { 
+	dup 
+	length 
+	dict begin 
+	{
+	1 index /FID ne 
+		{def} 
+		{pop pop} ifelse 
+	} forall 
+	0 eq {/Encoding DiacriticEncoding def} if 
+	currentdict 
+	end 
+	} bind def
+/graymode true def
+	/bwidth FMLOCAL
+	/bpside FMLOCAL
+	/bstring FMLOCAL
+	/onbits FMLOCAL
+	/offbits FMLOCAL
+	/xindex FMLOCAL
+	/yindex FMLOCAL
+	/x FMLOCAL
+	/y FMLOCAL
+/setpattern {
+	 /bwidth  exch def
+	 /bpside  exch def
+	 /bstring exch def
+	 /onbits 0 def  /offbits 0 def
+	 freq sangle landscape {90 add} if 
+		{/y exch def
+		 /x exch def
+		 /xindex x 1 add 2 div bpside mul cvi def
+		 /yindex y 1 add 2 div bpside mul cvi def
+		 bstring yindex bwidth mul xindex 8 idiv add get
+		 1 7 xindex 8 mod sub bitshift and 0 ne
+		 {/onbits  onbits  1 add def 1}
+		 {/offbits offbits 1 add def 0}
+		 ifelse
+		}
+		setscreen
+	 {} settransfer
+	 offbits offbits onbits add div FMsetgray
+	/graymode false def
+	} bind def
+/grayness {
+	FMsetgray
+	graymode not {
+		/graymode true def
+		orgxfer cvx settransfer
+		orgfreq organgle orgproc cvx setscreen
+		} if
+	} bind def
+	/HUE FMLOCAL
+	/SAT FMLOCAL
+	/BRIGHT FMLOCAL
+	/Colors FMLOCAL
+FMPrintInColor 
+	
+	{
+	/HUE 0 def
+	/SAT 0 def
+	/BRIGHT 0 def
+	% array of arrays Hue and Sat values for the separations [HUE BRIGHT]
+	/Colors   
+	[[0    0  ]    % black
+	 [0    0  ]    % white
+	 [0.00 1.0]    % red
+	 [0.37 1.0]    % green
+	 [0.60 1.0]    % blue
+	 [0.50 1.0]    % cyan
+	 [0.83 1.0]    % magenta
+	 [0.16 1.0]    % comment / yellow
+	 ] def
+      
+	/BEGINBITMAPCOLOR { 
+		BITMAPCOLOR} def
+	/BEGINBITMAPCOLORc { 
+		BITMAPCOLORc} def
+	/BEGINBITMAPTRUECOLOR { 
+		BITMAPTRUECOLOR } def
+	/BEGINBITMAPCOLORc { 
+		BITMAPTRUECOLORc } def
+	/K { 
+		Colors exch get dup
+		0 get /HUE exch store 
+		1 get /BRIGHT exch store
+		  HUE 0 eq BRIGHT 0 eq and
+			{1.0 SAT sub setgray}
+			{HUE SAT BRIGHT sethsbcolor} 
+		  ifelse
+		} def
+	/FMsetgray { 
+		/SAT exch 1.0 exch sub store 
+		  HUE 0 eq BRIGHT 0 eq and
+			{1.0 SAT sub setgray}
+			{HUE SAT BRIGHT sethsbcolor} 
+		  ifelse
+		} bind def
+	}
+	
+	{
+	/BEGINBITMAPCOLOR { 
+		BITMAPGRAY} def
+	/BEGINBITMAPCOLORc { 
+		BITMAPGRAYc} def
+	/BEGINBITMAPTRUECOLOR { 
+		BITMAPTRUEGRAY } def
+	/BEGINBITMAPTRUECOLORc { 
+		BITMAPTRUEGRAYc } def
+	/FMsetgray {setgray} bind def
+	/K { 
+		pop
+		} def
+	}
+ifelse
+/normalize {
+	transform round exch round exch itransform
+	} bind def
+/dnormalize {
+	dtransform round exch round exch idtransform
+	} bind def
+/lnormalize { 
+	0 dtransform exch cvi 2 idiv 2 mul 1 add exch idtransform pop
+	} bind def
+/H { 
+	lnormalize setlinewidth
+	} bind def
+/Z {
+	setlinecap
+	} bind def
+	/fillvals FMLOCAL
+/X { 
+	fillvals exch get
+	dup type /stringtype eq
+	{8 1 setpattern} 
+	{grayness}
+	ifelse
+	} bind def
+/V { 
+	gsave eofill grestore
+	} bind def
+/N { 
+	stroke
+	} bind def
+/M {newpath moveto} bind def
+/E {lineto} bind def
+/D {curveto} bind def
+/O {closepath} bind def
+	/n FMLOCAL
+/L { 
+ 	/n exch def
+	newpath
+	normalize
+	moveto 
+	2 1 n {pop normalize lineto} for
+	} bind def
+/Y { 
+	L 
+	closepath
+	} bind def
+	/x1 FMLOCAL
+	/x2 FMLOCAL
+	/y1 FMLOCAL
+	/y2 FMLOCAL
+	/rad FMLOCAL
+/R { 
+	/y2 exch def
+	/x2 exch def
+	/y1 exch def
+	/x1 exch def
+	x1 y1
+	x2 y1
+	x2 y2
+	x1 y2
+	4 Y 
+	} bind def
+/RR { 
+	/rad exch def
+	normalize
+	/y2 exch def
+	/x2 exch def
+	normalize
+	/y1 exch def
+	/x1 exch def
+	newpath
+	x1 y1 rad add moveto
+	x1 y2 x2 y2 rad arcto
+	x2 y2 x2 y1 rad arcto
+	x2 y1 x1 y1 rad arcto
+	x1 y1 x1 y2 rad arcto
+	closepath
+	16 {pop} repeat
+	} bind def
+/C { 
+	grestore
+	gsave
+	R 
+	clip
+	} bind def
+	/FMpointsize FMLOCAL
+/F { 
+	FMfonts exch get
+	FMpointsize scalefont
+	setfont
+	} bind def
+/Q { 
+	/FMpointsize exch def
+	F 
+	} bind def
+/T { 
+	moveto show
+	} bind def
+/RF { 
+	rotate
+	0 ne {-1 1 scale} if
+	} bind def
+/TF { 
+	gsave
+	moveto 
+	RF
+	show
+	grestore
+	} bind def
+/P { 
+	moveto
+	0 32 3 2 roll widthshow
+	} bind def
+/PF { 
+	gsave
+	moveto 
+	RF
+	0 32 3 2 roll widthshow
+	grestore
+	} bind def
+/S { 
+	moveto
+	0 exch ashow
+	} bind def
+/SF { 
+	gsave
+	moveto
+	RF
+	0 exch ashow
+	grestore
+	} bind def
+/B { 
+	moveto
+	0 32 4 2 roll 0 exch awidthshow
+	} bind def
+/BF { 
+	gsave
+	moveto
+	RF
+	0 32 4 2 roll 0 exch awidthshow
+	grestore
+	} bind def
+/G { 
+	gsave
+	newpath
+	normalize translate 0.0 0.0 moveto 
+	dnormalize scale 
+	0.0 0.0 1.0 5 3 roll arc 
+	closepath fill
+	grestore
+	} bind def
+/A { 
+	gsave
+	savematrix
+	newpath
+	2 index 2 div add exch 3 index 2 div sub exch 
+	normalize 2 index 2 div sub exch 3 index 2 div add exch 
+	translate 
+	scale 
+	0.0 0.0 1.0 5 3 roll arc 
+	restorematrix
+	stroke
+	grestore
+	} bind def
+	/x FMLOCAL
+	/y FMLOCAL
+	/w FMLOCAL
+	/h FMLOCAL
+	/xx FMLOCAL
+	/yy FMLOCAL
+	/ww FMLOCAL
+	/hh FMLOCAL
+	/FMsaveobject FMLOCAL
+	/FMoptop FMLOCAL
+	/FMdicttop FMLOCAL
+/BEGINPRINTCODE { 
+	/FMdicttop countdictstack 1 add def 
+	/FMoptop count 4 sub def 
+	/FMsaveobject save def
+	userdict begin 
+	/showpage {} def 
+	FMNORMALIZEGRAPHICS 
+	3 index neg 3 index neg translate
+	} bind def
+/ENDPRINTCODE {
+	count -1 FMoptop {pop pop} for 
+	countdictstack -1 FMdicttop {pop end} for 
+	FMsaveobject restore 
+	} bind def
+/gn { 
+	0 
+	{	46 mul 
+		cf read pop 
+		32 sub 
+		dup 46 lt {exit} if 
+		46 sub add 
+		} loop
+	add 
+	} bind def
+	/str FMLOCAL
+/cfs { 
+	/str sl string def 
+	0 1 sl 1 sub {str exch val put} for 
+	str def 
+	} bind def
+/ic [ 
+	0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0223
+	0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0223
+	0
+	{0 hx} {1 hx} {2 hx} {3 hx} {4 hx} {5 hx} {6 hx} {7 hx} {8 hx} {9 hx}
+	{10 hx} {11 hx} {12 hx} {13 hx} {14 hx} {15 hx} {16 hx} {17 hx} {18 hx}
+	{19 hx} {gn hx} {0} {1} {2} {3} {4} {5} {6} {7} {8} {9} {10} {11} {12}
+	{13} {14} {15} {16} {17} {18} {19} {gn} {0 wh} {1 wh} {2 wh} {3 wh}
+	{4 wh} {5 wh} {6 wh} {7 wh} {8 wh} {9 wh} {10 wh} {11 wh} {12 wh}
+	{13 wh} {14 wh} {gn wh} {0 bl} {1 bl} {2 bl} {3 bl} {4 bl} {5 bl} {6 bl}
+	{7 bl} {8 bl} {9 bl} {10 bl} {11 bl} {12 bl} {13 bl} {14 bl} {gn bl}
+	{0 fl} {1 fl} {2 fl} {3 fl} {4 fl} {5 fl} {6 fl} {7 fl} {8 fl} {9 fl}
+	{10 fl} {11 fl} {12 fl} {13 fl} {14 fl} {gn fl}
+	] def
+	/sl FMLOCAL
+	/val FMLOCAL
+	/ws FMLOCAL
+	/im FMLOCAL
+	/bs FMLOCAL
+	/cs FMLOCAL
+	/len FMLOCAL
+	/pos FMLOCAL
+/ms { 
+	/sl exch def 
+	/val 255 def 
+	/ws cfs 
+	/im cfs 
+	/val 0 def 
+	/bs cfs 
+	/cs cfs 
+	} bind def
+400 ms 
+/ip { 
+	is 
+	0 
+	cf cs readline pop 
+	{	ic exch get exec 
+		add 
+		} forall 
+	pop 
+	
+	} bind def
+/wh { 
+	/len exch def 
+	/pos exch def 
+	ws 0 len getinterval im pos len getinterval copy pop
+	pos len 
+	} bind def
+/bl { 
+	/len exch def 
+	/pos exch def 
+	bs 0 len getinterval im pos len getinterval copy pop
+	pos len 
+	} bind def
+/s1 1 string def
+/fl { 
+	/len exch def 
+	/pos exch def 
+	/val cf s1 readhexstring pop 0 get def
+	pos 1 pos len add 1 sub {im exch val put} for
+	pos len 
+	} bind def
+/hx { 
+	3 copy getinterval 
+	cf exch readhexstring pop pop 
+	} bind def
+	/h FMLOCAL
+	/w FMLOCAL
+	/d FMLOCAL
+	/lb FMLOCAL
+	/bitmapsave FMLOCAL
+	/is FMLOCAL
+	/cf FMLOCAL
+/wbytes { 
+	dup 
+	8 eq {pop} {1 eq {7 add 8 idiv} {3 add 4 idiv} ifelse} ifelse
+	} bind def
+/BEGINBITMAPBWc { 
+	1 {} COMMONBITMAPc
+	} bind def
+/BEGINBITMAPGRAYc { 
+	8 {} COMMONBITMAPc
+	} bind def
+/BEGINBITMAP2BITc { 
+	2 {} COMMONBITMAPc
+	} bind def
+/COMMONBITMAPc { 
+	/r exch def
+	/d exch def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/lb w d wbytes def 
+	sl lb lt {lb ms} if 
+	/bitmapsave save def 
+	r                    
+	/is im 0 lb getinterval def 
+	ws 0 lb getinterval is copy pop 
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{ip} image 
+	bitmapsave restore 
+	grestore
+	} bind def
+/BEGINBITMAPBW { 
+	1 {} COMMONBITMAP
+	} bind def
+/BEGINBITMAPGRAY { 
+	8 {} COMMONBITMAP
+	} bind def
+/BEGINBITMAP2BIT { 
+	2 {} COMMONBITMAP
+	} bind def
+/COMMONBITMAP { 
+	/r exch def
+	/d exch def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/bitmapsave save def 
+	r                    
+	/is w d wbytes string def
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{cf is readhexstring pop} image
+	bitmapsave restore 
+	grestore
+	} bind def
+	/proc1 FMLOCAL
+	/proc2 FMLOCAL
+	/newproc FMLOCAL
+/Fmcc {
+    /proc2 exch cvlit def
+    /proc1 exch cvlit def
+    /newproc proc1 length proc2 length add array def
+    newproc 0 proc1 putinterval
+    newproc proc1 length proc2 putinterval
+    newproc cvx
+} bind def
+/ngrayt 256 array def
+/nredt 256 array def
+/nbluet 256 array def
+/ngreent 256 array def
+	/gryt FMLOCAL
+	/blut FMLOCAL
+	/grnt FMLOCAL
+	/redt FMLOCAL
+	/indx FMLOCAL
+	/cynu FMLOCAL
+	/magu FMLOCAL
+	/yelu FMLOCAL
+	/k FMLOCAL
+	/u FMLOCAL
+/colorsetup {
+	currentcolortransfer
+	/gryt exch def
+	/blut exch def
+	/grnt exch def
+	/redt exch def
+	0 1 255 {
+		/indx exch def
+		/cynu 1 red indx get 255 div sub def
+		/magu 1 green indx get 255 div sub def
+		/yelu 1 blue indx get 255 div sub def
+		/k cynu magu min yelu min def
+		/u k currentundercolorremoval exec def
+		nredt indx 1 0 cynu u sub max sub redt exec put
+		ngreent indx 1 0 magu u sub max sub grnt exec put
+		nbluet indx 1 0 yelu u sub max sub blut exec put
+		ngrayt indx 1 k currentblackgeneration exec sub gryt exec put
+	} for
+	{255 mul cvi nredt exch get}
+	{255 mul cvi ngreent exch get}
+	{255 mul cvi nbluet exch get}
+	{255 mul cvi ngrayt exch get}
+	setcolortransfer
+	{pop 0} setundercolorremoval
+	{} setblackgeneration
+	} bind def
+	/tran FMLOCAL
+/fakecolorsetup {
+	/tran 256 string def
+	0 1 255 {/indx exch def 
+		tran indx
+		red indx get 77 mul
+		green indx get 151 mul
+		blue indx get 28 mul
+		add add 256 idiv put} for
+	currenttransfer
+	{255 mul cvi tran exch get 255.0 div}
+	exch Fmcc settransfer
+} bind def
+/BITMAPCOLOR { 
+	/d 8 def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/bitmapsave save def 
+	colorsetup
+	/is w d wbytes string def
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{cf is readhexstring pop} {is} {is} true 3 colorimage 
+	bitmapsave restore 
+	grestore
+	} bind def
+/BITMAPCOLORc { 
+	/d 8 def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/lb w d wbytes def 
+	sl lb lt {lb ms} if 
+	/bitmapsave save def 
+	colorsetup
+	/is im 0 lb getinterval def 
+	ws 0 lb getinterval is copy pop 
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{ip} {is} {is} true 3 colorimage
+	bitmapsave restore 
+	grestore
+	} bind def
+/BITMAPTRUECOLORc { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        
+        /is w string def
+        
+        ws 0 w getinterval is copy pop 
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        {ip} {gip} {bip} true 3 colorimage
+        bitmapsave restore 
+        grestore
+        } bind def
+/BITMAPTRUECOLOR { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        /is w string def
+        /gis w string def
+        /bis w string def
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        { cf is readhexstring pop } 
+        { cf gis readhexstring pop } 
+        { cf bis readhexstring pop } 
+        true 3 colorimage 
+        bitmapsave restore 
+        grestore
+        } bind def
+/BITMAPTRUEGRAYc { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        
+        /is w string def
+        
+        ws 0 w getinterval is copy pop 
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        {ip gip bip w gray} image
+        bitmapsave restore 
+        grestore
+        } bind def
+/ww FMLOCAL
+/r FMLOCAL
+/g FMLOCAL
+/b FMLOCAL
+/i FMLOCAL
+/gray { 
+        /ww exch def
+        /b exch def
+        /g exch def
+        /r exch def
+        0 1 ww 1 sub { /i exch def r i get .299 mul g i get .587 mul
+			b i get .114 mul add add r i 3 -1 roll floor cvi put } for
+        r
+        } bind def
+/BITMAPTRUEGRAY { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        /is w string def
+        /gis w string def
+        /bis w string def
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        { cf is readhexstring pop 
+          cf gis readhexstring pop 
+          cf bis readhexstring pop w gray}  image
+        bitmapsave restore 
+        grestore
+        } bind def
+/BITMAPGRAY { 
+	8 {fakecolorsetup} COMMONBITMAP
+	} bind def
+/BITMAPGRAYc { 
+	8 {fakecolorsetup} COMMONBITMAPc
+	} bind def
+/ENDBITMAP {
+	} bind def
+end 
+	/ALDsave FMLOCAL
+	/ALDmatrix matrix def ALDmatrix currentmatrix pop
+/StartALD {
+	/ALDsave save def
+	 savematrix
+	 ALDmatrix setmatrix
+	} bind def
+/InALD {
+	 restorematrix
+	} bind def
+/DoneALD {
+	 ALDsave restore
+	} bind def
+%%EndProlog
+%%BeginSetup
+(3.0) FMVERSION
+1 1 612 792 0 1 12 FMDOCUMENT
+0 0 /Times-Italic FMFONTDEFINE
+1 0 /Times-Roman FMFONTDEFINE
+2 0 /Courier FMFONTDEFINE
+3 1 /Symbol FMFONTDEFINE
+4 0 /Times-Bold FMFONTDEFINE
+32 FMFILLS
+0 0 FMFILL
+1 0.1 FMFILL
+2 0.3 FMFILL
+3 0.5 FMFILL
+4 0.7 FMFILL
+5 0.9 FMFILL
+6 0.97 FMFILL
+7 1 FMFILL
+8 <0f1e3c78f0e1c387> FMFILL
+9 <0f87c3e1f0783c1e> FMFILL
+10 <cccccccccccccccc> FMFILL
+11 <ffff0000ffff0000> FMFILL
+12 <8142241818244281> FMFILL
+13 <03060c183060c081> FMFILL
+14 <c06030180c060381> FMFILL
+16 1 FMFILL
+17 0.9 FMFILL
+18 0.7 FMFILL
+19 0.5 FMFILL
+20 0.3 FMFILL
+21 0.1 FMFILL
+22 0.03 FMFILL
+23 0 FMFILL
+24 <f0e1c3870f1e3c78> FMFILL
+25 <f0783c1e0f87c3e1> FMFILL
+26 <3333333333333333> FMFILL
+27 <0000ffff0000ffff> FMFILL
+28 <7ebddbe7e7dbbd7e> FMFILL
+29 <fcf9f3e7cf9f3f7e> FMFILL
+30 <3f9fcfe7f3f9fc7e> FMFILL
+%%EndSetup
+%%Page: "95" 1
+%%BeginPaperSize: Letter
+%%EndPaperSize
+612 792 0 FMBEGINPAGE
+144.33 684 468.5 694 R
+7 X
+0 K
+V
+144.33 106.33 468.5 116.33 R
+V
+0 9 Q
+0 X
+(95) 459.35 110.33 T
+145.16 683.91 144.17 684 145.16 684.09 144.67 684 4 Y
+V
+467.34 684.09 468.33 684 467.34 683.91 467.83 684 4 Y
+V
+144.67 684 467.83 684 2 L
+0.5 H
+0 Z
+N
+1 10 Q
+7 X
+1 K
+(Chapter) 171 673.33 T
+(30Practical C++ Programming) 205.14 673.33 T
+144 594 252 670 R
+6 X
+0 K
+V
+0 F
+0 X
+(\245) 150 657.33 T
+(Teacher\325s Notes) 159 657.33 T
+(\245) 150 642.33 T
+(Classroom) 159 642.33 T
+(Presentation) 159 630.33 T
+(Suggestions) 159 618.33 T
+(\245) 150 603.33 T
+(Review Questions) 159 603.33 T
+0 24 Q
+(Supplement: From) 289.13 553 T
+(C to C++) 373.3 527 T
+0 10 Q
+(New nobility is but the act of power, but ancient nobility is the act of time.) 172.26 461.33 T
+1 F
+(\321 Francis Bacon) 341.97 442.33 T
+0 18 Q
+(T) 144.33 406 T
+(eacher) 152.68 406 T
+(\325) 202.3 406 T
+(s Notes) 205.97 406 T
+1 10 Q
+(This supplement is for those of you who are teaching C++ to C programmers.) 144.33 385.33 T
+0.75 (One of the major problems with people who already know C is that they know) 144.33 366.33 P
+0.55 (how to program. Thus they have a tendency to write C code even when using a) 144.33 353.33 P
+(C++ compiler and avoid using the new features of the language.) 144.33 340.33 T
+0.76 (Your job is to help ease them into writing C++ code. A good start is to outlaw) 144.33 321.33 P
+2.17 (the use of the) 144.33 308.33 P
+2 F
+5.22 (printf) 209.1 308.33 P
+1 F
+2.17 ( statement.) 245.08 308.33 P
+1 8 Q
+1.74 (*) 290.56 312.33 P
+1 10 Q
+2.17 ( Also watch out for people who use the) 294.56 308.33 P
+(pointer parameters where reference parameters can be used:) 144.33 295.33 T
+2 8 Q
+-0.8 (int funct\050int *param\051 // Not good) 162.33 277.67 S
+-0.8 (int funct\050int &param\051 // Better) 162.33 267.67 S
+1 10 Q
+0.37 (We start with a short lecture on style. As a professional programmer I\325ve had to) 144.33 250.33 P
+0.23 (maintain a lot of code. Most of this code is in very poor condition. Hopefully by) 144.33 237.33 P
+1.55 (teaching commenting and style early we can convince future programmers to) 144.33 224.33 P
+(write well commented, easy to read programs.) 144.33 211.33 T
+0.89 (In this chapter we describe how to comment programs. It may seem strange to) 144.33 192.33 P
+0.81 (learn how to comment before we know how to program, but the comments are) 144.33 179.33 P
+(the most important part of the program.) 144.33 166.33 T
+144.33 144 468.5 161.98 C
+144.33 144 468.5 161.98 R
+7 X
+0 K
+V
+145.41 149.95 217.41 149.95 2 L
+V
+0.5 H
+2 Z
+0 X
+N
+90 72 522 720 C
+1 8 Q
+0 X
+0 K
+-0.4 (*) 144.33 138.67 P
+1 10 Q
+-0.5 ( \050) 151.53 138.67 P
+2 F
+-1.19 (sprintf) 156.86 138.67 P
+1 F
+-0.5 ( is considered OK because it is clearer and easier to use than the C++) 198.84 138.67 P
+(version.\051) 144.33 129.67 T
+FMENDPAGE
+%%EndPage: "95" 2
+%%Page: "96" 2
+612 792 0 FMBEGINPAGE
+144.33 684 468.5 694 R
+7 X
+0 K
+V
+0 9 Q
+0 X
+(Chapter) 317.54 688 T
+(30: Supplement: From C to C++) 349.25 688 T
+145.16 683.91 144.17 684 145.16 684.09 144.67 684 4 Y
+V
+467.34 684.09 468.33 684 467.34 683.91 467.83 684 4 Y
+V
+144.67 684 467.83 684 2 L
+7 X
+V
+0.5 H
+0 Z
+0 X
+N
+144.36 106.34 468.36 116.35 R
+7 X
+V
+0 X
+(96) 459.37 110.35 T
+144.33 126 468.5 666 R
+7 X
+V
+1 10 Q
+0 X
+2.17 (That last deserves repeating, \322Comments are the most important part of the) 144.33 659.33 P
+(program.\323 I grade homework 60% on comments and 40% on code.) 144.33 646.33 T
+0.53 (At this point it may seem that I\325m somewhat of a fanatic on commenting. I am.) 144.33 627.33 P
+2.09 (You get this way after spending years of going through uncommented code) 144.33 614.33 P
+(while trying to maintain it.) 144.33 601.33 T
+3.46 (The purpose of this chapter is to convince your students to put copious) 144.33 582.33 P
+(comments in the code.) 144.33 569.33 T
+1.61 (Comments should be written as an integral part of the programming process.) 144.33 550.33 P
+0.39 (Time and time again I\325ve heard, \322Here\325s homework, but I didn\325t have to put the) 144.33 537.33 P
+(comments in.\323) 144.33 524.33 T
+1.26 (My answer, \322You should put the comments in first. I don\325t mind too much if) 144.33 505.33 P
+0.74 (you put in the comments and don\325t have enough time to do the code, but don\325t) 144.33 492.33 P
+(leave out the comments \321 ever!\323) 144.33 479.33 T
+(When I was grading homework, I had a rubber stamp made up:) 144.33 441.33 T
+0.99 (If you teach your students one thing it should be to make their programs clear) 144.33 375.33 P
+(and easy to understand. Comments are an integral part of that process.) 144.33 362.33 T
+0.58 (Finally, we go through a list of the features that are new to C++. The two main) 144.33 343.33 P
+1.61 (things we teach in this chapter are the basics of the new I/O system and the) 144.33 330.33 P
+(extensive new parameter passing mechanisms.) 144.33 317.33 T
+0 18 Q
+(Classr) 144.33 281 T
+(oom Pr) 190.66 281 T
+(esentation Suggestions) 243.46 281 T
+1 10 Q
+0.95 (There should be a style sheet for the class. This can be created by the class or) 144.33 260.33 P
+(supplied by the instructor.) 144.33 247.33 T
+0.5 (It should include a list of what you as a teacher want for the heading comments) 144.33 228.33 P
+(of each assignment. Suggestions include:) 144.33 215.33 T
+(\245) 144.33 196.33 T
+(The Student\325s name) 162.33 196.33 T
+(\245) 144.33 179.33 T
+(The assignment number) 162.33 179.33 T
+(\245) 144.33 162.33 T
+(Student ID number) 162.33 162.33 T
+(\245) 144.33 145.33 T
+(And all the other stuff detailed in this chapter.) 162.33 145.33 T
+144.33 126 468.5 666 C
+230.13 391 382.71 438 C
+3 18 Q
+0 X
+0 K
+(\334) 257.13 411 T
+1 F
+(Comment!) 274.88 411 T
+248.13 402 356.13 429 R
+0.5 H
+2 Z
+N
+144.33 126 468.5 666 C
+90 72 522 720 C
+FMENDPAGE
+%%EndPage: "96" 3
+%%Page: "97" 3
+612 792 0 FMBEGINPAGE
+144.33 684 468.5 694 R
+7 X
+0 K
+V
+0 9 Q
+0 X
+(Chapter) 317.54 688 T
+(30: Supplement: From C to C++) 349.25 688 T
+145.16 683.91 144.17 684 145.16 684.09 144.67 684 4 Y
+V
+467.34 684.09 468.33 684 467.34 683.91 467.83 684 4 Y
+V
+144.67 684 467.83 684 2 L
+7 X
+V
+0.5 H
+0 Z
+0 X
+N
+144.36 106.34 468.36 116.35 R
+7 X
+V
+0 X
+(97) 459.37 110.35 T
+144.33 126 468.5 666 R
+7 X
+V
+0 14 Q
+0 X
+(Call by V) 144.33 656.67 T
+(alue Demonstration) 195.64 656.67 T
+1 10 Q
+0.79 (The general idea is to have the members of the class execute by hand a simple) 144.33 637.33 P
+1.13 (program to compute the area of a rectangle. Assign one student the job of the) 144.33 624.33 P
+2 F
+(funct) 144.33 611.33 T
+1 F
+( function. His \322code\323 is:) 174.32 611.33 T
+2 8 Q
+-0.8 (void funct\050int j\051 {) 162.33 593.67 S
+-0.8 (j++;) 182.32 583.67 S
+-0.8 (}) 162.33 573.67 S
+1 10 Q
+(Have him write down his code on the right side of the board.) 144.33 556.33 T
+(Another student is given the job of) 144.33 537.33 T
+2 F
+(main) 285.64 537.33 T
+1 F
+(. His code is:) 309.62 537.33 T
+2 8 Q
+-0.8 (main\050\051) 162.33 519.67 S
+-0.8 ({) 162.33 509.67 S
+-0.8 (int my_j = 20;) 178.32 499.67 S
+-0.8 (func\050j\051;) 178.32 479.67 S
+-0.8 (cout << \322my_j is \322 << my_j<< \324\134n\325;) 178.97 469.67 S
+-0.8 (return \0500\051;) 178.32 459.67 S
+-0.8 (}) 162.33 449.67 S
+1 10 Q
+0.52 (The) 144.33 432.33 P
+2 F
+1.24 (main) 162.89 432.33 P
+1 F
+0.52 ( student hand executes his code. When he comes to the) 186.88 432.33 P
+2 F
+1.24 (funt) 414.62 432.33 P
+1 F
+0.52 ( call he) 438.6 432.33 P
+(should write 20 on a slip of paper and pass it to the) 144.33 419.33 T
+2 F
+(funt) 350.59 419.33 T
+1 F
+( student.) 374.58 419.33 T
+1.1 (Point out that the information is passed one way from) 144.33 400.33 P
+2 F
+2.63 (main) 372.38 400.33 P
+1 F
+1.1 ( to) 396.37 400.33 P
+2 F
+2.63 (funct) 411.33 400.33 P
+1 F
+1.1 (. Once) 441.32 400.33 P
+1.2 (the) 144.33 387.33 P
+2 F
+2.88 (funct) 160.24 387.33 P
+1 F
+1.2 ( student gets the note, he can do anything with it. He can alter the) 190.23 387.33 P
+0.68 (values, eat it, anything. The only thing he can\325t do with it is pass it back to the) 144.33 374.33 P
+2 F
+(main) 144.33 361.33 T
+1 F
+( student.) 168.32 361.33 T
+0 14 Q
+(Refer) 144.33 327.67 T
+(ence V) 174.12 327.67 T
+(alues) 210.25 327.67 T
+1 10 Q
+(Set up the main and funct students as before. The) 144.33 308.33 T
+2 F
+(area) 343.91 308.33 T
+1 F
+( student code is now:) 367.9 308.33 T
+2 8 Q
+-0.8 (int area\050int &j\051 {) 162.33 290.67 S
+-0.8 (j++;) 182.32 280.67 S
+-0.8 (}) 162.33 270.67 S
+1 10 Q
+2.37 (With references, the parameter passing is different. Have the) 144.33 253.33 P
+2 F
+5.7 (main) 410.77 253.33 P
+1 F
+2.37 ( student) 434.75 253.33 P
+1.91 (create two boxes labeled) 144.33 240.33 P
+2 F
+4.58 (my_width) 252.99 240.33 P
+1 F
+1.91 ( and) 300.96 240.33 P
+2 F
+4.58 (my_height) 324.21 240.33 P
+1 F
+1.91 ( in the middle of the) 378.18 240.33 P
+(board. The labels should be on the left toward the) 144.33 227.33 T
+2 F
+(main) 345.02 227.33 T
+1 F
+( side of the board.) 369.01 227.33 T
+FMENDPAGE
+%%EndPage: "97" 4
+%%Page: "98" 4
+612 792 0 FMBEGINPAGE
+144.33 684 468.5 694 R
+7 X
+0 K
+V
+0 9 Q
+0 X
+(Chapter) 317.54 688 T
+(30: Supplement: From C to C++) 349.25 688 T
+145.16 683.91 144.17 684 145.16 684.09 144.67 684 4 Y
+V
+467.34 684.09 468.33 684 467.34 683.91 467.83 684 4 Y
+V
+144.67 684 467.83 684 2 L
+7 X
+V
+0.5 H
+0 Z
+0 X
+N
+144.36 106.34 468.36 116.35 R
+7 X
+V
+0 X
+(98) 459.37 110.35 T
+144.33 126 468.5 666 R
+7 X
+V
+1 10 Q
+0 X
+0.98 (When the call is made, the) 144.33 659.33 P
+2 F
+2.34 (area) 258.72 659.33 P
+1 F
+0.98 ( student puts the labels) 282.71 659.33 P
+2 F
+2.34 (width) 381.15 659.33 P
+1 F
+0.98 ( and) 411.14 659.33 P
+2 F
+2.34 (height) 432.52 659.33 P
+1 F
+0.94 (on the right side of the boxes. This means that each box will have two names.) 144.33 646.33 P
+(There is only one box.) 144.33 633.33 T
+0.81 (It should be noted that if the function) 144.33 546.33 P
+2 F
+1.94 (funct) 301.81 546.33 P
+1 F
+0.81 ( changes anything in the box, the) 331.8 546.33 P
+0.55 (change will be reflected in the) 144.33 533.33 P
+2 F
+1.31 (main) 270.83 533.33 P
+1 F
+0.55 ( program. That\325s because there is only one) 294.82 533.33 P
+(box with two labels.) 144.33 520.33 T
+2.18 (The process of adding a label) 144.33 501.33 P
+2 F
+5.23 (j) 277.31 501.33 P
+1 F
+2.18 ( to the box already labeled) 283.3 501.33 P
+2 F
+5.23 (my_j) 404.63 501.33 P
+1 F
+2.18 ( is called) 428.61 501.33 P
+0 F
+(binding) 144.33 488.33 T
+1 F
+(, and it is automatically performed by C++ during a function call.) 174.88 488.33 T
+0 14 Q
+(Parameter T) 144.33 454.67 T
+(ype Summary) 214.42 454.67 T
+1 10 Q
+1.16 (C++ has a lot of different ways to pass parameters. Slide) 144.33 435.33 P
+1.16 (205 lists the various) 384.79 435.33 P
+(types. At this point lots of examples are useful.) 144.33 422.33 T
+1.13 (One question that keeps cropping up: \322Aren\325t reference parameters just like C) 144.33 403.33 P
+(pointer variables?\323) 144.33 390.33 T
+1.71 (Answer: There are two differences: Pointer variables can point an array or a) 144.33 371.33 P
+0.33 (single variable. You can\325t tell which from inside the function. Reference param-) 144.33 358.33 P
+3.86 (eters can only reference one variable. Secondly, we\325ve studied reference) 144.33 345.33 P
+(parameters, and we haven\325t gotten to pointer variables yet.) 144.33 332.33 T
+0 14 Q
+(Wher) 144.33 298.67 T
+(e to go fr) 174.12 298.67 T
+(om her) 224.52 298.67 T
+(e) 263.25 298.67 T
+1 10 Q
+3.57 (Go through Chapter) 144.33 279.33 P
+3.57 (7,) 233.92 279.33 P
+0 F
+3.57 (The Programming Process) 247.48 279.33 P
+1 F
+3.57 (, then continue on with) 362.33 279.33 P
+(Chapter) 144.33 266.33 T
+(13,) 178.48 266.33 T
+0 F
+(Simple Classes) 193.47 266.33 T
+1 F
+( followed by the rest of the book.) 253.71 266.33 T
+144.33 126 468.5 666 C
+234.63 562 378.21 630 C
+270.63 576 342.63 603 R
+7 X
+0 K
+V
+0.5 H
+2 Z
+0 X
+N
+2 10 Q
+(j) 342.63 605.17 T
+(my_j) 243.63 605.18 T
+1 F
+(20) 296.63 587.18 T
+144.33 126 468.5 666 C
+90 72 522 720 C
+FMENDPAGE
+%%EndPage: "98" 5
+%%Page: "99" 5
+612 792 0 FMBEGINPAGE
+144.33 684 468.5 694 R
+7 X
+0 K
+V
+0 9 Q
+0 X
+(Chapter) 317.54 688 T
+(30: Supplement: From C to C++) 349.25 688 T
+145.16 683.91 144.17 684 145.16 684.09 144.67 684 4 Y
+V
+467.34 684.09 468.33 684 467.34 683.91 467.83 684 4 Y
+V
+144.67 684 467.83 684 2 L
+7 X
+V
+0.5 H
+0 Z
+0 X
+N
+144.36 106.34 468.36 116.35 R
+7 X
+V
+0 X
+(99) 459.37 110.35 T
+144.33 126 468.5 666 R
+7 X
+V
+0 18 Q
+0 X
+(Review Questions) 144.33 654 T
+1 10 Q
+(1.) 144.33 633.33 T
+(Why are comments) 162.33 633.33 T
+0 F
+(required) 242.55 633.33 T
+1 F
+( in a program?) 276.97 633.33 T
+1.6 (Comments provide the programmer with a clear, easy-to-read description) 162.33 616.33 P
+4.35 (of that the program does. They are required because uncommented) 162.33 603.33 P
+1.8 (programs are hard to understand \050sometimes even the person who wrote) 162.33 590.33 P
+2.95 (them can\325t understand them\051 Also uncommented extremely difficult to) 162.33 577.33 P
+(maintain.) 162.33 564.33 T
+1.2 (As the age and complexity of software programs skyrockets, maintenance) 162.33 547.33 P
+(\050and comments\051 becomes much more important. \050Page 35-36.\051) 162.33 534.33 T
+(2.) 144.33 517.33 T
+2.09 (Why must you write comments before or while you write the program,) 162.33 517.33 P
+(never after?) 162.33 504.33 T
+1.31 (Because at the time you write the code you know what you are doing. If) 162.33 487.33 P
+(you leave the commenting till later, you may forget and have to guess.) 162.33 474.33 T
+(3.) 144.33 457.33 T
+2.53 (Which is better: 1\051 The underscore method of writing names example:) 162.33 457.33 P
+2 F
+8.61 (this_is_a_var) 162.33 444.33 P
+1 F
+3.59 (, or the upper/lower case method:) 240.29 444.33 P
+2 F
+8.61 (ThisIsATest) 398.1 444.33 P
+1 F
+3.59 (?) 464.06 444.33 P
+(\050Note this is a religious issue and has no right answer.\051) 162.33 431.33 T
+3.8 (I like) 162.33 414.33 P
+2 F
+9.12 (this_is_a_var) 193.25 414.33 P
+1 F
+3.8 ( myself because you can run your program) 271.21 414.33 P
+0.3 (through a spelling checker. I think it is more readable. Also it allows you to) 162.33 401.33 P
+(use lower case only for variables and upper case only for constants.) 162.33 388.33 T
+(Some people think that) 162.33 371.33 T
+2 F
+(ThisIsATest) 257.28 371.33 T
+1 F
+( is more readable.) 323.24 371.33 T
+(4.) 144.33 354.33 T
+(Define) 162.33 354.33 T
+2 F
+(cout) 192.03 354.33 T
+1 F
+( and use it in a C++ statement.) 216.01 354.33 T
+(\322cout\323 is the C++ class that is used for writing data to the screen. Example:) 162.33 337.33 T
+2 8 Q
+-0.8 (cout << \322Hello World\134n\323;) 162.33 321.67 S
+1 10 Q
+(\050Page 53.\051) 162.33 306.33 T
+FMENDPAGE
+%%EndPage: "99" 6
+%%Page: "100" 6
+612 792 0 FMBEGINPAGE
+144.33 684 468.5 694 R
+7 X
+0 K
+V
+0 9 Q
+0 X
+(Chapter) 317.54 688 T
+(30: Supplement: From C to C++) 349.25 688 T
+145.16 683.91 144.17 684 145.16 684.09 144.67 684 4 Y
+V
+467.34 684.09 468.33 684 467.34 683.91 467.83 684 4 Y
+V
+144.67 684 467.83 684 2 L
+7 X
+V
+0.5 H
+0 Z
+0 X
+N
+144.36 106.34 468.36 116.35 R
+7 X
+V
+0 X
+(100) 454.88 110.35 T
+144.33 126 468.5 666 R
+7 X
+V
+1 10 Q
+0 X
+(5.) 144.33 659.33 T
+(Define the following:) 162.33 659.33 T
+(\322long int\323 a signed integer that may hold more data than an ordinary integer.) 162.33 583.38 T
+(\322short int\323 a signed integer that may hold less data than an ordinary integer.) 162.33 566.38 T
+1.44 (\322unsigned\323 variable that may hold only positive value. By sacrificing the) 162.33 549.38 P
+(sign bit, the number can hold twice as many positive values.) 162.33 536.38 T
+0.83 (\322signed\323 a number that hold positive and negative values. Since this is the) 162.33 519.38 P
+(default for integers and floating point variables, it is rarely used.) 162.33 506.38 T
+(\322float\323 a variable type that can hold real or fractional values.) 162.33 489.38 T
+(\322double\323 a real variable type that has more range and precision than \322float.\323) 162.33 472.38 T
+0.36 (\322register\323 a suggestion from the programmer to the compiler indicating that) 162.33 455.38 P
+0.69 (this variable is used a lot so it would be a good idea to put it in a machine) 162.33 442.38 P
+(register.) 162.33 429.38 T
+(\322auto\323 a variable that is automatically allocated from the stack.) 162.33 412.38 T
+0.56 (\322volatile\323 a special variable who\325s value may be changed by things outside) 162.33 395.38 P
+(the program. Used for things like memory mapped I/O.) 162.33 382.38 T
+(\322const\323 a named value that can not be changed.) 162.33 365.38 T
+(\322reference\323 an alias or second name for an already declared variable.) 162.33 348.38 T
+1.05 (\322extern\323 a variable that is defined in another file. Actually C++ won\325t get) 162.33 331.38 P
+(mad at you if you define it in the current file.) 162.33 318.38 T
+(\050Pages 76-77.\051) 162.33 301.38 T
+(6.) 144.33 284.38 T
+0.55 (Why must you use the notation) 162.33 284.38 P
+2 F
+1.33 (int\050very_short\051) 292.8 284.38 P
+1 F
+0.55 ( to write a very short) 382.74 284.38 P
+0.6 (number \050aka. a character variable\051? What would happen if you wrote it out) 162.33 271.38 P
+(without the) 162.33 258.38 T
+2 F
+(int) 210.09 258.38 T
+1 F
+( wrapper?) 228.08 258.38 T
+0.92 (The int\050x\051 notation changes the character variable\325s type from character to) 162.33 241.38 P
+1.03 (integer for the purpose of the write. If the int wrapper is left off, the C++) 162.33 228.38 P
+1.09 (would write the character variable out not as a very short integer but as a) 162.33 215.38 P
+0.76 (single character. After all, C++ does not know if you are using a character) 162.33 202.38 P
+(variable to hold a character or a very short int. \050Page 73.\051) 162.33 189.38 T
+(7.) 144.33 172.38 T
+(Define side effect.) 162.33 172.38 T
+1.11 (A side effect is an operation that occurs in addition to the main operation) 162.33 155.38 P
+(specified in a statement. \050Page 79.\051) 162.33 142.38 T
+(long int) 148.33 634.18 T
+(short int) 229.25 634.18 T
+(unsigned) 310.17 634.18 T
+(signed) 391.08 634.18 T
+(float) 148.33 621.2 T
+(double) 229.25 621.2 T
+(register) 310.17 621.2 T
+(auto) 391.08 621.2 T
+(volatile) 148.33 608.21 T
+(const) 229.25 608.21 T
+(reference) 310.17 608.21 T
+(extern) 391.08 608.21 T
+FMENDPAGE
+%%EndPage: "100" 7
+%%Page: "101" 7
+612 792 0 FMBEGINPAGE
+144.33 684 468.5 694 R
+7 X
+0 K
+V
+0 9 Q
+0 X
+(Chapter) 317.54 688 T
+(30: Supplement: From C to C++) 349.25 688 T
+145.16 683.91 144.17 684 145.16 684.09 144.67 684 4 Y
+V
+467.34 684.09 468.33 684 467.34 683.91 467.83 684 4 Y
+V
+144.67 684 467.83 684 2 L
+7 X
+V
+0.5 H
+0 Z
+0 X
+N
+144.36 106.34 468.36 116.35 R
+7 X
+V
+0 X
+(101) 454.88 110.35 T
+144.33 126 468.5 666 R
+7 X
+V
+1 10 Q
+0 X
+(8.) 144.33 659.33 T
+(Why are side effects bad things.) 162.33 659.33 T
+1.64 (The confuse the code and can easily cause unexpected things to happen.) 162.33 642.33 P
+2.17 (Using them can make the code dependent on things like the evaluation) 162.33 629.33 P
+1.56 (order of operands. They save space in the source code at the expense of) 162.33 616.33 P
+(clarity and reliability. \050Page 80-82.\051) 162.33 603.33 T
+(9.) 144.33 586.33 T
+(When is the following variable created, initialized and destroyed?) 162.33 586.33 T
+2 8 Q
+-0.8 (int funct\050void\051 {) 162.33 570.67 S
+-0.8 (int var = 0) 178.32 560.67 S
+-0.8 (// The variable in question) 242.28 560.67 S
+-0.8 (// ......) 178.97 550.67 S
+1 10 Q
+1.48 (The variable is created when the function is called. It is initialized every) 162.33 535.33 P
+0.21 (time the function starts up and it is destroyed at the end of the function. It is) 162.33 522.33 P
+(a temporary variable. \050Page 131-132.\051) 162.33 509.33 T
+(10.) 144.33 492.33 T
+(When is the following variable created, initialized and destroyed?) 162.33 492.33 T
+2 8 Q
+-0.8 (int funct\050void\051 {) 162.33 476.67 S
+-0.8 (static int var = 0) 178.32 466.67 S
+-0.8 (// The variable in question) 270.26 466.67 S
+-0.8 (// ......) 178.97 456.67 S
+1 10 Q
+0.69 (The variable is created when the program starts. It is initialized once when) 162.33 441.33 P
+1.43 (the program begins and it is destroyed when the program is done. It is a) 162.33 428.33 P
+(permanent variable. \050Page 131-132.\051) 162.33 415.33 T
+(11.) 144.33 398.33 T
+(When is the following variable created, initialized and destroyed?) 162.33 398.33 T
+2 8 Q
+-0.8 (int var = 0) 162.33 382.67 S
+-0.8 (// The variable in question) 226.29 382.67 S
+-0.8 (int funct\050void\051 {) 162.33 372.67 S
+-0.8 (// ......) 178.97 362.67 S
+1 10 Q
+0.69 (The variable is created when the program starts. It is initialized once when) 162.33 347.33 P
+1.43 (the program begins and it is destroyed when the program is done. It is a) 162.33 334.33 P
+(permanent variable. \050Page 131-132.\051) 162.33 321.33 T
+(12.) 144.33 304.33 T
+(Define \322reference\323?) 162.33 304.33 T
+0.58 (A reference is a variable that is really another name or alias for an existing) 162.33 287.33 P
+(variable.) 162.33 274.33 T
+(13.) 144.33 257.33 T
+(What is binding and when does it occur?) 162.33 257.33 T
+(Binding is the act of associating a reference with the variable that it aliases.) 162.33 240.33 T
+1.39 (Binding of reference variables occurs when they are declared. They must) 162.33 223.33 P
+1.11 (be declared with an initialization statement. \050Page 75.\051 Reference parame-) 162.33 210.33 P
+0.26 (ters are bound when the function is called. \050Page 138.\051 References may also) 162.33 197.33 P
+1.43 (be used for the return type of functions. In this case the return statement) 162.33 184.33 P
+(does the binding.) 162.33 171.33 T
+(14.) 144.33 154.33 T
+1.15 (What is the difference, if any, between the type of values returned by the) 162.33 154.33 P
+(following two functions:) 162.33 141.33 T
+FMENDPAGE
+%%EndPage: "101" 8
+%%Page: "102" 8
+612 792 0 FMBEGINPAGE
+144.33 684 468.5 694 R
+7 X
+0 K
+V
+0 9 Q
+0 X
+(Chapter) 317.54 688 T
+(30: Supplement: From C to C++) 349.25 688 T
+145.16 683.91 144.17 684 145.16 684.09 144.67 684 4 Y
+V
+467.34 684.09 468.33 684 467.34 683.91 467.83 684 4 Y
+V
+144.67 684 467.83 684 2 L
+7 X
+V
+0.5 H
+0 Z
+0 X
+N
+144.36 106.34 468.36 116.35 R
+7 X
+V
+0 X
+(102) 454.88 110.35 T
+144.33 126 468.5 666 R
+7 X
+V
+2 8 Q
+0 X
+-0.8 (int func1\050void\051) 162.33 660.67 S
+-0.8 (const int funct2\050void\051) 162.33 650.67 S
+1 10 Q
+0.33 (In actual practice there is no difference between the two declarations. \050Page) 162.33 635.33 P
+(137.\051) 162.33 622.33 T
+(15.) 144.33 605.33 T
+1.15 (What is the difference, if any, between the type of values returned by the) 162.33 605.33 P
+(following two functions:) 162.33 592.33 T
+2 8 Q
+-0.8 (int &fun1\050void\051) 162.33 576.67 S
+-0.8 (const int &fun2\050void\051) 162.33 566.67 S
+1 10 Q
+1.37 (The first one returns a reference to an integer variable \050or array element\051) 162.33 551.33 P
+0.75 (that can be modified. The second one returns a reference to an integer that) 162.33 538.33 P
+(can not be modified. \050Page 139.\051) 162.33 525.33 T
+(16.) 144.33 508.33 T
+2.3 (Which parameters in the following function can be modified inside the) 162.33 508.33 P
+(function:) 162.33 495.33 T
+2 8 Q
+-0.8 (void fun\050int one, const int two, int &three, const int &four\051;) 162.33 479.67 S
+1 10 Q
+(Parameters \322one\323, \322three\323 can be modified. \050Page 146.\051) 162.33 464.33 T
+(17.) 144.33 447.33 T
+2.11 (In the previous question, which parameters when changed will result in) 162.33 447.33 P
+(changes made to the caller\325s variables?) 162.33 434.33 T
+2.38 (If you change parameter \322three\323 the results will be passed back to the) 162.33 417.33 P
+(caller. \050Page 146.\051) 162.33 404.33 T
+(18.) 144.33 387.33 T
+2.3 (Which parameters in the following function can be modified inside the) 162.33 387.33 P
+(function:) 162.33 374.33 T
+2 8 Q
+-0.8 (void fun\050int one[], const int two[]\051;) 162.33 358.67 S
+1 10 Q
+(Parameter \322one\323 can be modified inside the function. \050Page 146.\051) 162.33 343.33 T
+(19.) 144.33 326.33 T
+2.11 (In the previous question, which parameters when changed will result in) 162.33 326.33 P
+(changes made to the caller\325s variables?) 162.33 313.33 T
+0.93 (Changes made to parameter \322one\323 will be passed back to the caller. \050Page) 162.33 296.33 P
+(146.\051) 162.33 283.33 T
+(20.) 144.33 266.33 T
+(Define \322Dangling Reference.\323) 162.33 266.33 T
+(A reference to a variable that has been destroyed. \050Page 140.\051) 162.33 249.33 T
+(21.) 144.33 232.33 T
+(Why are dangling references a bad thing?) 162.33 232.33 T
+0.69 (Because the reference is to something that doesn\325t exist, using it can cause) 162.33 215.33 P
+(unexpected trouble. \050Page 140.\051) 162.33 202.33 T
+(22.) 144.33 185.33 T
+0.4 (Can we overload the square function using the following two function defi-) 162.33 185.33 P
+(nitions?) 162.33 172.33 T
+2 8 Q
+-0.8 (int square\050int value\051;) 162.33 156.67 S
+-0.8 (float square\050float value\051;) 162.33 146.67 S
+1 10 Q
+(Yes. \050Page 142.\051) 162.33 131.33 T
+FMENDPAGE
+%%EndPage: "102" 9
+%%Page: "103" 9
+612 792 0 FMBEGINPAGE
+144.33 684 468.5 694 R
+7 X
+0 K
+V
+0 9 Q
+0 X
+(Chapter) 317.54 688 T
+(30: Supplement: From C to C++) 349.25 688 T
+145.16 683.91 144.17 684 145.16 684.09 144.67 684 4 Y
+V
+467.34 684.09 468.33 684 467.34 683.91 467.83 684 4 Y
+V
+144.67 684 467.83 684 2 L
+7 X
+V
+0.5 H
+0 Z
+0 X
+N
+144.36 106.34 468.36 116.35 R
+7 X
+V
+0 X
+(103) 454.88 110.35 T
+144.33 126 468.5 666 R
+7 X
+V
+1 10 Q
+0 X
+(23.) 144.33 659.33 T
+0.4 (Can we overload the square function using the following two function defi-) 162.33 659.33 P
+(nitions?) 162.33 646.33 T
+2 8 Q
+-0.8 (int square\050int value\051;) 162.33 630.67 S
+-0.8 (float square\050int value\051;) 162.33 620.67 S
+1 10 Q
+0.26 (No. The parameters to the function must be different in order to overload it.) 162.33 605.33 P
+(In this case both functions take a single integer as a parameter. \050Page 142.\051) 162.33 592.33 T
+(24.) 144.33 575.33 T
+(Define \322default parameters.\323) 162.33 575.33 T
+1.13 (Parameters who\325s value you don\325t have to define when you call the func-) 162.33 558.33 P
+(tion. If you don\325t define them, then default values are used. \050Page 143.\051) 162.33 545.33 T
+1.77 (C++ has no way to know parameters are missing from the beginning or) 162.33 528.33 P
+(middle of a parameter list. \050Page 143.\051) 162.33 515.33 T
+(25.) 144.33 498.33 T
+(What does the keyword) 162.33 498.33 T
+4 9 Q
+(inline) 259.48 498.33 T
+1 10 Q
+( do?) 280.96 498.33 T
+0.81 (It recommends to the compiler that the code for this function be generated) 162.33 481.33 P
+1.92 (\322inline\323 without the overhead of the code needed to call a function and) 162.33 468.33 P
+0.5 (return from it. It is used only for short function since the entire body of the) 162.33 455.33 P
+(function is place inline where the function is called. \050Page 144.\051) 162.33 442.33 T
+(26.) 144.33 425.33 T
+1.36 (What programming technique was used to solve the \322calculator problem\323) 162.33 425.33 P
+(of Chapter) 162.33 412.33 T
+(7,) 207.3 412.33 T
+0 F
+(The Programming Process) 217.29 412.33 T
+1 F
+(.) 325 412.33 T
+(\322Top down programming.\323 Mostly \050Page 147.\051) 162.33 395.33 T
+FMENDPAGE
+%%EndPage: "103" 10
+%%Trailer
+%%BoundingBox: 0 0 612 792
+%%Pages: 9 1
+%%DocumentFonts: Times-Italic
+%%+ Times-Roman
+%%+ Courier
+%%+ Symbol
+%%+ Times-Bold

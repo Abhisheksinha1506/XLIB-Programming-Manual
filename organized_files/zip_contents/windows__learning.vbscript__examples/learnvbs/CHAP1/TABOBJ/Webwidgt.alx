@@ -1,0 +1,34 @@
+
+<SCRIPT LANGUAGE="vbscript">
+<!--
+Dim pagearray(3)
+ pagearray(0) = "widgt3.htm"
+ pagearray(1) = "widgt4.htm"
+ pagearray(2) = "widgt5.htm"
+
+Sub TabStrip1_Click(ByVal Index)
+   Top.frames(1).location.href=pagearray(Index)
+end sub
+-->
+</SCRIPT>
+<DIV BACKGROUND="#ffffff" STYLE="LAYOUT:FIXED;WIDTH:477pt;HEIGHT:50pt;">
+    <OBJECT ID="TabStrip1"
+     CLASSID="CLSID:EAE50EB0-4A62-11CE-BED6-00AA00611080" STYLE="TOP:20pt;LEFT:0pt;WIDTH:470pt;HEIGHT:25pt;TABINDEX:0;ZINDEX:0;">
+        <PARAM NAME="ListIndex" VALUE="0">
+        <PARAM NAME="BackColor" VALUE="16777215">
+        <PARAM NAME="Size" VALUE="16581;882">
+        <PARAM NAME="Items" VALUE="Product Reviews;Specification;Stock Availability;">
+        <PARAM NAME="TipStrings" VALUE="What the press think of Web Widget;All the facts;Where you can buy Web Widget;">
+        <PARAM NAME="Names" VALUE="Tab1;Tab2;Tab3;">
+        <PARAM NAME="NewVersion" VALUE="-1">
+        <PARAM NAME="TabsAllocated" VALUE="3">
+        <PARAM NAME="Tags" VALUE=";;;">
+        <PARAM NAME="TabData" VALUE="3">
+        <PARAM NAME="Accelerator" VALUE="P;S;t;">
+        <PARAM NAME="FontCharSet" VALUE="0">
+        <PARAM NAME="FontPitchAndFamily" VALUE="2">
+        <PARAM NAME="FontWeight" VALUE="0">
+        <PARAM NAME="TabState" VALUE="3;3;3">
+    </OBJECT>
+</DIV>
+Qm8EÐ åaÔ 

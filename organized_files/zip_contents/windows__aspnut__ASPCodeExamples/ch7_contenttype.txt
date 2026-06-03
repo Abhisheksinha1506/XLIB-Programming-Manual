@@ -1,0 +1,12 @@
+<% 
+
+' The following code sets the value of the Content-Type
+' HTTP response header according to the value of a
+' local variable.
+If strData = "jpg" Then
+	Response.ContentType = "image/JPEG"
+Else
+	Response.ContentType = "text/plain"
+End If
+
+%>

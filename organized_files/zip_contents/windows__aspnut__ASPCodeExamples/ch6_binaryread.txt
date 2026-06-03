@@ -1,0 +1,24 @@
+<% 
+
+' The following code determines the total number of bytes sent
+' in the client's HTTP request. It then reads the bytes, checks
+' for errors, and if there are none reports to the client that
+' the read was successful.
+Dim lngTotalByteCount
+Dim vntRequestData
+
+On Error Resume Next
+
+lngTotalByteCount = Request.TotalBytes
+
+vntRequestData = Request.BinaryRead(lngTotalByteCount)
+If Err = 0 Then
+	' For details about the Response object see Chapter 8.
+	' For now, suffice it to say the following code, sends
+	' information to the client.
+	Response.Clear
+	Response.Write lngTotalByteCount " bytes successfully read.<BR>"
+	Response.End
+End If 
+
+%>

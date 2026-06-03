@@ -1,0 +1,55 @@
+<HTML>
+<HEAD>
+ <SCRIPT LANGUAGE="vbscript">
+  Sub ok_OnClick
+      If Right(top.main.location.href, 12) = "welcome.htm" then
+          top.main.location.href = "main.htm"
+      Else
+          top.main.location.href = ""
+      End If   
+
+  End Sub
+ </SCRIPT>
+<BODY BGCOLOR="white">
+<FONT FACE="arial" SIZE=2>
+<CENTER>
+<FORM NAME="colors">
+ Background Color
+ &nbsp;
+ <SELECT NAME="bgcol">
+ <OPTION SELECTED>White
+ <OPTION>Blue
+ <OPTION>Green
+ <OPTION>Black
+ <OPTION>Yellow
+ <OPTION>Red
+ <OPTION>Orange
+ <OPTION>Cyan
+ </SELECT>
+
+ &nbsp;
+ &nbsp;
+ 
+ Fore Color
+ &nbsp;
+
+ <SELECT NAME="fcol">
+ <OPTION>White
+ <OPTION>Blue
+ <OPTION>Green
+ <OPTION SELECTED>Black
+ <OPTION>Yellow
+ <OPTION>Red
+ <OPTION>Orange
+ <OPTION>Cyan
+ </SELECT>
+
+ &nbsp;
+ &nbsp;
+ <INPUT TYPE="button" NAME="ok" VALUE="OK">
+</FORM> 
+</CENTER>
+</BODY>
+</HTML>
+ 
+

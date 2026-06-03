@@ -1,0 +1,23 @@
+<%
+
+' Dimension local variables.
+Dim objNewMail
+Dim strRecipList
+
+' Instantiate a NewMail object.
+Set objNewMail = Server.CreateObject("CDONTS.NewMail")
+
+ ' Set the body string for the message.
+objNewMail.Body = _
+	"Wow, this message takes just a few lines of code."
+
+' Attach an attachment to your file and associate an Url with it. objNewMail.AttachURL _
+	"Proposal.htm", "htmdocs/april/", _
+	http://www.mysvr.com/graphics/, cdoEncodingBase64
+
+' Send the message. For details about the Send method,
+' see the section on this chapter.
+objNewMail.Send("me@here.com","you@there.com", _
+	"This is the subject",,cdoHigh)  
+
+%>

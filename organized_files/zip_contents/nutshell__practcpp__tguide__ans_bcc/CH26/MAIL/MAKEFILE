@@ -1,0 +1,25 @@
+#
+# Makefile for Borland's Borland-C++ compiler
+#
+CC=bcc
+#
+# Flags 
+#     	-N  -- Check for stack overflow
+#	-v  -- Enable debugging
+#	-w  -- Turn on all warnings
+#	-ml -- Large model
+#
+CFLAGS=-N -v -w -ml -I..\double
+all: mail.exe
+
+mail.exe: mail.obj io.obj
+	$(CC) $(CFLAGS) -email mail.obj io.obj
+
+mail.obj: mail.cpp mail.h io.h
+	$(CC) $(CFLAGS) -c mail.cpp
+
+io.obj: io.cpp mail.h io.h
+	$(CC) $(CFLAGS) -c io.cpp
+
+clean:
+	erase mail.exe mail.obj io.obj

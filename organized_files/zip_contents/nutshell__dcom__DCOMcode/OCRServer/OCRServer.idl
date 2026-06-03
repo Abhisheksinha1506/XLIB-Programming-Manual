@@ -1,0 +1,62 @@
+// OCRServer.idl : IDL source for OCRServer.dll
+//
+
+// This file will be processed by the MIDL tool to
+// produce the type library (OCRServer.tlb) and marshalling code.
+
+import "oaidl.idl";
+import "ocidl.idl";
+	[
+		object,
+		uuid(926AC9C3-6C4A-11D2-87D1-006008CDD9AE),
+		dual,
+		helpstring("IOcrProcessor Interface"),
+		pointer_default(unique)
+	]
+	interface IOcrProcessor : IDispatch
+	{
+		[id(1), helpstring("method OcrWholeImage")] HRESULT OcrWholeImage([in] VARIANT binaryImageArray, [out, retval] BSTR *pOcrText);
+	};
+
+struct PossibleWords {
+   wchar_t wszOne[16];
+   wchar_t wszTwo[16];
+};
+
+[object, uuid(00000002-AAAA-11D1-8753-006008CDD9AE)]
+interface ISpell : IUnknown
+{
+   HRESULT Check([in, string] wchar_t * pwszWord, 
+                 [out] struct PossibleWords *pWords);
+}
+
+
+[object, dual, uuid(00000003-AAAA-11D1-8753-006008CDD9AE)]
+interface IDispSpell : IDispatch
+{
+    [id(1)] HRESULT Check();
+}
+
+
+
+[
+	uuid(926AC9B7-6C4A-11D2-87D1-006008CDD9AE),
+	version(1.0),
+	helpstring("OCRServer 1.0 Type Library")
+]
+library OCRSERVERLib
+{
+	importlib("stdole32.tlb");
+	importlib("stdole2.tlb");
+
+	[
+		uuid(926AC9C4-6C4A-11D2-87D1-006008CDD9AE),
+		helpstring("OcrProcessor Class")
+	]
+	coclass OcrProcessor
+	{
+		[default] interface IOcrProcessor;
+		interface IDispSpell;
+		interface ISpell;
+	};
+};

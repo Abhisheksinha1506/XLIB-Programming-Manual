@@ -1,0 +1,55 @@
+[FROM GLOBAL.ASA]
+<%
+' Declare local variables.
+Dim appMyInfo
+
+' Instantiate a MyInfo object with Application level scope.
+Set Application("appMyInfo") = Server.CreateObject("MSWC.MyInfo")
+.
+.
+.
+%>
+
+
+
+
+<%
+
+' You can set the default values.
+Application("appMyInfo").PersonalName = "A. Keyton Weissinger"
+
+' You can also create (or set) new values.
+Application("appMyInfo").MyNewProp = "Custom Property Value"
+.
+.
+.
+' Now you can use these values as you would any other Application level values.
+%>
+
+The value of the PersonalName property is 
+<%= Application("appMyInfo").PersonalName %><BR>
+
+The value of the MyNewProp property is 
+<%= Application("appMyInfo").MyNewProp %><BR>
+
+
+
+
+<%
+
+' Set the URL for the first URL in the collection.
+Application("appMyInfo").URL(1) = "/Apps/HomeDir/Home.asp"
+
+' Set the description for the first URL in the collection.
+Application("appMyInfo").URLWords(1) = "My Site's Home Page"
+.
+.
+.
+' Now you can use these values to create a link (with a descriptive
+' name) to a particular URL.
+%>
+
+<A HREF = "Application("appMyInfo").URL(1)">
+<%=Application("appMyInfo").URLWords(1)%>
+</A>
+

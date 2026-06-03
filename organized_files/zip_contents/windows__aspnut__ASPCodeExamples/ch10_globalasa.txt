@@ -1,0 +1,44 @@
+[Excerpt from GLOBAL.ASA]
+
+<OBJECT RUNAT=Server 
+SCOPE=Application
+ID=AppInfo1 
+PROGID="MSWC.MyInfo">
+</OBJECT>
+
+
+<SCRIPT LANGUAGE = "VBScript" RUNAT="Server">
+Sub Application_OnStart
+
+	Dim objCounters
+	Dim gdatAppStartDate
+
+	' The following object variable will hold a Counters
+	' component.
+	Set objCounters = Server.CreateObject("MSWC.Counters")
+	
+	' The following application level variable will
+	' hold the start date of the application.
+	gdatAppStartDate = Date()
+
+End Sub
+
+Sub Application_OnEnd
+
+	' The following code destroys the application scoped
+	' Counters component.
+	Set objCounters = Nothing
+	
+	' The following clears the application-level variable.
+	gdatAppStartDate = ""
+
+	' NOTE: This code is not strictly necessary in this
+	' instance as this object and variable will be released
+	' from memory by the web server itself when the application
+	' ends. This example simply demonstrates how these event
+	' procedures work. For suggestions for the Application
+	' object's use, see below and Chapter 5 Application Object.
+
+End Sub
+
+</SCRIPT>

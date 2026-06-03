@@ -1,0 +1,28 @@
+<HTML>
+<HEAD>
+<TITLE>Document List</TITLE>
+<BODY>
+<%
+
+ ' Dimension local variables.
+Dim objNextLink
+Dim intCurrentPos
+
+' Create an instance of the NextLink object.
+Set objNextLink = Server.CreateObject("MSWC.NextLink") 
+
+' Retrieve a position of the current page listed in the Content
+' Linking list file.
+intCurrentPos = _
+	objNextLink.GetListIndex("/Content/MyContentLinkList.txt")
+
+' In this instance, calling GetListIndex will return the number 1
+' if this page is in the content linking list. Otherwise it will
+' return 0.
+
+' Free the memory consumed by the NextLink object.
+Set objNextLink = Nothing
+
+%>
+.
+.

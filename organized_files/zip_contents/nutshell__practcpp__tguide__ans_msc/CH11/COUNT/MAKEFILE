@@ -1,0 +1,18 @@
+#
+# Makefile for Microsoft Visual C++
+#
+CC=cl
+#
+# Flags 
+#	AL -- Compile for large model
+#	Zi -- Enable debugging
+#	W1 -- Turn on warnings
+#
+CFLAGS=/AL /Zi /W1
+all: count.exe
+
+count.exe: count.cpp
+	$(CC) $(CFLAGS)  count.cpp
+
+clean:
+	erase count.exe

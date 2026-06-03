@@ -1,0 +1,63 @@
+<HTML>
+<HEAD>
+<TITLE>Validate OnSubmit</TITLE>
+<SCRIPT LANGUAGE="vbscript">
+Dim frm1
+
+ Sub Window_OnLoad
+  Set frm1 = Document.Form1
+ End Sub
+
+ Function IsFieldNumeric(field)
+  If Not IsNumeric(field.value) Then
+   Alert "Entry must be numeric - Submit Cancelled"
+   field.focus
+   IsFieldNumeric = False
+  Else
+   IsFieldNumeric = True 
+  End If
+ End Function
+ 
+ Function IsFieldaDate(field)
+  If Not IsDate(field.value) Then
+   Alert "Entry must be a date - Submit Cancelled"
+   field.focus
+   IsFieldaDate = False
+  Else
+   IsFieldaDate = True 
+  End If
+ End Function
+
+ Function Form1_OnSubmit
+  Set ChkField = frm1.text1
+  If Not IsFieldNumeric(ChkField) Then
+   Form1_OnSubmit = False
+   Exit Function
+  End If
+
+  Set ChkField = frm1.text2
+  If Not IsFieldaDate(ChkField) Then
+   Form1_OnSubmit = False
+   Exit Function
+  End If
+
+ Form1_OnSubmit = True
+
+ End Function
+
+</SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white">
+<CENTER>
+<FORM NAME="Form1" ACTION="http://www.yourdomain.com/yourscript.etc" METHOD="POST">
+Enter a number &nbsp;
+<INPUT TYPE="text" NAME="text1"><P>
+Enter a date &nbsp;
+<INPUT TYPE="text" NAME="text2"><P>
+Enter your name &nbsp;
+<INPUT TYPE="text" NAME="text3"><P>
+<INPUT TYPE="submit" VALUE="Submit">
+</FORM>
+</CENTER>
+</BODY>
+</HTML>

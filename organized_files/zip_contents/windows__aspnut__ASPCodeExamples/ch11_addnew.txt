@@ -1,0 +1,62 @@
+<%@ LANGUAGE="VBSCRIPT" %>
+<% Response.Buffer = True %>
+<HTML>
+<HEAD>
+<TITLE>ADO Examples</TITLE>
+</HEAD>
+<BODY>
+<%
+' Include the ADOVBS.INC so we can use the ADO constants.
+%>
+<!-- #include virtual = "/MySSIncludes/adovbs.inc" -->
+<%
+Dim astrFieldNames()
+Dim astrFieldValues()
+
+' Instantiate an ADO Connection object.
+Set objDBConn = Server.CreateObject("ADODB.Connection") 
+
+' Construct the connection string for the Connection object.
+strConn = "driver={SQL Server};;uid=sa;pwd=;database=SalesDB"
+
+' Using the connection string, open the connection.
+objDBConn.Open strConn
+
+' Instantiate an ADO Recordset object.
+Set rsSales = Server.CreateObject("ADODB.Recordset")
+
+' Set the the type of cursor we will use.
+rsSales.CursorType = adOpenKeyset
+
+' Set the Lock type for the records so that only
+' when we update a record is that record locked by ADO.
+rsSales.LockType = adLockOptimistic
+
+' Open the Sales table.
+rsSales.Open "Sales", objDBConn, , , adCmdTable
+
+' Add a new record using no argument.
+rsSales.AddNew
+rsSales!Buyer = "Josh"
+rsSales!Price = 23478
+rsSales.Update
+
+' Add a new record using a field name array and a field value array.
+ReDim Preserve astrFieldNames(2)
+ReDim Preserve astrFieldNames(2)
+
+astrFieldNames(0) = "Buyer"
+astrFieldNames(1) = "Price"
+astrFieldValues(0) = "Mara"
+astrFieldValues(01) = 143578
+
+rsSales.AddNew astrFieldNames, astrFieldValues
+
+' No call to the Update method required for this one.
+
+' Release the memory consumed by objects.
+Set rsSales = Nothing
+Set objDBConn = Nothing
+%>
+</BODY>
+</HTML>

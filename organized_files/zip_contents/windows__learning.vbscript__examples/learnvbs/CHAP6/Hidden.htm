@@ -1,0 +1,52 @@
+<HTML>
+<HEAD>
+   <SCRIPT LANGUAGE="VBScript">
+<!--
+Sub cmdSubmit_Click()
+    Document.frmForm1.txtHTMLName.Value = txtName.Value
+    Document.frmForm1.txtHTMLEMail.Value = txtEMail.Value
+    Call Document.frmForm1.submit()
+End Sub
+-->
+    </SCRIPT>
+
+</HEAD>
+<BODY BGCOLOR="white">
+<CENTER>
+Your Name: 
+    <OBJECT ID="txtName" WIDTH=181 HEIGHT=24
+     CLASSID="CLSID:8BD21D10-EC42-11CE-9E0D-00AA006002F3">
+        <PARAM NAME="VariousPropertyBits" VALUE="746604571">
+        <PARAM NAME="Size" VALUE="4784;635">
+        <PARAM NAME="FontCharSet" VALUE="0">
+        <PARAM NAME="FontPitchAndFamily" VALUE="2">
+        <PARAM NAME="FontWeight" VALUE="0">
+    </OBJECT>
+<BR>
+Your Email Address: 	
+    <OBJECT ID="txtEMail" WIDTH=159 HEIGHT=24
+     CLASSID="CLSID:8BD21D10-EC42-11CE-9E0D-00AA006002F3">
+        <PARAM NAME="VariousPropertyBits" VALUE="746604571">
+        <PARAM NAME="Size" VALUE="4198;635">
+        <PARAM NAME="FontCharSet" VALUE="0">
+        <PARAM NAME="FontPitchAndFamily" VALUE="2">
+        <PARAM NAME="FontWeight" VALUE="0">
+    </OBJECT>
+<BR>
+     <OBJECT ID="cmdSubmit" WIDTH=96 HEIGHT=32
+     CLASSID="CLSID:D7053240-CE69-11CD-A777-00DD01143C57">
+        <PARAM NAME="Caption" VALUE="Submit">
+        <PARAM NAME="Size" VALUE="2540;846">
+        <PARAM NAME="FontCharSet" VALUE="0">
+        <PARAM NAME="FontPitchAndFamily" VALUE="2">
+        <PARAM NAME="ParagraphAlign" VALUE="3">
+        <PARAM NAME="FontWeight" VALUE="0">
+    </OBJECT>
+
+    <FORM ACTION="http://www.vbscripts.com/test/htmlsubmit.phtml" METHOD="POST" NAME="frmForm1">
+        <INPUT TYPE=hidden NAME="txtHTMLName">
+        <INPUT TYPE=hidden NAME="txtHTMLEMail">
+    </FORM>
+
+</BODY>
+</HTML>

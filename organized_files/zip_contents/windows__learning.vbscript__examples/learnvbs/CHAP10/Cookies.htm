@@ -1,0 +1,273 @@
+<HTML>
+<HEAD>
+  <TITLE>
+    Learning VBScript Cookie Example
+  </TITLE>
+  <SCRIPT LANGUAGE="vbscript">
+  OPTION EXPLICIT
+  Sub window_onLoad()
+      Call DoCookiesList()
+  End Sub
+
+  Sub DoCookiesList()
+      'Get a list of the cookie variable names and display them 
+      'in the combo box.
+      Dim sCookie	
+      Dim vaCookies
+      Dim sCookieVar 	
+      Dim i
+      	
+      'read the cookie string
+      sCookie = Document.Cookie
+      
+      'split the cookie string up into name=value pairs
+      'the Split() function creates an array
+      vaCookies = Split(sCookie, ";")
+
+      'iterate through the array splitting up the Name=Value pairs
+      'and add the variable names to the combobox list
+      frmCookies.cboCookieVar.Clear
+      For i = 0 to UBound(vaCookies)
+          sCookieVar = Left(vaCookies(i), _
+                            inStr(1, vaCookies(i), "=")-1)	
+          frmCookies.cboCookieVar.AddItem Trim(sCookieVar)
+      Next
+
+  End Sub
+
+  Sub cmdAmendCookieValue_OnClick
+     Dim sCookieVar
+     Dim sOldVal
+     Dim sOldPair
+     Dim sNewPair
+     Dim sCookie
+
+     If frmCookies.cboCookieVar.ListIndex = -1 Then
+         Alert "Please select a cookie variable"
+         Exit Sub
+     Else
+         '
+         'build a string of the old name=value pair
+         sCookieVar = frmCookies.cboCookieVar.List(frmCookies.cboCookieVar.ListIndex)
+         sOldVal = GetCookieValue(frmCookies.cboCookieVar.ListIndex)  
+	 sOldPair = sCookieVar & "=" & sOldVal 
+
+         'build a new name=value pair for this cookie variable
+         sNewPair = sCookieVar & "=" & Trim(frmCookies.txtAmendCookieValue.Value)
+         sCookie = Document.Cookie
+
+         'replace the old pair with the new pair 
+         sCookie = Replace(sCookie, sOldPair, sNewPair) _
+                        & ";expires=" & MakeLegalCookieDate(dateadd("d",7,Now()))
+
+         Document.Cookie = sCookie
+         Alert "New Cookie Value Saved"
+     End If
+         
+  End Sub
+
+  Sub cmdRemoveCookie_OnClick
+      'The way to delete a cookie is to set an expiration
+      'date prior to today.
+      Dim vExpire
+      Dim sCookieExpire
+      Dim sCookie
+
+      'read the current cookie string
+      sCookie = Document.Cookie
+      
+      'expiration will be yesterday
+      vExpire = DateAdd("d", -1, Now())
+      
+      'now create the new legal expiration string
+      sCookieExpire = ";expires=" & MakeLegalCookieDate(vExpire)
+
+      'rewrite the cookie with the new expiration date
+      sCookie = sCookie & sCookieExpire	
+      Document.Cookie = sCookie
+  End Sub
+
+  Sub cmdAmendCookieExpires_OnClick
+      Dim vExpire
+      Dim sCookieExpire
+      Dim sCookie
+
+      'read the current cookie string
+      'sCookie = Document.Cookie
+      
+      'check new expiration date
+      If Not isDate(frmCookies.txtNewCookieExpires.Value) Then
+          Alert "Invalid Expiration Date"
+          Exit Sub
+      Else 
+          vExpire = frmCookies.txtNewCookieExpires.Value	
+      End If
+      
+      'now create the new legal expiration string
+      sCookieExpire = ";expires=" & MakeLegalCookieDate(vExpire)
+
+      'rewrite the cookie with the new expiration date
+      sCookie = sCookie & sCookieExpire
+      Document.Cookie = sCookie
+
+  End Sub
+
+  Sub cmdShowCookie_OnClick
+      If frmCookies.cboCookieVar.ListIndex = -1 Then
+          Exit Sub
+      Else
+          Alert GetCookieValue(frmCookies.cboCookieVar.ListIndex) 
+      End If
+  End Sub
+
+  Sub cmdAddCookie_OnClick
+      Dim sCookie
+
+      sCookie = Document.Cookie
+      sCookie = sCookie & ";" & Trim(frmCookies.txtNewCookieVar.Value) _
+                        & "=" _
+                        & Trim(frmCookies.txtNewCookieValue.Value) & ";" _
+                        & "expires=" & MakeLegalCookieDate(dateadd("d",7,Now()))
+
+      Document.Cookie = sCookie	
+      Call DoCookiesList() 
+  End Sub
+ 
+  Function GetCookieValue(iCookieIndex)
+      Dim vaCookies
+      Dim sCookiePair
+ 
+      vaCookies = Split(Document.Cookie, ";")
+      sCookiePair = vaCookies(iCookieIndex)      
+      
+      GetCookieValue = Mid(sCookiePair, (InStr(1, sCookiePair, "=") +1))
+
+  End Function
+
+  Function MakeLegalCookieDate(vDate)
+
+      'purpose: To convert the date into a format that is legal  
+      '         to use for the Expires attribute in a cookie file
+      ' author: Paul Lomax copyright O'Reilly & Associates 1997
+      '   note: Requires the use of VBScript 2.0
+
+      Dim sDays
+      Dim sDay  
+      Dim sMonths
+      Dim sMonth
+
+      On Error Resume Next
+      MakeLegalCookieDate = ""
+
+      If Not IsDate(vDate) Then
+          Alert "Not a valid date"
+          Exit Function
+      End If
+
+      sDays = Array("Sunday", "Monday", "Tuesday", _
+                    "Wednesday", "Thursday", "Friday", "Saturday")
+      sMonths = Array("Jan", "Feb", "Mar", "Apr", "May", "Jun", _
+                      "Jul", "Aug", "Sept", "Oct", "Nov", "Dec")
+      
+      sDay = sDays(Weekday(vDate, vbSunday)-1) 
+      sMonth = sMonths(DatePart("m", vDate)-1)
+     
+      If Err.Number > 0 Then 
+          Alert Err.Number & " " & Err.Description
+          Exit Function
+      End If
+      	           	
+      MakeLegalCookieDate = sDay & ", " _
+                                 & DoubleDigit(DatePart("d",vDate)) & "-" _
+	                         & sMonth & "-" _
+                                 & DatePart("yyyy",vDate) & " " _
+                                 & DoubleDigit(DatePart("h",vDate)) & ":" _
+                                 & DoubleDigit(DatePart("n",vDate)) & ":" _
+		                 & DoubleDigit(DatePart("s",vDate)) & " " _
+	                         & "GMT"
+
+  End Function
+
+
+
+  Function DoubleDigit(sMaybeSingle)
+
+	If Len(sMaybeSingle) = 1 then
+	     DoubleDigit = "0" & sMaybeSingle
+        Else
+             DoubleDigit = sMaybeSingle
+	End If
+
+  End Function
+    </SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white">
+<CENTER><FONT FACE="arial" SIZE=2><B>
+<H3>This example will only operate from a web domain</H3>
+<BR>
+<H4>This example requires VBScript 2</H4>
+<BR>
+    <FORM NAME="frmCookies">
+This is a list of the Variables for the current Cookie
+
+<OBJECT ID="cboCookieVar" WIDTH=171 HEIGHT=24
+ CLASSID="CLSID:8BD21D30-EC42-11CE-9E0D-00AA006002F3">
+    <PARAM NAME="VariousPropertyBits" VALUE="746604571">
+    <PARAM NAME="DisplayStyle" VALUE="3">
+    <PARAM NAME="Size" VALUE="4493;635">
+    <PARAM NAME="MatchEntry" VALUE="1">
+    <PARAM NAME="ShowDropButtonWhen" VALUE="2">
+    <PARAM NAME="FontCharSet" VALUE="0">
+    <PARAM NAME="FontPitchAndFamily" VALUE="2">
+    <PARAM NAME="FontWeight" VALUE="0">
+</OBJECT>
+ 
+<BR>
+  Select a cookie and click the button to display the value
+  of the selected cookie.
+        <INPUT TYPE=button VALUE="Show Cookie Value" NAME="cmdShowCookie">
+<BR>
+
+<HR>
+
+  Select a cookie variable from the list above and enter a new value 
+  to store against it, then click the button.<BR>
+  New Value
+        <INPUT TYPE=text NAME="txtAmendCookieValue">
+&nbsp;&nbsp;
+        <INPUT TYPE=button VALUE="Amend Cookie Value" NAME="cmdAmendCookieValue">
+<BR>
+
+<HR>
+
+  Enter a new Cookie Variable Name, then enter a value for it, and click the 
+  "Add Cookie Variable" Button <BR>
+  Name
+        <INPUT TYPE=text NAME="txtNewCookieVar">
+&nbsp;&nbsp;
+  Value
+        <INPUT TYPE=text NAME="txtNewCookieValue">
+&nbsp;&nbsp;
+        <INPUT TYPE=button VALUE="Add Cookie Variable" NAME="cmdAddCookie">
+<BR>
+
+<HR>
+
+  To change the Expiration date of the current cookie, enter a new
+  date and click "Change Cookie Expiration"<BR>
+   <FONT SIZE=1>
+    n.b. Setting a date prior to now will delete the cookie
+   </FONT><BR>
+  New Expiration Date
+        <INPUT TYPE=text NAME="txtNewCookieExpires">
+&nbsp;&nbsp;
+        <INPUT TYPE=button VALUE="Change Cookie Expiration" NAME="cmdAmendCookieExpires">
+<BR>
+
+<HR>
+
+  To remove the cookie attached to this document, click this button.
+        <INPUT TYPE=button VALUE="Remove Cookie" NAME="cmdRemoveCookie">
+    </FORM>
+</BODY>
+</HTML>

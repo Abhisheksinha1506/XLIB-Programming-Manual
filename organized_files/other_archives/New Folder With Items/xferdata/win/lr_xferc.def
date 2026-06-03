@@ -1,0 +1,27 @@
+;
+; Copyright Gradient Technologies, Inc. (1991, 1992, 1993, 1994)
+;
+
+; 
+; 
+; 
+; 
+; 
+;
+; Module definition file for transfer send client program
+;
+
+NAME         xclients
+
+DESCRIPTION  'PC-DCE Transfer Send Client sample application'
+
+EXETYPE      WINDOWS
+
+STUB         'WINSTUB.EXE'
+
+CODE         PRELOAD MOVEABLE DISCARDABLE
+DATA         PRELOAD MOVEABLE
+
+HEAPSIZE     1024
+STACKSIZE    16384
+

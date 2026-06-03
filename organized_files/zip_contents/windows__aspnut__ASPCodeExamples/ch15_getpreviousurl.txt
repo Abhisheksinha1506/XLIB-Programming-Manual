@@ -1,0 +1,32 @@
+<%
+
+ ' Dimension local variables.
+Dim objNextLink
+Dim strPrevDesc
+Dim strPrevURL
+
+' Create an instance of the NextLink object.
+Set objNextLink = Server.CreateObject("MSWC.NextLink") 
+
+' Retrieve a description text for the previous item in the Content
+' Linking list file.
+strPrevDesc = _
+	objNextLink.GetPreviousDescription("/MyContentLinkList.txt")
+
+' Retrieve a URL for the previous item in the Content Linking list 
+' file.
+strPrevURL = _
+	objNextLink.GetPreviousURL("/MyContentLinkList.txt")
+
+' Use strNextURL to create a link to the item whose description you
+' retrieved using GetPreviousDescription. 
+%>
+
+<A HREF = "<%= strPrevURL %>"><%= strPrevDesc%></A>
+
+<%
+' Free the memory consumed by the NextLink object.
+Set objNextLink = Nothing
+
+%>
+.

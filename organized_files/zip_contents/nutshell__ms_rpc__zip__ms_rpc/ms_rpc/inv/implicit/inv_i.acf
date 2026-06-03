@@ -1,0 +1,9 @@
+/* FILE NAME: inventory.acf (implicit version)*/
+/* This Attribute Configuration File is used in conjunction with the     */
+/* associated IDL file (inventory.idl) when the IDL compiler is invoked. */ 
+[
+implicit_handle(handle_t global_binding_h)  /* implicit binding method */
+]
+interface  inv          /* The interface name must match the .idl file. */
+{     
+}

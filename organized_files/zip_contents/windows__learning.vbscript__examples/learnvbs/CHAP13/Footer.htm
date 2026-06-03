@@ -1,0 +1,33 @@
+<HTML>
+<HEAD>
+<TITLE>Document Footer</TITLE>
+</HEAD>
+<BODY BGCOLOR="white">
+<FONT FACE="arial" SIZE=2>
+<CENTER>
+<H2>A Document Footer Example</H2>
+</CENTER>
+<P>
+<BLOCKQUOTE>
+<B>
+This example demonstrates how you can add a variable footer
+to your web pages displaying the current date and time, the 
+type of browser, and the date and time the document
+was last modified. This short code snippet can be 
+quickly and easily added to any web page.
+</BLOCKQUOTE>
+
+<HR>
+<CENTER>
+<FONT SIZE=1>
+<SCRIPT LANGUAGE="vbscript">
+    Document.Write Now() & "<BR>"
+    Document.Write Navigator.userAgent & "<BR>"
+    Document.Write "Last Modified: " & Document.LastModified
+</SCRIPT>
+</FONT>
+</CENTER>
+</B>
+
+</BODY>
+</HTML>

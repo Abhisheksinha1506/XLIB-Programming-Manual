@@ -1,0 +1,23 @@
+HKCR
+{
+	ChatBroker.ChatBrokerObj.1 = s 'ChatBrokerObj Class'
+	{
+		CLSID = s '{3284B5FF-6893-11D2-87CE-006008CDD9AE}'
+	}
+	ChatBroker.ChatBrokerObj = s 'ChatBrokerObj Class'
+	{
+		CLSID = s '{3284B5FF-6893-11D2-87CE-006008CDD9AE}'
+		CurVer = s 'ChatBroker.ChatBrokerObj.1'
+	}
+	NoRemove CLSID
+	{
+		ForceRemove {3284B5FF-6893-11D2-87CE-006008CDD9AE} = s 'ChatBrokerObj Class'
+		{
+			ProgID = s 'ChatBroker.ChatBrokerObj.1'
+			VersionIndependentProgID = s 'ChatBroker.ChatBrokerObj'
+			LocalServer32 = s '%MODULE%'
+			val AppID = s '{3284B5F3-6893-11D2-87CE-006008CDD9AE}'
+			'TypeLib' = s '{3284B5F2-6893-11D2-87CE-006008CDD9AE}'
+		}
+	}
+}

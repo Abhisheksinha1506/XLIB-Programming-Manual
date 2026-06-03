@@ -1,0 +1,52 @@
+/*
+ * FILE NAME: emp_db.idl 
+ * 
+ * Copyright (c) 1994, Wei Hu
+ */
+
+[uuid(70340588-a9a0-11cd-838b-69076147ce07),
+    version(1.0)]
+interface emp_db
+{
+        const unsigned32        emp_s_ok        	= 0;
+        const unsigned32        emp_s_not_found		= 100;
+        const unsigned32        emp_s_exists    	= 101;
+	const unsigned32	emp_s_nospace		= 102;
+	const unsigned32	emp_s_not_authorized	= 103;
+
+        const unsigned32        EMP_DB_MAX_LEN  = 40;
+        typedef [string] char emp_db_field_t[EMP_DB_MAX_LEN];
+
+        typedef struct {
+                emp_db_field_t          emp_name;
+                emp_db_field_t          emp_mailstop;
+                emp_db_field_t          emp_phone_number;
+        } emp_record_t;
+
+        void emp_db_insert (
+                [in]    handle_t        handle,
+                [in]    emp_record_t    emp_record,
+                [out]   unsigned32      *emp_status
+        );
+
+	void emp_db_modify (
+		[in]    handle_t        handle,
+                [in]    emp_record_t    emp_record,
+                [out]   unsigned32      *emp_status
+        );
+
+        void emp_db_delete (
+                [in]    handle_t        handle,
+                [in]    emp_db_field_t  emp_name,
+                [out]   unsigned32      *emp_status
+        );
+
+        [idempotent]
+        void emp_db_query (
+                [in]    handle_t        handle,
+                [in]    emp_db_field_t  emp_name,
+                [out]   emp_record_t    *emp_record,
+                [out]   unsigned32      *emp_status
+        );
+}
+

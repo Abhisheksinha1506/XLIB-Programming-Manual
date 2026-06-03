@@ -1,0 +1,40 @@
+The First Sequence Creation Script (SEQ-RID):
+
+REM This sequence is used to generate unique record IDs for each row in 
+the data tables.  
+REM Recommended to fill in via before-insert trigger. You'll need to 
+add the appropriate RID 
+REM column to each audit table.
+
+CREATE SEQUENCE seq_rid
+  START WITH 1        /* starting number */
+  INCREMENT BY 1      /* in increments of 1 */
+  ORDER               /* generate them in order */
+  NOCYCLE             /* do not recycle numbers */
+  CACHE 100           /* keep lots of them in RAM for speed! */
+  MINVALUE 1          /* 1 is the minimum */
+  NOMAXVALUE          /* no practical limit on high # */
+/
+GRANT select ON seq_rid TO public;
+
+The Second Sequence Creation Script (SEQ_AUDIT):
+
+REM The SEQ_AUDIT sequence generator is called from the before-delete 
+and
+REM after-update triggers.  The same sequence generator is used for 
+both triggers because
+REM there is no need to ensure that the RAID values are sequentail.
+
+CREATE SEQUENCE seq_audit 
+  START WITH 1        /* starting number */
+  INCREMENT BY 1      /* in increments of 1 */
+  ORDER               /* generate them in order */
+  NOCYCLE             /* do not recycle numbers */
+  CACHE 100           /* keep lots of them in RAM for speed! */
+  MINVALUE 1          /* 1 is the minimum */
+  NOMAXVALUE          /* no practical limit on high # */
+/
+
+GRANT select ON seq_audit TO public;
+
+

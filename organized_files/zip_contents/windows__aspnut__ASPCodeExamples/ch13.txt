@@ -1,0 +1,38 @@
+<HTML>
+<HEAD>
+<TITLE>
+Browser Capabilities
+</TITLE>
+</HEAD>
+<BODY>
+<%
+
+' The following code example instantiates a BrowserType object and
+' displays to the user whether or not his/her browser supports
+' various functions. Assume that the BROWSCAP.INI file being used
+' by the BrowserType object is the example file shown above and
+' assume the user is using Netscape Navigator 4.0. 
+
+Dim objBrowsType
+
+Set objBrowsType = Server.CreateObject("MSWC.BrowserType")
+
+' The following properties will all evaluate to true and will result
+' in the phrase "Support for property: TRUE":
+%>
+Support for frames: <%=objBrowsType.frames%><BR>
+Support for tables: <%=objBrowsType.tables%><BR>
+Support for cookies: <%=objBrowsType.cookies%><BR>
+<%
+' However, the value of the following property will be the string
+' "Unknown" resulting in the phrase
+
+'"Support for VRML: Unknown"
+
+' because the vrml property is not defined in the above 
+' BROWSCAP.INI file.
+%>
+Support for VRML: <%=objBrowsType.vrml%><BR>
+
+</BODY>
+</HTML>

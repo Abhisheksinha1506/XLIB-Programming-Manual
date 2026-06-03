@@ -1,0 +1,34 @@
+<HTML>
+ <HEAD>
+  <SCRIPT LANGUAGE="vbscript">
+
+    Sub cmdButton1_OnClick
+     Dim strImperial
+     strImperial = Document.frmForm1.txtText1.Value
+     Alert CStr(Metric(strImperial)) & " mm" 
+    End Sub
+
+    Sub cmdButton2_OnClick
+     Dim strImperial
+     strImperial = Document.frmForm1.txtText1.Value
+     Alert CStr(Metric(strImperial)/1000) & " m" 
+    End Sub
+
+    Function Metric(strInches) 
+     Dim sngInches
+     sngInches = CSng(StrInches)
+     Metric = sngInches * 27.3
+    End Function
+
+  </SCRIPT>
+ </HEAD>
+
+
+ <BODY BGCOLOR="white">
+   <FORM NAME="frmForm1">
+    Input Inches: <INPUT TYPE="text" NAME="txtText1">
+    <INPUT TYPE="button" NAME="cmdButton1" VALUE="Show Millimeters">
+    <INPUT TYPE="button" NAME="cmdButton2" VALUE="Show Meters">
+   </FORM>
+ </BODY>
+</HTML>

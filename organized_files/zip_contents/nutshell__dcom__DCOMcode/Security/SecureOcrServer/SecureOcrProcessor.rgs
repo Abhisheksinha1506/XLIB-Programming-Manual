@@ -1,0 +1,24 @@
+HKCR
+{
+	SecureOcrServer.SecureOcrProcessor.1 = s 'SecureOcrProcessor Class'
+	{
+		CLSID = s '{7084559C-6CA1-11D2-87D2-006008CDD9AE}'
+	}
+	SecureOcrServer.SecureOcrProcessor = s 'SecureOcrProcessor Class'
+	{
+		CLSID = s '{7084559C-6CA1-11D2-87D2-006008CDD9AE}'
+		CurVer = s 'SecureOcrServer.SecureOcrProcessor.1'
+	}
+	NoRemove CLSID
+	{
+		ForceRemove {7084559C-6CA1-11D2-87D2-006008CDD9AE} = s 'SecureOcrProcessor Class'
+		{
+			ProgID = s 'SecureOcrServer.SecureOcrProcessor.1'
+			VersionIndependentProgID = s 'SecureOcrServer.SecureOcrProcessor'
+			ForceRemove 'Programmable'
+			LocalServer32 = s '%MODULE%'
+			val AppID = s '{70845590-6CA1-11D2-87D2-006008CDD9AE}'
+			'TypeLib' = s '{7084558F-6CA1-11D2-87D2-006008CDD9AE}'
+		}
+	}
+}

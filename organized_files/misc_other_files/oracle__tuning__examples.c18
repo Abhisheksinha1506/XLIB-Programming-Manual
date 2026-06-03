@@ -1,0 +1,16 @@
+#
+# ORACLE Performance Tuning Chapter 18 p. 428
+# Writing to Raw Devices
+    CREATE         DATABASE ACCOUNTS
+    CONTROLFILE    REUSE
+    DATAFILE       '/dev/raw1'   25M   REUSE,
+    LOGFILE        '/dev/raw2'   5M    REUSE,
+                   '/dev/raw3'   5M    REUSE,
+                   '/dev/raw4'   5M    REUSE;
+#
+    CREATE         TABLESPACE ACCOUNT_DATA
+    DATAFILE       '/dev/raw5'   500M
+    DEFAULT        STORAGE   (   INITIAL      4K
+                                 NEXT         10K
+                                 MAXEXTENTS   999
+                                 PCTINCREASE  0  );

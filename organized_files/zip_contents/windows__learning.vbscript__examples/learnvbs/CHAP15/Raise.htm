@@ -1,0 +1,30 @@
+<HTML>
+<HEAD>
+<TITLE>Using the Err Object</TITLE>
+<SCRIPT LANGUAGE="vbscript">
+
+Sub cmdButton1_OnClick
+On Error Resume Next
+errN = Document.frm1.errcode.value 
+Err.Raise(errN)
+
+If Err.Number <> 0 Then
+ Alert "Error No:" & Err.Number & " - " & Err.Description
+ Err.Number = 0
+End If
+
+End Sub
+
+</SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white">
+<CENTER>
+<H2>Generating an Error</H2>
+<P>
+<FORM NAME="frm1">
+Enter an Error Code &nbsp;
+<INPUT TYPE="text" NAME="errcode">
+<INPUT TYPE="button" NAME="cmdButton1" VALUE="Generate Error">
+</CENTER>
+</BODY>
+</HTML>

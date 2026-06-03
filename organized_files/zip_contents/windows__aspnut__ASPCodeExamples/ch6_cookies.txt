@@ -1,0 +1,49 @@
+<% 
+
+' The following code iterates through the cookie collection.
+' If a given cookie represents a cookie dictionary, then
+' a second, internal for…each construct iterates through
+' it retrieving the value of each subkey in the dictionary.
+Dim strCookie
+Dim strSubKey
+
+Dim str3rdCookieValue
+Dim strCompanyCookieValue
+
+For Each strCookie In Request.Cookies
+	If Request.Cookies(strCookie).HasKeys Then
+
+		' The cookie is a dictionary. Iterate through it.
+%>
+		The cookie dictionary <%=strCookie%> has the
+		Following values:
+<%
+		For Each strSubKey In Request.Cookies(strCookie)
+%>
+			&nbsp; &nbsp; SubKey: <%= strSubKey %><BR>
+			&nbsp; &nbsp; Value:
+			<%=Request.Cookies(strCookie)(strSubKey)%><BR>
+<%		
+		Next
+	Else
+		' The cookie represents a single value.
+%>
+		The cookie <%=strCookie%> has the following value:
+		<%=Request.Cookies(strCookie)%> <BR>
+<%
+	End If
+
+Next
+
+
+' The following code retrieves the value of the third cookie
+' in the Cookie collection.
+str3rdCookieValue = Request.Cookies(2)
+
+
+' The following code retrieves the value of the "company" cookie
+' in the Cookie collection.
+strCompanyCookieValue = Request.Cookies("Company")
+
+
+%>

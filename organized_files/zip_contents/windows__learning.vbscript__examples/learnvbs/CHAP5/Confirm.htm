@@ -1,0 +1,23 @@
+<HTML>
+ <HEAD>
+  <SCRIPT LANGUAGE="vbscript">
+   Sub cmdConfirmIt_OnClick
+   Dim blnResponse
+
+    blnResponse = Confirm("Are You Sure?")
+    
+    If blnResponse = True then
+     Alert "You were sure!"
+    Else
+     Alert "You pressed cancel"
+    End if
+
+   End Sub
+  </SCRIPT>
+ </HEAD>
+
+
+ <BODY BGCOLOR="white">
+   <INPUT TYPE="button" NAME="cmdConfirmIt" VALUE="Confirm">
+ </BODY>
+</HTML>

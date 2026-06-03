@@ -1,0 +1,21 @@
+<%
+
+' The following line of code determine the physical path of the
+' the current script for later use.
+strSearchPath = _
+ Server.MapPath("/searchscripts/start/searchstart.asp")
+
+' This following code then uses the strSearchPath string to
+' determine the file attributes for the current file for display in
+' the client side HTML.
+Set fs = Server.CreateObject("Scripting.FileSystemObject")
+Set f = fs.GetFile(strSearchPath)
+datFileLastModified = f.DateLastModified
+%>
+<HTML>
+<HEAD><TITLE>MapPath Example</TITLE></HEAD>
+<BODY>
+The current script was last modified <%=datFileLastModified%>.
+...
+</BODY>
+</HTML>

@@ -1,0 +1,26 @@
+<%
+
+' Dimension local variables.
+Dim objNewMail
+Dim strRecipList
+
+' Instantiate a NewMail object.
+Set objNewMail = Server.CreateObject("CDONTS.NewMail")
+
+' Set the To property of the NewMail object to the following
+' email addresses: (1) tom@execucom.com (2) billw@firebird.com
+' and (3) helen@zoologyzine.com.
+strRecipList = _
+	"tom@execucom.com;billw@firebird.com;helen@zoologyzine.com"
+
+objNewMail.To = strRecipList
+
+' Set the body string for the message.
+objNewMail.Body = _
+	"Wow, this message takes just a few lines of code."
+
+' Send the message. For details about the Send method,
+' see the section on this chapter.
+objNewMail.Send(,,"This is the subject",,cdoHigh)  
+
+%>

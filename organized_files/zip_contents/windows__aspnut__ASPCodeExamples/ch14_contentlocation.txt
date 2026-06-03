@@ -1,0 +1,40 @@
+<%
+
+' Dimension local variables.
+Dim objNewMail
+Dim strBodyContent
+
+' Instantiate a NewMail object.
+Set objNewMail = Server.CreateObject("CDONTS.NewMail")
+
+' Set the body string for the message.
+strBodyContent = _
+	"<HTML><HEAD><TITLE>My HTML Content</TITLE></HEAD><BODY>"
+strBodyContent = strBodyContent & "Here is an excellent image:<BR>"
+strBodyContent = strBodyContent & "<IMG SRC = "TodaysPic.jpg">"
+strBodyContent = strBodyContent & _
+	"<BR>I hope you like today's picture.</BODY>"
+
+' Set the ContentBase and ContentLocation so the messaging
+' system knows how to resolve the simple URL in the image
+' tag above.
+objNewMail.ContentBase = "http://www.MyPrimarySvr.com/"
+objNewMail.ContentLocation = "graphics/dailypics/"
+
+' Now the img tag above can be resolved to:
+' http://www.MyPrimarySvr.com/graphics/dailypics/TodaysPic.jpg
+' when it is displayed on the recipient's mail client.
+
+' Set the BodyFormat so that the NewMail object
+' treats the body contents as HTML.
+objNewMail.BodyFormat = cdoBodyFormatHTML
+
+' Set the bosy content string for the NewMail object.
+objNewMail.Body = strBodyContent
+
+' Send the message. For details about the Send method,
+' see the section on this chapter.
+objNewMail.Send("me@here.com","you@there.com", _
+	"This is the subject",,cdoHigh)  
+
+%>

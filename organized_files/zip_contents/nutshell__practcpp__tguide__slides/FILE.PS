@@ -1,0 +1,5297 @@
+%%BoundingBox: (atend)
+%%Pages: (atend)
+%%DocumentFonts: (atend)
+%%EndComments
+%
+%
+/FMversion (3.0) def 
+	/FMPrintInColor systemdict /colorimage known
+		systemdict /currentcolortransfer known or def
+/FrameDict 195 dict def 
+systemdict /errordict known not {/errordict 10 dict def
+		errordict /rangecheck {stop} put} if
+FrameDict /tmprangecheck errordict /rangecheck get put 
+errordict /rangecheck {FrameDict /bug true put} put 
+FrameDict /bug false put 
+mark 
+currentfile 5 string readline
+00
+0000000000
+cleartomark 
+errordict /rangecheck FrameDict /tmprangecheck get put 
+FrameDict /bug get { 
+	/readline {
+		/gstring exch def
+		/gfile exch def
+		/gindex 0 def
+		{
+			gfile read pop 
+			dup 10 eq {exit} if 
+			dup 13 eq {exit} if 
+			gstring exch gindex exch put 
+			/gindex gindex 1 add def 
+		} loop
+		pop 
+		gstring 0 gindex getinterval true 
+		} def
+	} if
+/FMVERSION {
+	FMversion ne {
+		/Times-Roman findfont 18 scalefont setfont
+		100 100 moveto
+		(FrameMaker version does not match postscript_prolog!)
+		dup =
+		show showpage
+		} if
+	} def 
+/FMLOCAL {
+	FrameDict begin
+	0 def 
+	end 
+	} def 
+	/gstring FMLOCAL
+	/gfile FMLOCAL
+	/gindex FMLOCAL
+	/orgxfer FMLOCAL
+	/orgproc FMLOCAL
+	/organgle FMLOCAL
+	/orgfreq FMLOCAL
+	/yscale FMLOCAL
+	/xscale FMLOCAL
+	/manualfeed FMLOCAL
+	/paperheight FMLOCAL
+	/paperwidth FMLOCAL
+/FMDOCUMENT { 
+	array /FMfonts exch def 
+	/#copies exch def
+	FrameDict begin
+	0 ne dup {setmanualfeed} if
+	/manualfeed exch def
+	/paperheight exch def
+	/paperwidth exch def
+	/yscale exch def
+	/xscale exch def
+	currenttransfer cvlit /orgxfer exch def
+	currentscreen cvlit /orgproc exch def
+	/organgle exch def /orgfreq exch def
+	setpapername 
+	manualfeed {true} {papersize} ifelse 
+	{manualpapersize} {false} ifelse 
+	{desperatepapersize} if
+	end 
+	} def 
+	/pagesave FMLOCAL
+	/orgmatrix FMLOCAL
+	/landscape FMLOCAL
+/FMBEGINPAGE { 
+	FrameDict begin 
+	/pagesave save def
+	3.86 setmiterlimit
+	/landscape exch 0 ne def
+	landscape { 
+		90 rotate 0 exch neg translate pop 
+		}
+		{pop pop}
+		ifelse
+	xscale yscale scale
+	/orgmatrix matrix def
+	gsave 
+	} def 
+/FMENDPAGE {
+	grestore 
+	pagesave restore
+	end 
+	showpage
+	} def 
+/FMFONTDEFINE { 
+	FrameDict begin
+	findfont 
+	ReEncode 
+	1 index exch 
+	definefont 
+	FMfonts 3 1 roll 
+	put
+	end 
+	} def 
+/FMFILLS {
+	FrameDict begin
+	array /fillvals exch def
+	end 
+	} def 
+/FMFILL {
+	FrameDict begin
+	 fillvals 3 1 roll put
+	end 
+	} def 
+/FMNORMALIZEGRAPHICS { 
+	newpath
+	0.0 0.0 moveto
+	1 setlinewidth
+	0 setlinecap
+	0 0 0 sethsbcolor
+	0 setgray 
+	} bind def
+	/fx FMLOCAL
+	/fy FMLOCAL
+	/fh FMLOCAL
+	/fw FMLOCAL
+	/llx FMLOCAL
+	/lly FMLOCAL
+	/urx FMLOCAL
+	/ury FMLOCAL
+/FMBEGINEPSF { 
+	end 
+	/FMEPSF save def 
+	/showpage {} def 
+	FMNORMALIZEGRAPHICS 
+	[/fy /fx /fh /fw /ury /urx /lly /llx] {exch def} forall 
+	fx fy translate 
+	rotate
+	fw urx llx sub div fh ury lly sub div scale 
+	llx neg lly neg translate 
+	} bind def
+/FMENDEPSF {
+	FMEPSF restore
+	FrameDict begin 
+	} bind def
+FrameDict begin 
+/setmanualfeed {
+%%BeginFeature *ManualFeed True
+	 statusdict /manualfeed true put
+%%EndFeature
+	} def
+/max {2 copy lt {exch} if pop} bind def
+/min {2 copy gt {exch} if pop} bind def
+/inch {72 mul} def
+/pagedimen { 
+	paperheight sub abs 16 lt exch 
+	paperwidth sub abs 16 lt and
+	{/papername exch def} {pop} ifelse
+	} def
+	/papersizedict FMLOCAL
+/setpapername { 
+	/papersizedict 14 dict def 
+	papersizedict begin
+	/papername /unknown def 
+		/Letter 8.5 inch 11.0 inch pagedimen
+		/LetterSmall 7.68 inch 10.16 inch pagedimen
+		/Tabloid 11.0 inch 17.0 inch pagedimen
+		/Ledger 17.0 inch 11.0 inch pagedimen
+		/Legal 8.5 inch 14.0 inch pagedimen
+		/Statement 5.5 inch 8.5 inch pagedimen
+		/Executive 7.5 inch 10.0 inch pagedimen
+		/A3 11.69 inch 16.5 inch pagedimen
+		/A4 8.26 inch 11.69 inch pagedimen
+		/A4Small 7.47 inch 10.85 inch pagedimen
+		/B4 10.125 inch 14.33 inch pagedimen
+		/B5 7.16 inch 10.125 inch pagedimen
+	end
+	} def
+/papersize {
+	papersizedict begin
+		/Letter {lettertray letter} def
+		/LetterSmall {lettertray lettersmall} def
+		/Tabloid {11x17tray 11x17} def
+		/Ledger {ledgertray ledger} def
+		/Legal {legaltray legal} def
+		/Statement {statementtray statement} def
+		/Executive {executivetray executive} def
+		/A3 {a3tray a3} def
+		/A4 {a4tray a4} def
+		/A4Small {a4tray a4small} def
+		/B4 {b4tray b4} def
+		/B5 {b5tray b5} def
+		/unknown {unknown} def
+	papersizedict dup papername known {papername} {/unknown} ifelse get
+	end
+	/FMdicttop countdictstack 1 add def 
+	statusdict begin stopped end 
+	countdictstack -1 FMdicttop {pop end} for 
+	} def
+/manualpapersize {
+	papersizedict begin
+		/Letter {letter} def
+		/LetterSmall {lettersmall} def
+		/Tabloid {11x17} def
+		/Ledger {ledger} def
+		/Legal {legal} def
+		/Statement {statement} def
+		/Executive {executive} def
+		/A3 {a3} def
+		/A4 {a4} def
+		/A4Small {a4small} def
+		/B4 {b4} def
+		/B5 {b5} def
+		/unknown {unknown} def
+	papersizedict dup papername known {papername} {/unknown} ifelse get
+	end
+	stopped 
+	} def
+/desperatepapersize {
+	statusdict /setpageparams known
+		{
+		paperwidth paperheight 0 1 
+		statusdict begin
+		{setpageparams} stopped pop 
+		end
+		} if
+	} def
+/savematrix {
+	orgmatrix currentmatrix pop
+	} bind def
+/restorematrix {
+	orgmatrix setmatrix
+	} bind def
+/dmatrix matrix def
+/dpi    72 0 dmatrix defaultmatrix dtransform
+    dup mul exch   dup mul add   sqrt def
+/freq dpi 18.75 div 8 div round dup 0 eq {pop 1} if 8 mul dpi exch div def
+/sangle 1 0 dmatrix defaultmatrix dtransform exch atan def
+/DiacriticEncoding [
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /space /exclam /quotedbl
+/numbersign /dollar /percent /ampersand /quotesingle /parenleft
+/parenright /asterisk /plus /comma /hyphen /period /slash /zero /one
+/two /three /four /five /six /seven /eight /nine /colon /semicolon
+/less /equal /greater /question /at /A /B /C /D /E /F /G /H /I /J /K
+/L /M /N /O /P /Q /R /S /T /U /V /W /X /Y /Z /bracketleft /backslash
+/bracketright /asciicircum /underscore /grave /a /b /c /d /e /f /g /h
+/i /j /k /l /m /n /o /p /q /r /s /t /u /v /w /x /y /z /braceleft /bar
+/braceright /asciitilde /.notdef /Adieresis /Aring /Ccedilla /Eacute
+/Ntilde /Odieresis /Udieresis /aacute /agrave /acircumflex /adieresis
+/atilde /aring /ccedilla /eacute /egrave /ecircumflex /edieresis
+/iacute /igrave /icircumflex /idieresis /ntilde /oacute /ograve
+/ocircumflex /odieresis /otilde /uacute /ugrave /ucircumflex
+/udieresis /dagger /.notdef /cent /sterling /section /bullet
+/paragraph /germandbls /registered /copyright /trademark /acute
+/dieresis /.notdef /AE /Oslash /.notdef /.notdef /.notdef /.notdef
+/yen /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/ordfeminine /ordmasculine /.notdef /ae /oslash /questiondown
+/exclamdown /logicalnot /.notdef /florin /.notdef /.notdef
+/guillemotleft /guillemotright /ellipsis /.notdef /Agrave /Atilde
+/Otilde /OE /oe /endash /emdash /quotedblleft /quotedblright
+/quoteleft /quoteright /.notdef /.notdef /ydieresis /Ydieresis
+/fraction /currency /guilsinglleft /guilsinglright /fi /fl /daggerdbl
+/periodcentered /quotesinglbase /quotedblbase /perthousand
+/Acircumflex /Ecircumflex /Aacute /Edieresis /Egrave /Iacute
+/Icircumflex /Idieresis /Igrave /Oacute /Ocircumflex /.notdef /Ograve
+/Uacute /Ucircumflex /Ugrave /dotlessi /circumflex /tilde /macron
+/breve /dotaccent /ring /cedilla /hungarumlaut /ogonek /caron
+] def
+/ReEncode { 
+	dup 
+	length 
+	dict begin 
+	{
+	1 index /FID ne 
+		{def} 
+		{pop pop} ifelse 
+	} forall 
+	0 eq {/Encoding DiacriticEncoding def} if 
+	currentdict 
+	end 
+	} bind def
+/graymode true def
+	/bwidth FMLOCAL
+	/bpside FMLOCAL
+	/bstring FMLOCAL
+	/onbits FMLOCAL
+	/offbits FMLOCAL
+	/xindex FMLOCAL
+	/yindex FMLOCAL
+	/x FMLOCAL
+	/y FMLOCAL
+/setpattern {
+	 /bwidth  exch def
+	 /bpside  exch def
+	 /bstring exch def
+	 /onbits 0 def  /offbits 0 def
+	 freq sangle landscape {90 add} if 
+		{/y exch def
+		 /x exch def
+		 /xindex x 1 add 2 div bpside mul cvi def
+		 /yindex y 1 add 2 div bpside mul cvi def
+		 bstring yindex bwidth mul xindex 8 idiv add get
+		 1 7 xindex 8 mod sub bitshift and 0 ne
+		 {/onbits  onbits  1 add def 1}
+		 {/offbits offbits 1 add def 0}
+		 ifelse
+		}
+		setscreen
+	 {} settransfer
+	 offbits offbits onbits add div FMsetgray
+	/graymode false def
+	} bind def
+/grayness {
+	FMsetgray
+	graymode not {
+		/graymode true def
+		orgxfer cvx settransfer
+		orgfreq organgle orgproc cvx setscreen
+		} if
+	} bind def
+	/HUE FMLOCAL
+	/SAT FMLOCAL
+	/BRIGHT FMLOCAL
+	/Colors FMLOCAL
+FMPrintInColor 
+	
+	{
+	/HUE 0 def
+	/SAT 0 def
+	/BRIGHT 0 def
+	% array of arrays Hue and Sat values for the separations [HUE BRIGHT]
+	/Colors   
+	[[0    0  ]    % black
+	 [0    0  ]    % white
+	 [0.00 1.0]    % red
+	 [0.37 1.0]    % green
+	 [0.60 1.0]    % blue
+	 [0.50 1.0]    % cyan
+	 [0.83 1.0]    % magenta
+	 [0.16 1.0]    % comment / yellow
+	 ] def
+      
+	/BEGINBITMAPCOLOR { 
+		BITMAPCOLOR} def
+	/BEGINBITMAPCOLORc { 
+		BITMAPCOLORc} def
+	/BEGINBITMAPTRUECOLOR { 
+		BITMAPTRUECOLOR } def
+	/BEGINBITMAPCOLORc { 
+		BITMAPTRUECOLORc } def
+	/K { 
+		Colors exch get dup
+		0 get /HUE exch store 
+		1 get /BRIGHT exch store
+		  HUE 0 eq BRIGHT 0 eq and
+			{1.0 SAT sub setgray}
+			{HUE SAT BRIGHT sethsbcolor} 
+		  ifelse
+		} def
+	/FMsetgray { 
+		/SAT exch 1.0 exch sub store 
+		  HUE 0 eq BRIGHT 0 eq and
+			{1.0 SAT sub setgray}
+			{HUE SAT BRIGHT sethsbcolor} 
+		  ifelse
+		} bind def
+	}
+	
+	{
+	/BEGINBITMAPCOLOR { 
+		BITMAPGRAY} def
+	/BEGINBITMAPCOLORc { 
+		BITMAPGRAYc} def
+	/BEGINBITMAPTRUECOLOR { 
+		BITMAPTRUEGRAY } def
+	/BEGINBITMAPTRUECOLORc { 
+		BITMAPTRUEGRAYc } def
+	/FMsetgray {setgray} bind def
+	/K { 
+		pop
+		} def
+	}
+ifelse
+/normalize {
+	transform round exch round exch itransform
+	} bind def
+/dnormalize {
+	dtransform round exch round exch idtransform
+	} bind def
+/lnormalize { 
+	0 dtransform exch cvi 2 idiv 2 mul 1 add exch idtransform pop
+	} bind def
+/H { 
+	lnormalize setlinewidth
+	} bind def
+/Z {
+	setlinecap
+	} bind def
+	/fillvals FMLOCAL
+/X { 
+	fillvals exch get
+	dup type /stringtype eq
+	{8 1 setpattern} 
+	{grayness}
+	ifelse
+	} bind def
+/V { 
+	gsave eofill grestore
+	} bind def
+/N { 
+	stroke
+	} bind def
+/M {newpath moveto} bind def
+/E {lineto} bind def
+/D {curveto} bind def
+/O {closepath} bind def
+	/n FMLOCAL
+/L { 
+ 	/n exch def
+	newpath
+	normalize
+	moveto 
+	2 1 n {pop normalize lineto} for
+	} bind def
+/Y { 
+	L 
+	closepath
+	} bind def
+	/x1 FMLOCAL
+	/x2 FMLOCAL
+	/y1 FMLOCAL
+	/y2 FMLOCAL
+	/rad FMLOCAL
+/R { 
+	/y2 exch def
+	/x2 exch def
+	/y1 exch def
+	/x1 exch def
+	x1 y1
+	x2 y1
+	x2 y2
+	x1 y2
+	4 Y 
+	} bind def
+/RR { 
+	/rad exch def
+	normalize
+	/y2 exch def
+	/x2 exch def
+	normalize
+	/y1 exch def
+	/x1 exch def
+	newpath
+	x1 y1 rad add moveto
+	x1 y2 x2 y2 rad arcto
+	x2 y2 x2 y1 rad arcto
+	x2 y1 x1 y1 rad arcto
+	x1 y1 x1 y2 rad arcto
+	closepath
+	16 {pop} repeat
+	} bind def
+/C { 
+	grestore
+	gsave
+	R 
+	clip
+	} bind def
+	/FMpointsize FMLOCAL
+/F { 
+	FMfonts exch get
+	FMpointsize scalefont
+	setfont
+	} bind def
+/Q { 
+	/FMpointsize exch def
+	F 
+	} bind def
+/T { 
+	moveto show
+	} bind def
+/RF { 
+	rotate
+	0 ne {-1 1 scale} if
+	} bind def
+/TF { 
+	gsave
+	moveto 
+	RF
+	show
+	grestore
+	} bind def
+/P { 
+	moveto
+	0 32 3 2 roll widthshow
+	} bind def
+/PF { 
+	gsave
+	moveto 
+	RF
+	0 32 3 2 roll widthshow
+	grestore
+	} bind def
+/S { 
+	moveto
+	0 exch ashow
+	} bind def
+/SF { 
+	gsave
+	moveto
+	RF
+	0 exch ashow
+	grestore
+	} bind def
+/B { 
+	moveto
+	0 32 4 2 roll 0 exch awidthshow
+	} bind def
+/BF { 
+	gsave
+	moveto
+	RF
+	0 32 4 2 roll 0 exch awidthshow
+	grestore
+	} bind def
+/G { 
+	gsave
+	newpath
+	normalize translate 0.0 0.0 moveto 
+	dnormalize scale 
+	0.0 0.0 1.0 5 3 roll arc 
+	closepath fill
+	grestore
+	} bind def
+/A { 
+	gsave
+	savematrix
+	newpath
+	2 index 2 div add exch 3 index 2 div sub exch 
+	normalize 2 index 2 div sub exch 3 index 2 div add exch 
+	translate 
+	scale 
+	0.0 0.0 1.0 5 3 roll arc 
+	restorematrix
+	stroke
+	grestore
+	} bind def
+	/x FMLOCAL
+	/y FMLOCAL
+	/w FMLOCAL
+	/h FMLOCAL
+	/xx FMLOCAL
+	/yy FMLOCAL
+	/ww FMLOCAL
+	/hh FMLOCAL
+	/FMsaveobject FMLOCAL
+	/FMoptop FMLOCAL
+	/FMdicttop FMLOCAL
+/BEGINPRINTCODE { 
+	/FMdicttop countdictstack 1 add def 
+	/FMoptop count 4 sub def 
+	/FMsaveobject save def
+	userdict begin 
+	/showpage {} def 
+	FMNORMALIZEGRAPHICS 
+	3 index neg 3 index neg translate
+	} bind def
+/ENDPRINTCODE {
+	count -1 FMoptop {pop pop} for 
+	countdictstack -1 FMdicttop {pop end} for 
+	FMsaveobject restore 
+	} bind def
+/gn { 
+	0 
+	{	46 mul 
+		cf read pop 
+		32 sub 
+		dup 46 lt {exit} if 
+		46 sub add 
+		} loop
+	add 
+	} bind def
+	/str FMLOCAL
+/cfs { 
+	/str sl string def 
+	0 1 sl 1 sub {str exch val put} for 
+	str def 
+	} bind def
+/ic [ 
+	0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0223
+	0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0223
+	0
+	{0 hx} {1 hx} {2 hx} {3 hx} {4 hx} {5 hx} {6 hx} {7 hx} {8 hx} {9 hx}
+	{10 hx} {11 hx} {12 hx} {13 hx} {14 hx} {15 hx} {16 hx} {17 hx} {18 hx}
+	{19 hx} {gn hx} {0} {1} {2} {3} {4} {5} {6} {7} {8} {9} {10} {11} {12}
+	{13} {14} {15} {16} {17} {18} {19} {gn} {0 wh} {1 wh} {2 wh} {3 wh}
+	{4 wh} {5 wh} {6 wh} {7 wh} {8 wh} {9 wh} {10 wh} {11 wh} {12 wh}
+	{13 wh} {14 wh} {gn wh} {0 bl} {1 bl} {2 bl} {3 bl} {4 bl} {5 bl} {6 bl}
+	{7 bl} {8 bl} {9 bl} {10 bl} {11 bl} {12 bl} {13 bl} {14 bl} {gn bl}
+	{0 fl} {1 fl} {2 fl} {3 fl} {4 fl} {5 fl} {6 fl} {7 fl} {8 fl} {9 fl}
+	{10 fl} {11 fl} {12 fl} {13 fl} {14 fl} {gn fl}
+	] def
+	/sl FMLOCAL
+	/val FMLOCAL
+	/ws FMLOCAL
+	/im FMLOCAL
+	/bs FMLOCAL
+	/cs FMLOCAL
+	/len FMLOCAL
+	/pos FMLOCAL
+/ms { 
+	/sl exch def 
+	/val 255 def 
+	/ws cfs 
+	/im cfs 
+	/val 0 def 
+	/bs cfs 
+	/cs cfs 
+	} bind def
+400 ms 
+/ip { 
+	is 
+	0 
+	cf cs readline pop 
+	{	ic exch get exec 
+		add 
+		} forall 
+	pop 
+	
+	} bind def
+/wh { 
+	/len exch def 
+	/pos exch def 
+	ws 0 len getinterval im pos len getinterval copy pop
+	pos len 
+	} bind def
+/bl { 
+	/len exch def 
+	/pos exch def 
+	bs 0 len getinterval im pos len getinterval copy pop
+	pos len 
+	} bind def
+/s1 1 string def
+/fl { 
+	/len exch def 
+	/pos exch def 
+	/val cf s1 readhexstring pop 0 get def
+	pos 1 pos len add 1 sub {im exch val put} for
+	pos len 
+	} bind def
+/hx { 
+	3 copy getinterval 
+	cf exch readhexstring pop pop 
+	} bind def
+	/h FMLOCAL
+	/w FMLOCAL
+	/d FMLOCAL
+	/lb FMLOCAL
+	/bitmapsave FMLOCAL
+	/is FMLOCAL
+	/cf FMLOCAL
+/wbytes { 
+	dup 
+	8 eq {pop} {1 eq {7 add 8 idiv} {3 add 4 idiv} ifelse} ifelse
+	} bind def
+/BEGINBITMAPBWc { 
+	1 {} COMMONBITMAPc
+	} bind def
+/BEGINBITMAPGRAYc { 
+	8 {} COMMONBITMAPc
+	} bind def
+/BEGINBITMAP2BITc { 
+	2 {} COMMONBITMAPc
+	} bind def
+/COMMONBITMAPc { 
+	/r exch def
+	/d exch def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/lb w d wbytes def 
+	sl lb lt {lb ms} if 
+	/bitmapsave save def 
+	r                    
+	/is im 0 lb getinterval def 
+	ws 0 lb getinterval is copy pop 
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{ip} image 
+	bitmapsave restore 
+	grestore
+	} bind def
+/BEGINBITMAPBW { 
+	1 {} COMMONBITMAP
+	} bind def
+/BEGINBITMAPGRAY { 
+	8 {} COMMONBITMAP
+	} bind def
+/BEGINBITMAP2BIT { 
+	2 {} COMMONBITMAP
+	} bind def
+/COMMONBITMAP { 
+	/r exch def
+	/d exch def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/bitmapsave save def 
+	r                    
+	/is w d wbytes string def
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{cf is readhexstring pop} image
+	bitmapsave restore 
+	grestore
+	} bind def
+	/proc1 FMLOCAL
+	/proc2 FMLOCAL
+	/newproc FMLOCAL
+/Fmcc {
+    /proc2 exch cvlit def
+    /proc1 exch cvlit def
+    /newproc proc1 length proc2 length add array def
+    newproc 0 proc1 putinterval
+    newproc proc1 length proc2 putinterval
+    newproc cvx
+} bind def
+/ngrayt 256 array def
+/nredt 256 array def
+/nbluet 256 array def
+/ngreent 256 array def
+	/gryt FMLOCAL
+	/blut FMLOCAL
+	/grnt FMLOCAL
+	/redt FMLOCAL
+	/indx FMLOCAL
+	/cynu FMLOCAL
+	/magu FMLOCAL
+	/yelu FMLOCAL
+	/k FMLOCAL
+	/u FMLOCAL
+/colorsetup {
+	currentcolortransfer
+	/gryt exch def
+	/blut exch def
+	/grnt exch def
+	/redt exch def
+	0 1 255 {
+		/indx exch def
+		/cynu 1 red indx get 255 div sub def
+		/magu 1 green indx get 255 div sub def
+		/yelu 1 blue indx get 255 div sub def
+		/k cynu magu min yelu min def
+		/u k currentundercolorremoval exec def
+		nredt indx 1 0 cynu u sub max sub redt exec put
+		ngreent indx 1 0 magu u sub max sub grnt exec put
+		nbluet indx 1 0 yelu u sub max sub blut exec put
+		ngrayt indx 1 k currentblackgeneration exec sub gryt exec put
+	} for
+	{255 mul cvi nredt exch get}
+	{255 mul cvi ngreent exch get}
+	{255 mul cvi nbluet exch get}
+	{255 mul cvi ngrayt exch get}
+	setcolortransfer
+	{pop 0} setundercolorremoval
+	{} setblackgeneration
+	} bind def
+	/tran FMLOCAL
+/fakecolorsetup {
+	/tran 256 string def
+	0 1 255 {/indx exch def 
+		tran indx
+		red indx get 77 mul
+		green indx get 151 mul
+		blue indx get 28 mul
+		add add 256 idiv put} for
+	currenttransfer
+	{255 mul cvi tran exch get 255.0 div}
+	exch Fmcc settransfer
+} bind def
+/BITMAPCOLOR { 
+	/d 8 def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/bitmapsave save def 
+	colorsetup
+	/is w d wbytes string def
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{cf is readhexstring pop} {is} {is} true 3 colorimage 
+	bitmapsave restore 
+	grestore
+	} bind def
+/BITMAPCOLORc { 
+	/d 8 def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/lb w d wbytes def 
+	sl lb lt {lb ms} if 
+	/bitmapsave save def 
+	colorsetup
+	/is im 0 lb getinterval def 
+	ws 0 lb getinterval is copy pop 
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{ip} {is} {is} true 3 colorimage
+	bitmapsave restore 
+	grestore
+	} bind def
+/BITMAPTRUECOLORc { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        
+        /is w string def
+        
+        ws 0 w getinterval is copy pop 
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        {ip} {gip} {bip} true 3 colorimage
+        bitmapsave restore 
+        grestore
+        } bind def
+/BITMAPTRUECOLOR { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        /is w string def
+        /gis w string def
+        /bis w string def
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        { cf is readhexstring pop } 
+        { cf gis readhexstring pop } 
+        { cf bis readhexstring pop } 
+        true 3 colorimage 
+        bitmapsave restore 
+        grestore
+        } bind def
+/BITMAPTRUEGRAYc { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        
+        /is w string def
+        
+        ws 0 w getinterval is copy pop 
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        {ip gip bip w gray} image
+        bitmapsave restore 
+        grestore
+        } bind def
+/ww FMLOCAL
+/r FMLOCAL
+/g FMLOCAL
+/b FMLOCAL
+/i FMLOCAL
+/gray { 
+        /ww exch def
+        /b exch def
+        /g exch def
+        /r exch def
+        0 1 ww 1 sub { /i exch def r i get .299 mul g i get .587 mul
+			b i get .114 mul add add r i 3 -1 roll floor cvi put } for
+        r
+        } bind def
+/BITMAPTRUEGRAY { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        /is w string def
+        /gis w string def
+        /bis w string def
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        { cf is readhexstring pop 
+          cf gis readhexstring pop 
+          cf bis readhexstring pop w gray}  image
+        bitmapsave restore 
+        grestore
+        } bind def
+/BITMAPGRAY { 
+	8 {fakecolorsetup} COMMONBITMAP
+	} bind def
+/BITMAPGRAYc { 
+	8 {fakecolorsetup} COMMONBITMAPc
+	} bind def
+/ENDBITMAP {
+	} bind def
+end 
+	/ALDsave FMLOCAL
+	/ALDmatrix matrix def ALDmatrix currentmatrix pop
+/StartALD {
+	/ALDsave save def
+	 savematrix
+	 ALDmatrix setmatrix
+	} bind def
+/InALD {
+	 restorematrix
+	} bind def
+/DoneALD {
+	 ALDsave restore
+	} bind def
+%%EndProlog
+%%BeginSetup
+(3.0) FMVERSION
+1 1 612 792 0 1 15 FMDOCUMENT
+0 0 /Times-Bold FMFONTDEFINE
+1 0 /Times-Roman FMFONTDEFINE
+2 0 /Courier FMFONTDEFINE
+3 0 /Courier-Oblique FMFONTDEFINE
+4 0 /Times-Italic FMFONTDEFINE
+32 FMFILLS
+0 0 FMFILL
+1 0.1 FMFILL
+2 0.3 FMFILL
+3 0.5 FMFILL
+4 0.7 FMFILL
+5 0.9 FMFILL
+6 0.97 FMFILL
+7 1 FMFILL
+8 <0f1e3c78f0e1c387> FMFILL
+9 <0f87c3e1f0783c1e> FMFILL
+10 <cccccccccccccccc> FMFILL
+11 <ffff0000ffff0000> FMFILL
+12 <8142241818244281> FMFILL
+13 <03060c183060c081> FMFILL
+14 <c06030180c060381> FMFILL
+16 1 FMFILL
+17 0.9 FMFILL
+18 0.7 FMFILL
+19 0.5 FMFILL
+20 0.3 FMFILL
+21 0.1 FMFILL
+22 0.03 FMFILL
+23 0 FMFILL
+24 <f0e1c3870f1e3c78> FMFILL
+25 <f0783c1e0f87c3e1> FMFILL
+26 <3333333333333333> FMFILL
+27 <0000ffff0000ffff> FMFILL
+28 <7ebddbe7e7dbbd7e> FMFILL
+29 <fcf9f3e7cf9f3f7e> FMFILL
+30 <3f9fcfe7f3f9fc7e> FMFILL
+%%EndSetup
+%%Page: "326" 1
+%%BeginPaperSize: Letter
+%%EndPaperSize
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(326) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+1 96 Q
+(Chapter - 16) 161.07 620 T
+(File Input/) 199.65 512 T
+(Output) 267.67 416 T
+FMENDPAGE
+%%EndPage: "326" 2
+%%Page: "327" 2
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(327) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(I/O Packages) 294.51 660 T
+1 18 Q
+(There are 3 dif) 108 624 T
+(ferent I/O packages available to the C++ programmer:) 214.07 624 T
+(\245) 108 572 T
+(The C++ streams package. This package is used for most I/O.) 126 572 T
+(\245) 108 522 T
+3.86 (The unbuffered I/O package. Used primarily for large file I/O and other) 126 522 P
+(special operations.) 126 501 T
+(\245) 108 451 T
+1.24 (The C) 126 451 P
+2 F
+2.98 (stdio) 177.46 451 P
+1 F
+1.24 ( package. Many older, C-- programs use this package. \050A C--) 231.43 451 P
+4.58 (program is a C program that has been updated to compile with a C++) 126 430 P
+(compiler, but uses none of the new features of the new language.\051) 126 409 T
+(This package is useful for some special operations.) 126 359 T
+FMENDPAGE
+%%EndPage: "327" 3
+%%Page: "328" 3
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(328) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(C++ I/O) 331.98 660 T
+1 18 Q
+(C++ provides four standard class variables for standard I/O.) 108 624 T
+0.47 (Normally) 108 487.68 P
+2 F
+1.13 (cin) 181.92 487.68 P
+1 F
+0.47 ( reads from the keyboard, and) 214.31 487.68 P
+2 F
+1.13 (cout) 436.44 487.68 P
+1 F
+0.47 (,) 479.62 487.68 P
+2 F
+1.13 (cerr) 489.08 487.68 P
+1 F
+0.47 (, and) 531.54 487.68 P
+2 F
+1.13 (clog) 571.95 487.68 P
+1 F
+0.47 ( go to the) 615.13 487.68 P
+(screen.) 108 463.68 T
+(Most operating systems allow I/O redirection) 108 439.68 T
+2 12 Q
+(my_prog <f) 144 419.68 T
+(ile.in) 215.96 419.68 T
+(my_prog >f) 144 395.68 T
+(ile.out) 215.96 395.68 T
+1 14 Q
+(V) 112 591.67 T
+(ariable) 120.55 591.67 T
+(Use) 166.62 591.67 T
+(cin) 112 571.46 T
+(Console in \050standard input\051) 166.62 571.46 T
+(cout) 112 554.88 T
+(Console output \050standard output\051) 166.62 554.88 T
+(cerr) 112 538.3 T
+(Console error \050standard error\051) 166.62 538.3 T
+(clog) 112 521.72 T
+(Console log) 166.62 521.72 T
+162.62 606 162.62 517.56 2 L
+V
+0.25 H
+0 Z
+N
+108 584 355.24 584 2 L
+V
+N
+108 517.68 355.24 517.68 2 L
+V
+N
+FMENDPAGE
+%%EndPage: "328" 4
+%%Page: "329" 4
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(329) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(File I/O) 336.5 660 T
+1 18 Q
+(File I/O is accomplished using the) 108 624 T
+2 F
+(<fstream.h>) 358.85 624 T
+1 F
+( package.) 477.59 624 T
+(Input is done with the) 108 600 T
+2 F
+(ifstream) 269.41 600 T
+1 F
+( class and output with the) 355.76 600 T
+2 F
+(ofstream) 543.65 600 T
+1 F
+( class.) 630 600 T
+(Example:) 108 552 T
+2 12 Q
+(ifstream data_f) 108 532 T
+(ile;) 215.94 532 T
+(// File we are reading the data from) 273.51 532 T
+(data_f) 108 518 T
+(ile.open\050"numbers.dat"\051;) 151.18 518 T
+(for \050i = 0; i < 100; ++i\051) 108 504 T
+(data_f) 136.78 490 T
+(ile >> data_array[i];) 179.96 490 T
+(data_f) 108 476 T
+(ile.close\050\051;) 151.18 476 T
+1 18 Q
+(Open can be consolidated with the constructor) 108 444 T
+(.) 440.76 444 T
+2 12 Q
+(ifstream data_f) 108 424 T
+(ile\050\322numbers.dat\323\051;) 215.94 424 T
+1 18 Q
+(The close will automatically be done by the destructor) 108 392 T
+(.) 497.74 392 T
+(T) 108 368 T
+(o check for open errors:) 117.73 368 T
+2 12 Q
+(if \050data.f) 108 348 T
+(ile.bad\050\051\051 {) 179.96 348 T
+(cerr << "Unable to open numbers.dat\134n";) 136.78 334 T
+(exit \0508\051;) 136.78 320 T
+(}) 108 306 T
+FMENDPAGE
+%%EndPage: "329" 5
+%%Page: "330" 5
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(file.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(330) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Reading Number) 173.52 687 T
+2 12 Q
+([File: read/read.cc]) 81 655 T
+(/********************************************************) 81 641 T
+(*) 88.2 627 T
+(read) 102.59 627 T
+(--) 138.57 627 T
+(read) 160.16 627 T
+(in) 196.14 627 T
+(100) 217.73 627 T
+(numbers) 246.51 627 T
+(and) 304.08 627 T
+(sum) 332.86 627 T
+(them) 361.65 627 T
+(*) 483.98 627 T
+(*) 88.2 613 T
+(*) 483.98 613 T
+(*) 88.2 599 T
+(Usage:) 102.59 599 T
+(*) 483.98 599 T
+(*) 88.2 585 T
+(read) 138.57 585 T
+(*) 483.98 585 T
+(*) 88.2 571 T
+(*) 483.98 571 T
+(*) 88.2 557 T
+(Numbers) 102.59 557 T
+(are) 160.16 557 T
+(in) 188.94 557 T
+(the) 210.53 557 T
+(f) 239.31 557 T
+(ile) 246.51 557 T
+("numbers.dat") 275.29 557 T
+(*) 483.98 557 T
+(*) 88.2 543 T
+(*) 483.98 543 T
+(*) 88.2 529 T
+(Warning:) 102.59 529 T
+(No) 167.35 529 T
+(check) 188.94 529 T
+(is) 232.12 529 T
+(made) 253.71 529 T
+(for) 289.68 529 T
+(a) 318.47 529 T
+(f) 332.86 529 T
+(ile) 340.06 529 T
+(with) 368.84 529 T
+(less) 404.82 529 T
+(than) 440.8 529 T
+(*) 483.98 529 T
+(*) 88.2 515 T
+(100) 102.59 515 T
+(numbers) 131.37 515 T
+(in) 188.94 515 T
+(it.) 210.53 515 T
+(*) 483.98 515 T
+(********************************************************/) 88.2 501 T
+(#include) 81 487 T
+(<iostream.h>) 145.76 487 T
+(#include) 81 473 T
+(<fstream.h>) 145.76 473 T
+(#include) 81 459 T
+(<stdlib.h>) 145.76 459 T
+(main\050\051) 81 431 T
+({) 81 417 T
+(const) 109.78 403 T
+(int) 152.96 403 T
+(DATA_SIZE) 181.74 403 T
+(=) 253.71 403 T
+(100;) 268.1 403 T
+(//) 311.27 403 T
+(Number) 332.86 403 T
+(of) 383.23 403 T
+(items) 404.82 403 T
+(in) 448 403 T
+(the) 469.59 403 T
+(data) 498.37 403 T
+(int) 109.78 389 T
+(data_array[DATA_SIZE];) 138.57 389 T
+(//) 311.27 389 T
+(The) 332.86 389 T
+(data) 361.65 389 T
+(ifstream) 109.78 375 T
+(data_f) 174.55 375 T
+(ile\050"numbers.dat"\051;) 217.73 375 T
+(//) 361.65 375 T
+(The) 383.23 375 T
+(input) 412.02 375 T
+(f) 455.19 375 T
+(ile) 462.39 375 T
+(int) 109.78 361 T
+(i;) 138.57 361 T
+(//) 311.27 361 T
+(Loop) 332.86 361 T
+(counter) 368.84 361 T
+(if) 109.78 333 T
+(\050data_f) 131.37 333 T
+(ile.bad\050\051\051) 181.74 333 T
+({) 260.9 333 T
+(cerr) 138.57 319 T
+(<<) 174.55 319 T
+("Error:) 196.14 319 T
+(Could) 253.71 319 T
+(not) 296.88 319 T
+(open) 325.67 319 T
+(numbers.dat\134n";) 361.65 319 T
+(exit) 138.57 305 T
+(\0508\051;) 174.55 305 T
+(}) 109.78 291 T
+(for) 109.78 263 T
+(\050i) 138.57 263 T
+(=) 160.16 263 T
+(0;) 174.55 263 T
+(i) 196.14 263 T
+(<) 210.53 263 T
+(DATA_SIZE;) 224.92 263 T
+(++i\051) 304.08 263 T
+(data_f) 138.57 249 T
+(ile) 181.74 249 T
+(>>) 210.53 249 T
+(data_array[i];) 232.12 249 T
+(int) 109.78 221 T
+(total;) 138.57 221 T
+(//) 196.14 221 T
+(Total) 217.73 221 T
+(of) 260.9 221 T
+(the) 282.49 221 T
+(numbers) 311.27 221 T
+(total) 109.78 193 T
+(=) 152.96 193 T
+(0;) 167.35 193 T
+(for) 109.78 179 T
+(\050i) 138.57 179 T
+(=) 160.16 179 T
+(0;) 174.55 179 T
+(i) 196.14 179 T
+(<) 210.53 179 T
+(DATA_SIZE;) 224.92 179 T
+(++i\051) 304.08 179 T
+(total) 138.57 165 T
+(+=) 181.74 165 T
+(data_array[i];) 203.33 165 T
+(cout) 109.78 137 T
+(<<) 145.76 137 T
+("Total) 167.35 137 T
+(of) 217.73 137 T
+(all) 239.31 137 T
+(the) 268.1 137 T
+(numbers) 296.88 137 T
+(is) 354.45 137 T
+(") 376.04 137 T
+(<<) 390.43 137 T
+(total) 412.02 137 T
+(<<) 455.19 137 T
+('\134n';) 476.78 137 T
+(return) 109.78 123 T
+(\0500\051;) 160.16 123 T
+(}) 81 109 T
+FMENDPAGE
+%%EndPage: "330" 6
+%%Page: "331" 6
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(331) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+2 36 Q
+(getline) 183.45 660 T
+0 F
+( member function) 334.63 660 T
+2 12 Q
+(istream &getline\050char *buffer, int len, char delim = '\134n'\051) 144 628 T
+1 18 Q
+(Parameters:) 108 600 T
+2 F
+(buffer) 108 552 T
+1 F
+(A buf) 180 552 T
+(fer to store the data that has been read.) 221.14 552 T
+2 F
+(len) 108 504 T
+1 F
+(Length of the buf) 180 504 T
+(fer in bytes. The function reads up to) 305.08 504 T
+2 F
+(len-1) 575.39 504 T
+1 F
+( bytes) 629.36 504 T
+(of data into the buf) 180 480 T
+(fer) 316.58 480 T
+(. \050One byte is reserved for the terminating null) 335.56 480 T
+(character: \324\1340\325\051 This parameter is usually) 180 456 T
+2 F
+(sizeof\050buffer\051) 477.75 456 T
+1 F
+(.) 628.87 456 T
+2 F
+(delim) 108 408 T
+1 F
+(The character used to signal end of line.) 180 408 T
+(The) 108 360 T
+2 F
+(sizeof) 140.47 360 T
+1 F
+( operator returns the size \050in bytes\051 of a variable or type.) 205.24 360 T
+FMENDPAGE
+%%EndPage: "331" 7
+%%Page: "332" 7
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(332) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Output \336les) 305.49 660 T
+1 18 Q
+(Example:) 108 624 T
+2 12 Q
+(ofstream out_f) 144 604 T
+(ile\050"out.dat"\051;) 244.74 604 T
+1 18 Q
+(Full constructor:) 108 576 T
+2 12 Q
+(ofstream::ofstream\050const char *name, int mode=ios::out,) 144 556 T
+(int prot = f) 280.73 532 T
+(ilebuf::openprot\051;) 367.08 532 T
+1 18 Q
+(Parameters:) 108 504 T
+2 F
+(name) 108 480 T
+1 F
+(The name of the \336le.) 180 480 T
+2 F
+(mode) 108 456 T
+1 F
+(A set of \337ags or) 180 456 T
+(\325ed together that determine the open mode. The \337ag) 295.59 456 T
+2 F
+(ios::out) 180 432 T
+1 F
+( is required for output \336les.) 266.35 432 T
+2 F
+(prot) 108 408 T
+1 F
+(File protection. This is an operating system dependent value that) 180 408 T
+(determines the protection mode for the \336le. On UNIX the protection) 180 384 T
+(defaults to 0644 \050read/write owner) 180 360 T
+(, group read, others read\051. For MS-) 428.08 360 T
+(DOS/W) 180 336 T
+(indows this defaults to 0 \050Normal \336le\051.) 237.24 336 T
+FMENDPAGE
+%%EndPage: "332" 8
+%%Page: "333" 8
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(333) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Open Flag) 315.5 660 T
+1 18 Q
+(Example:) 108 436.79 T
+2 12 Q
+(ofsteam out_f) 144 416.79 T
+(ile\050"data.new", ios::out|ios::binary|ios::nocreate|ios::app\051;) 237.55 416.79 T
+1 14 Q
+(Flag) 112 621.67 T
+(Meaning) 203.95 621.67 T
+(ios::app) 112 601.46 T
+(Append data to the end of the output file.) 203.95 601.46 T
+(ios::ate) 112 584.88 T
+(Goto the end of file when opened.) 203.95 584.88 T
+(ios::in) 112 568.3 T
+(Open for input \050must be supplied to opens for ifstream variables\051) 203.95 568.3 T
+(ios::out) 112 551.72 T
+(Open file for output \050must be supplied to ofstream opens\051.) 203.95 551.72 T
+(ios::binary) 112 535.14 T
+(Binary file \050if not present, the file is opened as an ASCII file\051.) 203.95 535.14 T
+(ios::trunc) 112 518.56 T
+(Discard contents of existing file when opening for write.) 203.95 518.56 T
+(ios::nocreate) 112 501.98 T
+(Fail if the file does not exist \050output files only. Input files always fail if there is no) 203.95 501.98 T
+(file.\051) 203.95 487.4 T
+(ios::noreplace) 112 470.83 T
+(Do not overwrite existing file. If a file exists, cause the open to fail.) 203.95 470.83 T
+199.95 636 199.95 466.66 2 L
+V
+0.25 H
+0 Z
+N
+108 614 684 614 2 L
+V
+N
+108 466.79 684 466.79 2 L
+V
+N
+FMENDPAGE
+%%EndPage: "333" 9
+%%Page: "334" 9
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(334) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Conversion Routines) 235.51 660 T
+1 18 Q
+-0.3 (T) 108 624 P
+-0.3 (o print a number such as 567 you must turn it into three characters \3225\323, \3226\323 and) 117.73 624 P
+(\3227\323.) 108 600 T
+0.28 (The << operator converts numbers to characters and writes them. Conversion is) 108 576 P
+0.14 (controlled by a number of \337ags set by the) 108 552 P
+2 F
+0.35 (setf) 412.6 552 P
+1 F
+0.14 ( and) 455.77 552 P
+2 F
+0.35 (unsetf) 491.04 552 P
+1 F
+0.14 ( member function) 555.8 552 P
+(calls.) 108 528 T
+3 12 Q
+(file_var) 144 508 T
+2 F
+(.setf\050f) 201.57 508 T
+(lags\051;) 251.94 508 T
+(// Set f) 316.7 508 T
+(lags) 374.27 508 T
+3 F
+(file_var) 144 484 T
+2 F
+(.unsetf\050f) 201.57 484 T
+(lags\051;) 266.33 484 T
+(// Clear f) 316.7 484 T
+(lags) 388.67 484 T
+FMENDPAGE
+%%EndPage: "334" 10
+%%Page: "335" 10
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(335) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Conversion Flags) 262.51 660 T
+1 14 Q
+(Flag) 112 621.67 T
+(Meaning) 297.74 621.67 T
+(ios::skipws) 112 601.46 T
+(Skip leading whitespace characters on input.) 297.74 601.46 T
+(ios::left) 112 584.88 T
+(Output is left justified) 297.74 584.88 T
+(ios::right) 112 568.3 T
+(Output is right justified) 297.74 568.3 T
+(ios::internal) 112 551.72 T
+(Numeric output is padded by inserting a fill character between the) 297.74 551.72 T
+(sign or base character and the number itself.) 297.74 537.14 T
+(ios::dec) 112 520.56 T
+(Output numbers in base 10, decimal format) 297.74 520.56 T
+(ios::oct) 112 503.98 T
+(Output number in base 8, octal format.) 297.74 503.98 T
+(ios::hex) 112 487.4 T
+(Output numbers in base 16, hexadecimal format.) 297.74 487.4 T
+(ios::showbase) 112 470.83 T
+(Print out a base indicator at the beginning of each number. For) 297.74 470.83 T
+(example: hexadecimal numbers are proceeded with a \3220x\323.) 297.74 456.24 T
+(ios::showpoint) 112 439.67 T
+(Show a decimal point for all floating point numbers whether or not) 297.74 439.67 T
+(it\325s needed) 297.74 425.09 T
+(ios::uppercase) 112 408.51 T
+(When converting hexadecimal numbers show the digits A-F as) 297.74 408.51 T
+(upper case.) 297.74 393.93 T
+(ios::showpos) 112 377.35 T
+(Put a plus sign before all positive numbers.) 297.74 377.35 T
+(ios::scientific) 112 360.77 T
+(Convert all floating point numbers to scientific notation on output.) 297.74 360.77 T
+(ios::fixed) 112 344.19 T
+(Convert all floating point numbers to fixed point on output.) 297.74 344.19 T
+(ios::unitbuf) 112 327.61 T
+(Buffer output. \050More on this later\051) 297.74 327.61 T
+(ios::stdio) 112 311.03 T
+(Flush stream after each output.) 297.74 311.03 T
+293.74 636 293.74 306.87 2 L
+V
+0.25 H
+0 Z
+N
+108 614 684 614 2 L
+V
+N
+108 307 684 307 2 L
+V
+N
+FMENDPAGE
+%%EndPage: "335" 11
+%%Page: "336" 11
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(336) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Example) 328.01 660 T
+2 12 Q
+(number = 0x3FF;) 144 628 T
+(cout << "Dec: " << number << '\134n';) 144 604 T
+(cout.setf\050ios::hex\051;) 144 580 T
+(cout << "Hex " << number << '\134n';) 144 556 T
+(cout.setf\050ios::dec\051;) 144 532 T
+1 18 Q
+(Output:) 108 504 T
+2 12 Q
+(Dex 1023) 144 484 T
+(Hex 3ff) 144 460 T
+FMENDPAGE
+%%EndPage: "336" 12
+%%Page: "337" 12
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(337) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Other Conversion Contr) 112.86 660 T
+(ol Functions) 490.13 660 T
+1 18 Q
+(Controlling the width of the output:) 108 624 T
+2 12 Q
+(int) 144 604 T
+3 F
+(file_var) 172.78 604 T
+2 F
+(.width\050int size\051;) 230.35 604 T
+1 18 Q
+(Controlling the precision of \337oating point \050number of digits after the point\051.) 108 576 T
+2 12 Q
+(int) 144 556 T
+3 F
+(file_var) 172.78 556 T
+2 F
+(.precision\050int digits\051;) 230.35 556 T
+1 18 Q
+(Setting the \336ll character:) 108 528 T
+2 12 Q
+(char) 144 508 T
+3 F
+(file_var) 179.98 508 T
+2 F
+(.f) 237.55 508 T
+(ill\050char pad\051;) 251.94 508 T
+1 18 Q
+(I/O Manipulators) 108 456 T
+2 12 Q
+(#include <iostream.h>) 144 436 T
+(#include <iomanip.h>) 144 412 T
+(number = 0x3FF;) 144 364 T
+(cout << "Number is " << hex << number << dec << '\134n';) 144 340 T
+FMENDPAGE
+%%EndPage: "337" 13
+%%Page: "338" 13
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(338) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(I/O Manipulators) 260.49 660 T
+1 14 Q
+(Manipulator) 112 621.67 T
+(Description) 409.19 621.67 T
+(setiosflags\050long flags\051) 112 601.46 T
+(Set selected conversion flags) 409.19 601.46 T
+(resetiosflags\050long flags\051) 112 584.88 T
+(Reset selected flags.) 409.19 584.88 T
+(dec) 112 568.3 T
+(Output numbers in decimal format.) 409.19 568.3 T
+(hex) 112 551.72 T
+(Output numbers in hexadecimal format.) 409.19 551.72 T
+(oct) 112 535.14 T
+(Output numbers in octal format.) 409.19 535.14 T
+(setbase\050int base\051) 112 518.56 T
+(Set conversion base to 8, 10, or 16. Sort of a) 409.19 518.56 T
+(generalized) 409.19 503.98 T
+2 F
+(dec) 477.18 503.98 T
+1 F
+(,) 502.37 503.98 T
+2 F
+(hex) 509.36 503.98 T
+1 F
+(,) 534.55 503.98 T
+2 F
+(oct) 541.54 503.98 T
+1 F
+(.) 566.73 503.98 T
+(setw\050int width\051) 112 487.4 T
+(Set the width of the output.) 409.19 487.4 T
+(setprecision\050int precision\051) 112 470.83 T
+(Set the precision of floating point output) 409.19 470.83 T
+(setfill\050char ch\051) 112 454.24 T
+(Set the fill character) 409.19 454.24 T
+(ws) 112 437.67 T
+(Skip whitespace on input) 409.19 437.67 T
+(endl) 112 421.09 T
+(Output end of line \050\324\134n\325\051) 409.19 421.09 T
+(ends) 112 404.51 T
+(Output end of string \050\324\1340\325\051) 409.19 404.51 T
+(flush) 112 387.93 T
+(Force any buffered output out.) 409.19 387.93 T
+405.19 636 405.19 383.77 2 L
+V
+0.25 H
+0 Z
+N
+108 614 675 614 2 L
+V
+N
+108 383.89 675 383.89 2 L
+V
+N
+FMENDPAGE
+%%EndPage: "338" 14
+%%Page: "339" 14
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(file.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(339) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(I/O Example) 207.5 687 T
+2 12 Q
+([File: io/io.cc]) 81 655 T
+(#include) 81 641 T
+(<iostream.h>) 145.76 641 T
+(#include) 81 627 T
+(<iomanip.h>) 145.76 627 T
+(main\050\051) 81 613 T
+({) 81 599 T
+(int) 109.78 585 T
+(number) 138.57 585 T
+(=) 188.94 585 T
+(12;) 203.33 585 T
+(//) 253.71 585 T
+(A) 275.29 585 T
+(number) 289.68 585 T
+(to) 340.06 585 T
+(output) 361.65 585 T
+(f) 109.78 571 T
+(loat) 116.98 571 T
+(real) 152.96 571 T
+(=) 188.94 571 T
+(12.34;) 203.33 571 T
+(//) 253.71 571 T
+(A) 275.29 571 T
+(real) 289.68 571 T
+(number) 325.67 571 T
+(cout) 109.78 543 T
+(<<) 145.76 543 T
+("123456789012345678901234567890\134n";) 167.35 543 T
+(//) 426.41 543 T
+(ruler) 455.19 543 T
+(cout) 109.78 529 T
+(<<) 145.76 529 T
+(number) 167.35 529 T
+(<<) 217.73 529 T
+("<-\134n";) 239.31 529 T
+(cout) 109.78 515 T
+(<<) 145.76 515 T
+(setw\0505\051) 167.35 515 T
+(<<) 224.92 515 T
+(number) 246.51 515 T
+(<<) 296.88 515 T
+("<-\134n";) 318.47 515 T
+(cout) 109.78 501 T
+(<<) 145.76 501 T
+(setw\0505\051) 167.35 501 T
+(<<) 224.92 501 T
+(setf) 246.51 501 T
+(ill\050'*'\051) 275.29 501 T
+(<<) 340.06 501 T
+(number) 361.65 501 T
+(<<) 412.02 501 T
+("<-\134n";) 433.61 501 T
+(cout) 109.78 487 T
+(<<) 145.76 487 T
+(setiosf) 167.35 487 T
+(lags\050ios::showpos|ios::left\051) 217.73 487 T
+(<<) 426.41 487 T
+(setw\0505\051) 448 487 T
+(<<) 505.57 487 T
+(number) 167.35 473 T
+(<<) 217.73 473 T
+("<-\134n";) 239.31 473 T
+(cout) 109.78 445 T
+(<<) 145.76 445 T
+(real) 167.35 445 T
+(<<) 203.33 445 T
+("<-\134n";) 224.92 445 T
+(cout) 109.78 431 T
+(<<) 145.76 431 T
+(setprecision\0501\051) 167.35 431 T
+(<<) 282.49 431 T
+(setiosf) 304.08 431 T
+(lags\050ios::f) 354.45 431 T
+(ixed\051) 433.61 431 T
+(<<) 476.78 431 T
+(real) 167.35 417 T
+(<<) 203.33 417 T
+("<-\134n";) 224.92 417 T
+(cout) 109.78 403 T
+(<<) 145.76 403 T
+(setiosf) 167.35 403 T
+(lags\050ios::scientif) 217.73 403 T
+(ic\051) 347.25 403 T
+(<<) 376.04 403 T
+(real) 397.63 403 T
+(<<) 433.61 403 T
+("<-\134n";) 455.19 403 T
+(return) 109.78 389 T
+(\0500\051;) 160.16 389 T
+(}) 81 375 T
+1 18 Q
+(Output:) 81 343 T
+2 12 Q
+([File: io/io.out]) 81 323 T
+(123456789012345678901234567890) 81 309 T
+(12<-) 81 295 T
+(12<-) 102.59 281 T
+(***12<-) 81 267 T
+(+12**<-) 81 253 T
+(12.34<-) 81 239 T
+(12.3<-) 81 225 T
+(1e+01<-) 81 211 T
+FMENDPAGE
+%%EndPage: "339" 15
+%%Page: "340" 15
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(340) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Binary and ASCII \336les) 220.49 660 T
+1 18 Q
+(ASCII Files) 108 624 T
+(\245) 108 596 T
+(Contain characters you can read) 126 596 T
+(\245) 108 571 T
+(Can be printed directly on the printer) 126 571 T
+(\245) 108 546 T
+(Take up lots of space) 126 546 T
+(\245) 108 521 T
+(Portable) 126 521 T
+(Binary \336les) 108 472 T
+(\245) 108 444 T
+(Contain the \322raw\323 data) 126 444 T
+(\245) 108 419 T
+(You can\325t read them, they print garbage on the screen if you try to type them.) 126 419 T
+(\245) 108 394 T
+(Can not be printed directly on a printer.) 126 394 T
+(\245) 108 369 T
+(Relatively compact.) 126 369 T
+(\245) 108 344 T
+(Mostly machine dependent.) 126 344 T
+FMENDPAGE
+%%EndPage: "340" 16
+%%Page: "341" 16
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(341) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Binary vs. Character) 234.54 660 T
+1 18 Q
+0.29 (In C++ we use the notation: \3241\325 to represent the character one. W) 108 624 P
+0.29 (e represent the) 578.51 624 P
+(number as: 1.) 108 600 T
+(The character \3241\325 has the numeric value 49.) 108 552 T
+-0.02 (T) 108 504 P
+-0.02 (o turn characters into numbers, we need to subtract 48 or the value of the char-) 117.73 504 P
+(acter \3240\325.) 108 480 T
+2 12 Q
+(int) 108 460 T
+(integer;) 136.78 460 T
+(char) 108 446 T
+(ch;) 143.98 446 T
+(ch) 108 418 T
+(=) 129.59 418 T
+('5';) 143.98 418 T
+(integer) 108 404 T
+(=) 165.57 404 T
+(ch) 179.96 404 T
+(-) 201.55 404 T
+(48;) 215.94 404 T
+(cout << "Integer) 108 390 T
+(" << integer << '\134n';) 230.33 390 T
+1 18 Q
+(\3250\325 is 48, you can just subtract \3250\325.) 108 358 T
+2 12 Q
+(integer) 144 338 T
+(=) 201.57 338 T
+(ch) 215.96 338 T
+(-) 237.55 338 T
+('0';) 251.94 338 T
+FMENDPAGE
+%%EndPage: "341" 17
+%%Page: "342" 17
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(342) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(End of Line Puzzle) 250.51 660 T
+1 18 Q
+4.36 (In the dark ages, BC \050Before Computers\051 teletypes used <carriage return>) 108 624 P
+(<line) 108 600 T
+(feed> for end of line.) 149.63 600 T
+0.9 (When computers came into existence storage cost $$$ so some people decided) 108 576 P
+(to cut the end of line to one character) 108 552 T
+(.) 374.79 552 T
+(UNIX) 108 504 T
+(Uses <line feed> only for end of line) 180 504 T
+(Apple) 108 456 T
+(Uses <carriage return> only for end of line) 180 456 T
+(MS/DOS) 108 408 T
+(Uses <carriage return><line feed> for end of line.) 180 408 T
+2.24 (When reading ASCII \336les, the end-of-line must be translated into a new line) 108 360 P
+2.5 (character \324\134n\324. Binary \336les do not need this translation. T) 108 336 P
+2.5 (ranslation of binary) 538.1 336 P
+(\336les causes problems.) 108 312 T
+FMENDPAGE
+%%EndPage: "342" 18
+%%Page: "343" 18
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(343) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Binary vs. ASCII opens) 215 660 T
+2 12 Q
+(//) 144 628 T
+(open) 165.59 628 T
+(ASCII) 201.57 628 T
+(f) 244.74 628 T
+(ile) 251.94 628 T
+(for) 280.73 628 T
+(reading) 309.51 628 T
+(ascii_f) 144 604 T
+(ile.open\050"name",) 194.37 604 T
+(ios::in\051;) 316.7 604 T
+(//) 144 556 T
+(open) 165.59 556 T
+(binary) 201.57 556 T
+(f) 251.94 556 T
+(ile) 259.14 556 T
+(for) 287.92 556 T
+(reading) 316.7 556 T
+(binary_f) 144 532 T
+(ile.open\050"name",) 201.57 532 T
+(ios::in|ios::binary\051;) 323.9 532 T
+FMENDPAGE
+%%EndPage: "343" 19
+%%Page: "344" 19
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(file.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(344) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+-1.81 (W) 81 687 P
+-1.81 (e write 128 bytes. DOS gets) 115.02 687 P
+(129. Why?) 224 645 T
+2 12 Q
+([File: wbin/wbin.cc]) 81 613 T
+(#include) 81 599 T
+(<iostream.h>) 145.76 599 T
+(#include) 81 585 T
+(<fstream.h>) 145.76 585 T
+(#include) 81 571 T
+(<stdlib.h>) 145.76 571 T
+(main\050\051) 81 543 T
+({) 81 529 T
+(int) 109.78 515 T
+(cur_char;) 138.57 515 T
+(//) 224.92 515 T
+(current) 246.51 515 T
+(character) 304.08 515 T
+(to) 376.04 515 T
+(write) 397.63 515 T
+(ofstream) 109.78 501 T
+(out_f) 174.55 501 T
+(ile;) 210.53 501 T
+(//) 246.51 501 T
+(output) 268.1 501 T
+(f) 318.47 501 T
+(ile) 325.67 501 T
+(out_f) 109.78 473 T
+(ile.open\050"test.out",) 145.76 473 T
+(ios::out\051;) 296.88 473 T
+(if) 109.78 459 T
+(\050out_f) 131.37 459 T
+(ile.bad\050\051\051) 174.55 459 T
+({) 253.71 459 T
+(\050cerr) 138.57 445 T
+(<<) 181.74 445 T
+("Can) 203.33 445 T
+(not) 239.31 445 T
+(open) 268.1 445 T
+(output) 304.08 445 T
+(f) 354.45 445 T
+(ile\134n"\051;) 361.65 445 T
+(exit) 138.57 431 T
+(\0508\051;) 174.55 431 T
+(}) 109.78 417 T
+(for) 109.78 389 T
+(\050cur_char) 138.57 389 T
+(=) 210.53 389 T
+(0;) 224.92 389 T
+(cur_char) 246.51 389 T
+(<) 311.27 389 T
+(128;) 325.67 389 T
+(++cur_char\051) 361.65 389 T
+({) 448 389 T
+(out_f) 138.57 375 T
+(ile) 174.55 375 T
+(<<) 203.33 375 T
+(cur_char;) 224.92 375 T
+(}) 109.78 361 T
+(return) 109.78 347 T
+(\0500\051;) 160.16 347 T
+(}) 81 333 T
+1 18 Q
+(Hint: Here is a hex dump of the MS-DOS/W) 81 301 T
+(indows \336le:) 402.07 301 T
+2 12 Q
+(000:0001) 81 281 T
+(0203) 145.76 281 T
+(0405) 181.74 281 T
+(0607) 217.73 281 T
+(0809) 253.71 281 T
+(0d0a) 289.68 281 T
+(0b0c) 325.67 281 T
+(0d0e) 361.65 281 T
+(010:0f10) 81 267 T
+(1112) 145.76 267 T
+(1314) 181.74 267 T
+(1516) 217.73 267 T
+(1718) 253.71 267 T
+(191a) 289.68 267 T
+(1b1c) 325.67 267 T
+(1d1e) 361.65 267 T
+(020:1f20) 81 253 T
+(2122) 145.76 253 T
+(2324) 181.74 253 T
+(2526) 217.73 253 T
+(2728) 253.71 253 T
+(292a) 289.68 253 T
+(2b2c) 325.67 253 T
+(2d2e) 361.65 253 T
+(030:2f30) 81 239 T
+(3132) 145.76 239 T
+(3334) 181.74 239 T
+(3536) 217.73 239 T
+(3738) 253.71 239 T
+(393a) 289.68 239 T
+(3b3c) 325.67 239 T
+(3d3e) 361.65 239 T
+(040:3f40) 81 225 T
+(4142) 145.76 225 T
+(4344) 181.74 225 T
+(4546) 217.73 225 T
+(4748) 253.71 225 T
+(494a) 289.68 225 T
+(4b4c) 325.67 225 T
+(4d4e) 361.65 225 T
+(050:4f50) 81 211 T
+(5152) 145.76 211 T
+(5354) 181.74 211 T
+(5556) 217.73 211 T
+(5758) 253.71 211 T
+(595a) 289.68 211 T
+(5b5c) 325.67 211 T
+(5d5e) 361.65 211 T
+(060:5f60) 81 197 T
+(6162) 145.76 197 T
+(6364) 181.74 197 T
+(6566) 217.73 197 T
+(6768) 253.71 197 T
+(696a) 289.68 197 T
+(6b6c) 325.67 197 T
+(6d6e) 361.65 197 T
+(070:6f70) 81 183 T
+(7172) 145.76 183 T
+(7374) 181.74 183 T
+(7576) 217.73 183 T
+(7778) 253.71 183 T
+(797a) 289.68 183 T
+(7b7c) 325.67 183 T
+(7d7e) 361.65 183 T
+(080:7f) 81 169 T
+FMENDPAGE
+%%EndPage: "344" 20
+%%Page: "345" 20
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(345) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Binary Input) 295.48 660 T
+3 12 Q
+(in_file) 108 628 T
+2 F
+(.read\050) 158.37 628 T
+3 F
+(data_ptr) 201.55 628 T
+2 F
+(,) 259.12 628 T
+3 F
+(size) 273.51 628 T
+2 F
+(\051;) 302.29 628 T
+4 18 Q
+(data_ptr) 108 596 T
+1 F
+(Pointer to a place to put the data.) 180 596 T
+4 F
+(size) 108 572 T
+1 F
+(Number of bytes to be read.) 180 572 T
+(Example:) 108 548 T
+2 12 Q
+(struct) 108 528 T
+({) 158.37 528 T
+(int) 136.78 514 T
+(width;) 194.35 514 T
+(int) 136.78 500 T
+(height;) 194.35 500 T
+(}) 108 486 T
+(rectangle;) 122.39 486 T
+(in_f) 108 458 T
+(ile.read\050\050char) 136.78 458 T
+(*\051\050&rectangle\051,) 244.73 458 T
+(sizeof\050rectangle\051\051;) 359.86 458 T
+(if \050in_f) 108 444 T
+(ile.bad\050\051\051 {) 165.57 444 T
+(cerr << "Unable) 136.78 430 T
+(to) 251.92 430 T
+(read) 273.51 430 T
+(rectangle\134n";) 309.49 430 T
+(exit) 136.78 416 T
+(\0508\051;) 172.76 416 T
+(}) 108 402 T
+(if \050in_f) 108 388 T
+(ile.gcount\050\051 != sizeof\050rectangle\051\051 {) 165.57 388 T
+(cerr << "Error: Unable to read full rectangle\134n";) 136.78 374 T
+(cerr << "I/O error of EOF encounterd\134n ";) 136.78 360 T
+(}) 108 346 T
+1 18 Q
+(Binary Output is similar:) 108 328 T
+2 12 Q
+(out_f) 108 294 T
+(ile.write\050) 143.98 294 T
+3 F
+(data_ptr) 215.94 294 T
+2 F
+(,) 273.51 294 T
+3 F
+(size) 287.9 294 T
+2 F
+(\051;) 316.68 294 T
+FMENDPAGE
+%%EndPage: "345" 21
+%%Page: "346" 21
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(346) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Buffering Pr) 244.85 660 T
+(oblems) 439.16 660 T
+1 18 Q
+(When will the output be printed?) 108 624 T
+2 12 Q
+(cout << "Starting";) 108 604 T
+(do_step_1\050\051;) 108 590 T
+(cout << "Step) 108 576 T
+(1) 208.74 576 T
+(complete";) 223.14 576 T
+(do_step_2\050\051;) 108 562 T
+(cout << "Step) 108 548 T
+(2) 208.74 548 T
+(complete";) 223.14 548 T
+(do_step_3\050\051;) 108 534 T
+(cout << "Step) 108 520 T
+(3) 208.74 520 T
+(complete\134n";) 223.14 520 T
+1 18 Q
+(Print it now:) 108 488 T
+2 12 Q
+(cout << "Starting" << f) 108 468 T
+(lush;) 273.51 468 T
+(do_step_1\050\051;) 108 454 T
+(cout << "Step) 108 440 T
+(1) 208.74 440 T
+(complete" << f) 223.14 440 T
+(lush;) 323.88 440 T
+(do_step_2\050\051;) 108 426 T
+(cout << "Step) 108 412 T
+(2) 208.74 412 T
+(complete" << f) 223.14 412 T
+(lush;) 323.88 412 T
+(do_step_3\050\051;) 108 398 T
+(cout << "Step) 108 384 T
+(3) 208.74 384 T
+(complete\134n" << f) 223.14 384 T
+(lush;) 338.27 384 T
+FMENDPAGE
+%%EndPage: "346" 22
+%%Page: "347" 22
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(347) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Unbuffer) 276.84 660 T
+(ed I/O) 418.15 660 T
+1 18 Q
+(How to pick up a bunch of paper clips. \050Buf) 108 624 T
+(fered input\051) 424.45 624 T
+(1.) 108 600 T
+(Pick up a paper clip in your left hand.) 180 600 T
+(2.) 108 576 T
+(Put in your right hand.) 180 576 T
+(3.) 108 552 T
+(Repeat the last two steps until the right hand \050buf) 180 552 T
+(fer\051 is full.) 533.96 552 T
+(4.) 108 528 T
+(Dump the handful in the box.) 180 528 T
+(How to pick up cannon balls \050unbuf) 108 480 T
+(fered I/O\051) 366.5 480 T
+(1.) 108 456 T
+(Pick up cannon ball using both hands.) 180 456 T
+(2.) 108 432 T
+(Dump it in the box. Be careful to avoid dropping it on your feet.) 180 432 T
+1.41 (Buf) 108 384 P
+1.41 (fered I/O is useful for small things. Unbuf) 134.66 384 P
+1.41 (fered works for lar) 447 384 P
+1.41 (ger reads and) 585.27 384 P
+(writes.) 108 360 T
+FMENDPAGE
+%%EndPage: "347" 23
+%%Page: "348" 23
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(348) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Unbuffer) 209.67 660 T
+(ed I/O r) 350.99 660 T
+(outines) 472.33 660 T
+2 12 Q
+(#include) 108 628 T
+(<sys/types.h>) 172.76 628 T
+(#include) 108 614 T
+(<sys/stat.h>) 172.76 614 T
+(#include) 108 600 T
+(<fcntl.h>) 172.76 600 T
+(#ifdef) 108 572 T
+(__MSDOS__) 158.37 572 T
+(//) 280.7 572 T
+(if) 302.29 572 T
+(we) 323.88 572 T
+(are) 345.47 572 T
+(MS-DOS) 374.25 572 T
+(#include) 108 558 T
+(<io.h>) 172.76 558 T
+(//) 280.7 558 T
+(Get) 302.29 558 T
+(the) 331.08 558 T
+(MS-DOS) 359.86 558 T
+(include) 410.23 558 T
+(f) 467.8 558 T
+(ile) 475 558 T
+(for) 503.78 558 T
+(raw) 532.57 558 T
+(i/o) 561.35 558 T
+(#else) 108 544 T
+(/*) 151.18 544 T
+(__MSDOS__) 172.76 544 T
+(*/) 244.73 544 T
+(#include) 108 530 T
+(<unistd.h>) 172.76 530 T
+(//) 280.7 530 T
+(Get) 302.29 530 T
+(the) 331.08 530 T
+(UNIX) 359.86 530 T
+(include) 395.84 530 T
+(f) 453.41 530 T
+(ile) 460.61 530 T
+(for) 489.39 530 T
+(raw) 518.17 530 T
+(i/o) 546.96 530 T
+(#endif) 108 516 T
+(/*) 158.37 516 T
+(__MSDOS__) 179.96 516 T
+(*/) 251.92 516 T
+(int) 108 488 T
+(f) 165.57 488 T
+(ile_descriptor;) 172.76 488 T
+(f) 108 460 T
+(ile_descriptor) 115.2 460 T
+(=) 223.14 460 T
+(open\050) 237.53 460 T
+3 F
+(name) 273.51 460 T
+2 F
+(,) 302.29 460 T
+3 F
+(flags) 316.68 460 T
+2 F
+(\051;) 352.67 460 T
+(//) 395.84 460 T
+(existing) 417.43 460 T
+(f) 482.19 460 T
+(ile) 489.39 460 T
+(f) 108 446 T
+(ile_descriptor) 115.2 446 T
+(=) 223.14 446 T
+(open\050) 237.53 446 T
+3 F
+(name) 273.51 446 T
+2 F
+(,) 302.29 446 T
+3 F
+(flags) 316.68 446 T
+2 F
+(,) 352.67 446 T
+3 F
+(mode) 367.06 446 T
+2 F
+(\051;//new) 395.84 446 T
+(f) 453.41 446 T
+(ile) 460.61 446 T
+1 18 Q
+(\336le_descriptor) 108 428 T
+-0.04 (An integer that is used to identify the \336le for the read, write and close) 180 404 P
+(calls. If \336le descriptor is less than 0 an error occurred.) 180 380 T
+4 F
+(name) 108 356 T
+1 F
+(Name of the \336le.) 180 356 T
+4 F
+(\337ags) 108 332 T
+1 F
+(De\336ned in the) 180 332 T
+2 F
+(fcntl.h) 286.43 332 T
+1 F
+( header \336le.) 361.99 332 T
+4 F
+(mode) 108 308 T
+1 F
+(Protection mode for the \336le. Normally this is 0666 for most \336les.) 180 308 T
+FMENDPAGE
+%%EndPage: "348" 24
+%%Page: "349" 24
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(349) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Open Flags) 308.49 660 T
+1 18 Q
+(Open examples:) 108 451.34 T
+2 12 Q
+(data_fd) 172.78 431.34 T
+(=) 230.35 431.34 T
+(open\050"data.txt",) 244.74 431.34 T
+(O_RDONLY\051;) 367.08 431.34 T
+(out_fd) 179.98 407.34 T
+(=) 230.35 407.34 T
+(open\050"output.dat",) 244.74 407.34 T
+(O_CREAT|O_WRONLY, 0666\051;) 381.47 407.34 T
+1 18 Q
+(Pre-opened \336les:) 108 379.34 T
+1 14 Q
+(Flag) 112 621.67 T
+(Meaning) 198.5 621.67 T
+(O_RDONLY) 112 601.46 T
+(Open for reading only.) 198.5 601.46 T
+(O_WRONLY) 112 584.88 T
+(Open for writing only.) 198.5 584.88 T
+(O_RDWR) 112 568.3 T
+(Open for reading and writing.) 198.5 568.3 T
+(O_APPEND) 112 551.72 T
+(Append new data at the end of the file.) 198.5 551.72 T
+(O_CREAT) 112 535.14 T
+(Create file \050) 198.5 535.11 T
+4 F
+(mode) 265.32 535.11 T
+1 F
+( file required when this flag present\051.) 295.63 535.11 T
+(O_TRUNC) 112 518.53 T
+(If the file exists, truncate it to 0 length.) 198.5 518.53 T
+(O_EXCL) 112 501.95 T
+(Fail if file exists.) 198.5 501.95 T
+(O_BINARY) 112 485.38 T
+(Open in binary mode \050Older UNIX systems may not have this flag\051.) 198.5 485.38 T
+(File Number) 112 347.01 T
+(Description) 191.12 347.01 T
+(0) 112 326.8 T
+(Standard in) 191.12 326.8 T
+(1) 112 310.22 T
+(Standard out) 191.12 310.22 T
+(2) 112 293.64 T
+(Standard error) 191.12 293.64 T
+194.5 636 194.5 481.21 2 L
+V
+0.25 H
+0 Z
+N
+108 614 675 614 2 L
+V
+N
+108 481.34 675 481.34 2 L
+V
+N
+187.12 361.34 187.12 289.48 2 L
+V
+N
+108 339.34 275.55 339.34 2 L
+V
+N
+108 289.6 275.55 289.6 2 L
+V
+N
+FMENDPAGE
+%%EndPage: "349" 25
+%%Page: "350" 25
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(350) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Read function) 287.51 660 T
+3 12 Q
+(read_size) 144 628 T
+2 F
+(=) 215.96 628 T
+(read\050) 230.35 628 T
+3 F
+(file_descriptor) 266.33 628 T
+2 F
+(,) 374.27 628 T
+3 F
+(buffer) 388.67 628 T
+2 F
+(,) 431.84 628 T
+3 F
+(size) 446.23 628 T
+2 F
+(\051;) 475.02 628 T
+4 18 Q
+(r) 108 600 T
+(ead_size) 114.33 600 T
+1 F
+(The actual number of bytes read. A 0 indicates end of \336le and a nega-) 180.79 600 T
+(tive number indicates an error) 180 576 T
+(.) 394.84 576 T
+4 F
+(\336le_descriptor) 108 552 T
+1 F
+(File descriptor of an open \336le.) 180 528 T
+4 F
+(buffer) 108 504 T
+1 F
+(Pointer to the place to read the data.) 180 504 T
+4 F
+(size) 108 480 T
+1 F
+(Size of the data to be read. This is the size of the request. The actual) 180 480 T
+-0.19 (number of bytes read may be less that this. \050For example, we may run) 180 456 P
+(out of data.\051) 180 432 T
+FMENDPAGE
+%%EndPage: "350" 26
+%%Page: "351" 26
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(351) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(W) 200.85 660 T
+(rite and close functions) 236.2 660 T
+3 12 Q
+(write_size) 144 628 T
+2 F
+(=) 223.16 628 T
+(write\050) 237.55 628 T
+3 F
+(file_descriptor) 280.73 628 T
+2 F
+(,) 388.67 628 T
+3 F
+(buffer) 403.06 628 T
+2 F
+(,) 446.23 628 T
+3 F
+(size) 460.63 628 T
+2 F
+(\051;) 489.41 628 T
+4 18 Q
+(write_size) 108 600 T
+1 F
+(Actual number of bytes written.   A negative number indicates an) 180 576 T
+(error) 180 552 T
+(.) 213.96 552 T
+(\336le_descriptor) 108 528 T
+(File descriptor of an open \336le.) 180 504 T
+4 F
+(buffer) 108 480 T
+1 F
+(Pointer to the data to be written.) 180 480 T
+3 12 Q
+(flag) 144 436 T
+2 F
+(=) 179.98 436 T
+(close\050) 194.37 436 T
+3 F
+(file_descriptor) 237.55 436 T
+2 F
+(\051) 345.49 436 T
+4 18 Q
+(\337ag) 108 408 T
+1 F
+(0 for success, negative for error) 180 408 T
+(.) 406.8 408 T
+(\336le_descriptor) 108 384 T
+(\336le_descriptor of an open \336le.) 180 360 T
+FMENDPAGE
+%%EndPage: "351" 27
+%%Page: "352" 27
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(file.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(352) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Copy pr) 192.85 687 T
+(ogram) 319.19 687 T
+2 12 Q
+([File: copy2/copy2.cc]) 81 655 T
+(/****************************************) 81 641 T
+(*) 88.2 627 T
+(copy) 102.59 627 T
+(--) 138.57 627 T
+(copy) 160.16 627 T
+(one) 196.14 627 T
+(f) 224.92 627 T
+(ile) 232.12 627 T
+(to) 260.9 627 T
+(another.) 282.49 627 T
+(*) 368.84 627 T
+(*) 88.2 613 T
+(*) 368.84 613 T
+(*) 88.2 599 T
+(Usage) 102.59 599 T
+(*) 368.84 599 T
+(*) 88.2 585 T
+(copy) 138.57 585 T
+(<from>) 174.55 585 T
+(<to>) 224.92 585 T
+(*) 368.84 585 T
+(*) 88.2 571 T
+(*) 368.84 571 T
+(*) 88.2 557 T
+(<from>) 102.59 557 T
+(--) 152.96 557 T
+(the) 174.55 557 T
+(f) 203.33 557 T
+(ile) 210.53 557 T
+(to) 239.31 557 T
+(copy) 260.9 557 T
+(from) 296.88 557 T
+(*) 368.84 557 T
+(*) 88.2 543 T
+(<to>) 102.59 543 T
+(--) 152.96 543 T
+(the) 174.55 543 T
+(f) 203.33 543 T
+(ile) 210.53 543 T
+(to) 239.31 543 T
+(copy) 260.9 543 T
+(into) 296.88 543 T
+(*) 368.84 543 T
+(****************************************/) 88.2 529 T
+(#include) 81 515 T
+(<iostream.h>) 145.76 515 T
+(#include) 81 501 T
+(<stdlib.h>) 145.76 501 T
+(#include) 81 473 T
+(<sys/types.h>) 145.76 473 T
+(#include) 81 459 T
+(<sys/stat.h>) 145.76 459 T
+(#include) 81 445 T
+(<fcntl.h>) 145.76 445 T
+(#ifdef) 81 417 T
+(__MSDOS__) 131.37 417 T
+(//) 253.71 417 T
+(if) 275.29 417 T
+(we) 296.88 417 T
+(are) 318.47 417 T
+(MS-DOS) 347.25 417 T
+(#include) 81 403 T
+(<io.h>) 145.76 403 T
+(//) 253.71 403 T
+(Get) 275.29 403 T
+(the) 304.08 403 T
+(MS-) 332.86 403 T
+(DOS) 81 389 T
+(include) 109.78 389 T
+(f) 167.35 389 T
+(ile) 174.55 389 T
+(for) 203.33 389 T
+(raw) 232.12 389 T
+(i/o) 260.9 389 T
+(#else) 81 375 T
+(/*) 124.18 375 T
+(__MSDOS__) 145.76 375 T
+(*/) 217.73 375 T
+(#include) 81 361 T
+(<unistd.h>) 145.76 361 T
+(//) 253.71 361 T
+(Get) 88.2 347 T
+(the) 116.98 347 T
+(UNIX) 145.76 347 T
+(include) 181.74 347 T
+(f) 239.31 347 T
+(ile) 246.51 347 T
+(for) 275.29 347 T
+(raw) 304.08 347 T
+(i/o) 332.86 347 T
+(#endif) 81 333 T
+(/*) 131.37 333 T
+(__MSDOS__) 152.96 333 T
+(*/) 224.92 333 T
+(const) 81 305 T
+(int) 124.18 305 T
+(BUFFER_SIZE) 152.96 305 T
+(=) 239.31 305 T
+(\05016) 253.71 305 T
+(*) 282.49 305 T
+(1024\051;) 296.88 305 T
+(//) 347.25 305 T
+(use) 368.84 305 T
+(16k) 397.63 305 T
+(buffers) 426.41 305 T
+FMENDPAGE
+%%EndPage: "352" 28
+%%Page: "353" 28
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(file.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(353) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Copy Pr) 137.88 687 T
+(ogram \050cont.\051) 266.21 687 T
+2 12 Q
+(main\050int) 81 655 T
+(argc,) 145.76 655 T
+(char) 188.94 655 T
+(*argv[]\051) 224.92 655 T
+({) 81 641 T
+(char) 109.78 627 T
+(buffer[BUFFER_SIZE];) 152.96 627 T
+(//) 311.27 627 T
+(buffer) 332.86 627 T
+(for) 383.23 627 T
+(data) 412.02 627 T
+(int) 109.78 613 T
+(in_f) 152.96 613 T
+(ile;) 181.74 613 T
+(//) 311.27 613 T
+(input) 332.86 613 T
+(f) 376.04 613 T
+(ile) 383.23 613 T
+(descriptor) 412.02 613 T
+(int) 109.78 599 T
+(out_f) 152.96 599 T
+(ile;) 188.94 599 T
+(//) 311.27 599 T
+(output) 332.86 599 T
+(f) 383.23 599 T
+(ile) 390.43 599 T
+(descriptor) 419.21 599 T
+(int) 109.78 585 T
+(read_size;) 152.96 585 T
+(//) 311.27 585 T
+(number) 88.2 571 T
+(of) 138.57 571 T
+(bytes) 160.16 571 T
+(on) 203.33 571 T
+(last) 224.92 571 T
+(read) 260.9 571 T
+(if) 109.78 543 T
+(\050argc) 131.37 543 T
+(!=) 174.55 543 T
+(3\051) 196.14 543 T
+({) 217.73 543 T
+(cerr) 138.57 529 T
+(<<) 174.55 529 T
+("Error:Wrong) 196.14 529 T
+(number) 289.68 529 T
+(of) 340.06 529 T
+(arguments\134n";) 361.65 529 T
+(cerr) 138.57 515 T
+(<<) 174.55 515 T
+("Usage) 196.14 515 T
+(is:) 246.51 515 T
+(copy) 275.29 515 T
+(<from>) 311.27 515 T
+(<to>\134n";) 361.65 515 T
+(exit\0508\051;) 138.57 501 T
+(}) 109.78 487 T
+(in_f) 109.78 473 T
+(ile) 138.57 473 T
+(=) 167.35 473 T
+(open\050argv[1],) 181.74 473 T
+(O_RDONLY\051;) 282.49 473 T
+(if) 109.78 459 T
+(\050in_f) 131.37 459 T
+(ile) 167.35 459 T
+(<) 196.14 459 T
+(0\051) 210.53 459 T
+({) 232.12 459 T
+(cerr) 138.57 445 T
+(<<) 174.55 445 T
+("Error:Unable) 196.14 445 T
+(to) 296.88 445 T
+(open) 318.47 445 T
+(") 354.45 445 T
+(<<) 368.84 445 T
+(argv[1]) 390.43 445 T
+(<<) 448 445 T
+('\134n';) 469.59 445 T
+(exit\0508\051;) 138.57 431 T
+(}) 109.78 417 T
+(out_f) 109.78 403 T
+(ile) 145.76 403 T
+(=) 174.55 403 T
+(open\050argv[2],) 188.94 403 T
+(O_WRONLY) 289.68 403 T
+(|) 354.45 403 T
+(O_TRUNC) 368.84 403 T
+(|) 426.41 403 T
+(O_CREAT,) 440.8 403 T
+(066) 505.57 403 T
+(6\051;) 81 389 T
+(if) 109.78 375 T
+(\050out_f) 131.37 375 T
+(ile) 174.55 375 T
+(<) 203.33 375 T
+(0\051) 217.73 375 T
+({) 239.31 375 T
+(cerr) 138.57 361 T
+(<<) 174.55 361 T
+("Error:Unable) 196.14 361 T
+(to) 296.88 361 T
+(open) 318.47 361 T
+(") 354.45 361 T
+(<<) 368.84 361 T
+(argv[2]) 390.43 361 T
+(<<) 448 361 T
+('\134n';) 469.59 361 T
+(exit\0508\051;) 138.57 347 T
+(}) 109.78 333 T
+(while) 109.78 319 T
+(\0501\051) 152.96 319 T
+({) 181.74 319 T
+(read_size) 138.57 305 T
+(=) 210.53 305 T
+(read\050in_f) 224.92 305 T
+(ile,) 289.68 305 T
+(buffer,) 325.67 305 T
+(sizeof\050buffer\051\051;) 383.23 305 T
+(if) 138.57 277 T
+(\050read_size) 160.16 277 T
+(==) 239.31 277 T
+(0\051) 260.9 277 T
+(break;) 167.35 263 T
+(//) 311.27 263 T
+(end) 332.86 263 T
+(of) 361.65 263 T
+(f) 383.23 263 T
+(ile) 390.43 263 T
+(if) 138.57 235 T
+(\050read_size) 160.16 235 T
+(<) 239.31 235 T
+(0\051) 253.71 235 T
+({) 275.29 235 T
+(cerr) 167.35 221 T
+(<<) 203.33 221 T
+("Error:Read) 224.92 221 T
+(error\134n";) 311.27 221 T
+(exit\0508\051;) 167.35 207 T
+(}) 138.57 193 T
+(write\050out_f) 138.57 179 T
+(ile,) 217.73 179 T
+(buffer,) 253.71 179 T
+(\050unsigned) 311.27 179 T
+(int\051) 383.23 179 T
+(read_size\051;) 419.21 179 T
+(}) 109.78 165 T
+(close\050in_f) 109.78 151 T
+(ile\051;) 181.74 151 T
+(close\050out_f) 109.78 137 T
+(ile\051;) 188.94 137 T
+(return) 109.78 123 T
+(\0500\051;) 160.16 123 T
+(}) 81 109 T
+FMENDPAGE
+%%EndPage: "353" 29
+%%Page: "354" 29
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(354) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Designing \336le formats) 228.03 660 T
+1 18 Q
+(W) 108 624 T
+(e need a con\336guration \336le for a graph program.) 123.54 624 T
+(One layout:) 108 600 T
+4 F
+(height \050in inches\051) 180 576 T
+1 F
+(width \050in inches\051) 180 552 T
+(x lower limit) 180 528 T
+(x upper limit) 180 504 T
+(y lower limit) 180 480 T
+(y upper limit) 180 456 T
+(x scale) 180 432 T
+(y scale) 180 408 T
+FMENDPAGE
+%%EndPage: "354" 30
+%%Page: "355" 30
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(355) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Sample \336le:) 305.51 660 T
+2 12 Q
+(10.0) 144 580 T
+(7.0) 144 556 T
+(0) 144 532 T
+(100) 144 508 T
+(30) 144 484 T
+(300) 144 460 T
+(0.5) 144 436 T
+(2.0) 144 412 T
+FMENDPAGE
+%%EndPage: "355" 31
+%%Page: "356" 31
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(356) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(C Style I/O Routines) 237.51 660 T
+1 18 Q
+(File variables:) 108 624 T
+(The declaration for a \336le variable is:) 108 600 T
+2 12 Q
+(#include) 144 580 T
+(<stdio.h>) 208.76 580 T
+(FILE) 144 556 T
+(*) 179.98 556 T
+4 F
+(\336le-variable) 187.18 556 T
+1 F
+(;) 245.8 556 T
+(/*) 267.12 556 T
+4 F
+(comment) 279.45 556 T
+1 F
+(*/) 325.75 556 T
+1 18 Q
+(Open function:) 108 528 T
+3 12 Q
+(f) 144 508 T
+(ile_variable) 151.2 508 T
+2 F
+(=) 244.74 508 T
+(fopen\050) 259.14 508 T
+3 F
+(name) 302.31 508 T
+2 F
+(,) 331.1 508 T
+3 F
+(mode) 345.49 508 T
+2 F
+(\051;) 374.27 508 T
+1 18 Q
+(\336le-variable) 108 480 T
+(A \336le variable.) 180 456 T
+4 F
+(name) 108 432 T
+1 F
+(Actual name of the \336le \050) 180 432 T
+4 F
+(data.txt) 355.37 432 T
+1 F
+(,) 409.84 432 T
+4 F
+(temp.dat) 418.84 432 T
+1 F
+(, etc.\051.) 481.3 432 T
+4 F
+(mode) 108 408 T
+1 F
+(Indicates if the \336le is to be read or written. Mode is \322w\323 for writing) 180 408 T
+(and \322r\323 for reading.) 180 384 T
+(Close function:) 108 360 T
+4 12 Q
+(status) 144 340 T
+2 F
+(=) 179.19 340 T
+(fclose\050) 193.58 340 T
+4 F
+(\336le-variable) 243.95 340 T
+2 F
+(\051;) 302.58 340 T
+FMENDPAGE
+%%EndPage: "356" 32
+%%Page: "357" 32
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(357) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(C\325) 262.67 660 T
+(s standard \336les) 299.32 660 T
+1 14 Q
+(File) 112 591.67 T
+(Description) 154.21 591.67 T
+(stdin) 112 571.46 T
+(Standard input \050open for reading\051. Equivalent to C++\325s) 154.21 571.46 T
+2 F
+(cin) 465.74 571.46 T
+1 F
+(stdout) 112 554.88 T
+(Standard output \050open for writing\051. Equivalent to C++\325s) 154.21 554.88 T
+2 F
+(cout) 471.19 554.88 T
+1 F
+(stderr) 112 538.3 T
+(Standard error \050open for writing\051. Equivalent to C++\325s) 154.21 538.3 T
+2 F
+(cerr) 462.62 538.3 T
+1 F
+(There is no C file equivalent to C++\325s) 154.21 507.14 T
+2 F
+(clog) 370.53 507.14 T
+1 F
+(.) 404.11 507.14 T
+150.21 606 150.21 502.98 2 L
+V
+0.25 H
+0 Z
+N
+108 584 508.77 584 2 L
+V
+N
+108 503.11 508.77 503.11 2 L
+V
+N
+FMENDPAGE
+%%EndPage: "357" 33
+%%Page: "358" 33
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(file.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(358) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Counting Characters) 143.53 687 T
+2 12 Q
+([File: copy/copy.cc]) 81 655 T
+(#include) 81 641 T
+(<stdio.h>) 145.76 641 T
+(#include) 81 627 T
+(<stdlib.h>) 145.76 627 T
+(/*) 253.71 627 T
+(ANSI) 275.29 627 T
+(Standard) 311.27 627 T
+(C) 376.04 627 T
+(f) 390.43 627 T
+(ile) 397.63 627 T
+(*/) 426.41 627 T
+(#include) 81 613 T
+(<iostream.h>) 145.76 613 T
+(const) 81 585 T
+(char) 124.18 585 T
+(FILE_NAME[]) 160.16 585 T
+(=) 246.51 585 T
+("input.txt";) 260.9 585 T
+(//) 368.84 585 T
+(Name) 88.2 571 T
+(of) 124.18 571 T
+(the) 145.76 571 T
+(input) 174.55 571 T
+(f) 217.73 571 T
+(ile) 224.92 571 T
+(main\050\051) 81 543 T
+({) 81 529 T
+(int) 109.78 515 T
+(count) 145.76 515 T
+(=) 188.94 515 T
+(0;) 203.33 515 T
+(//) 232.12 515 T
+(number) 253.71 515 T
+(of) 304.08 515 T
+(characters) 325.67 515 T
+(seen) 404.82 515 T
+(FILE) 109.78 501 T
+(*in_f) 145.76 501 T
+(ile;) 181.74 501 T
+(//) 232.12 501 T
+(input) 253.71 501 T
+(f) 296.88 501 T
+(ile) 304.08 501 T
+(int) 109.78 473 T
+(ch;) 138.57 473 T
+(//) 232.12 473 T
+(character) 253.71 473 T
+(or) 325.67 473 T
+(EOF) 347.25 473 T
+(f) 376.04 473 T
+(lag) 383.23 473 T
+(from) 412.02 473 T
+(input) 448 473 T
+(in_f) 109.78 445 T
+(ile) 138.57 445 T
+(=) 167.35 445 T
+(fopen\050FILE_NAME,) 181.74 445 T
+("rb"\051;) 304.08 445 T
+(if) 109.78 431 T
+(\050in_f) 131.37 431 T
+(ile) 167.35 431 T
+(==) 196.14 431 T
+(NULL\051) 217.73 431 T
+({) 260.9 431 T
+(cerr) 138.57 417 T
+(<<) 174.55 417 T
+("Can) 196.14 417 T
+(not) 232.12 417 T
+(open) 260.9 417 T
+(") 296.88 417 T
+(<<) 311.27 417 T
+(FILE_NAME) 332.86 417 T
+(<<) 404.82 417 T
+('\134n';) 426.41 417 T
+(exit\0508\051;) 138.57 403 T
+(}) 109.78 389 T
+(while) 109.78 361 T
+(\0501\051) 152.96 361 T
+({) 181.74 361 T
+(ch) 138.57 347 T
+(=) 160.16 347 T
+(fgetc\050in_f) 174.55 347 T
+(ile\051;) 246.51 347 T
+(if) 138.57 333 T
+(\050ch) 160.16 333 T
+(==) 188.94 333 T
+(EOF\051) 210.53 333 T
+(break;) 167.35 319 T
+(++count;) 138.57 305 T
+(}) 109.78 291 T
+(cout) 109.78 277 T
+(<<) 145.76 277 T
+("Number) 167.35 277 T
+(of) 224.92 277 T
+(characters) 246.51 277 T
+(in) 325.67 277 T
+(") 347.25 277 T
+(<<) 361.65 277 T
+(FILE_NAME) 383.23 277 T
+(<<) 455.19 277 T
+(") 476.78 277 T
+(is) 491.17 277 T
+(") 512.76 277 T
+(<<) 81 263 T
+(count) 102.59 263 T
+(<<) 145.76 263 T
+('\134n';) 167.35 263 T
+(fclose\050in_f) 109.78 235 T
+(ile\051;) 188.94 235 T
+(return) 109.78 221 T
+(\0500\051;) 160.16 221 T
+(}) 81 207 T
+1 18 Q
+1.87 (Note: The function) 81 165 P
+2 F
+4.49 (fgetc) 228.01 165 P
+1 F
+1.87 ( gets a single character or returns) 281.98 165 P
+(the) 81 141 T
+4 F
+(integer) 107.48 141 T
+2 F
+(EOF) 162.95 141 T
+1 F
+( if there are none left.) 195.33 141 T
+FMENDPAGE
+%%EndPage: "358" 34
+%%Page: "359" 34
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(359) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Other functions) 274.52 660 T
+1 18 Q
+(W) 108 624 T
+(riting a character:) 124.26 624 T
+2 12 Q
+(fputc\050) 144 604 T
+4 F
+(character) 187.18 604 T
+1 F
+(,) 233.33 604 T
+4 F
+(\336le) 239.32 604 T
+1 F
+(\051;) 253.98 604 T
+1 18 Q
+(Getting a string:) 108 576 T
+2 12 Q
+(string_ptr) 144 556 T
+(=) 223.16 556 T
+(fgets\050string,) 237.55 556 T
+(size,) 338.29 556 T
+(f) 381.47 556 T
+(ile\051;) 388.67 556 T
+4 18 Q
+(string_ptr) 108 528 T
+1 F
+(Equal to) 184.48 528 T
+2 F
+(string) 249.44 528 T
+1 F
+( if the read was successful, or NULL if EOF or an) 314.2 528 T
+(error is detected.) 180 504 T
+4 F
+(string) 108 480 T
+1 F
+(A character array where the function places the string.) 180 480 T
+4 F
+(size) 108 456 T
+1 F
+(The size of the character array) 180 456 T
+(. Fgets reads until it gets a line \050com-) 397.11 456 T
+(plete with ending \134n\051 or it reads) 180 432 T
+2 F
+(size-1) 410.35 432 T
+1 F
+( characters. It then ends the) 475.11 432 T
+(string with a null \050\325\1340\325\051.) 180 408 T
+(W) 108 360 T
+(riting a string:) 124.26 360 T
+2 12 Q
+(string_ptr) 144 340 T
+(=) 223.16 340 T
+(fputs\050string,) 237.55 340 T
+(f) 338.29 340 T
+(ile\051;) 345.49 340 T
+FMENDPAGE
+%%EndPage: "359" 35
+%%Page: "360" 35
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(360) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(C Conversion Routines) 218.02 660 T
+1 18 Q
+(Printing) 108 624 T
+2 12 Q
+(printf\050) 144 604 T
+3 F
+(format) 194.37 604 T
+2 F
+(, p) 237.55 604 T
+3 F
+(arameter-1,) 259.14 604 T
+(parameter-) 345.49 604 T
+2 F
+(2,) 417.45 604 T
+(...\051;) 439.04 604 T
+1 18 Q
+(Example:) 108 576 T
+2 12 Q
+(printf\050"Hello World\134n"\051;) 144 556 T
+1 18 Q
+(prints:) 108 528 T
+2 12 Q
+(Hello World) 144 508 T
+1 18 Q
+(Example:) 108 480 T
+2 12 Q
+(printf\050\322The answer is %d\134n\323, answer\051;) 144 460 T
+108 288 684 684 C
+108 288 684 456 C
+0 1 1 361 117 453.6 146.16 172.65 303 FMBEGINEPSF
+%%BeginDocument: /mount_c/book/cpp/teach.raw/slides/fig/C++.16.01.eps
+%%BoundingBox: 1 1 361 117
+/InitDictCount countdictstack def
+gsave
+save
+mark
+newpath
+/showpage {} def
+%%BoundingBox: 1 1 361 117
+/InitDictCount countdictstack def
+gsave
+save
+mark
+newpath
+/showpage {} def
+%%BoundingBox: 1 1 361 117
+/InitDictCount countdictstack def
+gsave
+save
+mark
+newpath
+/showpage {} def
+%%Title: C++.16.01
+%%Creator: Freehand 5.0
+%%CreationDate: 7/18/95 12:57 PM
+%%BoundingBox: 0 0 361 116
+%%FHPathName:cjr700:Active.Books:Practical.C++:C++.16.01
+%%FHPageNum:1
+%%DocumentSuppliedResources: procset Altsys_header 4 0
+%%ColorUsage: Color
+%%DocumentProcessColors: Cyan Magenta Yellow Black
+%%DocumentNeededResources: font Symbol
+%%+ font Helvetica-Oblique
+%%+ font Courier
+%%+ font Courier-Bold
+%%DocumentFonts: Symbol
+%%+ Helvetica-Oblique
+%%+ Courier
+%%+ Courier-Bold
+%%DocumentNeededFonts: Symbol
+%%+ Helvetica-Oblique
+%%+ Courier
+%%+ Courier-Bold
+%%EndComments
+%%BeginAGDEmbeddedDoc: version 1.0
+%%EndAGDEmbeddedDoc
+%%BeginResource: procset Altsys_header 4 0
+userdict begin /AltsysDict 245 dict def end
+AltsysDict begin
+/bdf{bind def}bind def
+/xdf{exch def}bdf
+/defed{where{pop true}{false}ifelse}bdf
+/ndf{1 index where{pop pop pop}{dup xcheck{bind}if def}ifelse}bdf
+/d{setdash}bdf
+/h{closepath}bdf
+/H{}bdf
+/J{setlinecap}bdf
+/j{setlinejoin}bdf
+/M{setmiterlimit}bdf
+/n{newpath}bdf
+/N{newpath}bdf
+/q{gsave}bdf
+/Q{grestore}bdf
+/w{setlinewidth}bdf
+/sepdef{
+ dup where not
+ {
+AltsysSepDict
+ }
+ if 
+ 3 1 roll exch put
+}bdf
+/st{settransfer}bdf
+/colorimage defed /_rci xdf
+/_NXLevel2 defed { 
+ _NXLevel2 not {   
+/colorimage where {
+userdict eq {
+/_rci false def 
+} if
+} if
+ } if
+} if
+/md defed{ 
+ md type /dicttype eq {  
+/colorimage where { 
+md eq { 
+/_rci false def 
+}if
+}if
+/settransfer where {
+md eq {
+/st systemdict /settransfer get def
+}if
+}if
+ }if 
+}if
+/setstrokeadjust defed
+{
+ true setstrokeadjust
+ /C{curveto}bdf
+ /L{lineto}bdf
+ /m{moveto}bdf
+}
+{
+ /dr{transform .25 sub round .25 add 
+exch .25 sub round .25 add exch itransform}bdf
+ /C{dr curveto}bdf
+ /L{dr lineto}bdf
+ /m{dr moveto}bdf
+ /setstrokeadjust{pop}bdf 
+}ifelse
+/rectstroke defed /xt xdf
+xt {/yt save def} if
+/privrectpath { 
+ 4 -2 roll m
+ dtransform round exch round exch idtransform 
+ 2 copy 0 lt exch 0 lt xor
+ {dup 0 exch rlineto exch 0 rlineto neg 0 exch rlineto}
+ {exch dup 0 rlineto exch 0 exch rlineto neg 0 rlineto}
+ ifelse
+ closepath
+}bdf
+/rectclip{newpath privrectpath clip newpath}def
+/rectfill{gsave newpath privrectpath fill grestore}def
+/rectstroke{gsave newpath privrectpath stroke grestore}def
+xt {yt restore} if
+/_fonthacksave false def
+/currentpacking defed 
+{
+ /_bfh {/_fonthacksave currentpacking def false setpacking} bdf
+ /_efh {_fonthacksave setpacking} bdf
+}
+{
+ /_bfh {} bdf
+ /_efh {} bdf
+}ifelse
+/packedarray{array astore readonly}ndf
+/` 
+{ 
+ false setoverprint  
+ 
+ 
+ /-save0- save def
+ 5 index concat
+ pop
+ storerect left bottom width height rectclip
+ pop
+ 
+ userdict begin
+ 
+ /showpage {} def
+ 
+ 0 setgray 0 setlinecap 1 setlinewidth
+ 0 setlinejoin 10 setmiterlimit [] 0 setdash newpath
+ 
+} bdf
+/currentpacking defed{true setpacking}if
+/min{2 copy gt{exch}if pop}bdf
+/max{2 copy lt{exch}if pop}bdf
+/xformfont { currentfont exch makefont setfont } bdf
+/fhnumcolors 1 
+ statusdict begin
+/processcolors defed 
+{
+pop processcolors
+}
+{
+/deviceinfo defed {
+deviceinfo /Colors known {
+pop deviceinfo /Colors get
+} if
+} if
+} ifelse
+ end 
+def
+/printerRes 
+ gsave
+ matrix defaultmatrix setmatrix
+ 72 72 dtransform
+ abs exch abs
+ max
+ grestore
+ def
+/graycalcs
+[
+ {Angle Frequency}   
+ {GrayAngle GrayFrequency} 
+ {0 Width Height matrix defaultmatrix idtransform 
+dup mul exch dup mul add sqrt 72 exch div} 
+ {0 GrayWidth GrayHeight matrix defaultmatrix idtransform 
+dup mul exch dup mul add sqrt 72 exch div} 
+] def
+/calcgraysteps {
+ forcemaxsteps
+ {
+maxsteps
+ }
+ {
+/currenthalftone defed
+{currenthalftone /dicttype eq}{false}ifelse
+{
+currenthalftone begin
+HalftoneType 4 le
+{graycalcs HalftoneType 1 sub get exec}
+{
+HalftoneType 5 eq
+{
+Default begin
+{graycalcs HalftoneType 1 sub get exec}
+end
+}
+{0 60} 
+ifelse
+}
+ifelse
+end
+}
+{
+currentscreen pop exch 
+}
+ifelse
+ 
+printerRes 300 max exch div exch 
+2 copy 
+sin mul round dup mul 
+3 1 roll 
+cos mul round dup mul 
+add 1 add 
+dup maxsteps gt {pop maxsteps} if 
+ }
+ ifelse
+} bdf
+/nextrelease defed { 
+ /languagelevel defed not {    
+/framebuffer defed { 
+0 40 string framebuffer 9 1 roll 8 {pop} repeat
+dup 516 eq exch 520 eq or
+{
+/fhnumcolors 3 def
+/currentscreen {60 0 {pop pop 1}}bdf
+/calcgraysteps {maxsteps} bdf
+}if
+}if
+ }if
+}if
+fhnumcolors 1 ne {
+ /calcgraysteps {maxsteps} bdf
+} if
+/currentpagedevice defed {
+ 
+ 
+ currentpagedevice /PreRenderingEnhance known
+ {
+currentpagedevice /PreRenderingEnhance get
+{
+/calcgraysteps 
+{
+forcemaxsteps 
+{maxsteps}
+{256 maxsteps min}
+ifelse
+} def
+} if
+ } if
+} if
+/gradfrequency 144 def
+printerRes 1000 lt {
+ /gradfrequency 72 def
+} if
+/adjnumsteps {
+ 
+ dup dtransform abs exch abs max  
+ 
+ printerRes div       
+ 
+ gradfrequency mul      
+ round        
+ 5 max       
+ min        
+}bdf
+/goodsep {
+ spots exch get 4 get dup sepname eq exch (_vc_Registration) eq or
+}bdf
+/BeginGradation defed
+{/bb{BeginGradation}bdf}
+{/bb{}bdf}
+ifelse
+/EndGradation defed
+{/eb{EndGradation}bdf}
+{/eb{}bdf}
+ifelse
+/bottom -0 def 
+/delta -0 def 
+/frac -0 def 
+/height -0 def 
+/left -0 def 
+/numsteps1 -0 def 
+/radius -0 def 
+/right -0 def 
+/top -0 def 
+/width -0 def 
+/xt -0 def 
+/yt -0 def 
+/df currentflat def 
+/tempstr 1 string def 
+/clipflatness currentflat def 
+/inverted? 
+ 0 currenttransfer exec .5 ge def
+/tc1 [0 0 0 1] def 
+/tc2 [0 0 0 1] def 
+/storerect{/top xdf /right xdf /bottom xdf /left xdf 
+/width right left sub def /height top bottom sub def}bdf
+/concatprocs{
+ systemdict /packedarray known 
+ {dup type /packedarraytype eq 2 index type /packedarraytype eq or}{false}ifelse
+ { 
+/proc2 exch cvlit def /proc1 exch cvlit def
+proc1 aload pop proc2 aload pop
+proc1 length proc2 length add packedarray cvx
+ }
+ { 
+/proc2 exch cvlit def /proc1 exch cvlit def
+/newproc proc1 length proc2 length add array def
+newproc 0 proc1 putinterval newproc proc1 length proc2 putinterval
+newproc cvx
+ }ifelse
+}bdf
+/i{dup 0 eq
+ {pop df dup} 
+ {dup} ifelse 
+ /clipflatness xdf setflat
+}bdf
+version cvr 38.0 le
+{/setrgbcolor{
+currenttransfer exec 3 1 roll
+currenttransfer exec 3 1 roll
+currenttransfer exec 3 1 roll
+setrgbcolor}bdf}if
+/vms {/vmsv save def} bdf
+/vmr {vmsv restore} bdf
+/vmrs{vmsv restore /vmsv save def}bdf
+/eomode{ 
+ {/filler /eofill load def /clipper /eoclip load def}
+ {/filler /fill load def /clipper /clip load def}
+ ifelse
+}bdf
+/normtaper{}bdf
+/logtaper{9 mul 1 add log}bdf
+/CD{
+ /NF exch def 
+ {    
+exch dup 
+/FID ne 1 index/UniqueID ne and
+{exch NF 3 1 roll put}
+{pop pop}
+ifelse
+ }forall 
+ NF
+}bdf
+/MN{
+ 1 index length   
+ /Len exch def 
+ dup length Len add  
+ string dup    
+ Len     
+ 4 -1 roll    
+ putinterval   
+ dup     
+ 0      
+ 4 -1 roll   
+ putinterval   
+}bdf
+/RC{4 -1 roll /ourvec xdf 256 string cvs(|______)anchorsearch
+ {1 index MN cvn/NewN exch def cvn
+ findfont dup maxlength dict CD dup/FontName NewN put dup
+ /Encoding ourvec put NewN exch definefont pop}{pop}ifelse}bdf
+/RF{ 
+ dup      
+ FontDirectory exch   
+ known     
+ {pop 3 -1 roll pop}  
+ {RC}
+ ifelse
+}bdf
+/FF{dup 256 string cvs(|______)exch MN cvn dup FontDirectory exch known
+ {exch pop findfont 3 -1 roll pop}
+ {pop dup findfont dup maxlength dict CD dup dup
+ /Encoding exch /Encoding get 256 array copy 7 -1 roll 
+ {3 -1 roll dup 4 -2 roll put}forall put definefont}
+ ifelse}bdf
+/RFJ{ 
+ dup      
+ FontDirectory exch   
+ known     
+ {pop 3 -1 roll pop  
+ FontDirectory /Ryumin-Light-83pv-RKSJ-H known 
+ {pop pop /Ryumin-Light-83pv-RKSJ-H dup}if  
+ }      
+ {RC}
+ ifelse
+}bdf
+/FFJ{dup 256 string cvs(|______)exch MN cvn dup FontDirectory exch known
+ {exch pop findfont 3 -1 roll pop}
+ {pop
+dup FontDirectory exch known not 
+ {FontDirectory /Ryumin-Light-83pv-RKSJ-H known 
+{pop /Ryumin-Light-83pv-RKSJ-H}if 
+ }if            
+ dup findfont dup maxlength dict CD dup dup
+ /Encoding exch /Encoding get 256 array copy 7 -1 roll 
+ {3 -1 roll dup 4 -2 roll put}forall put definefont}
+ ifelse}bdf
+/fps{
+ currentflat   
+ exch     
+ dup 0 le{pop 1}if 
+ {
+dup setflat 3 index stopped
+{1.3 mul dup 3 index gt{pop setflat pop pop stop}if} 
+{exit} 
+ifelse
+ }loop 
+ pop setflat pop pop
+}bdf
+/fp{100 currentflat fps}bdf
+/clipper{clip}bdf 
+/W{/clipper load 100 clipflatness dup setflat fps}bdf
+userdict begin /BDFontDict 29 dict def end
+BDFontDict begin
+/bu{}def
+/bn{}def
+/setTxMode{av 70 ge{pop}if pop}def
+/gm{m}def
+/show{pop}def
+/gr{pop}def
+/fnt{pop pop pop}def
+/fs{pop}def
+/fz{pop}def
+/lin{pop pop}def
+/:M {pop pop} def
+/sf {pop} def
+/S {pop} def
+/@b {pop pop pop pop pop pop pop pop} def
+/_bdsave /save load def
+/_bdrestore /restore load def
+/save { dup /fontsave eq {null} {_bdsave} ifelse } def
+/restore { dup null eq { pop } { _bdrestore } ifelse } def
+/fontsave null def
+end
+/MacVec 256 array def 
+MacVec 0 /Helvetica findfont
+/Encoding get 0 128 getinterval putinterval
+MacVec 127 /DEL put MacVec 16#27 /quotesingle put MacVec 16#60 /grave put
+/NUL/SOH/STX/ETX/EOT/ENQ/ACK/BEL/BS/HT/LF/VT/FF/CR/SO/SI
+/DLE/DC1/DC2/DC3/DC4/NAK/SYN/ETB/CAN/EM/SUB/ESC/FS/GS/RS/US
+MacVec 0 32 getinterval astore pop
+/Adieresis/Aring/Ccedilla/Eacute/Ntilde/Odieresis/Udieresis/aacute
+/agrave/acircumflex/adieresis/atilde/aring/ccedilla/eacute/egrave
+/ecircumflex/edieresis/iacute/igrave/icircumflex/idieresis/ntilde/oacute
+/ograve/ocircumflex/odieresis/otilde/uacute/ugrave/ucircumflex/udieresis
+/dagger/degree/cent/sterling/section/bullet/paragraph/germandbls
+/registered/copyright/trademark/acute/dieresis/notequal/AE/Oslash
+/infinity/plusminus/lessequal/greaterequal/yen/mu/partialdiff/summation
+/product/pi/integral/ordfeminine/ordmasculine/Omega/ae/oslash 
+/questiondown/exclamdown/logicalnot/radical/florin/approxequal/Delta/guillemotleft
+/guillemotright/ellipsis/nbspace/Agrave/Atilde/Otilde/OE/oe
+/endash/emdash/quotedblleft/quotedblright/quoteleft/quoteright/divide/lozenge
+/ydieresis/Ydieresis/fraction/currency/guilsinglleft/guilsinglright/fi/fl
+/daggerdbl/periodcentered/quotesinglbase/quotedblbase
+/perthousand/Acircumflex/Ecircumflex/Aacute
+/Edieresis/Egrave/Iacute/Icircumflex/Idieresis/Igrave/Oacute/Ocircumflex
+/apple/Ograve/Uacute/Ucircumflex/Ugrave/dotlessi/circumflex/tilde
+/macron/breve/dotaccent/ring/cedilla/hungarumlaut/ogonek/caron
+MacVec 128 128 getinterval astore pop
+end %. AltsysDict
+%%EndResource
+%%EndProlog
+%%BeginSetup
+AltsysDict begin
+_bfh
+%%IncludeResource: font Symbol
+_efh
+0 dict dup begin
+end 
+/f0 /Symbol FF def
+_bfh
+%%IncludeResource: font Helvetica-Oblique
+_efh
+MacVec 256 array copy
+/f1 /|______Helvetica-Oblique dup RF findfont def
+_bfh
+%%IncludeResource: font Courier
+_efh
+0 dict dup begin
+end 
+/f2 /Courier FF def
+_bfh
+%%IncludeResource: font Courier-Bold
+_efh
+0 dict dup begin
+end 
+/f3 /Courier-Bold FF def
+end %. AltsysDict
+%%EndSetup
+AltsysDict begin 
+/onlyk4{false}ndf
+/ccmyk{dup 5 -1 roll sub 0 max exch}ndf
+/cmyk2gray{
+ 4 -1 roll 0.3 mul 4 -1 roll 0.59 mul 4 -1 roll 0.11 mul
+ add add add 1 min neg 1 add
+}bdf
+/setcmykcolor{1 exch sub ccmyk ccmyk ccmyk pop setrgbcolor}ndf
+/maxcolor { 
+ max max max  
+} ndf
+/maxspot {
+ pop
+} ndf
+/setcmykcoloroverprint{4{dup -1 eq{pop 0}if 4 1 roll}repeat setcmykcolor}ndf
+/findcmykcustomcolor{5 packedarray}ndf
+/setcustomcolor{exch aload pop pop 4{4 index mul 4 1 roll}repeat setcmykcolor pop}ndf
+/setseparationgray{setgray}ndf
+/setoverprint{pop}ndf 
+/currentoverprint false ndf
+/cmykbufs2gray{
+ 0 1 2 index length 1 sub
+ { 
+4 index 1 index get 0.3 mul 
+4 index 2 index get 0.59 mul 
+4 index 3 index get 0.11 mul 
+4 index 4 index get 
+add add add cvi 255 min
+255 exch sub
+2 index 3 1 roll put
+ }for
+ 4 1 roll pop pop pop
+}bdf
+/colorimage{
+ pop pop
+ [
+5 -1 roll/exec cvx 
+6 -1 roll/exec cvx 
+7 -1 roll/exec cvx 
+8 -1 roll/exec cvx
+/cmykbufs2gray cvx
+ ]cvx 
+ image
+}
+version cvr 47.1 le 
+statusdict /product get (Lino) anchorsearch{pop pop true}{pop false}ifelse
+and{userdict begin bdf end}{ndf}ifelse
+fhnumcolors 1 ne {/yt save def} if
+/customcolorimage{
+ aload pop
+ (_vc_Registration) eq 
+ {
+pop pop pop pop separationimage
+ }
+ {
+/ik xdf /iy xdf /im xdf /ic xdf
+ic im iy ik cmyk2gray /xt xdf
+currenttransfer
+{dup 1.0 exch sub xt mul add}concatprocs
+st 
+image
+ }
+ ifelse
+}ndf
+fhnumcolors 1 ne {yt restore} if
+fhnumcolors 3 ne {/yt save def} if
+/customcolorimage{
+ aload pop 
+ (_vc_Registration) eq 
+ {
+pop pop pop pop separationimage
+ }
+ {
+/ik xdf /iy xdf /im xdf /ic xdf
+1.0 dup ic ik add min sub 
+1.0 dup im ik add min sub 
+1.0 dup iy ik add min sub 
+/ic xdf /iy xdf /im xdf
+currentcolortransfer
+4 1 roll 
+{dup 1.0 exch sub ic mul add}concatprocs 4 1 roll 
+{dup 1.0 exch sub iy mul add}concatprocs 4 1 roll 
+{dup 1.0 exch sub im mul add}concatprocs 4 1 roll 
+setcolortransfer
+{/dummy xdf dummy}concatprocs{dummy}{dummy}true 3 colorimage
+ }
+ ifelse
+}ndf
+fhnumcolors 3 ne {yt restore} if
+fhnumcolors 4 ne {/yt save def} if
+/customcolorimage{
+ aload pop
+ (_vc_Registration) eq 
+ {
+pop pop pop pop separationimage
+ }
+ {
+/ik xdf /iy xdf /im xdf /ic xdf
+currentcolortransfer
+{1.0 exch sub ik mul ik sub 1 add}concatprocs 4 1 roll
+{1.0 exch sub iy mul iy sub 1 add}concatprocs 4 1 roll
+{1.0 exch sub im mul im sub 1 add}concatprocs 4 1 roll
+{1.0 exch sub ic mul ic sub 1 add}concatprocs 4 1 roll
+setcolortransfer
+{/dummy xdf dummy}concatprocs{dummy}{dummy}{dummy}
+true 4 colorimage
+ }
+ ifelse
+}ndf
+fhnumcolors 4 ne {yt restore} if
+/separationimage{image}ndf
+/newcmykcustomcolor{6 packedarray}ndf
+/inkoverprint false ndf
+/setinkoverprint{pop}ndf 
+/setspotcolor { 
+ spots exch get
+ dup 4 get (_vc_Registration) eq
+ {pop 1 exch sub setseparationgray}
+ {0 5 getinterval exch setcustomcolor}
+ ifelse
+}ndf
+/currentcolortransfer{currenttransfer dup dup dup}ndf
+/setcolortransfer{st pop pop pop}ndf
+/fas{}ndf
+/sas{}ndf
+/fhsetspreadsize{pop}ndf
+/filler{fill}bdf 
+/F{gsave {filler}fp grestore}bdf
+/f{closepath F}bdf
+/S{gsave {stroke}fp grestore}bdf
+/s{closepath S}bdf
+/bc4 [0 0 0 0] def 
+/_lfp4 {
+ /iosv inkoverprint def
+ /cosv currentoverprint def
+ /yt xdf       
+ /xt xdf       
+ /ang xdf      
+ storerect
+ /taperfcn xdf
+ /k2 xdf /y2 xdf /m2 xdf /c2 xdf
+ /k1 xdf /y1 xdf /m1 xdf /c1 xdf
+ c1 c2 sub abs
+ m1 m2 sub abs
+ y1 y2 sub abs
+ k1 k2 sub abs
+ maxcolor      
+ calcgraysteps mul abs round  
+ height abs adjnumsteps   
+ dup 2 lt {pop 1} if    
+ 1 sub /numsteps1 xdf
+ currentflat mark    
+ currentflat clipflatness  
+ /delta top bottom sub numsteps1 1 add div def 
+ /right right left sub def  
+ /botsv top delta sub def  
+ {
+{
+W
+xt yt translate 
+ang rotate
+xt neg yt neg translate 
+dup setflat 
+/bottom botsv def
+0 1 numsteps1 
+{
+numsteps1 dup 0 eq {pop 0.5 } { div } ifelse 
+taperfcn /frac xdf
+bc4 0 c2 c1 sub frac mul c1 add put
+bc4 1 m2 m1 sub frac mul m1 add put
+bc4 2 y2 y1 sub frac mul y1 add put
+bc4 3 k2 k1 sub frac mul k1 add put
+bc4 vc
+1 index setflat 
+{ 
+mark {newpath left bottom right delta rectfill}stopped
+{cleartomark exch 1.3 mul dup setflat exch 2 copy gt{stop}if}
+{cleartomark exit}ifelse
+}loop
+/bottom bottom delta sub def
+}for
+}
+gsave stopped grestore
+{exch pop 2 index exch 1.3 mul dup 100 gt{cleartomark setflat stop}if}
+{exit}ifelse
+ }loop
+ cleartomark setflat
+ iosv setinkoverprint
+ cosv setoverprint
+}bdf
+/bcs [0 0] def 
+/_lfs4 {
+ /iosv inkoverprint def
+ /cosv currentoverprint def
+ /yt xdf       
+ /xt xdf       
+ /ang xdf      
+ storerect
+ /taperfcn xdf
+ /tint2 xdf      
+ /tint1 xdf      
+ bcs exch 1 exch put    
+ tint1 tint2 sub abs    
+ bcs 1 get maxspot    
+ calcgraysteps mul abs round  
+ height abs adjnumsteps   
+ dup 2 lt {pop 2} if    
+ 1 sub /numsteps1 xdf
+ currentflat mark    
+ currentflat clipflatness  
+ /delta top bottom sub numsteps1 1 add div def 
+ /right right left sub def  
+ /botsv top delta sub def  
+ {
+{
+W
+xt yt translate 
+ang rotate
+xt neg yt neg translate 
+dup setflat 
+/bottom botsv def
+0 1 numsteps1 
+{
+numsteps1 div taperfcn /frac xdf
+bcs 0
+1.0 tint2 tint1 sub frac mul tint1 add sub
+put bcs vc
+1 index setflat 
+{ 
+mark {newpath left bottom right delta rectfill}stopped
+{cleartomark exch 1.3 mul dup setflat exch 2 copy gt{stop}if}
+{cleartomark exit}ifelse
+}loop
+/bottom bottom delta sub def
+}for
+}
+gsave stopped grestore
+{exch pop 2 index exch 1.3 mul dup 100 gt{cleartomark setflat stop}if}
+{exit}ifelse
+ }loop
+ cleartomark setflat
+ iosv setinkoverprint
+ cosv setoverprint
+}bdf
+/_rfs4 {
+ /iosv inkoverprint def
+ /cosv currentoverprint def
+ /tint2 xdf      
+ /tint1 xdf      
+ bcs exch 1 exch put    
+ /radius xdf      
+ /yt xdf       
+ /xt xdf       
+ tint1 tint2 sub abs    
+ bcs 1 get maxspot    
+ calcgraysteps mul abs round  
+ radius abs adjnumsteps   
+ dup 2 lt {pop 2} if    
+ 1 sub /numsteps1 xdf
+ radius numsteps1 div 2 div /halfstep xdf 
+ currentflat mark    
+ currentflat clipflatness  
+ {
+{
+dup setflat 
+W 
+0 1 numsteps1 
+{
+dup /radindex xdf
+numsteps1 div /frac xdf
+bcs 0
+tint2 tint1 sub frac mul tint1 add
+put bcs vc
+1 index setflat 
+{ 
+newpath mark xt yt radius 1 frac sub mul halfstep add 0 360
+{ arc
+radindex numsteps1 ne 
+{
+xt yt 
+radindex 1 add numsteps1 
+div 1 exch sub 
+radius mul halfstep add
+dup xt add yt moveto 
+360 0 arcn 
+} if
+fill
+}stopped
+{cleartomark exch 1.3 mul dup setflat exch 2 copy gt{stop}if}
+{cleartomark exit}ifelse
+}loop
+}for
+}
+gsave stopped grestore
+{exch pop 2 index exch 1.3 mul dup 100 gt{cleartomark setflat stop}if}
+{exit}ifelse
+ }loop
+ cleartomark setflat
+ iosv setinkoverprint
+ cosv setoverprint
+}bdf
+/_rfp4 {
+ /iosv inkoverprint def
+ /cosv currentoverprint def
+ /k2 xdf /y2 xdf /m2 xdf /c2 xdf
+ /k1 xdf /y1 xdf /m1 xdf /c1 xdf
+ /radius xdf      
+ /yt xdf       
+ /xt xdf       
+ c1 c2 sub abs
+ m1 m2 sub abs
+ y1 y2 sub abs
+ k1 k2 sub abs
+ maxcolor      
+ calcgraysteps mul abs round  
+ radius abs adjnumsteps   
+ dup 2 lt {pop 1} if    
+ 1 sub /numsteps1 xdf
+ radius numsteps1 dup 0 eq {pop} {div} ifelse 
+ 2 div /halfstep xdf 
+ currentflat mark    
+ currentflat clipflatness  
+ {
+{
+dup setflat 
+W 
+0 1 numsteps1 
+{
+dup /radindex xdf
+numsteps1 dup 0 eq {pop 0.5 } { div } ifelse 
+/frac xdf
+bc4 0 c2 c1 sub frac mul c1 add put
+bc4 1 m2 m1 sub frac mul m1 add put
+bc4 2 y2 y1 sub frac mul y1 add put
+bc4 3 k2 k1 sub frac mul k1 add put
+bc4 vc
+1 index setflat 
+{ 
+newpath mark xt yt radius 1 frac sub mul halfstep add 0 360
+{ arc
+radindex numsteps1 ne 
+{
+xt yt 
+radindex 1 add 
+numsteps1 dup 0 eq {pop} {div} ifelse 
+1 exch sub 
+radius mul halfstep add
+dup xt add yt moveto 
+360 0 arcn 
+} if
+fill
+}stopped
+{cleartomark exch 1.3 mul dup setflat exch 2 copy gt{stop}if}
+{cleartomark exit}ifelse
+}loop
+}for
+}
+gsave stopped grestore
+{exch pop 2 index exch 1.3 mul dup 100 gt{cleartomark setflat stop}if}
+{exit}ifelse
+ }loop
+ cleartomark setflat
+ iosv setinkoverprint
+ cosv setoverprint
+}bdf
+/lfp4{_lfp4}ndf
+/lfs4{_lfs4}ndf
+/rfs4{_rfs4}ndf
+/rfp4{_rfp4}ndf
+/cvc [0 0 0 1] def 
+/vc{
+ AltsysDict /cvc 2 index put 
+ aload length 4 eq
+ {setcmykcolor}
+ {setspotcolor}
+ ifelse
+}bdf 
+/origmtx matrix currentmatrix def
+/ImMatrix matrix currentmatrix def
+0 setseparationgray
+/imgr {0 0 540 684 } def 
+/bleed 0 def 
+/clpr {0 0 540 684 } def 
+/xs 1 def 
+/ys 1 def 
+/botx 0 def 
+/overlap 0 def 
+/wdist 18 def 
+0 2 mul fhsetspreadsize 
+0 0 ne {/df 0 def /clipflatness 0 def} if 
+/maxsteps 256 def 
+/forcemaxsteps false def 
+-35 -71 translate
+/currentpacking defed{false setpacking}if 
+/spots[
+1 0 0 0 (Process Cyan) false newcmykcustomcolor
+0 1 0 0 (Process Magenta) false newcmykcustomcolor
+0 0 1 0 (Process Yellow) false newcmykcustomcolor
+0 0 0 1 (Process Black) false newcmykcustomcolor
+]def
+/textopf false def
+/curtextmtx{}def
+/otw .25 def
+/msf{dup/curtextmtx xdf makefont setfont}bdf
+/makesetfont/msf load def
+/curtextheight{.707104 .707104 curtextmtx dtransform
+ dup mul exch dup mul add sqrt}bdf
+/ta2{ 
+tempstr 2 index gsave exec grestore 
+cwidth cheight rmoveto 
+4 index eq{5 index 5 index rmoveto}if 
+2 index 2 index rmoveto 
+}bdf
+/ta{exch systemdict/cshow known
+{{/cheight xdf/cwidth xdf tempstr 0 2 index put ta2}exch cshow} 
+{{tempstr 0 2 index put tempstr stringwidth/cheight xdf/cwidth xdf ta2}forall} 
+ifelse 6{pop}repeat}bdf
+/sts{/textopf currentoverprint def vc setoverprint
+/ts{awidthshow}def exec textopf setoverprint}bdf
+/stol{/xt currentlinewidth def 
+ setlinewidth vc newpath 
+ /ts{{false charpath stroke}ta}def exec 
+ xt setlinewidth}bdf 
+ 
+/strk{/textopf currentoverprint def vc setoverprint
+ /ts{{false charpath stroke}ta}def exec 
+ textopf setoverprint
+ }bdf 
+n
+[] 0 d
+3.863708 M
+1 w
+0 j
+0 J
+false setoverprint
+0 i
+false eomode
+[0 0 0 1] vc
+vms
+36 187.2 m
+396 187.2 L
+396 72 L
+36 72 L
+36 187.2 L
+0.5 w
+3.863693 M
+s 
+n
+164.2071 107.3359 m
+178.6071 118.1359 L
+0.25 w
+1 J
+1 j
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+178.6071 118.1359 m
+178.6071 133.8774 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+178.6071 118.1359 m
+193.007 118.1359 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+178.6071 133.8774 m
+178.6383 144.6774 L
+207.407 144.6774 L
+207.407 118.1359 L
+193.007 118.1359 L
+0.5 w
+S 
+n
+164.2071 107.3359 m
+178.6071 118.1359 L
+0.25 w
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+178.6071 118.1359 m
+178.6071 133.8774 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+178.6071 118.1359 m
+193.007 118.1359 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+178.6071 133.8774 m
+178.6383 144.6774 L
+207.407 144.6774 L
+207.407 118.1359 L
+193.007 118.1359 L
+0.5 w
+S 
+n
+230.4682 107.3359 m
+244.8682 118.1359 L
+0.25 w
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+244.8682 118.1359 m
+244.8682 133.8774 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+244.8682 118.1359 m
+259.2681 118.1359 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+244.8682 133.8774 m
+244.8994 144.6774 L
+273.6682 144.6774 L
+273.6682 118.1359 L
+259.2681 118.1359 L
+0.5 w
+S 
+n
+230.4682 107.3359 m
+244.8682 118.1359 L
+0.25 w
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+244.8682 118.1359 m
+244.8682 133.8774 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+244.8682 118.1359 m
+259.2681 118.1359 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+244.8682 133.8774 m
+244.8994 144.6774 L
+273.6682 144.6774 L
+273.6682 118.1359 L
+259.2681 118.1359 L
+0.5 w
+S 
+n
+322.489 130.2451 m
+301.0807 167.5863 217.3638 192.617 192.9626 149.6565 C
+0 J
+0 j
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+true eomode
+193.1085 149.9091 m
+194.624 149.0341 L
+190.921 146.1202 L
+191.5929 150.7841 L
+193.1085 149.9091 L
+f 
+n
+193.007 107.3359 m
+207.407 118.1359 L
+1 J
+1 j
+S 
+n
+164.2071 133.8774 m
+178.6071 144.6774 L
+S 
+n
+vmrs
+193.007 133.8774 m
+207.407 144.6774 L
+0.5 w
+1 J
+1 j
+3.863693 M
+S 
+n
+193.007 107.3359 m
+207.407 118.1359 L
+S 
+n
+164.2071 133.8774 m
+178.6071 144.6774 L
+S 
+n
+193.007 133.8774 m
+207.407 144.6774 L
+S 
+n
+259.2682 107.3359 m
+273.6682 118.1359 L
+S 
+n
+230.4682 133.8774 m
+244.8682 144.6774 L
+S 
+n
+259.2682 133.8774 m
+273.6682 144.6774 L
+S 
+n
+259.2682 107.3359 m
+273.6682 118.1359 L
+S 
+n
+230.4682 133.8774 m
+244.8682 144.6774 L
+S 
+n
+259.2682 133.8774 m
+273.6682 144.6774 L
+S 
+n
+164.2071 133.8774 m
+193.007 133.8774 L
+193.007 107.3359 L
+164.2071 107.3359 L
+164.2071 133.8774 L
+s 
+n
+164.2071 133.8774 m
+193.007 133.8774 L
+193.007 107.3359 L
+164.2071 107.3359 L
+164.2071 133.8774 L
+s 
+n
+230.4682 133.8774 m
+259.2682 133.8774 L
+259.2682 107.3359 L
+230.4682 107.3359 L
+230.4682 133.8774 L
+s 
+n
+230.4682 133.8774 m
+259.2682 133.8774 L
+259.2682 107.3359 L
+230.4682 107.3359 L
+230.4682 133.8774 L
+s 
+n
+349.1959 130.1828 m
+335.8616 167.799 281.6781 185.2942 261.4636 149.8986 C
+4 w
+0 J
+0 j
+[0 0 0 0]  vc
+S 
+n
+237.7695 95.1597 m
+190.9265 95.1597 L
+190.9265 86.9598 L
+237.7695 86.9598 L
+237.7695 95.1597 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica-Oblique
+_efh
+{
+f1 [8 0 0 8 0 0] makesetfont
+190.926514 88.759781 m
+0 0 32 0 0 (Format section) ts
+}
+true
+[0 0 0 1]sts
+Q
+120.5213 148.2774 m
+44.889 148.2774 L
+44.889 137.8627 L
+120.5213 137.8627 L
+120.5213 148.2774 L
+n
+q
+_bfh
+%%IncludeResource: font Courier
+_efh
+{
+f2 [9 0 0 9 0 0] makesetfont
+44.888992 141.07753 m
+0 0 32 0 0 (int term = 15;) ts
+}
+true
+[0 0 0 1]sts
+Q
+365.2249 95.1597 m
+305.953 95.1597 L
+305.953 86.9598 L
+365.2249 86.9598 L
+365.2249 95.1597 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica-Oblique
+_efh
+{
+f1 [8 0 0 8 0 0] makesetfont
+305.953049 88.759781 m
+0 0 32 0 0 (Expression section) ts
+}
+true
+[0 0 0 1]sts
+Q
+157.1272 127.6154 m
+44.889 127.6154 L
+44.889 116.9483 L
+157.1272 116.9483 L
+157.1272 127.6154 L
+n
+q
+_bfh
+%%IncludeResource: font Courier
+_efh
+{
+f2 [9 0 0 9 0 0] makesetfont
+44.888992 119.615479 m
+0 0 32 0 0 (\(void\) ) ts
+}
+true
+[0 0 0 1]sts
+_bfh
+%%IncludeResource: font Courier-Bold
+_efh
+{
+f3 [10 0 0 10 0 0] makesetfont
+0 0 32 0 0 (printf) ts
+}
+true
+[0 0 0 1]sts
+_bfh
+%%IncludeResource: font Courier
+_efh
+{
+f2 [10 0 0 10 0 0] makesetfont
+0 0 32 0 0 (\() ts
+}
+true
+[0 0 0 1]sts
+{
+f2 [9 0 0 9 0 0] makesetfont
+0 0 32 0 0 ("Twice) ts
+}
+true
+[0 0 0 1]sts
+Q
+189.4957 127.6154 m
+178.674 127.6154 L
+178.674 117.2006 L
+189.4957 117.2006 L
+189.4957 127.6154 L
+n
+q
+_bfh
+%%IncludeResource: font Courier
+_efh
+{
+f2 [9 0 0 9 0 0] makesetfont
+178.673965 120.415466 m
+0 0 32 0 0 (%d) ts
+}
+true
+[0 0 0 1]sts
+Q
+vmrs
+224.3569 127.6154 m
+212.335 127.6154 L
+212.335 116.1545 L
+224.3569 116.1545 L
+224.3569 127.6154 L
+n
+q
+_bfh
+%%IncludeResource: font Courier
+_efh
+{
+f2 [9 0 0 9 0 0] makesetfont
+212.334976 120.415466 m
+0 0 32 0 0 (is) ts
+}
+true
+[0 0 0 1]sts
+Q
+387.111 127.6154 m
+277.3709 127.6154 L
+277.3709 115.0149 L
+387.111 115.0149 L
+387.111 127.6154 L
+n
+q
+_bfh
+%%IncludeResource: font Courier
+_efh
+{
+f2 [9 0 0 9 0 0] makesetfont
+277.37088 118.015503 m
+0 0 32 0 0 (\\n" , term, 2*term) ts
+}
+true
+[0 0 0 1]sts
+{
+f2 [12 0 0 12 0 0] makesetfont
+0 0 32 0 0 (\)) ts
+}
+true
+[0 0 0 1]sts
+{
+f2 [9 0 0 9 0 0] makesetfont
+0 0 32 0 0 (;) ts
+}
+true
+[0 0 0 1]sts
+Q
+256.957 127.6154 m
+244.9351 127.6154 L
+244.9351 116.1545 L
+256.957 116.1545 L
+256.957 127.6154 L
+n
+q
+_bfh
+%%IncludeResource: font Courier
+_efh
+{
+f2 [9 0 0 9 0 0] makesetfont
+244.935074 120.415466 m
+0 0 32 0 0 (%d) ts
+}
+true
+[0 0 0 1]sts
+Q
+349.1959 130.1828 m
+335.8616 167.799 281.6781 185.2942 261.4636 149.8986 C
+0.5 w
+3.863693 M
+false setoverprint
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+true eomode
+261.6094 150.1512 m
+263.1249 149.2762 L
+259.4219 146.3624 L
+260.0938 151.0262 L
+261.6094 150.1512 L
+f 
+n
+158.289 103.0462 m
+158.289 99.3802 L
+212.289 99.3802 L
+213.7802 97.889 L
+215.2713 99.3802 L
+293.289 99.3802 L
+293.289 103.0774 L
+0.25 w
+1 J
+1 j
+S 
+n
+296.889 103.0462 m
+296.889 99.3802 L
+334.3484 99.3802 L
+335.8396 97.889 L
+337.3308 99.3802 L
+374.289 99.3802 L
+374.289 103.0774 L
+S 
+n
+307.689 126.5087 m
+307.689 130.1747 L
+332.889 130.1747 L
+332.889 126.4774 L
+0.5 w
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+340.089 126.5087 m
+340.089 130.1747 L
+374.289 130.1747 L
+374.289 126.4774 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+vmr
+end
+%%Trailer
+%%DocumentNeededResources: font Symbol
+%%+ font Helvetica-Oblique
+%%+ font Courier
+%%+ font Courier-Bold
+%%DocumentFonts: Symbol
+%%+ Helvetica-Oblique
+%%+ Courier
+%%+ Courier-Bold
+%%DocumentNeededFonts: Symbol
+%%+ Helvetica-Oblique
+%%+ Courier
+%%+ Courier-Bold
+countdictstack InitDictCount sub { end } repeat
+cleartomark
+restore
+grestore
+countdictstack InitDictCount sub { end } repeat
+cleartomark
+restore
+grestore
+countdictstack InitDictCount sub { end } repeat
+cleartomark
+restore
+grestore
+
+%%EndDocument
+FMENDEPSF
+108 288 684 684 C
+0 180 792 792 C
+FMENDPAGE
+%%EndPage: "360" 36
+%%Page: "361" 36
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(361) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Conversion Characters) 217.55 660 T
+1 14 Q
+(Conversion) 112 621.67 T
+(V) 184.52 621.67 T
+(ariable T) 193.07 621.67 T
+(ype) 242.21 621.67 T
+(%d) 112 601.46 T
+(int) 184.52 601.46 T
+(%ld) 112 584.88 T
+(long int) 184.52 584.88 T
+(%d) 112 568.3 T
+(short int) 184.52 568.3 T
+(%f) 112 551.72 T
+(float) 184.52 551.72 T
+(%lf) 112 535.14 T
+(double) 184.52 535.14 T
+(%u) 112 518.56 T
+(unsigned int) 184.52 518.56 T
+(%lu) 112 501.98 T
+(unsigned long int) 184.52 501.98 T
+(%u) 112 485.4 T
+(unsigned short int) 184.52 485.4 T
+(%s) 112 468.83 T
+(char * \050string\051) 184.52 468.83 T
+(%c) 112 452.24 T
+(char) 184.52 452.24 T
+(%o) 112 435.67 T
+(int \050prints octal\051) 184.52 435.67 T
+(%x) 112 419.09 T
+(int \050prints in hexadecimal\051) 184.52 419.09 T
+(%e) 112 402.51 T
+(float \050in the form) 184.52 402.48 T
+4 F
+(d.ddd) 284 402.48 T
+1 F
+(E+) 315.49 402.48 T
+4 F
+(dd) 331.93 402.48 T
+1 F
+(\051) 345.92 402.48 T
+180.52 636 180.52 398.32 2 L
+V
+0.25 H
+0 Z
+N
+108 614 354.58 614 2 L
+V
+N
+108 398.44 354.58 398.44 2 L
+V
+N
+FMENDPAGE
+%%EndPage: "361" 37
+%%Page: "362" 37
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(362) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Why does 2+2=5986?) 232.49 660 T
+2 12 Q
+([File: two/two.c]) 108 628 T
+(#include) 108 614 T
+(<stdio.h>) 172.76 614 T
+(main\050\051 {) 108 600 T
+(int) 136.78 586 T
+(answer;) 165.57 586 T
+(answer) 136.78 558 T
+(=) 187.16 558 T
+(2) 201.55 558 T
+(+) 215.94 558 T
+(2;) 230.33 558 T
+(printf\050"The) 136.78 530 T
+(answer) 223.14 530 T
+(is) 273.51 530 T
+(%d\134n"\051;) 295.1 530 T
+(return) 136.78 516 T
+(\0500\051;) 187.16 516 T
+(}) 108 502 T
+4 18 Q
+(Why does 21/7 = 0) 108 466 T
+2 12 Q
+([File: f) 108 444 T
+(loat3/f) 165.57 444 T
+(loat3.c]) 215.94 444 T
+(#include) 108 430 T
+(<stdio.h>) 172.76 430 T
+(main\050\051{) 108 402 T
+(f) 136.78 388 T
+(loat) 143.98 388 T
+(result;) 179.96 388 T
+(result) 136.78 360 T
+(=) 187.16 360 T
+(21.0) 201.55 360 T
+(/) 237.53 360 T
+(7.0;) 251.92 360 T
+(printf\050"The) 136.78 346 T
+(result) 223.14 346 T
+(is) 273.51 346 T
+(%d\134n",) 295.1 346 T
+(result\051;) 345.47 346 T
+(return) 136.78 332 T
+(\0500\051;) 187.16 332 T
+(}) 108 318 T
+FMENDPAGE
+%%EndPage: "362" 38
+%%Page: "363" 38
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(363) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Printing to a \336le) 271.51 660 T
+2 12 Q
+(fprintf\050) 144 628 T
+3 F
+(file) 201.57 628 T
+2 F
+(,) 230.35 628 T
+3 F
+(format) 244.74 628 T
+2 F
+(,) 287.92 628 T
+(p) 302.31 628 T
+3 F
+(arameter-1,) 309.51 628 T
+(parameter-) 395.86 628 T
+2 F
+(2,) 467.82 628 T
+(...\051;) 489.41 628 T
+1 18 Q
+(\322Printing\323 to a string:) 108 600 T
+2 12 Q
+(sprintf\050) 144 580 T
+3 F
+(string) 201.57 580 T
+2 F
+(,) 244.74 580 T
+3 F
+(format) 259.14 580 T
+2 F
+(,) 302.31 580 T
+(p) 316.7 580 T
+3 F
+(arameter-1,) 323.9 580 T
+(parameter-) 410.25 580 T
+2 F
+(2,) 482.21 580 T
+(...\051;) 503.8 580 T
+1 18 Q
+(Example:) 108 552 T
+2 12 Q
+(char) 144 532 T
+(string[40];) 179.98 532 T
+(/*) 316.7 532 T
+(the) 338.29 532 T
+(f) 367.08 532 T
+(ile) 374.27 532 T
+(name) 403.06 532 T
+(*/) 439.04 532 T
+(/*) 144 484 T
+(current) 165.59 484 T
+(f) 223.16 484 T
+(ile) 230.35 484 T
+(number) 259.14 484 T
+(for) 309.51 484 T
+(this) 338.29 484 T
+(segment) 374.27 484 T
+(*/) 431.84 484 T
+(int) 144 460 T
+(f) 172.78 460 T
+(ile_number) 179.98 460 T
+(=) 259.14 460 T
+(0;) 273.53 460 T
+(sprintf\050string,) 144 412 T
+("f) 259.14 412 T
+(ile.%d",) 273.53 412 T
+(f) 338.29 412 T
+(ile_number\051;) 345.49 412 T
+(++f) 144 388 T
+(ile_number;) 165.59 388 T
+(out_f) 144 364 T
+(ile) 179.98 364 T
+(=) 208.76 364 T
+(fopen\050string,) 223.16 364 T
+("w"\051;) 323.9 364 T
+FMENDPAGE
+%%EndPage: "363" 39
+%%Page: "364" 39
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(364) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Reading data) 293.5 660 T
+2 12 Q
+(number) 144 628 T
+(=) 194.37 628 T
+(fscanf\050) 208.76 628 T
+3 F
+(file, format,) 259.14 628 T
+(&parameter-1) 359.88 628 T
+2 F
+(,) 446.23 628 T
+(.) 460.63 628 T
+(.) 475.02 628 T
+(.\051;) 489.41 628 T
+4 18 Q
+(number) 108 600 T
+1 F
+(Number of parameters successfully converted.) 180 600 T
+4 F
+(\336le) 108 576 T
+1 F
+(A \336le opened for reading.) 180 576 T
+4 F
+(format) 108 552 T
+1 F
+(Describes the data to be read.) 180 552 T
+(parameter) 108 528 T
+(-1) 179.57 528 T
+(First parameter to be read.) 180 504 T
+(W) 108 456 T
+(ARNING:) 122.99 456 T
+1.41 (If you for) 108 432 P
+1.41 (get to put) 179.43 432 P
+2 F
+3.38 (&) 256.12 432 P
+1 F
+1.41 ( in front of each variable for) 266.92 432 P
+2 F
+3.38 (scanf) 484.1 432 P
+1 F
+1.41 (, the result can be a) 538.07 432 P
+3.49 (\322Segmentation violation core dumped\323 or \322Illegal memory access\323 error) 108 408 P
+3.49 (. In) 656.53 408 P
+0.87 (some cases a random variable or instruction will be modi\336ed. This is not com-) 108 384 P
+0.6 (mon on UNIX machines, but MS-DOS/W) 108 360 P
+0.6 (indows, with its lack of memory pro-) 413.08 360 P
+2.14 (tection, cannot easily detect this problem. On MS-DOS/W) 108 336 P
+2.14 (indows, omitting) 542.48 336 P
+2 F
+5.13 (&) 673.21 336 P
+1 F
+(can cause a system crash.) 108 312 T
+FMENDPAGE
+%%EndPage: "364" 40
+%%Page: "365" 40
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(365) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Don\325t use fscanf) 272.03 660 T
+1 18 Q
+1.25 (The end of line handling in) 108 624 P
+2 F
+3 (fscanf) 315.37 624 P
+1 F
+1.25 ( is so weird that it\325) 380.13 624 P
+1.25 (s almost impossible to) 519.82 624 P
+(get the end of line right. T) 108 600 T
+(o avoid the problems with) 295.11 600 T
+2 F
+(fscanf) 487.5 600 T
+1 F
+(, don\325) 552.27 600 T
+(t use it.) 593.91 600 T
+(Instead use) 108 552 T
+2 F
+(fgets) 192.93 552 T
+1 F
+( /) 246.9 552 T
+2 F
+(sscanf) 260.9 552 T
+1 F
+(.) 325.66 552 T
+2 12 Q
+(char line[100];) 144 532 T
+(// Line for data) 280.73 532 T
+(fgets\050line, sizeof\050line\051, stdin\051;) 144 484 T
+(// Read numbers) 410.25 484 T
+(sscanf\050line, "%d %d", &number1, &number2\051;) 144 460 T
+FMENDPAGE
+%%EndPage: "365" 41
+%%Page: "366" 41
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(file.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(366) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(C Style Binary I/O) 252.5 660 T
+2 12 Q
+(read_size) 144 628 T
+(=) 215.96 628 T
+(fread\050data_ptr,) 230.35 628 T
+(1,) 345.49 628 T
+(size,) 367.08 628 T
+(f) 410.25 628 T
+(ile\051;) 417.45 628 T
+4 18 Q
+(r) 108 600 T
+(ead_size) 114.33 600 T
+1 F
+(Size of the data that was read. If this is less than size, then an end of) 180.79 600 T
+(\336le or error occurred.) 180 576 T
+4 F
+(data_ptr) 108 552 T
+1 F
+(Pointer to the data to be read.) 180 552 T
+4 F
+(size) 108 528 T
+1 F
+(Number of bytes to be read.) 180 528 T
+4 F
+(\336le) 108 504 T
+1 F
+(Input \336le.) 180 504 T
+2 12 Q
+(struct) 108 484 T
+({) 158.37 484 T
+(int) 165.57 470 T
+(width;) 223.14 470 T
+(int) 165.57 456 T
+(height;) 223.14 456 T
+(}) 108 442 T
+(rectangle;) 122.39 442 T
+(if) 108 414 T
+(\050fread\050\050char) 129.59 414 T
+(*\051\050&rectangle\051,) 223.14 414 T
+(1,) 338.27 414 T
+(sizeof\050rectangle\051,) 359.86 414 T
+(in_f) 496.59 414 T
+(ile\051) 525.37 414 T
+(!=) 561.35 414 T
+(sizeof\050rectangle\051\051) 503.78 400 T
+({) 640.51 400 T
+(fprintf\050stderr,"Unable) 165.57 386 T
+(to) 331.08 386 T
+(read) 352.67 386 T
+(rectangle\134n"\051;) 388.65 386 T
+(exit) 165.57 372 T
+(\0508\051;) 201.55 372 T
+(}) 108 358 T
+1 18 Q
+(W) 108 340 T
+(riting:) 124.26 340 T
+2 12 Q
+(write_size) 144 320 T
+(=) 223.16 320 T
+(fwrite\050) 237.55 320 T
+3 F
+(data_ptr) 287.92 320 T
+2 F
+(,) 345.49 320 T
+(1,) 359.88 320 T
+3 F
+(size) 381.47 320 T
+2 F
+(,) 410.25 320 T
+3 F
+(file) 424.65 320 T
+2 F
+(\051;) 453.43 320 T
+FMENDPAGE
+%%EndPage: "366" 42
+%%Trailer
+%%BoundingBox: 0 0 612 792
+%%Pages: 41 1
+%%DocumentFonts: Times-Bold
+%%+ Times-Roman
+%%+ Courier
+%%+ Courier-Oblique
+%%+ Times-Italic

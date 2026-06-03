@@ -1,0 +1,37 @@
+<%
+
+' Dimension local variables. 
+Dim fsoObject	' FileSystemObject
+Dim filObject	' File Object
+Dim fdrObject	' Folder Object
+
+' Declare constants.
+Const Hidden = 2
+Const Archive = 32
+
+' Instantiate the FileSystemObject variable.
+Set fsoObject = Server.CreateObject("Scripting.FileSystemObject")
+' Using the GetFile method of fsoObject, initialize the File object.
+Set filObject = _
+fsoObject.GetFile("d:\docs\test.txt")
+
+' Set the Hidden (value = 2) and Archive (value = 32) attributes for
+' the Test.TXT file.
+filObject.Attributes = (Hidden + Archive)
+
+' Using the GetFolder method of fsoObject, initialize the Folder
+' object.
+Set fdrObject = _
+fsoObject.GetFolder("d:\docs")
+
+' Determine whether or not the folder is itself hidden.
+If (fdrObject.Attributes And Archive) Then
+' Folder is hidden.
+Else
+' Folder is NOT hidden.
+End If
+.
+.
+.
+
+%>

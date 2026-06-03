@@ -1,0 +1,16 @@
+/*
+ * Copyright Gradient Technologies, Inc. (1991, 1992, 1993, 1994)
+ */
+/*
+ */
+/*
+ * 
+ * 
+ */
+#include <windows.h>
+#include "win.h"
+#include "dialogs.h"
+#include "dialogs.dlg"
+
+arith_icon ICON arithmet.ico
+

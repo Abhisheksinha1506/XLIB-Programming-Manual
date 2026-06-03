@@ -1,0 +1,30 @@
+;
+; Copyright Gradient Technologies, Inc. (1991, 1992, 1993, 1994)
+;
+
+; 
+; 
+; 
+; 
+;
+; Module definition file for the OK server program
+;
+
+NAME         OKserver 
+
+DESCRIPTION  'PC-DCE OK Server Application'
+
+EXETYPE      WINDOWS
+
+STUB         'WINSTUB.EXE'
+
+CODE         PRELOAD MOVEABLE DISCARDABLE
+DATA         PRELOAD MOVEABLE
+
+HEAPSIZE     1024
+STACKSIZE    16384
+
+EXPORTS
+             MainWndProc     @1
+             OKDlgProc       @2
+

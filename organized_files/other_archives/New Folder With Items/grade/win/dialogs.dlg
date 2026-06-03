@@ -1,0 +1,38 @@
+/*
+ * Copyright Gradient Technologies, Inc. (1991, 1992, 1993, 1994)
+ */
+DLGINCLUDE RCDATA DISCARDABLE
+BEGIN
+    "DIALOGS.H\0"
+END
+
+ID_GRADE_SERVER DIALOG 12, 48, 211, 89
+STYLE DS_MODALFRAME | WS_MINIMIZEBOX | WS_POPUP | WS_VISIBLE | WS_CAPTION | 
+    WS_SYSMENU
+CAPTION "PC-DCE Grade Server Program"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "START", IDOK, 146, 42, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 146, 66, 50, 14
+    LISTBOX         ID_STATUS, 9, 39, 114, 41, WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Server name for CDS export is:", ID_CLIENT_STATUS, 14, 
+                    2, 118, 8
+    LTEXT           "Server message log:", ID_STUDENT_NAME, 10, 26, 77, 8
+    LTEXT           "The RPCD and CDS", 105, 137, 18, 66, 8
+    LTEXT           "Clerk services are needed.", 106, 117, 26, 91, 8
+    LTEXT           "/.:/grade", 107, 62, 12, 57, 8
+    LTEXT           "NOTE:", 201, 137, 9, 24, 8
+END
+
+ID_GRADE_CLIENT DIALOG 116, 33, 178, 102
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+CAPTION "PC-DCE Grade Client Program"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "Get Grade", IDOK, 124, 58, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 124, 83, 50, 14
+    LISTBOX         ID_STATUS, 6, 57, 111, 43, WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Grade from Server:", ID_STATUS_HEADER, 7, 44, 88, 8
+    EDITTEXT        ID_STUDENT_NAME, 6, 18, 109, 12, ES_AUTOHSCROLL
+    LTEXT           "Enter the Student's name:", 105, 8, 7, 92, 7
+END

@@ -1,0 +1,25 @@
+#
+# Makefile for Borland's Borland-C++ compiler
+#
+CC=bcc
+#
+# Flags 
+#     	-N  -- Check for stack overflow
+#	-v  -- Enable debugging
+#	-w  -- Turn on all warnings
+#	-ml -- Large model
+#
+CFLAGS=-N -v -w -ml -I..\double
+all: stest.exe
+
+stest.exe: stest.obj split.obj
+	$(CC) $(CFLAGS) -estest stest.obj split.obj
+
+stest.obj: stest.cpp split.h 
+	$(CC) $(CFLAGS) -c stest.cpp
+
+split.obj: split.cpp split.h 
+	$(CC) $(CFLAGS) -c split.cpp
+
+clean:
+	erase stest.exe stest.obj split.obj

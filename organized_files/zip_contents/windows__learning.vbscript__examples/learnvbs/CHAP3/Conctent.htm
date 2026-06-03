@@ -1,0 +1,20 @@
+<HTML>
+ <HEAD>
+  <SCRIPT LANGUAGE="vbscript">
+   Sub MyButton_OnClick
+    Document.frmMyForm.txtText3.Value _
+  = Document.frmMyForm.txtText1.Value _
+  & Document.frmMyForm.txtText2.Value
+   End Sub
+  </SCRIPT>
+ </HEAD> 
+  
+ <BODY BGCOLOR="white">
+  <FORM NAME="frmMyForm">
+    <INPUT TYPE="text" NAME="txtText1"><BR>
+    <INPUT TYPE="text" NAME="txtText2"><BR>
+    <INPUT TYPE="text" NAME="txtText3"><BR>
+    <INPUT TYPE="button" NAME="MyButton" VALUE="Click Me">
+  </FORM>
+ </BODY>
+</HTML>

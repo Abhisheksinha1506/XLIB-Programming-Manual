@@ -1,0 +1,25 @@
+<HTML>
+<HEAD><TITLE>Session Abandom Example Page1</TITLE></HEAD>
+<BODY>
+Click <A HREF = "/SessionAbandonPage2.asp">here</A> to reset your user preferences.
+</BODY>
+</HTML>
+
+
+
+<HTML>
+<HEAD><TITLE>Session Abandom Example Page2</TITLE></HEAD>
+<BODY>
+<%
+
+' The following code abandons the current user session.
+' Note that the actual information stored for the current
+' user session is not actually released by the server
+' until the end of the current active server page.
+
+Session.Abandon
+
+%>
+Your user preferences have now been reset.
+</BODY>
+</HTML>

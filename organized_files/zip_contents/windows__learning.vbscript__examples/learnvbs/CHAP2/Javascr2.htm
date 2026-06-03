@@ -1,0 +1,19 @@
+<HTML>
+<BODY BGCOLOR="white">
+
+<SCRIPT>
+  function DoAScript()
+  {
+      var myValue = document.myForm.myTextA.value;
+      document.forms[0].myTextB.value = myValue;
+  }
+</SCRIPT>
+
+
+ <FORM NAME=myForm>
+  <INPUT TYPE=text NAME=myTextA><BR>
+  <INPUT TYPE=text NAME=myTextB><BR>
+  <INPUT TYPE=button NAME=myButton Value="Click Me" OnClick=DoAScript()>
+ </FORM>
+</BODY>
+</HTML>

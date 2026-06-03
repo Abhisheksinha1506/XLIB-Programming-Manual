@@ -1,0 +1,72 @@
+#
+# Build WPHNBK2 client for Windows
+#
+DEV    = c:\c700
+LIBS   = $(DEV)\lib\libw $(DEV)\lib\llibcew $(DEV)\lib\rpcw \
+         $(DEV)\lib\rpcndrw $(DEV)\lib\oldnames 
+CFLAGS = -AL -c -w -nologo -Gsw -Zp -Zi -Otelr -I$(DEV)\include\win 
+
+
+all: wphnbk2.exe
+
+#
+# Link simple client
+#
+wphnbk2.exe: wphnbk2.lnk wphnbk2.res
+    link /co /nologo @wphnbk2.lnk
+    rc wphnbk2.res
+
+#
+# Make .LNK file
+#
+wphnbk2.lnk: wclient.obj phnbk2_c.obj phnbk2_x.obj
+    echo @<<wphnbk2.lnk
+        wclient.obj phnbk2_c.obj phnbk2_x.obj
+        wphnbk2.exe
+        ,
+        /noe/nod $(LIBS)
+        wphnbk2.def
+<<KEEP
+
+#
+# Compile simple client source code
+#
+wclient.obj : wclient.c phnbk2.h
+    $(CC) $(CFLAGS) $*.c
+
+#
+# Compile client stubs
+#       
+phnbk2_c.obj : phnbk2_c.c
+    $(CC) $(CFLAGS) $*.c
+
+phnbk2_x.obj : phnbk2_x.c
+    $(CC) $(CFLAGS) $*.c
+
+#
+# Generate stubs and header file from interface definition
+#
+phnbk2.h : phnbk2.idl phnbk2.acf
+    midl phnbk2.idl
+
+#
+# Generate resource file
+#
+wphnbk2.res: wphnbk2.rc wphnbk2.ico
+    rc -I $(DEV)\include -r wphnbk2.rc
+
+#
+# Clean up for fresh build
+#
+clean:
+    del *.obj
+    del wphnbk2.lnk
+    del wphnbk2.res
+    del phnbk2_*.*
+    del phnbk2.h
+
+#
+# Clean up all byproducts of build
+#
+clobber: clean
+    del wphnbk2.exe

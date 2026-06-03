@@ -1,0 +1,16 @@
+		      Specification
+
+		Unit Conversion Program
+
+Purpose
+
+The purpose of this program is to convert from English units
+to Metric ones and back.
+
+When the program runs it will print a list of conversions.
+The user selects the conversion he wants by number.  He
+then types in the number he wants to convert from 
+and the programs displays the result.
+
+This is repeated until the user types -1 to exit.
+

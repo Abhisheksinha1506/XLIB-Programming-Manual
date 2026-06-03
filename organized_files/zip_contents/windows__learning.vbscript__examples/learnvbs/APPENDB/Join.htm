@@ -1,0 +1,38 @@
+<HTML>
+<HEAD>
+    <SCRIPT LANGUAGE="vbscript">
+        Dim sMyArray()
+        Dim blnInit 
+        blnInit = True 
+	ReDim sMyArray(0)
+
+	Sub cmdButton1_OnClick
+            If Not blnInit Then
+               Redim Preserve sMyArray(UBound(sMyArray)+1)		
+            Else
+               blnInit = False
+            End If
+	    sMyArray(UBound(sMyArray)) = frmForm1.txtText1.Value	
+	    frmForm1.txtText1.Value = ""
+	End Sub
+
+	Sub cmdButton2_OnClick
+	    Alert Join(sMyArray, ",")
+	End Sub
+	
+    </SCRIPT>	
+</HEAD>
+<BODY BGCOLOR="white">
+<FONT FACE="arial">
+<CENTER>
+<H3>Join()</H3>
+<BR><BR>
+<FORM NAME="frmForm1">
+	Enter a word and click "Save Word".  Do this several
+	times and then click "Show Joined Words".<BR>
+	<INPUT TYPE="text" NAME="txtText1"><BR>	
+	<INPUT TYPE="button" NAME="cmdButton1" VALUE="Save Word"><BR><BR>
+	<INPUT TYPE="button" NAME="cmdButton2" VALUE="Show Joined Words">
+</FORM>
+</BODY>
+</HTML>

@@ -1,0 +1,80 @@
+<HTML>
+<HEAD><TITLE>Search Cookie Example</TITLE></HEAD>
+<BODY>
+<H3>Welcome to the Search Results Options Page.</H3>
+You can use the following form to select your search results display options. These options will be saved on your machine as a set of cookies.
+<FORM ACTION="/SaveSearchCookie.asp" METHOD = POST>
+First Name:<INPUT TYPE = TEXT NAME = "txtFirstName"><BR>
+Last Name:<INPUT TYPE = TEXT NAME = "txtLastName"><BR>
+User ID:<INPUT TYPE = TEXT NAME = "txtUserId"><BR>
+Check All that Apply:
+Show Descriptions:
+<INPUT TYPE = CHECKBOX NAME = "chkUserPrefs"VALUE = "Desc">
+Show Hit Count (display how many matches found per result):
+<INPUT TYPE = CHECKBOX NAME = "chkUserPrefs"VALUE = "Count">
+Show Relevance with Graph:
+<INPUT TYPE = CHECKBOX NAME = "chkUserPrefs" VALUE = "Graph">
+Use Small Fonts(will show more results per page):
+<INPUT TYPE = CHECKBOX NAME = "chkUserPrefs" VALUE = "Small">
+<INPUT TYPE = SUBMIT VALUE = "Save Selections">
+</FORM>
+</BODY>
+</HTML>
+
+
+
+
+
+
+
+<% 
+
+' The following code retrieves user information from
+' the Form collection of the request object (See Chapter 7
+' the Request Object) and then writes the information to a 
+' set of cookies on the client machine.
+Dim strFirstName
+Dim strLastName
+Dim strUserId
+Dim intCounter
+Dim intPrefCounter
+Dim strKeyName
+Dim arstrUserPrefs()
+
+' Retrieve user information...
+strFirstName	= Request.Form("txtFirstName")
+strLastName 	= Request.Form("txtLastName")
+strUserId 		= Request.Form("txtUserId")
+
+intPrefCounter = 1
+
+For intCounter = 1 to Request.Forms("chkUserPrefs").Count
+	ReDim Preserve arstrUserPrefs(intPrefCounter)
+	arstrUserPrefs(intPrefCounter - 1) = _
+		Request.Form("chkUserPrefs")(intCounter)
+	intPrefCounter = intPrefCounter + 1
+Next
+
+' Write the user information to the client machine.
+' Save all the information in cookies, but set the
+' Expires property only for the UserId. We'll want
+' that to remain on the client machine after the session
+' is complete.
+Response.Cookies("UserFirstName") = strFirstName
+Response.Cookies("UserLastName") = strLastName
+
+For intCounter = 1 to intPrefCounter - 1
+	strKeyName = "Pref" & CStr(intCounter)
+	Response.Cookies("UserPrefs")(strKeyName) = _
+		arstrUserPrefs(intCounter - 1)
+Next
+
+' Note in the first line below, that when no property
+' is specified, the value of the cookie is set.
+Response.Cookies("UserId") = strUserId
+Response.Cookies("UserId").Expires = #December 31, 1999#
+Response.Cookies("UserId").Domain = "www.customsearch.com"
+Response.Cookies("UserId").Path = "/usersearch/"
+Response.Cookies("UserId").Secure = True
+
+%>

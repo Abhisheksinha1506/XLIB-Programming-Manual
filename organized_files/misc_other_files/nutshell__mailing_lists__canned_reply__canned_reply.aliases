@@ -1,0 +1,9 @@
+#
+# Automatic replies with /usr/local/etc/canned_reply script.
+#
+listserv:	"|/usr/local/etc/canned_reply listserv@online.ora.com
+	canned_reply.reply list-mngr"
+xhelp-request:	"|/usr/local/etc/canned_reply xhelp-request@online.ora.com
+	list-request listown"
+xstuff-request:	"|/usr/local/etc/canned_reply xstuff-request@online.ora.com
+	list-request listown"

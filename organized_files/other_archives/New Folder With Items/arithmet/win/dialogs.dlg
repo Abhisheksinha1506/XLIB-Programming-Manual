@@ -1,0 +1,35 @@
+/*
+ * Copyright Gradient Technologies, Inc. (1991, 1992, 1993, 1994)
+ */
+DLGINCLUDE RCDATA DISCARDABLE
+BEGIN
+    "DIALOGS.H\0"
+END
+
+ID_ARITH_SERVER DIALOG 9, 33, 211, 111
+STYLE DS_MODALFRAME | WS_MINIMIZEBOX | WS_POPUP | WS_VISIBLE | WS_CAPTION | 
+    WS_SYSMENU
+CAPTION "PC-DCE Arithmetic Server Program"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "START", IDOK, 150, 9, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 149, 89, 50, 14
+    EDITTEXT        ID_SERVER_NAME, 7, 19, 116, 14, ES_AUTOHSCROLL
+    LISTBOX         ID_STATUS, 7, 54, 117, 50, WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Enter the Server name for Export:", 103, 9, 6, 118, 8
+    LTEXT           "Server message log:", 104, 9, 41, 52, 8
+    LTEXT           "The RPCD and CDS", 105, 136, 32, 66, 8
+    LTEXT           "Clerk service are needed.", 106, 124, 41, 87, 8
+END
+
+ID_ARITH_CLIENT DIALOG 6, 18, 178, 122
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+CAPTION "PC-DCE Arithmetic Client Program"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "CALL", IDOK, 120, 54, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 121, 95, 50, 14
+    LISTBOX         ID_STATUS, 3, 21, 110, 93, WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Calculations from Server:", ID_STATUS_HEADER, 2, 6, 88, 
+                    8
+END

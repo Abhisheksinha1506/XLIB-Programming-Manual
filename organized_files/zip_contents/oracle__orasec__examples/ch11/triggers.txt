@@ -1,0 +1,140 @@
+The First Trigger Creation Script (Before-Insert):
+
+REM  Trigger to fill in the RID (Record ID) for the EMP table if not 
+supplied by the application. 
+REM  You need to create the before-insert database trigger (below) on 
+each table you want to audit 
+REM   to ensure that theRID is filled in at insert time.
+
+CREATE OR REPLACE TRIGGER emp_bi0
+  BEFORE INSERT
+      ON employee
+     FOR EACH ROW
+    WHEN (new.rid IS NULL) 
+BEGIN
+  SELECT TRUNC(seq_rid.nextval) 
+         /* Use TRUNC() to avoid ORA-01438 errors - which you should 
+            not get, but ORACLE doesn't seem to know that. */
+    INTO :new.rid
+    FROM dual; 
+END; 
+/
+
+The Second Trigger Creation Script (After-Update):
+
+REM AFTER UPDATE trigger to write a record of the UPDATE transaction 
+and 
+REM the pre- and post-change values of the affected data.  The sample 
+REM trigger is for the EMPLOYEE table.
+
+CREATE OR REPLACE TRIGGER emp_au0
+ AFTER UPDATE OF
+       empno, ename, job, mgr, hiredate, sal, comm, deptno, rid
+    ON employee
+   FOR EACH ROW
+
+DECLARE
+  raid NUMBER(10);
+
+BEGIN
+
+-- Get next RAID (Row Audit ID).
+
+  SELECT seq_audit.nextval 
+    INTO raid 
+    FROM dual;
+
+-- Record transaction into the AUDIT_ROW table.
+
+  audit_trail.record_transaction
+    (raid, 'EMP', :old.rid, 'U');
+
+-- Test columns to see what is updated and write to AUDIT_COLUMN.
+-- You must use the NVL function, otherwise old nulls will not
+-- compare properly to new nulls, and results will be unpredicable.
+
+  IF NVL(:old.empno,0) != NVL(:new.empno,0) THEN
+    audit_trail.column_update (raid, 'EMPNO', :old.empno, :new.empno);
+  END IF;
+
+  IF NVL(:old.ename,' ') != NVL(:new.ename,' ') THEN
+    audit_trail.column_update (raid, 'ENAME', :old.ename, :new.ename);
+  END IF;
+
+  IF NVL(:old.job,' ') != NVL(:new.job,' ') THEN
+    audit_trail.column_update (raid, 'JOB', :old.job, :new.job);
+  END IF;
+
+  IF NVL(:old.mgr,0) != NVL(:new.mgr,0) THEN
+    audit_trail.column_update (raid, 'MGR', :old.mgr, :new.mgr);
+  END IF;
+
+  IF NVL(TO_CHAR(:old.hiredate,'dd-mon-yyyy'),'31-dec-9595') != 
+     NVL(TO_CHAR(:new.hiredate,'dd-mon-yyyy'),'31-dec-9595') THEN
+    audit_trail.column_update (raid, 'HIREDATE',
+      TO_CHAR(:old.hiredate,'DD-MON-YYYY'), 
+      TO_CHAR(:new.hiredate,'DD-MON-YYYY');
+  END IF;
+
+  IF NVL(:old.sal,0) != NVL(:new.sal,0) THEN
+    audit_trail.column_update (raid, 'SAL', :old.sal, :new.sal);
+  END IF;
+
+  IF NVL(:old.comm,0) != NVL(:new.comm,0) THEN
+    audit_trail.column_update (raid, 'COMM', :old.comm, :new.comm);
+  END IF;
+
+  IF NVL(:old.rid,0) != NVL(:new.rid,0) THEN
+    audit_trail.column_update (raid, 'RID', :old.rid, :new.rid);
+  END IF;
+
+END;
+/ 
+
+The Third Trigger Creation Script (After-Delete):
+
+REM This script creates a trigger to track deletions made to the EMP 
+table.
+
+CREATE OR REPLACE TRIGGER emp_ad0
+  AFTER DELETE
+  ON emp
+  FOR EACH ROW
+
+DECLARE 
+  raid NUMBER(10);
+  deleted_data VARCHAR2(2000);
+
+BEGIN
+
+-- Get the next RAID (Row Audit ID).
+
+  SELECT seq_audit.nextval 
+    INTO raid 
+    FROM dual;
+
+-- Record transaction in audit_row table and write data to 
+-- audit_delete table.
+
+  audit_trail.record_transaction
+    (raid, 'EMP', :old.rid, 'D'); 
+
+  deleted_data := 
+  TO_CHAR(:old.empno) || '|' ||
+  :old.ename || '|' ||
+  :old.job || '|' ||
+  TO_CHAR(:old.mgr) || '|' ||
+  TO_CHAR(:old.hiredate,'DD-MON-YYYY') || '|' ||
+  TO_CHAR(:old.sal) || '|' ||
+  TO_CHAR(:old.comm) || '|' ||
+  TO_CHAR(:old.deptno) || '|' ||
+  TO_CHAR(:old.rid) || '|' ||
+  :old.creator || '|' || 
+  TO_CHAR(:old.timestamp,'DD-MON-YYYY') || '|';
+
+  INSERT INTO audit_delete 
+  VALUES (raid, deleted_data); 
+
+END;
+/
+

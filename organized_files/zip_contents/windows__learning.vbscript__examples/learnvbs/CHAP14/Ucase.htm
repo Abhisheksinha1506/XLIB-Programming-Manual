@@ -1,0 +1,19 @@
+<HTML>
+<HEAD>
+<TITLE>Form Input Validation - UCase</TITLE>
+<SCRIPT LANGUAGE="vbscript">
+Sub Command1_OnClick    
+    Set frm = Document.Form1     
+    Alert UCase(frm.TextBox1.Value)
+End Sub
+</SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white">
+<CENTER>
+<FORM NAME="form1">
+ <INPUT TYPE="text" NAME="TextBox1"> 
+ <INPUT TYPE="button" NAME="Command1" VALUE="Click Me">
+</FORM>
+</CENTER>
+</BODY>
+</HTML>

@@ -1,0 +1,18 @@
+
+In this archive, you'll find examples for ___ of the chapters in
+the _Programming with Perl Modules_ book from the Perl Resource Kit.
+
+You'll find about 90% of the book examples in this archive.  If you
+find that something is missing, please contact Gina Blaber <gina@ora.com>
+and she'll forward this information onto me.
+
+Directory/ Subject Matter
+- Final/ Contributing to CPAN
+- Mail/ The Mail and MIME Modules
+- Section0/ Examples from the Getopts and pTk chapters
+- WWW/ Examples from the Webserver chapter
+- LWP/ Examples from the WWW chapter
+- Net/ Examples from the libnet chapter
+- News/ Examples from the News::NNTPClient chapter
+- GD/ Examples from the graphics chapter
+

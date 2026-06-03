@@ -1,0 +1,754 @@
+
+/* Copyright (c) 1988 by the Oracle Corporation */
+
+
+SQL*FORMS_VERSION = 03.00.16.09.05
+TERSE = ON
+
+DEFINE FORM
+
+   NAME = XVDEMO
+   TITLE = XRay Vision Demonstration
+   DEFAULT_MENU_APPLICATION = DEFAULT
+
+   DEFINE PROCEDURE
+
+      NAME = calc_totals
+      DEFINITION = <<<
+      PROCEDURE calc_totals (scope_in IN CHAR, total_out IN OUT NUMBER)
+      IS
+        /*
+        || Use this procedure to calculate emp-level and dept-level
+        || compensation totals.
+        */
+        CURSOR comp_cur IS
+           SELECT SUM(sal+NVL(comm,0)) FROM EMP
+            WHERE deptno = :dept.deptno;
+        totsal NUMBER;
+      BEGIN 
+        /*
+        || A START zap to indicate beginning of procedure.
+        || Followed by a zap associated with the calc_totals break level
+        || (abbreviated as "ct") to show the incoming scope.
+        */
+        IF scope_in = 'DEPT'
+        THEN
+           OPEN comp_cur; FETCH comp_cur into totsal; CLOSE comp_cur;
+           total_out := totsal;
+         --
+        ELSIF scope_in = 'EMP'
+        THEN
+            total_out := :emp.sal + NVL (:emp.comm, 0);
+        END IF;
+        /*
+        || Register the total_out variable. This will only happen if I
+        || explicitly turn on PL/SQL registration in xvanlyze.
+        */
+        /*
+        || Normal procedure termination.
+        */
+      EXCEPTION
+        WHEN NO_DATA_FOUND
+        THEN
+           /*
+           || If we are exiting this way, we need to also put an
+           || END zap here as well.
+           */
+           RAISE FORM_TRIGGER_FAILURE;
+        --
+        WHEN OTHERS
+        THEN
+           /*
+           || If we are exiting this way, we need to also put an
+           || END zap here as well.
+           */
+           RAISE FORM_TRIGGER_FAILURE;
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = check_package_failure
+      DEFINITION = <<<
+      procedure check_package_failure is
+      BEGIN 
+          if not form_success then
+              raise FORM_TRIGGER_FAILURE;
+          end if;
+      end;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = clear_dept_details
+      DEFINITION = <<<
+      procedure clear_dept_details ( checkmaster boolean, opt number ) is
+      BEGIN 
+          if ( not checkmaster or ((:dept.DEPTNO is not null)) ) then
+              clear_details('emp', 'dept', opt);
+          end if ;
+          go_block('dept');
+      end;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = clear_details
+      DEFINITION = <<<
+      procedure clear_details ( detail char, master char, opt number ) is
+      BEGIN 
+          go_block(detail);
+          check_package_failure;
+          if :system.block_status = 'CHANGED' then
+              clear_block(opt);
+              if :system.block_status = 'CHANGED' then
+                  go_block(master);
+                  raise FORM_TRIGGER_FAILURE;
+              end if;
+          end if;
+          clear_block;
+      end;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = query_dept_details
+      DEFINITION = <<<
+      procedure query_dept_details is
+      BEGIN 
+          if ( (:dept.DEPTNO is not null) and :system.record_status != 'NEW' )
+       then
+              query_details('emp');
+          end if;
+          go_block('dept');
+      end;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = query_details
+      DEFINITION = <<<
+      procedure query_details ( detail char ) is
+      BEGIN 
+          go_block(detail);
+          check_package_failure;
+          execute_query;
+      end;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE TRIGGER
+
+      NAME = KEY-STARTUP
+      TRIGGER_TYPE = V3
+      TEXT = <<<
+      COPY ('start', 'GLOBAL.starting_value');
+      show_menu;
+      >>>
+
+   ENDDEFINE TRIGGER
+
+   DEFINE BLOCK
+
+      NAME = dept
+      DESCRIPTION = dept
+      TABLE = dept
+      ROWS_DISPLAYED = 1
+      BASE_LINE = 1
+      LINES_PER_ROW = 0
+      ARRAY_SIZE = 0
+
+      DEFINE TRIGGER
+
+         NAME = POST-QUERY
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         /*
+         || Calc Totals procedure calculates total comp for department.
+         */
+         calc_totals ('DEPT', :dept.total_comp);
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-CLRBLK
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         clear_dept_details(TRUE, ASK_COMMIT);
+         clear_block;
+         exception when form_trigger_failure then null;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-CLRREC
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         clear_record;
+         clear_dept_details(FALSE, ASK_COMMIT);
+         query_dept_details;
+         exception when form_trigger_failure then null;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-CREREC
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         clear_dept_details(TRUE, ASK_COMMIT);
+         create_record;
+         exception when form_trigger_failure then null;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-DELREC
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         declare
+             cursor detail_cur is select 'x' from emp
+                 where DEPTNO = :dept.DEPTNO;
+             detail_dummy  char(1);
+         begin
+             open detail_cur;
+             fetch detail_cur into detail_dummy;
+             if ( detail_cur%found ) then
+                 MESSAGE
+             ('Cannot delete master record when matching detail records exist.');
+                 close detail_cur;
+                 raise form_trigger_failure;
+             end if;
+             close detail_cur;
+         end;
+         begin
+         delete_record;
+         clear_dept_details(FALSE, NO_COMMIT);
+         query_dept_details;
+         exception when form_trigger_failure then null;
+         end;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-DOWN
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         clear_dept_details(TRUE, ASK_COMMIT);
+         down;
+         query_dept_details;
+         exception when form_trigger_failure then null;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-ENTQRY
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         clear_dept_details(TRUE, ASK_COMMIT);
+         enter_query;
+         query_dept_details;
+         exception when form_trigger_failure then null;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-EXEQRY
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         clear_dept_details(TRUE, ASK_COMMIT);
+         execute_query;
+         query_dept_details;
+         exception when form_trigger_failure then null;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-NXTREC
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         clear_dept_details(TRUE, ASK_COMMIT);
+         next_record;
+         query_dept_details;
+         exception when form_trigger_failure then null;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-NXTSET
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         clear_dept_details(TRUE, ASK_COMMIT);
+         next_set;
+         query_dept_details;
+         exception when form_trigger_failure then null;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-PRVREC
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         clear_dept_details(TRUE, ASK_COMMIT);
+         previous_record;
+         query_dept_details;
+         exception when form_trigger_failure then null;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-SCRDOWN
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         clear_dept_details(TRUE, ASK_COMMIT);
+         scroll_down;
+         query_dept_details;
+         exception when form_trigger_failure then null;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-SCRUP
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         clear_dept_details(TRUE, ASK_COMMIT);
+         scroll_up;
+         query_dept_details;
+         exception when form_trigger_failure then null;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-UP
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         clear_dept_details(TRUE, ASK_COMMIT);
+         up;
+         query_dept_details;
+         exception when form_trigger_failure then null;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE FIELD
+
+         NAME = DEPTNO
+         DATATYPE = NUMBER
+         LENGTH = 4
+         DISPLAY_LENGTH = 4
+         QUERY_LENGTH = 4
+         MANDATORY = ON
+         PAGE = 1
+         LINE = 4
+         COLUMN = 20
+         HELP = Enter value for : DEPTNO
+         UPDATE = OFF
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = DNAME
+         DATATYPE = CHAR
+         LENGTH = 14
+         DISPLAY_LENGTH = 14
+         QUERY_LENGTH = 14
+         PAGE = 1
+         LINE = 4
+         COLUMN = 60
+         HELP = Enter value for : DNAME
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = total_comp
+         DATATYPE = MONEY
+         LENGTH = 8
+         DISPLAY_LENGTH = 8
+         QUERY_LENGTH = 8
+         BASE_TABLE = OFF
+         PAGE = 1
+         LINE = 20
+         COLUMN = 68
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = LOC
+         DATATYPE = CHAR
+         LENGTH = 13
+         DISPLAY_LENGTH = 13
+         QUERY_LENGTH = 13
+         PAGE = 1
+         LINE = 4
+         COLUMN = 35
+         HELP = Enter value for : LOC
+
+      ENDDEFINE FIELD
+
+   ENDDEFINE BLOCK
+
+   DEFINE BLOCK
+
+      NAME = emp
+      DESCRIPTION = emp
+      TABLE = emp
+      UNIQUE_KEY = ON
+      ROWS_DISPLAYED = 10
+      BASE_LINE = 9
+      LINES_PER_ROW = 1
+      ARRAY_SIZE = 0
+
+      DEFINE TRIGGER
+
+         NAME = POST-QUERY
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         DECLARE
+            c_empno VARCHAR2(30);
+         BEGIN
+            c_empno := TO_CHAR (:emp.empno);
+            DEFAULT_VALUE ('100', 'GLOBAL.sal_level');
+            calc_totals ('EMP', :emp.total_comp);
+         END;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-DELREC
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         declare
+             cursor primary_cur is select 'x' from EMP
+                 where MGR = :emp.EMPNO;
+             primary_dummy  char(1);
+         begin
+             if ( ( :emp.EMPNO is not null ) ) then
+                 open primary_cur;
+                 fetch primary_cur into primary_dummy;
+                 if ( primary_cur%found ) then
+                    MESSAGE
+         ('Cannot delete master record when matching detail records exist.');
+                    close primary_cur;
+                    raise form_trigger_failure;
+                 end if;
+                 close primary_cur;
+             end if;
+         end;
+         delete_record;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE FIELD
+
+         NAME = DEPTNO
+         DATATYPE = NUMBER
+         LENGTH = 4
+         DISPLAY_LENGTH = 4
+         QUERY_LENGTH = 4
+         MANDATORY = ON
+         DISPLAYED = OFF
+         PAGE = 0
+         LINE = 8
+         COLUMN = 60
+         EDIT_WORD_WRAP = OFF
+         ENFORCE_KEY_FROM = dept.DEPTNO
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+         DEFINE TRIGGER
+
+            NAME = ON-VALIDATE-FIELD
+            TRIGGER_TYPE = V3
+            TEXT = <<<
+            if not( :emp.DEPTNO IS NOT NULL ) then
+              MESSAGE( 'ON-VALIDATE-FIELD trigger failed on field - ' ||
+             :system.trigger_field );
+              raise form_trigger_failure;
+            end if;
+            >>>
+
+         ENDDEFINE TRIGGER
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = EMPNO
+         DATATYPE = NUMBER
+         LENGTH = 6
+         DISPLAY_LENGTH = 6
+         QUERY_LENGTH = 6
+         PRIMARY_KEY = ON
+         MANDATORY = ON
+         PAGE = 1
+         LINE = 1
+         COLUMN = 3
+         HELP = Enter value for : EMPNO
+         UPDATE = OFF
+
+         DEFINE TRIGGER
+
+            NAME = ON-VALIDATE-FIELD
+            TRIGGER_TYPE = V3
+            TEXT = <<<
+            if not( :emp.EMPNO IS NOT NULL ) then
+              MESSAGE( 'ON-VALIDATE-FIELD trigger failed on field - ' ||
+             :system.trigger_field );
+              raise form_trigger_failure;
+            end if;
+            >>>
+
+         ENDDEFINE TRIGGER
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = ENAME
+         DATATYPE = CHAR
+         LENGTH = 10
+         DISPLAY_LENGTH = 10
+         QUERY_LENGTH = 10
+         PAGE = 1
+         LINE = 1
+         COLUMN = 10
+         HELP = Enter value for : ENAME
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = JOB
+         DATATYPE = CHAR
+         LENGTH = 9
+         DISPLAY_LENGTH = 9
+         QUERY_LENGTH = 9
+         PAGE = 1
+         LINE = 1
+         COLUMN = 21
+         HELP = Enter value for : JOB
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = MGR
+         DATATYPE = NUMBER
+         LENGTH = 6
+         DISPLAY_LENGTH = 6
+         QUERY_LENGTH = 6
+         PAGE = 1
+         LINE = 1
+         COLUMN = 31
+         HELP = Enter value for : MGR
+
+         DEFINE TRIGGER
+
+            NAME = ON-VALIDATE-FIELD
+            TRIGGER_TYPE = V3
+            TEXT = <<<
+            declare
+                cursor primary_cur is select 'x' from EMP
+                    where EMPNO = :emp.MGR;
+                primary_dummy  char(1);
+            begin
+                if ( ( :emp.MGR is not null ) ) then
+                    open primary_cur;
+                    fetch primary_cur into primary_dummy;
+                    if ( not primary_cur%found ) then
+                       MESSAGE
+            ('Foreign key value does not currently exist in the primary key table.');
+                       close primary_cur;
+                       raise form_trigger_failure;
+                    end if;
+                    close primary_cur;
+                end if;
+            end;
+            >>>
+
+         ENDDEFINE TRIGGER
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = HIREDATE
+         DATATYPE = DATE
+         LENGTH = 9
+         DISPLAY_LENGTH = 9
+         QUERY_LENGTH = 9
+         PAGE = 1
+         LINE = 1
+         COLUMN = 38
+         HELP = Enter value for : HIREDATE
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = SAL
+         DATATYPE = NUMBER
+         LENGTH = 9
+         DISPLAY_LENGTH = 9
+         QUERY_LENGTH = 9
+         PAGE = 1
+         LINE = 1
+         COLUMN = 48
+         HELP = Enter value for : SAL
+
+         DEFINE TRIGGER
+
+            NAME = ON-VALIDATE-FIELD
+            TRIGGER_TYPE = V3
+            TEXT = <<<
+            calc_totals ('EMP', :emp.total_comp);
+            >>>
+
+         ENDDEFINE TRIGGER
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = COMM
+         DATATYPE = NUMBER
+         LENGTH = 9
+         DISPLAY_LENGTH = 9
+         QUERY_LENGTH = 9
+         PAGE = 1
+         LINE = 1
+         COLUMN = 58
+         HELP = Enter value for : COMM
+
+         DEFINE TRIGGER
+
+            NAME = ON-VALIDATE-FIELD
+            TRIGGER_TYPE = V3
+            TEXT = <<<
+            calc_totals ('EMP', :emp.total_comp);
+            >>>
+
+         ENDDEFINE TRIGGER
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = total_comp
+         DATATYPE = MONEY
+         LENGTH = 8
+         DISPLAY_LENGTH = 8
+         QUERY_LENGTH = 8
+         BASE_TABLE = OFF
+         PAGE = 1
+         LINE = 1
+         COLUMN = 68
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+   ENDDEFINE BLOCK
+
+
+   DEFINE SCREEN
+
+      DEFINE PAGE
+
+         PAGE = 1
+         PAGE_XS = 0
+         PAGE_YS = 0
+         PAGE_PX0 = 0
+         PAGE_PY0 = 0
+         PAGE_PXS = 0
+         PAGE_PYS = 0
+         PAGE_SX0 = 0
+         PAGE_SY0 = 0
+         MODE = TEXT
+         LINE = 2
+         BOILER = <<<
+                                     ========  DEPT  ========
+         >>>
+         LINE = 4
+         BOILER = <<<
+                     DEPTNO       Location                Dept Name
+         >>>
+         LINE = 8
+         BOILER = <<<
+           EmpNo  Emp Name     Job     MgrNo  HireDate     Sal      Comm    Tot Comp
+         >>>
+         LINE = 20
+         BOILER = <<<
+                                                                 Dept Total
+         >>>
+         MODE = BOX
+         LINE = 7
+         BOILER = <<<
+         p---------------------------------------------------------------------------q
+         |                                                                           |
+         |                                                                           |
+         |                                                                           |
+         |                                                                           |
+         |                                                                           |
+         |                                                                           |
+         |                                                                           |
+         |                                                                           |
+         |                                                                           |
+         |                                                                           |
+         |                                                                           |
+         b---------------------------------------------------------------------------d
+         >>>
+
+      ENDDEFINE PAGE
+
+   ENDDEFINE SCREEN
+
+ENDDEFINE FORM
+

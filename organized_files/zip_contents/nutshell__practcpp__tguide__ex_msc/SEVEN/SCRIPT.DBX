@@ -1,0 +1,69 @@
+Script started on Sun Jan 27 17:19:27 1991
+% dbx count
+Reading symbolic information...
+Read 72 symbols
+(dbx) stop in main
+(2) stop in main
+(dbx) run
+Running: count 
+stopped in main at line 14 in file "/usr/sdo/count/count.c"
+   14       seven_count = 0;
+(dbx) next
+stopped in main at line 15 in file "/usr/sdo/count/count.c"
+   15       three_count = 0;
+(dbx) print seven_count
+seven_count = 0
+(dbx) next
+stopped in main at line 16 in file "/usr/sdo/count/count.c"
+   16       get_data(data);
+(dbx) print seven_count
+seven_count = 0
+(dbx) next
+Enter 5 numbers
+1 2 3 4 5
+stopped in main at line 18 in file "/usr/sdo/count/count.c"
+   18       for (index = 1; index <= 5; index++) {
+(dbx) print seven_count
+seven_count = 5
+(dbx) stop in get_data
+(4) stop in get_data
+(dbx) status
+(2) stop in main
+(4) stop in get_data
+(dbx) delete 2
+(dbx) run
+Running: count 
+stopped in get_data at line 40 in file "/usr/sdo/count/count.c"
+   40       (void)printf("Enter 5 numbers\n");
+(dbx) print seven_count
+seven_count = 0
+(dbx) next
+Enter 5 numbers
+stopped in get_data at line 41 in file "/usr/sdo/count/count.c"
+   41       (void)fgets(line, sizeof(line), stdin);
+(dbx) print seven_count
+seven_count = 0
+(dbx) next
+1 2 3 4 5
+stopped in get_data at line 44 in file "/usr/sdo/count/count.c"
+   44           &data[4], &data[5]);
+(dbx) print seven_count
+seven_count = 0
+(dbx) next
+stopped in get_data at line 45 in file "/usr/sdo/count/count.c"
+   45   }
+(dbx) print seven_count
+seven_count = 5
+(dbx) list 40
+   40       (void)printf("Enter 5 numbers\n");
+(dbx) list 40-50
+syntax error on " 40-"
+(dbx) list 40,50
+   40       (void)printf("Enter 5 numbers\n");
+   41       (void)fgets(line, sizeof(line), stdin);
+   42       (void)sscanf(line, "%d %d %d %d %d", 
+   43           &data[1], &data[2], &data[3],
+   44           &data[4], &data[5]);
+   45   }
+(dbx) quit
+% 

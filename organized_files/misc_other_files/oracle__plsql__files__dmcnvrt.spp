@@ -1,0 +1,94 @@
+create or replace PACKAGE dm 
+IS
+   /* The replacement for dm_convert */
+   FUNCTION convert (value_in IN VARCHAR2) RETURN DATE;
+
+   /* Clean-up program */
+   PROCEDURE erase;
+
+END dm;
+/
+create or replace PACKAGE BODY dm 
+IS
+   /* 
+   || Declare the structure of the PL/SQL table which will hold
+   || the masks. Then declare the table itself.
+   */
+   TYPE mask_tabtype IS TABLE OF VARCHAR2 (30) INDEX BY BINARY_INTEGER;
+   mask_table mask_tabtype;
+
+   /* Also declare an empty table for use in erasing the masks */
+   empty_table mask_tabtype;
+
+   /* Package variable which keeps track of number of rows in table */
+   mask_count NUMBER;
+
+   /* Replacement for dm_convert */
+   FUNCTION convert (value_in IN VARCHAR2) RETURN DATE
+   IS
+      value_int VARCHAR2(100) := UPPER (value_in);
+      return_value DATE := NULL;
+      today DATE := SYSDATE;
+
+      /* Loop index for the scan through the masks */
+      mask_index INTEGER := 1;
+
+      /* Boolean to terminate loop if date was converted */
+      date_converted BOOLEAN := FALSE;
+   BEGIN
+      /* Same old shortcuts! */
+      IF value_int = 'EW'
+         THEN return_value := TRUNC (today, 'DAY') + 5;
+      ELSIF value_int = 'BW'
+         THEN return_value := TRUNC (today, 'DAY') + 1;
+      ELSIF value_int = 'BM' 
+         THEN return_value := TRUNC (today, 'MONTH');
+      ELSIF value_int = 'EM'
+         THEN return_value := LAST_DAY (today);
+      
+      /* Now convert from masks in table */
+      ELSIF value_int IS NOT NULL
+      THEN
+         /* Loop through the rows in the table... */
+         WHILE mask_index <= mask_count AND 
+               NOT date_converted
+         LOOP
+            BEGIN
+               /* Try to convert string using mask in table row */
+               return_value := 
+                  TO_DATE (value_int, mask_table (mask_index));
+               date_converted := TRUE;
+            EXCEPTION 
+               WHEN OTHERS THEN 
+                  return_value := NULL;
+                  mask_index:= mask_index+ 1;
+            END;
+         END LOOP;
+      END IF;
+      RETURN return_value;
+   END convert;
+   
+   PROCEDURE erase IS
+   BEGIN
+      /*
+      || Clear the table of any defined rows by assigning the empty
+      || table to the mask table. 
+      */
+      mask_table := empty_table;
+   END;
+   
+BEGIN
+   /* ------------ Initialization Section of Package ------------*/
+      
+   /* Transfer values from RDBMS table to PL/SQL table */
+   mask_count := 0;
+   FOR mask_rec IN (SELECT date_mask 
+                      FROM dm_date_mask
+                     ORDER BY date_mask_seq)
+   LOOP
+      mask_count := mask_count + 1;
+      mask_table (mask_count) := mask_rec.date_mask;
+   END LOOP;
+      
+END dm;
+/

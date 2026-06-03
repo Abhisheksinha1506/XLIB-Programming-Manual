@@ -1,0 +1,101 @@
+<HTML>
+<HEAD>
+    <SCRIPT LANGUAGE="VBScript">
+<!--
+dim strFabric(2,4)
+
+-->
+    </SCRIPT>
+    <SCRIPT LANGUAGE="VBScript">
+<!--
+Sub window_onLoad()
+ strFabric(1,1) = "Green"
+ strFabric(1,2) = "Red"
+ strFabric(1,3) = "Yellow"
+ strFabric(1,4) = "Floral"
+ strFabric(2,1) = "Blue"
+ strFabric(2,2) = "Brown"
+ strFabric(2,3) = "White"
+ strFabric(2,4) = "Striped"
+ Call optButton1_Click
+end sub
+-->
+    </SCRIPT>
+<TITLE>XYZ Web Furniture Company</TITLE>
+</HEAD>
+<BODY BGCOLOR="white">
+<FONT FACE=arial SIZE=2>
+<B>
+<CENTER>
+<H3>Order Form</H3>
+<P>
+Please select the style of your choice from our
+extensive range of two sofa sets.
+<P>
+    <FORM NAME="SofaOrder">
+       <SCRIPT LANGUAGE="VBScript">
+<!--
+Sub optButton1_Click()
+ document.SofaOrder.cboFabricChoice.Clear()
+ For i = 1 to 4
+   document.SofaOrder.cboFabricChoice.AddItem(strFabric(1,i))
+ Next
+end sub
+-->
+        </SCRIPT>
+        <OBJECT ID="optButton1" WIDTH=144 HEIGHT=24
+         CLASSID="CLSID:8BD21D50-EC42-11CE-9E0D-00AA006002F3">
+            <PARAM NAME="BackColor" VALUE="16777215">
+            <PARAM NAME="ForeColor" VALUE="16711680">
+            <PARAM NAME="DisplayStyle" VALUE="5">
+            <PARAM NAME="Size" VALUE="3810;635">
+            <PARAM NAME="Caption" VALUE="Easy Relax">
+            <PARAM NAME="FontEffects" VALUE="1073741825">
+            <PARAM NAME="FontHeight" VALUE="200">
+            <PARAM NAME="FontCharSet" VALUE="0">
+            <PARAM NAME="FontPitchAndFamily" VALUE="2">
+            <PARAM NAME="FontWeight" VALUE="700">
+            <PARAM NAME="Value" VALUE="1">
+        </OBJECT>
+<P>
+        <SCRIPT LANGUAGE="VBScript">
+<!--
+Sub optButton2_Click()
+ document.SofaOrder.cboFabricChoice.Clear()
+ For i = 1 to 4
+  call document.SofaOrder.cboFabricChoice.AddItem(strFabric(2,i))
+ Next
+end sub
+-->
+        </SCRIPT>
+        <OBJECT ID="optButton2" WIDTH=144 HEIGHT=24
+         CLASSID="CLSID:8BD21D50-EC42-11CE-9E0D-00AA006002F3">
+            <PARAM NAME="BackColor" VALUE="16777215">
+            <PARAM NAME="ForeColor" VALUE="16711680">
+            <PARAM NAME="DisplayStyle" VALUE="5">
+            <PARAM NAME="Size" VALUE="3810;635">
+            <PARAM NAME="Caption" VALUE="Comfy Sofa">
+            <PARAM NAME="FontEffects" VALUE="1073741825">
+            <PARAM NAME="FontHeight" VALUE="200">
+            <PARAM NAME="FontCharSet" VALUE="0">
+            <PARAM NAME="FontPitchAndFamily" VALUE="2">
+            <PARAM NAME="FontWeight" VALUE="700">
+	    <PARAM NAME="Value" VALUE="0">
+        </OBJECT>
+<P>
+Fabric Choice
+        <OBJECT ID="cboFabricChoice" WIDTH=139 HEIGHT=24
+         CLASSID="CLSID:8BD21D30-EC42-11CE-9E0D-00AA006002F3">
+            <PARAM NAME="VariousPropertyBits" VALUE="746604571">
+            <PARAM NAME="DisplayStyle" VALUE="3">
+            <PARAM NAME="Size" VALUE="3672;635">
+            <PARAM NAME="MatchEntry" VALUE="1">
+            <PARAM NAME="ShowDropButtonWhen" VALUE="2">
+            <PARAM NAME="FontCharSet" VALUE="0">
+            <PARAM NAME="FontPitchAndFamily" VALUE="2">
+            <PARAM NAME="FontWeight" VALUE="0">
+        </OBJECT>
+<BR>
+    </FORM>
+</BODY>
+</HTML>

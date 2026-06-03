@@ -1,0 +1,23 @@
+/*
+ * @GRADIENT_COPYRIGHT@
+ */
+/*
+ * 
+ * $Source: j:/rcs/pcdce/unsup/samples/inventry/win/implicit/RCS/inven.acf $
+ * 
+ * HISTORY
+ * $Log:	inven.acf $
+ * Revision 1.2.1.1  94/05/19  11:27:20  ray
+ * Added copyright header.
+ * 
+ * $EndLog$
+ */
+/* FILE NAME: inventory.acf (implicit version)*/
+/* This Attribute Configuration File is used in conjunction with the     */
+/* associated IDL file (inventory.idl) when the IDL compiler is invoked. */ 
+[
+implicit_handle(handle_t global_binding_h)  /* implicit binding method */
+]
+interface  inventory    /* The interface name must match the idl file. */
+{     
+}

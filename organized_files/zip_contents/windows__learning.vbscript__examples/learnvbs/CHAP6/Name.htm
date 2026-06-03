@@ -1,0 +1,26 @@
+<HTML>
+<HEAD>
+<SCRIPT LANGUAGE="vbscript">
+   Sub cmdButton1_OnClick
+       Alert "You just clicked " & Document.frmForm1.cmdButton1.Name
+   End Sub
+
+   Sub cmdButton2_OnClick
+       Document.frmForm1.cmdButton1.Name = "cmdButton3"
+       Alert "cmdButton1 name changed to cmdButton3"
+   End Sub
+
+   Sub cmdButton3_onClick
+       Alert "This will never be displayed"
+   End Sub
+
+</SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white"><CENTER>
+<FORM NAME="frmForm1">
+<INPUT TYPE="button" NAME="cmdButton1" VALUE="cmdButton1">
+<BR>
+<INPUT TYPE="button" NAME="cmdButton2" VALUE="cmdButton2">
+</FORM>
+</BODY>
+</HTML>

@@ -1,0 +1,101 @@
+<!doctype html public "-//IETF//DTD HTML//EN">
+<HTML><HEAD>
+<TITLE>Windows NT File Monitor</TITLE>
+</HEAD>
+<BODY BACKGROUND="back.gif">
+<I>But first, a word from our sponsor, O'Reilly & Associates...
+<A HREF="http://webboard.ora.com/wbfacts.html">
+<IMG ALT="[WebBoard, Web Conferencing System Software]"
+SRC="webboard_ad.gif"></A><BR>
+WebBoard, Web conferencing system software from O'Reilly</I><HR>
+
+<H1>Windows NT File Monitor</H1>
+<HR><P> 
+<I>Copyright (C) 1996, Mark Russinovich and Bryce Cogswell</I><P>
+
+FILEMON is a Windows NT GUI/device driver combination that intercepts
+and displays information about all file system activity on a Windows
+NT system. File systems monitored include FAT, HPFS, NTFS, CDFS,
+network redirectors and ram drives.  Information displayed includes
+the request type, full pathname of the request target file, return
+status, and additional information specific to the request, such as
+read/write offsets and lengths.  Even direct access of drives
+performed by utilities such as FORMAT and CHKDSK are visible to
+FILEMON.
+
+<H3><A HREF="ntfmon.zip">Click here to<BR>download NTFMON.ZIP</A></H3>
+
+Also see the excellent <A HREF="filemon.zip">Windows 95 File Monitor</A> 
+by Stan Mitchell<P>
+
+<IMG SRC="ntfmon.gif">
+
+<H2>Installation and Usage</H2>
+
+Running FILEMON is as easy as typing "FILEMON" in the install
+directory. The FILEMON device driver, FILEMON.SYS, is automatically
+loaded and then unloaded when FILEMON exits.<P>
+
+By default, FILEMON monitors all non-removable drives on the system.
+The DRIVES menu indicates which drives are being watched by
+check-marking those drives. The monitoring status of a drive, such as
+a removable drive like a floppy, can be toggled at any time by
+selecting the drive letter in the DRIVES menu.
+
+<H2>Implementation</H2>
+
+At startup, the Filemon GUI (filemon.exe) passes to the Filemon
+device driver (filemon.sys) a list of logical drive letters a system
+has on it. The driver determines, via a method similar to the one the
+NT kernel uses, what device object is used to represent the logical
+drive. This method consists of opening the root directory of the
+drive, obtaining the file object from the returned file handle
+(ObReferenceObjectByHandle), and then getting the file object's
+related device object (IoGetRelatedDeviceObject).<P>
+
+Next, Filemon creates a hook device object with IoCreateDevice; it
+attaches this object to the drive's device object, using
+IoAttachDeviceByPointer. This insures that Filemon will see all file
+system requests directed at the drive before the logical drive's file
+system driver sees the request.<P>
+
+When Filemon sees a request (the IO request packet [IRP] is passed to
+Filemon as part of the hook procedure's parameters), it extracts the
+request parameters and registers a completion routine (using
+IoSetCompletionRoutine) for the request so it can view the request's
+return status.<P>
+
+The Filemon GUI periodically performs a DeviceIoControl to the
+Filemon device driver, at which time the drive copies the latest
+batch of request information into a GUI-supplied buffer.
+
+<H2>Reaching Us</H2>
+
+Mark can be reached at markr@numega.com and Bryce can be reached at
+cogswell@cs.uoregon.edu.
+
+<HR><P>
+<b>Visit these O'Reilly online areas:</b>
+<P>
+<A HREF="http://www.ora.com/">
+<IMG ALT="[O'Reilly Home]"
+SRC="http://www.ora.com/graphics/ora-nav.gif"></A>
+<b><A HREF="http://www.ora.com/">Our homepage</A></b>, 
+with product information, feature articles, and more.
+<P>
+<A HREF="http://website.ora.com">
+<IMG ALT="[WebSite Home Page]"
+SRC="http://website.ora.com/images/homeicon.gif"></A>
+<b><A HREF="http://website.ora.com">WebSite Central</A></b>, 
+home of O'Reilly's hot, new, Windows Web server.
+<P>
+<A HREF="http://www.ora.com/windows/">
+<IMG ALT="[O'Reilly Windows Center]"
+SRC="http://www.ora.com/win/graphics/win-nav.gif"></A>
+<b><A HREF="http://www.ora.com/windows/">The O'Reilly Windows Center</A></b> 
+has Win 95 programming information, articles, and links.
+<A HREF="ftp://ftp.ora.com/pub/examples/windows/win95.update">
+FTP site, with newer versions</A>.
+</BODY></HTML>
+
+

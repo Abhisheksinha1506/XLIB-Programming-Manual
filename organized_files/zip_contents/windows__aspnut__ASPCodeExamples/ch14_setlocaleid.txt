@@ -1,0 +1,22 @@
+<%
+
+' Dimension local variables.
+Dim objNewMail
+Dim strRecipList
+Dim lngChineseCodePage 950
+
+' Instantiate a NewMail object.
+Set objNewMail = Server.CreateObject("CDONTS.NewMail")
+
+ ' Set the body string for the message.
+objNewMail.Body = _
+	"Wow, this message takes just a few lines of code."
+
+' Set the LocaleID to that of Chinese for this message.
+lngChineseCodePage = 950
+objNewMail.SetLocaleID = lngChineseCodePage
+.
+.
+.
+
+%>

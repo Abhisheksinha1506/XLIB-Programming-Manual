@@ -1,0 +1,35 @@
+<HTML>
+<HEAD>
+ <SCRIPT LANGUAGE="vbscript">
+  Sub DoItNow_OnClick
+   Top.RightFrame.Document.Open
+    Top.RightFrame.Document.Write "<HTML><BODY BGCOLOR=white><FONT FACE=ARIAL>"
+    Top.RightFrame.Document.Write "<H3>Right Page</H3><P>"
+    Top.RightFrame.Document.Write "<H4>Let's make it UPPER case:</H4><CENTER>"
+      txtTheEntry = UCase(Self.Document.frmTest.txtEntry.Value)
+    Top.RightFrame.Document.Write txtTheEntry
+    Top.RightFrame.Document.Write "</CENTER><H4>....now lower case:</H4><CENTER>"
+      txtTheEntry = LCase(Self.Document.frmTest.txtEntry.Value)
+    Top.RightFrame.Document.Write txtTheEntry
+    Top.RightFrame.Document.Write "</CENTER><H4>...easy, what about just the first 7 characters:</H4><CENTER>"
+      txtTheEntry = Left(Self.Document.frmTest.txtEntry.Value,7)
+    Top.RightFrame.Document.Write txtTheEntry
+    Top.RightFrame.Document.Write "</CENTER></BODY></HTML>"
+   Top.RightFrame.Document.Close
+  End Sub
+ </SCRIPT>
+</HEAD>
+
+ <BODY BGCOLOR="white">
+  <FONT FACE="Arial">
+<H3>Left Page</H3>
+<P>
+    <CENTER>
+     <FORM NAME="frmTest">
+       Enter some text here<BR>
+       <INPUT TYPE=text NAME="txtEntry" SIZE=30>
+       <P>
+       <INPUT TYPE=button NAME="DoItNow" Value="Click Me">	
+     </FORM>
+ </BODY>
+</HTML>

@@ -1,0 +1,84 @@
+<html>
+<head><title>Learning DCOM</title></head>
+<body bgcolor="#0CC0CC">
+
+<center>
+<table width=400 border="8" cellpadding="2" cellspacing="8" bgcolor="#B0BCEC">
+   <tr>
+      <td colspan="2" align="center">
+         <font size="3"><em><strong>Learning DCOM</strong></em></font>
+      </td>
+   </tr>
+   <tr>
+      <td align="center" colspan="2">
+         <input type="button" name="ViewImage" value="View" 
+            language="VBScript" onclick="Call ViewImageFile()">
+         <input type="button" name="Fit" value="FitBest" 
+            language="VBScript" onclick="WangImage.FitTo(0)">
+         <input type="button" name="Width" value="FitWidth" 
+            language="VBScript" onclick="WangImage.FitTo(1)">
+         <input type="button" name="ZoomRectangle" value="Zoom" 
+            language="VBScript" onclick="Zoom()">
+         <input type="button" name="RotateRight" value="Rotate" 
+            language="VBScript" onclick="WangImage.RotateRight">
+         <input type="button" name="OCRImage" value="O.C.R." 
+            language="VBScript" onclick="ProcessImage()">
+      </td>
+   </tr>
+   <tr>
+      <td>Server Name</td>
+      <td><input type="text" size="25" name="ServerName" value="dog"></td>
+   </tr>
+   <tr>
+      <td>Image Location</td>
+      <td>
+         <input type="text" size="25" name="TIFFLocation" 
+         value="c:\temp\test.tif">
+      </td>
+   </tr>
+   <tr>
+      <td colspan="2" align="center">
+         <object id="WangImage" 
+         classid="CLSID:6D940280-9F11-11CE-83FD-02608C3EC08A"
+         width="400" height="70"></object>
+      </td>
+   </tr>
+   <tr>
+      <td colspan="2" align="center">
+         <textarea name="OcrText" rows="2" 
+         cols="47">Return message will be inserted here...</textarea>
+      </td>
+   </tr>
+   <tr>
+      <td colspan="2" align="center">
+         <object id="ATLCyberOcr"
+         classid="CLSID:926AC9E6-6C4A-11D2-87D1-006008CDD9AE"
+         width="400" height="16"></object>
+      </td>
+   </tr>
+</table></center>
+
+</body>
+</html>
+
+
+<script language="VBScript"><!--
+Sub ViewImageFile()
+	WangImage.Image = TIFFLocation.value
+	WangImage.Display()
+	WangImage.FitTo(0)
+	OcrText.value = "Image has not been OCRed"
+end sub
+
+Sub ProcessImage()
+	ATLCyberOcr.OCRServerName = ServerName.value
+	OcrText.value = ATLCyberOcr.OcrImage(TIFFLocation.value)
+end sub
+
+Sub Zoom()
+	if WangImage.ImageDisplayed then
+		WangImage.ZoomToSelection()
+	end if
+end sub
+--></script>
+

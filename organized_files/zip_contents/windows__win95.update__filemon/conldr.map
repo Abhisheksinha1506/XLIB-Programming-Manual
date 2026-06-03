@@ -1,0 +1,256 @@
+ conldr
+
+ Timestamp is 3055b4de (Tue Sep 12 09:27:10 1995)
+
+ Preferred load address is 00400000
+
+ Start         Length     Name                   Class
+ 0001:00000000 00002baaH .text                   CODE
+ 0002:00000000 00001540H .bss                    DATA
+ 0003:00000000 00000069H .rdata                  DATA
+ 0004:00000000 00000e50H .data                   DATA
+ 0004:00000e50 00000004H .CRT$XCA                DATA
+ 0004:00000e54 00000004H .CRT$XCZ                DATA
+ 0004:00000e58 00000004H .CRT$XIA                DATA
+ 0004:00000e5c 00000004H .CRT$XIZ                DATA
+ 0004:00000e60 00000004H .CRT$XPA                DATA
+ 0004:00000e64 00000004H .CRT$XPX                DATA
+ 0004:00000e68 00000004H .CRT$XPZ                DATA
+ 0004:00000e6c 00000004H .CRT$XTA                DATA
+ 0004:00000e70 00000004H .CRT$XTZ                DATA
+ 0005:00000000 00000028H .idata$2                DATA
+ 0005:00000028 00000014H .idata$3                DATA
+ 0005:0000003c 00000090H .idata$4                DATA
+ 0005:000000cc 00000090H .idata$5                DATA
+ 0005:0000015c 00000268H .idata$6                DATA
+
+  Address         Publics by Value              Rva+Base   Lib:Object
+
+ 0001:00000000       _CtrlHandler@4             00401000 f conldr.obj
+ 0001:00000080       _main                      00401080 f conldr.obj
+ 0001:000002ef       _printf                    004012ef f LIBC:printf.obj
+ 0001:0000032b       _puts                      0040132b f LIBC:puts.obj
+ 0001:000003a5       __cinit                    004013a5 f LIBC:crt0dat.obj
+ 0001:000003d5       _exit                      004013d5 f LIBC:crt0dat.obj
+ 0001:000003e6       __exit                     004013e6 f LIBC:crt0dat.obj
+ 0001:00000496       _mainCRTStartup            00401496 f LIBC:crt0.obj
+ 0001:0000058f       __amsg_exit                0040158f f LIBC:crt0.obj
+ 0001:000005af       __stbuf                    004015af f LIBC:_sftbuf.obj
+ 0001:00000630       __ftbuf                    00401630 f LIBC:_sftbuf.obj
+ 0001:00000676       __output                   00401676 f LIBC:output.obj
+ 0001:00000f9c       __flsbuf                   00401f9c f LIBC:_flsbuf.obj
+ 0001:000010a8       _fwrite                    004020a8 f LIBC:fwrite.obj
+ 0001:00001200       __global_unwind2           00402200 f LIBC:exsup.obj
+ 0001:00001242       __local_unwind2            00402242 f LIBC:exsup.obj
+ 0001:0000129c       __abnormal_termination     0040229c f LIBC:exsup.obj
+ 0001:000012bf       __XcptFilter               004022bf f LIBC:winxfltr.obj
+ 0001:0000144a       __setenvp                  0040244a f LIBC:stdenvp.obj
+ 0001:00001515       __setargv                  00402515 f LIBC:stdargv.obj
+ 0001:00001813       __setmbcp                  00402813 f LIBC:mbctype.obj
+ 0001:000019a1       ___initmbctable            004029a1 f LIBC:mbctype.obj
+ 0001:000019ac       __ioinit                   004029ac f LIBC:ioinit.obj
+ 0001:00001a9a       __heap_init                00402a9a f LIBC:heapinit.obj
+ 0001:00001b17       ___getempty                00402b17 f LIBC:heapinit.obj
+ 0001:00001b44       __except_handler3          00402b44 f LIBC:exsup3.obj
+ 0001:00001bf2       __seh_longjmp_unwind@4     00402bf2 f LIBC:exsup3.obj
+ 0001:00001c0d       __FF_MSGBANNER             00402c0d f LIBC:crt0msg.obj
+ 0001:00001c33       __NMSG_WRITE               00402c33 f LIBC:crt0msg.obj
+ 0001:00001c8b       _malloc                    00402c8b f LIBC:malloc.obj
+ 0001:00001c9e       __nh_malloc                00402c9e f LIBC:malloc.obj
+ 0001:00001d5d       __heap_split_block         00402d5d f LIBC:malloc.obj
+ 0001:00001da2       _fflush                    00402da2 f LIBC:fflush.obj
+ 0001:00001dee       __flush                    00402dee f LIBC:fflush.obj
+ 0001:00001e50       __flushall                 00402e50 f LIBC:fflush.obj
+ 0001:00001ec5       ___endstdio                00402ec5 f LIBC:fflush.obj
+ 0001:00001ed9       __isatty                   00402ed9 f LIBC:isatty.obj
+ 0001:00001ef3       _wctomb                    00402ef3 f LIBC:wctomb.obj
+ 0001:00001f6c       __aulldiv                  00402f6c f LIBC:ulldiv.obj
+ 0001:00001fcc       __aullrem                  00402fcc f LIBC:ullrem.obj
+ 0001:00002036       __write                    00403036 f LIBC:write.obj
+ 0001:000021cf       __lseek                    004031cf f LIBC:lseek.obj
+ 0001:00002244       __getbuf                   00403244 f LIBC:_getbuf.obj
+ 0001:0000228f       __heap_abort               0040328f f LIBC:hpabort.obj
+ 0001:0000229a       __heap_search              0040329a f LIBC:heapsrch.obj
+ 0001:0000238a       __heap_grow                0040338a f LIBC:heapgrow.obj
+ 0001:00002473       __heap_grow_region         00403473 f LIBC:heapgrow.obj
+ 0001:00002520       __heap_free_region         00403520 f LIBC:heapgrow.obj
+ 0001:0000255a       __commit                   0040355a f LIBC:commit.obj
+ 0001:000025a7       __fcloseall                004035a7 f LIBC:closeall.obj
+ 0001:000025d8       __fptrap                   004035d8 f LIBC:crt0fp.obj
+ 0001:000025e3       __dosmaperr                004035e3 f LIBC:dosmap.obj
+ 0001:0000264c       __free_osfhnd              0040364c f LIBC:osfinfo.obj
+ 0001:000026b9       __get_osfhandle            004036b9 f LIBC:osfinfo.obj
+ 0001:000026f1       __heap_addblock            004036f1 f LIBC:heapadd.obj
+ 0001:000029a8       _fclose                    004039a8 f LIBC:fclose.obj
+ 0001:00002a04       __heap_findaddr            00403a04 f LIBC:findaddr.obj
+ 0001:00002a6e       _free                      00403a6e f LIBC:free.obj
+ 0001:00002ad6       __close                    00403ad6 f LIBC:close.obj
+ 0001:00002b6c       __freebuf                  00403b6c f LIBC:_freebuf.obj
+ 0001:00002ba4       _RtlUnwind@16              00403ba4 f kernel32:KERNEL32.dll
+ 0002:00000110       _szVxDName                 00404110   <common>
+ 0002:00000214       _pLineBuf                  00404214   <common>
+ 0002:00000218       _hMap                      00404218   <common>
+ 0002:0000021c       _pdw                       0040421c   <common>
+ 0002:00000220       _hEventRing0               00404220   <common>
+ 0002:00000224       _hVxD                      00404224   <common>
+ 0002:00000228       _hEvent                    00404228   <common>
+ 0002:0000022c       __heap_descpages           0040422c   <common>
+ 0002:00000230       __heap_regions             00404230   <common>
+ 0002:00000530       __bufin                    00404530   <common>
+ 0002:00001530       __acmdln                   00405530   <common>
+ 0002:00001534       ___onexitend               00405534   <common>
+ 0002:00001538       __FPinit                   00405538   <common>
+ 0002:0000153c       ___onexitbegin             0040553c   <common>
+ 0003:00000010       ___lookuptable             00406010   LIBC:output.obj
+ 0004:00000000       _pszBase                   00407000   conldr.obj
+ 0004:00000004       ??_C@_07BDE@FILEMON?$AA@   00407004   conldr.obj
+ 0004:0000000c       ??_C@_0BF@JLFH@Failed?5unloading?5?$CFs?6?$AA@ 0040700c   conldr.obj
+ 0004:00000024       ??_C@_0N@CONL@?$CFs?5unloaded?6?$AA@ 00407024   conldr.obj
+ 0004:00000034       ??_C@_07INLA@FMEvent?$AA@  00407034   conldr.obj
+ 0004:0000003c       ??_C@_0BG@JFAB@?$CFs?5is?5already?5loaded?6?$AA@ 0040703c   conldr.obj
+ 0004:00000054       ??_C@_0O@JNJA@?$CFs?5is?5loaded?6?$AA@ 00407054   conldr.obj
+ 0004:00000064       ??_C@_0BD@DPCI@Failed?5loading?5?$CFs?6?$AA@ 00407064   conldr.obj
+ 0004:00000078       ??_C@_04KICK@?4vxd?$AA@    00407078   conldr.obj
+ 0004:00000080       ??_C@_06FIJO@?2?2?4?2?$CFs?$AA@ 00407080   conldr.obj
+ 0004:00000088       ??_C@_0BF@PPKG@Requires?5Windows?595?6?$AA@ 00407088   conldr.obj
+ 0004:000000a0       ??_C@_08GONM@kernel32?$AA@ 004070a0   conldr.obj
+ 0004:000000ac       ??_C@_0O@PJPA@OpenVxDHandle?$AA@ 004070ac   conldr.obj
+ 0004:000000bc       _errno                     004070bc   LIBC:crt0dat.obj
+ 0004:000000c0       __doserrno                 004070c0   LIBC:crt0dat.obj
+ 0004:000000c4       __umaskval                 004070c4   LIBC:crt0dat.obj
+ 0004:000000c8       __osver                    004070c8   LIBC:crt0dat.obj
+ 0004:000000cc       __winver                   004070cc   LIBC:crt0dat.obj
+ 0004:000000d0       __winmajor                 004070d0   LIBC:crt0dat.obj
+ 0004:000000d4       __winminor                 004070d4   LIBC:crt0dat.obj
+ 0004:000000d8       ___argc                    004070d8   LIBC:crt0dat.obj
+ 0004:000000dc       ___argv                    004070dc   LIBC:crt0dat.obj
+ 0004:000000e0       ___wargv                   004070e0   LIBC:crt0dat.obj
+ 0004:000000e4       __environ                  004070e4   LIBC:crt0dat.obj
+ 0004:000000e8       ___initenv                 004070e8   LIBC:crt0dat.obj
+ 0004:000000ec       __wenviron                 004070ec   LIBC:crt0dat.obj
+ 0004:000000f0       ___winitenv                004070f0   LIBC:crt0dat.obj
+ 0004:000000f4       __pgmptr                   004070f4   LIBC:crt0dat.obj
+ 0004:000000f8       __wpgmptr                  004070f8   LIBC:crt0dat.obj
+ 0004:000000fc       __exitflag                 004070fc   LIBC:crt0dat.obj
+ 0004:00000100       __C_Termination_Done       00407100   LIBC:crt0dat.obj
+ 0004:00000104       __aenvptr                  00407104   LIBC:crt0.obj
+ 0004:00000108       __wenvptr                  00407108   LIBC:crt0.obj
+ 0004:0000010c       __aexit_rtn                0040710c   LIBC:crt0.obj
+ 0004:00000110       __stdbuf                   00407110   LIBC:_sftbuf.obj
+ 0004:00000118       __iob                      00407118   LIBC:_file.obj
+ 0004:00000398       __lastiob                  00407398   LIBC:_file.obj
+ 0004:000003a4       ___nullstring              004073a4   LIBC:output.obj
+ 0004:000003b8       ___wnullstring             004073b8   LIBC:output.obj
+ 0004:000003c0       __XcptActTab               004073c0   LIBC:winxfltr.obj
+ 0004:00000438       __First_FPE_Indx           00407438   LIBC:winxfltr.obj
+ 0004:0000043c       __Num_FPE                  0040743c   LIBC:winxfltr.obj
+ 0004:00000440       __XcptActTabCount          00407440   LIBC:winxfltr.obj
+ 0004:00000444       __fpecode                  00407444   LIBC:winxfltr.obj
+ 0004:00000448       __pxcptinfoptrs            00407448   LIBC:winxfltr.obj
+ 0004:00000450       __mbctype                  00407450   LIBC:mbctype.obj
+ 0004:00000554       ___mbcodepage              00407554   LIBC:mbctype.obj
+ 0004:00000558       ___mblcid                  00407558   LIBC:mbctype.obj
+ 0004:00000560       ___mbulinfo                00407560   LIBC:mbctype.obj
+ 0004:00000668       __nhandle                  00407668   LIBC:ioinit.obj
+ 0004:00000670       __osfile                   00407670   LIBC:ioinit.obj
+ 0004:000006b0       __osfhnd                   004076b0   LIBC:ioinit.obj
+ 0004:000007b0       __pipech                   004077b0   LIBC:ioinit.obj
+ 0004:000007f0       __heap_desc                004077f0   LIBC:heapinit.obj
+ 0004:00000804       __heap_resetsize           00407804   LIBC:heapinit.obj
+ 0004:00000808       __amblksiz                 00407808   LIBC:heapinit.obj
+ 0004:0000080c       __heap_regionsize          0040780c   LIBC:heapinit.obj
+ 0004:00000810       __heap_maxregsize          00407810   LIBC:heapinit.obj
+ 0004:00000a80       __adbgmsg                  00407a80   LIBC:crt0msg.obj
+ 0004:00000a84       __pnhHeap                  00407a84   LIBC:malloc.obj
+ 0004:00000a88       __cflush                   00407a88   LIBC:fflush.obj
+ 0004:00000a90       __cfltcvt_tab              00407a90   LIBC:cmiscdat.obj
+ 0004:00000aa8       __pctype                   00407aa8   LIBC:ctype.obj
+ 0004:00000aac       __pwctype                  00407aac   LIBC:ctype.obj
+ 0004:00000ab0       __ctype                    00407ab0   LIBC:ctype.obj
+ 0004:00000cb4       __newmode                  00407cb4   LIBC:_newmode.obj
+ 0004:00000cb8       ___lc_handle               00407cb8   LIBC:nlsdata2.obj
+ 0004:00000cd0       ___lc_codepage             00407cd0   LIBC:nlsdata2.obj
+ 0004:00000cd4       ___mb_cur_max              00407cd4   LIBC:nlsdata1.obj
+ 0004:00000cdc       ___decimal_point           00407cdc   LIBC:nlsdata1.obj
+ 0004:00000ce0       ___decimal_point_length    00407ce0   LIBC:nlsdata1.obj
+ 0004:00000e50       ___xc_a                    00407e50   LIBC:crt0init.obj
+ 0004:00000e54       ___xc_z                    00407e54   LIBC:crt0init.obj
+ 0004:00000e58       ___xi_a                    00407e58   LIBC:crt0init.obj
+ 0004:00000e5c       ___xi_z                    00407e5c   LIBC:crt0init.obj
+ 0004:00000e60       ___xp_a                    00407e60   LIBC:crt0init.obj
+ 0004:00000e68       ___xp_z                    00407e68   LIBC:crt0init.obj
+ 0004:00000e6c       ___xt_a                    00407e6c   LIBC:crt0init.obj
+ 0004:00000e70       ___xt_z                    00407e70   LIBC:crt0init.obj
+ 0005:00000000       __IMPORT_DESCRIPTOR_KERNEL32 00408000   kernel32:KERNEL32.dll
+ 0005:00000014       __IMPORT_DESCRIPTOR_USER32 00408014   user32:USER32.dll
+ 0005:00000028       __NULL_IMPORT_DESCRIPTOR   00408028   kernel32:KERNEL32.dll
+ 0005:000000cc       __imp__GetEnvironmentStrings@0 004080cc   kernel32:KERNEL32.dll
+ 0005:000000d0       __imp__GetStdHandle@4      004080d0   kernel32:KERNEL32.dll
+ 0005:000000d4       __imp__UnmapViewOfFile@4   004080d4   kernel32:KERNEL32.dll
+ 0005:000000d8       __imp__CloseHandle@4       004080d8   kernel32:KERNEL32.dll
+ 0005:000000dc       __imp__DeviceIoControl@32  004080dc   kernel32:KERNEL32.dll
+ 0005:000000e0       __imp__GenerateConsoleCtrlEvent@8 004080e0   kernel32:KERNEL32.dll
+ 0005:000000e4       __imp__WaitForSingleObject@8 004080e4   kernel32:KERNEL32.dll
+ 0005:000000e8       __imp__CreateEventA@16     004080e8   kernel32:KERNEL32.dll
+ 0005:000000ec       __imp__SetConsoleCtrlHandler@8 004080ec   kernel32:KERNEL32.dll
+ 0005:000000f0       __imp__MapViewOfFile@20    004080f0   kernel32:KERNEL32.dll
+ 0005:000000f4       __imp__CreateFileMappingA@24 004080f4   kernel32:KERNEL32.dll
+ 0005:000000f8       __imp__CreateFileA@28      004080f8   kernel32:KERNEL32.dll
+ 0005:000000fc       __imp__GetProcAddress@8    004080fc   kernel32:KERNEL32.dll
+ 0005:00000100       __imp__GetModuleHandleA@4  00408100   kernel32:KERNEL32.dll
+ 0005:00000104       __imp__GetOEMCP@0          00408104   kernel32:KERNEL32.dll
+ 0005:00000108       __imp__GetCPInfo@8         00408108   kernel32:KERNEL32.dll
+ 0005:0000010c       __imp__ExitProcess@4       0040810c   kernel32:KERNEL32.dll
+ 0005:00000110       __imp__FlushFileBuffers@4  00408110   kernel32:KERNEL32.dll
+ 0005:00000114       __imp__GetCommandLineA@0   00408114   kernel32:KERNEL32.dll
+ 0005:00000118       __imp__GetVersion@0        00408118   kernel32:KERNEL32.dll
+ 0005:0000011c       __imp__RtlUnwind@16        0040811c   kernel32:KERNEL32.dll
+ 0005:00000120       __imp__UnhandledExceptionFilter@4 00408120   kernel32:KERNEL32.dll
+ 0005:00000124       __imp__GetModuleFileNameA@12 00408124   kernel32:KERNEL32.dll
+ 0005:00000128       __imp__GetACP@0            00408128   kernel32:KERNEL32.dll
+ 0005:0000012c       __imp__VirtualAlloc@16     0040812c   kernel32:KERNEL32.dll
+ 0005:00000130       __imp__WriteFile@20        00408130   kernel32:KERNEL32.dll
+ 0005:00000134       __imp__GetFileType@4       00408134   kernel32:KERNEL32.dll
+ 0005:00000138       __imp__GetStartupInfoA@4   00408138   kernel32:KERNEL32.dll
+ 0005:0000013c       __imp__VirtualFree@12      0040813c   kernel32:KERNEL32.dll
+ 0005:00000140       __imp__SetFilePointer@16   00408140   kernel32:KERNEL32.dll
+ 0005:00000144       __imp__WideCharToMultiByte@32 00408144   kernel32:KERNEL32.dll
+ 0005:00000148       __imp__GetLastError@0      00408148   kernel32:KERNEL32.dll
+ 0005:0000014c       __imp__SetStdHandle@8      0040814c   kernel32:KERNEL32.dll
+ 0005:00000150       \177KERNEL32_NULL_THUNK_DATA 00408150   kernel32:KERNEL32.dll
+ 0005:00000154       __imp__wsprintfA           00408154   user32:USER32.dll
+ 0005:00000158       \177USER32_NULL_THUNK_DATA 00408158   user32:USER32.dll
+
+ entry point at        0001:00000496
+
+ Static symbols
+
+ 0001:0000293f       __before                   0040393f f LIBC:heapadd.obj
+ 0001:000023ef       __heap_new_region          004033ef f LIBC:heapgrow.obj
+ 0001:00001e5b       _flsall                    00402e5b f LIBC:fflush.obj
+ 0001:00001ac1       __heap_grow_emptylist      00402ac1 f LIBC:heapinit.obj
+ 0001:00001775       _getSystemCP               00402775 f LIBC:mbctype.obj
+ 0001:000017b0       _CPtoLCID                  004027b0 f LIBC:mbctype.obj
+ 0001:000017ef       _setSBCS                   004027ef f LIBC:mbctype.obj
+ 0001:000015ab       _parse_cmdline             004025ab f LIBC:stdargv.obj
+ 0001:0000141d       _xcptlookup                0040241d f LIBC:winxfltr.obj
+ 0001:00001220       __unwind_handler           00402220 f LIBC:exsup.obj
+ 0001:00000ec1       _write_char                00401ec1 f LIBC:output.obj
+ 0001:00000f01       _write_multi_char          00401f01 f LIBC:output.obj
+ 0001:00000f32       _write_string              00401f32 f LIBC:output.obj
+ 0001:00000f69       _get_int_arg               00401f69 f LIBC:output.obj
+ 0001:00000f78       _get_int64_arg             00401f78 f LIBC:output.obj
+ 0001:00000f8c       _get_short_arg             00401f8c f LIBC:output.obj
+ 0001:000003f7       _doexit                    004013f7 f LIBC:crt0dat.obj
+ 0001:00000476       __initterm                 00401476 f LIBC:crt0dat.obj
+
+FIXUPS: 1503 10 10 5 1c 9 15 f 1f 9 fffffe22 12 11 11 5d 12 fffffedb 24
+FIXUPS: 1388 10 ffffff5f 18 10 542 1d 6d 10 6b 4f 24 6b 6a 30 14 16 11
+FIXUPS: 1bc4 17 ff 96 14 1c 2d 16 1d 1b cb 3a 37 fffff662 45 46 29 fffffe85
+FIXUPS: 14fe 1715 18 ffffff70 d 35 25 ffffff1f fffffcff b8 78 44 10 fffffbb0
+FIXUPS: 2566 10 19 fffffef2 15 2a 11 fffffdf5 ffffff4e ffffff24 2d 32 fffffe73
+FIXUPS: 2017 2b 1a 1f fffff6ff 4c 1df4 ffffffb7 fffffe60 c 75 d 96 d c
+FIXUPS: 3540 fffffd52 ffffffc3 ffffffaf 26 fffffe65 f3 fffffc2c b 21 42
+FIXUPS: 2e53 2f 19 2b e fffffdc2 2d f e c 3d 55 ffffe2c3 69 a a4 11 15
+FIXUPS: 1188 eb 27 2c 28ba ffffff8c c d 20 d ffffff35 ffffff39 b b 1b fffffd1d
+FIXUPS: 371e 10 18 a1 3e 24 d 41 34 fffffd10

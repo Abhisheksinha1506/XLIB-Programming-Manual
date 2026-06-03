@@ -1,0 +1,50 @@
+<HTML>
+<HEAD>
+<TITLE>Validate on leaving field</TITLE>
+<SCRIPT LANGUAGE="vbscript">
+'***********************************
+'****           WARNING         ****
+'**** THIS SCRIPT CAN CREATE AN ****
+'****        INFINITE LOOP      ****
+'***********************************
+ 
+Dim frm1
+
+ Sub Window_OnLoad
+  Set frm1 = Document.Form1
+ End Sub
+
+ Sub text1_OnBlur
+  If Not IsNumeric(frm1.text1.value) Then
+   Alert "Entry must be numeric"
+   frm1.text1.focus
+  End If
+ End Sub
+
+ Sub text2_OnBlur
+  If Not IsDate(frm1.text2.value) Then
+   Alert "Entry must be a date"
+   frm1.text2.focus
+  End If
+ End Sub
+</SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white">
+<CENTER>
+
+<FONT COLOR="red">
+<H2>WARNING!! THIS SCRIPT CAN CREATE AN INFINITE LOOP</H2>
+</FONT>
+
+<FORM NAME="Form1">
+Enter a number &nbsp;
+<INPUT TYPE="text" NAME="text1"><P>
+Enter a date &nbsp;
+<INPUT TYPE="text" NAME="text2"><P>
+Enter your name &nbsp;
+<INPUT TYPE="text" NAME="text3"><P>
+<INPUT TYPE="button" NAME="cmdButton1" VALUE="Submit">
+</FORM>
+</CENTER>
+</BODY>
+</HTML>

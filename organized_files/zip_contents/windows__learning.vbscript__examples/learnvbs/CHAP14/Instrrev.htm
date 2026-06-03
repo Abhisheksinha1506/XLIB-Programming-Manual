@@ -1,0 +1,35 @@
+<HTML>
+<HEAD>
+    <SCRIPT LANGUAGE="vbscript">
+	dim myString
+	dim sSearch
+	myString = "I like the functionality that InsStrRev gives"
+	sSearch = "th"
+
+	Sub cmdButton1_OnClick
+	   frmForm1.txtResult.Value = InStr(myString, sSearch)	    
+	End Sub
+
+	Sub cmdButton2_OnClick
+	   frmForm1.txtResult.Value = InStrRev(myString, sSearch)   
+        End Sub
+    </SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white">
+<FONT FACE="arial">
+<CENTER>
+<H3>InStrRev()</H3>
+<BR><BR>
+Find the string <B>"th"</B> in the phrase "I like <B>th</B>e 
+functionality <B>th</B>at InSrtRev gives"<BR><BR>
+
+    <FORM NAME="frmForm1">
+        <INPUT TYPE=button VALUE="Use InStr" NAME="cmdButton1"> &nbsp;&nbsp;
+        <INPUT TYPE=button VALUE="Use InStrRev" NAME="cmdButton2"><BR>
+        <INPUT TYPE="text" NAME="txtResult">
+    </FORM>
+</BODY>
+</HTML>
+
+
+

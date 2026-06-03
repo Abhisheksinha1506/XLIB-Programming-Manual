@@ -1,0 +1,34 @@
+#! /bin/sh
+#
+# $TOOLS/getsyi
+#
+# Prints the type of the system (so that vendor-specific code can be executed).
+# "?" is returned if this script can not determine the system's type.
+#
+# Last Change 08/25/98 by Brian Lomasky (to remove extra semicolon from esac)
+#				and to support a different Pyramid O/S
+#
+sysname=`uname -s`
+if [ "$sysname" = "AIX" ]; then
+	echo "AIX"
+elif [ "$sysname" = "SMP_DC_OSx" ]; then
+	echo "PYRAMID"
+elif [ "$sysname" = "SMP_DC-OSx" ]; then
+	echo "PYRAMID"
+elif [ "$sysname" = "SMP_DC.OSx" ]; then
+	echo "PYRAMID"
+elif [ "$sysname" = "HP-UX" ]; then
+	echo "HP"
+elif [ "$sysname" = "OSF1" ]; then
+	echo "DECOSF"
+elif [ "$sysname" = "ULTRIX" ]; then
+	echo "ULTRIX"
+elif [ "$sysname" = "SunOS" ]; then
+	case `uname -r` in
+		4*) echo "SUNBSD";;
+		5*) echo "SOLARIS";;
+		*)  echo "?";;
+	esac;
+else
+	echo "?"
+fi

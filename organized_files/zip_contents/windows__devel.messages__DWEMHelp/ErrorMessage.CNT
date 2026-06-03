@@ -1,0 +1,20 @@
+:Base ERRORMESSAGE.HLP
+:Title The ErrorMessage Library
+1 The ErrorMessage Library: An Introduction=ErrorMessage_Library
+1 Error Message Types
+2 Information Message=Information
+2 Non-Critical Error Messages=Non_Critical_Error_Messages
+2 Popup Messages=Popup_Messages
+2 Retry Error Messages=Retry_Error_Messages
+2 Severe (Critical) Error Messages=Severe__Critical__Error_Messages
+2 User Error Messages=User_Error_Messages
+1 ErrorMessage Functions
+2 ReportErrorStd=ReportErrorStd
+2 ReportErrorStd2=ReportErrorStd2
+2 ReportStdError=ReportStdError
+2 ReportPopup=ReportPopup
+2 ReportPopup2=ReportPopup2
+2 ReportPopup Procedure=ReportPopup_Procedure
+2 ERRORMSG Data Structure=ERRORMSG
+2 ERRORMSG2 Data Structure=ERRORMSG2
+2 ERRORTYPE Enumerated Constants=ERRORTYPE_Enumerated_Constants

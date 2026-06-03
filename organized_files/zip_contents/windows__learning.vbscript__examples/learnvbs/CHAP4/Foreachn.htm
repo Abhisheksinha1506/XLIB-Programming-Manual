@@ -1,0 +1,25 @@
+<HTML>
+<HEAD>
+<SCRIPT LANGUAGE="vbscript">
+   OPTION EXPLICIT
+   Dim myArray
+   myArray = Array(10,20,40,60,80)
+   
+   Sub cmdButton1_onClick
+      dim myElement
+      dim i
+      For Each myElement in myArray      
+	 i = i + 1
+	 If myElement = 40 Then
+           Alert "Found It at " & i	
+	   Exit For	  
+	 End if		
+      Next
+   End Sub 
+</SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white">
+<H3>For Each...Next</H3>
+<INPUT TYPE="button" NAME="cmdButton1" VALUE="Click me">
+</BODY>
+</HTML>

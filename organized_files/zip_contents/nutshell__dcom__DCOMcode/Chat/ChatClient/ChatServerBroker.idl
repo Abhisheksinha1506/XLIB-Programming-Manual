@@ -1,0 +1,44 @@
+// ChatServerBroker.idl 
+
+import "oaidl.idl";
+import "ocidl.idl";
+
+// Interface to get to broker
+[	
+	object,
+	uuid(573F3BE4-A81A-11d1-87A6-006008CDD9AE),	
+	helpstring("IDiscussions Interface"),
+	pointer_default(unique)
+]
+interface IDiscussions : IUnknown
+{
+	HRESULT GetDiscussionList([out, string] wchar_t **ppwszDiscussionList);
+	HRESULT GetChatServer([in, string] wchar_t *pwszDiscussion, [out] IUnknown **ppUnk);
+};
+
+// Interface to get to server for sending messages
+[
+	object,
+	uuid(3284B60C-6893-11D2-87CE-006008CDD9AE),
+
+	helpstring("ISendMessage Interface"),
+	pointer_default(unique)
+]
+interface ISendMessage : IUnknown
+{
+	[helpstring("method Talk")] HRESULT Talk([in, string] wchar_t *pMessage);
+};
+
+// Interface for receiving messages
+// We implement this interface in this client component
+[	
+	object,
+	uuid(3CA09BF1-A827-11d1-87A6-006008CDD9AE),	
+	helpstring("IReceiveMessage Interface"),
+	pointer_default(unique)
+]
+interface IReceiveMessage : IUnknown
+{
+	[helpstring("method OnReply")] HRESULT OnReply([in, string] wchar_t *pwszReply);
+};
+

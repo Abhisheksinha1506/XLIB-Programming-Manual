@@ -1,0 +1,17 @@
+			Date
+
+		Date difference program.
+
+
+This program computes the difference between two dates.
+It does know about leap years or special months such
+as September 1752.  (That was the month that England
+converted between the Julian and Gerogrian calendar
+by deleting September 3 through September 13.)
+
+The program will ask the user for two dates and then
+compute their difference.  No check will be made for
+special years or leap years.
+
+
+

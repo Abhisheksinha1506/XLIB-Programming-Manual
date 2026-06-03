@@ -1,0 +1,18 @@
+/* FILE NAME: arith.idl */
+/* This Interface Definition Language file represents a basic arithmetic    */
+/* procedure that a remote procedure call application can use.              */
+[
+uuid(6AF85260-A3A4-101A-B1AE-08002B2E5B76),        /* Universal Unique ID   */
+pointer_default(ref)                  /* default pointer type is reference  */
+]
+interface arith                                /* interface name is arith   */
+{
+   const unsigned short ARRAY_SIZE = 10;/* an unsigned integer constant     */
+   typedef long long_array[ARRAY_SIZE]; /* an array type of long integers   */
+
+   void sum_arrays ( /* The sum_arrays procedure does not return a value    */
+      [in] long_array a,                     /* 1st parameter is passed in  */
+      [in] long_array b,                     /* 2nd parameter is passed in  */
+      [out] long_array c                  /* 3rd parameter is passed out */
+   );
+}

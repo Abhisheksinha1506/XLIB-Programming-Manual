@@ -1,0 +1,25 @@
+<SCRIPT LANGUAGE = "JavaScript">
+<!-
+Function AlertJS()
+{
+	alert("Hello world.")
+}
+-->
+</SCRIPT>
+
+<SCRIPT LANGUAGE = "VBScript">
+<!-
+Sub AlertVBS()
+	MsgBox "Hello World."
+End Sub
+-->
+</SCRIPT>
+
+<SCRIPT language="PerlScript">
+<!-
+sub AlertPS()
+{ 
+	$window->alert("Hello world.");
+}
+-->
+</SCRIPT>

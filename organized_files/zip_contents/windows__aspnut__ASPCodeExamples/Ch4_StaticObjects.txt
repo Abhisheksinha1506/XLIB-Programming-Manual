@@ -1,0 +1,45 @@
+' <<<<<<<<<<<<<<< FROM GLOBAL.ASA >>>>>>>>>>>>>>>>>>
+' This code resides in the GLOBAL.ASA file at the
+' root of the current application. The following
+' <OBJECT> tag is only processed once for the current
+' application.
+' See Chapter 11 10 for more details on the GLOBAL.ASA file.
+
+<OBJECT RUNAT=Server 
+SCOPE=Application
+ID=AppInfo1 
+PROGID="MSWC.MyInfo">
+</OBJECT>
+
+<OBJECT RUNAT=Server 
+SCOPE=Application
+ID=AppInfo2 
+PROGID="MSWC.MyInfo">
+</OBJECT>
+
+' <<<<<<<<<<<<<<<<<<<<<<<<<>>>>>>>>>>>>>>>>>>>>>>>>>
+
+
+
+<%
+' The following code initializes the AppInfo1 component.
+' This initialization code can reside anywhere.
+AppInfo1.PersonalName = "Gertrude Stein"
+AppInfo1.PersonalAddress = "233 Main Street"
+
+AppInfo2.PersonalName = "David Davidson"
+AppInfo2.PersonalAddress = "19A West Avenue"
+
+' The following code uses the StaticObjects collection
+' of the Application object to retrieve the value
+' of the PersonalName property of both AppInfo1 and AppInfo2. 
+For Each objInfo In Application.StaticObjects
+%>
+   The personal name is <BR>
+   <%= Application.StaticObjects(objInfo).PersonalName%>
+<%
+Next
+%>
+
+There are <%= Application.StaticObjects.Count %> items
+in the Application's StaticObjects collection.

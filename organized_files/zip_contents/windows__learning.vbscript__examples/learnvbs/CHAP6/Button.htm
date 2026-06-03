@@ -1,0 +1,44 @@
+<HTML>
+ <HEAD>
+  <SCRIPT LANGUAGE="vbscript">
+   Sub cmdButton2_OnClick
+    Dim CRLF
+    Dim strProperties
+    CRLF = Chr(13) & Chr(10)
+     strProperties = "Button Name: "
+     strProperties = strProperties & Document.frmMyForm.cmdButton1.Name & CRLF
+     strProperties = strProperties & "Form Elements: "
+     strProperties = strProperties & Document.frmMyForm.cmdButton1.Form.Elements.Count & CRLF
+     strProperties = strProperties & "Value: "
+     strProperties = strProperties & Document.frmMyForm.cmdButton1.Value
+    x = MsgBox(strProperties,0,"Test Button Properties")
+   End Sub 
+
+   Sub cmdButton3_OnClick
+     Document.frmMyForm.cmdButton1.Value = Document.frmMyForm.txtButtonCaption.Value
+   End Sub 
+
+   Sub cmdButton4_OnClick
+     Document.frmMyForm.cmdButton1.Click
+   End Sub 
+
+   Sub cmdButton1_OnClick
+     Alert "The test button has just been clicked"
+   End Sub 
+
+  </SCRIPT>
+ </HEAD>
+
+
+ <BODY BGCOLOR="white">
+  <FORM NAME="frmMyForm">
+   <INPUT TYPE="submit" NAME="cmdButton1" Value="Test Button"><P>
+   <INPUT TYPE="button" NAME="cmdButton2" Value="Display Test Button Properties"><P>
+   <INPUT TYPE="text" NAME="txtButtonCaption" Value="">
+   <INPUT TYPE="button" NAME="cmdButton3" Value="Change Button Caption"><P>
+   <INPUT TYPE="button" NAME="cmdButton4" Value="Click Test Button">
+  </FORM>
+
+
+ </BODY>
+</HTML>

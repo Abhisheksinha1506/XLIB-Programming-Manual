@@ -1,0 +1,40 @@
+<%@ LANGUAGE="VBSCRIPT" %>
+<% Response.Buffer = True %>
+<HTML>
+<HEAD>
+<TITLE>ADO Examples</TITLE>
+</HEAD>
+<BODY>
+<%
+' Include the ADOVBS.INC so we can use the ADO constants.
+%>
+<!-- #include virtual = "/bc_SSIncludes/adovbs.inc" -->
+<%
+' Instantiate an ADO Connection object.
+Set objDBConn = Server.CreateObject("ADODB.Connection") 
+
+' Construct the connection string for the Connection object.
+strConn = "driver={MyDBType};;uid=sa;pwd=;database=SalesDB"
+
+' Using the connection string, open the connection.
+objDBConn.Open strConn
+
+' Create a command text string.
+strCommandText = "SELECT * FROM Sales WHERE Price > 70000"
+
+' Create a read-only, forward-only recordset using the
+' Execute method of the connection object. Note that we have
+' no AffectedRecords parameter.
+Set rsSales = objDBConn.Execute strCommandText, ,adCmdText
+
+' Assume several changes (by other users) are taking place to the 
+' underlying records for this Recordset object. Now you want to renew
+' this set of records to reflect these changes. To do so, call the
+' Requery method:
+rsSales.Requery
+
+' The rsSales recordset now contains all the changes made by
+' other users.
+.
+.
+.

@@ -1,0 +1,17 @@
+#
+# Makefile for Borland's Borland-C++ compiler
+#
+CC=bcc
+#
+# Flags 
+#     	-N  -- Check for stack overflow
+#	-v  -- Enable debugging
+#	-w  -- Turn on all warnings
+#	-ml -- Large model
+#
+CFLAGS=-N -v -w -ml
+dash.exe: dash.cpp
+	$(CC) $(CFLAGS) -edash dash.cpp
+
+clean:
+	erase dash.exe

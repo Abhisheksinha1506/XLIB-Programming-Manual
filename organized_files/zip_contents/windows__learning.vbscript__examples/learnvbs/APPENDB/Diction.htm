@@ -1,0 +1,130 @@
+<HTML>
+<HEAD>
+<SCRIPT LANGUAGE="vbscript">
+    Dim dicTestDict
+    Dim frm
+  
+    Sub Window_OnLoad
+        Set dicTestDict = CreateObject("Scripting.Dictionary")	
+        Set frm = Document.frmForm1
+    End Sub
+
+    Sub cmdAddNew_OnClick
+        If dicTestDict.Exists(frm.txtNewKey.Value) Then
+            Alert "This key already exists"
+        Else
+            dicTestDict.Add frm.txtNewKey.Value, frm.txtNewItem.Value
+            Alert "Key and item added successfully"
+        End If
+	Alert VarType(frm)
+    End Sub
+
+    Sub cmdChangeItem_OnClick
+        If Not dicTestDict.Exists(frm.txtKeyChangeItem.Value) Then
+            Alert "This key does not exist"
+        Else
+            dicTestDict.Item(frm.txtKeyChangeItem.Value) = frm.txtChangeItem.Value
+            Alert "Item successfully changed"
+        End If
+    End Sub
+
+    Sub cmdFindItem_OnClick
+       If Not dicTestDict.Exists(frm.txtFindKey.Value) Then
+            Alert "This key does not exist"
+        Else
+            Alert dicTestDict.Item(frm.txtFindKey.Value)
+        End If
+    End Sub
+
+    Sub cmdShowKeys_OnClick
+	Dim msg
+        Dim i
+        Dim keyArray
+
+        keyArray = dicTestDict.Keys
+
+        For i = 0 to dicTestDict.Count - 1
+             msg = msg & keyArray(i) & vbCrLf
+        Next
+
+        Msgbox msg, 0, "All current Keys"
+
+    End Sub
+
+    Sub cmdShowItems_OnClick
+	Dim msg
+        Dim i
+        Dim itemArray
+
+        itemArray = dicTestDict.Items
+
+        For i = 0 to dicTestDict.Count - 1
+             msg = msg & itemArray(i) & vbCrLf
+        Next
+
+        Msgbox msg, 0, "All current Items"
+
+    End Sub
+
+    Sub cmdRemoveItem_OnClick
+        If Not dicTestDict.Exists(frm.txtRemoveKey.Value) Then
+            Alert "This key does not exist"
+        Else
+            dicTestDict.Remove(frm.txtRemoveKey.Value)
+            Alert "Item & Key successfully removed"
+        End If
+    End Sub
+	
+</SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white">
+<FONT FACE="arial"><FONT SIZE=3>
+<CENTER>
+<H3>Using the Dictionary Object</H3>
+</CENTER>
+<P>    
+<FORM NAME="frmForm1">
+<HR>
+ <B>Add a new Item</B><BR>
+  Enter the new Key
+  <INPUT TYPE="text" NAME="txtNewKey">&nbsp;&nbsp;
+  Enter the new Item
+  <INPUT TYPE="text" NAME="txtNewItem">&nbsp;&nbsp;
+  <INPUT TYPE="button" NAME="cmdAddNew" VALUE="Add New Key / Item"> 
+<BR>
+<HR>
+ <B>Change an Item</B><BR>
+  Enter the Key
+  <INPUT TYPE="text" NAME="txtKeyChangeItem">&nbsp;&nbsp;
+  Enter the new Item
+  <INPUT TYPE="text" NAME="txtChangeItem">&nbsp;&nbsp;
+  <INPUT TYPE="button" NAME="cmdChangeItem" VALUE="Change Item"> 
+<BR>
+<HR>
+ <B>Find an Item</B><BR>
+  Enter the Key
+  <INPUT TYPE="text" NAME="txtFindKey">&nbsp;&nbsp;
+  <INPUT TYPE="button" NAME="cmdFindItem" VALUE="Find Item"> 
+<BR>
+<HR>
+ <B>Show All Keys</B>&nbsp;&nbsp;
+  <INPUT TYPE="button" NAME="cmdShowKeys" VALUE="Show all Keys"> 
+<BR>
+<HR>
+ <B>Show All Items</B>&nbsp;&nbsp;
+  <INPUT TYPE="button" NAME="cmdShowItems" VALUE="Show all Items"> 
+<BR>
+<HR>
+ <B>Remove an Item</B><BR>
+  Enter the Key
+  <INPUT TYPE="text" NAME="txtRemoveKey">&nbsp;&nbsp;
+  <INPUT TYPE="button" NAME="cmdRemoveItem" VALUE="Remove Item"> 
+<BR>
+<HR>
+
+
+</TABLE>
+</FORM>
+</CENTER>    
+</BODY>
+</HTML>

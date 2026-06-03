@@ -1,0 +1,30 @@
+<HTML>
+<HEAD><TITLE>Logical Error</TITLE>
+<SCRIPT LANGUAGE="vbscript">
+
+  Sub cmdButton1_OnClick
+     Dim myNum     
+     Dim sPhrase
+      
+     sPhrase = "This is some error"            
+     myNum = GetaNumber(Int(Document.frmForm1.txtText1.Value))
+     If Instr(myNum, sPhrase, "is") > 0 Then
+        Alert "Found it!"
+     End If
+  End Sub
+
+  Function GetaNumber(iNum)
+     iNum = iNum - 1
+     GetaNumber = iNum
+  End Function
+
+</SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white">
+<FORM NAME="frmForm1">
+<INPUT TYPE="hidden" NAME="txtText1" VALUE=0>
+<INPUT TYPE="button" NAME="cmdButton1" VALUE="Click Me">
+<FORM>
+</BODY>
+</HTML>
+

@@ -1,0 +1,22 @@
+<%
+
+' Dimension local variables. 
+Dim fsoObject	' FileSystemObject
+Dim tsObject	' TextStream Object
+
+' Instantiate the FileSystemObject variable.
+Set fsoObject = Server.CreateObject("Scripting.FileSystemObject")
+' Using the OpenTextFile method of fsoObject, initialize the File
+' object.
+Set tsObject = _
+fsoObject.OpenTextFile("d:\docs\test.txt", ForReading, False)
+
+' Read into the string the contents of the text file.
+strContents = tsObject.ReadAll
+' Close the open text file.
+tsObject.Close
+.
+.
+.
+
+%>

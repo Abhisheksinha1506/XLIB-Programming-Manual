@@ -1,0 +1,35 @@
+WHAT IS IT?
+
+This is xsox, a graphical user interface to the sox file conversion
+utility.
+
+INSTALLATION
+
+Make sure the first line of the xsox script matches the location of
+your `wish' program binary. Check the makefile to see if you want to
+install it in /usr/local/bin with support files in /usr/local/lib. If
+you install the support files somewhere else, change the definition of
+`icondir' in the xsox script as well. Run "make install" to install.
+
+RUNNING
+
+To run it, you need the programs wish (the Tcl/Tk interpreter), sox,
+and play. You must be running X.
+
+OTHER NOTES
+
+There is on-line help, but you should also read the man page for sox
+to undertand what some of the functions mean.
+
+ENHANCEMENTS:
+
+If you want to develop this further, here are some ideas:
+
+- fancier help (hypertext)
+- tabbing between fields
+- more checking of parameters for valid ranges (though I'm not so sure
+  that letting sox do it is a bad way)
+- ability to stop playing in middle of soundfile
+- file browser
+- some features of sox cannot be used (e.g. echo with multiple delay
+  taps)

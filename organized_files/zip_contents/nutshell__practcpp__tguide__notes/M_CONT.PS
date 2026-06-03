@@ -1,0 +1,1613 @@
+%!
+%%BoundingBox: (atend)
+%%Pages: (atend)
+%%DocumentFonts: (atend)
+%%EndComments
+%
+% FrameMaker PostScript Prolog 3.0, for use with FrameMaker 3.0
+% Copyright (c) 1986,87,89,90,91 by Frame Technology Corporation.
+% All rights reserved.
+%
+% Known Problems:
+%	Due to bugs in Transcript, the 'PS-Adobe-' is omitted from line 1
+/FMversion (3.0) def 
+% Set up Color vs. Black-and-White
+	/FMPrintInColor systemdict /colorimage known
+		systemdict /currentcolortransfer known or def
+% Uncomment this line to force b&w on color printer
+%   /FMPrintInColor false def
+/FrameDict 195 dict def 
+systemdict /errordict known not {/errordict 10 dict def
+		errordict /rangecheck {stop} put} if
+% The readline in 23.0 doesn't recognize cr's as nl's on AppleTalk
+FrameDict /tmprangecheck errordict /rangecheck get put 
+errordict /rangecheck {FrameDict /bug true put} put 
+FrameDict /bug false put 
+mark 
+% Some PS machines read past the CR, so keep the following 3 lines together!
+currentfile 5 string readline
+00
+0000000000
+cleartomark 
+errordict /rangecheck FrameDict /tmprangecheck get put 
+FrameDict /bug get { 
+	/readline {
+		/gstring exch def
+		/gfile exch def
+		/gindex 0 def
+		{
+			gfile read pop 
+			dup 10 eq {exit} if 
+			dup 13 eq {exit} if 
+			gstring exch gindex exch put 
+			/gindex gindex 1 add def 
+		} loop
+		pop 
+		gstring 0 gindex getinterval true 
+		} def
+	} if
+/FMVERSION {
+	FMversion ne {
+		/Times-Roman findfont 18 scalefont setfont
+		100 100 moveto
+		(FrameMaker version does not match postscript_prolog!)
+		dup =
+		show showpage
+		} if
+	} def 
+/FMLOCAL {
+	FrameDict begin
+	0 def 
+	end 
+	} def 
+	/gstring FMLOCAL
+	/gfile FMLOCAL
+	/gindex FMLOCAL
+	/orgxfer FMLOCAL
+	/orgproc FMLOCAL
+	/organgle FMLOCAL
+	/orgfreq FMLOCAL
+	/yscale FMLOCAL
+	/xscale FMLOCAL
+	/manualfeed FMLOCAL
+	/paperheight FMLOCAL
+	/paperwidth FMLOCAL
+/FMDOCUMENT { 
+	array /FMfonts exch def 
+	/#copies exch def
+	FrameDict begin
+	0 ne dup {setmanualfeed} if
+	/manualfeed exch def
+	/paperheight exch def
+	/paperwidth exch def
+	/yscale exch def
+	/xscale exch def
+	currenttransfer cvlit /orgxfer exch def
+	currentscreen cvlit /orgproc exch def
+	/organgle exch def /orgfreq exch def
+	setpapername 
+	manualfeed {true} {papersize} ifelse 
+	{manualpapersize} {false} ifelse 
+	{desperatepapersize} if
+	end 
+	} def 
+	/pagesave FMLOCAL
+	/orgmatrix FMLOCAL
+	/landscape FMLOCAL
+/FMBEGINPAGE { 
+	FrameDict begin 
+	/pagesave save def
+	3.86 setmiterlimit
+	/landscape exch 0 ne def
+	landscape { 
+		90 rotate 0 exch neg translate pop 
+		}
+		{pop pop}
+		ifelse
+	xscale yscale scale
+	/orgmatrix matrix def
+	gsave 
+	} def 
+/FMENDPAGE {
+	grestore 
+	pagesave restore
+	end 
+	showpage
+	} def 
+/FMFONTDEFINE { 
+	FrameDict begin
+	findfont 
+	ReEncode 
+	1 index exch 
+	definefont 
+	FMfonts 3 1 roll 
+	put
+	end 
+	} def 
+/FMFILLS {
+	FrameDict begin
+	array /fillvals exch def
+	end 
+	} def 
+/FMFILL {
+	FrameDict begin
+	 fillvals 3 1 roll put
+	end 
+	} def 
+/FMNORMALIZEGRAPHICS { 
+	newpath
+	0.0 0.0 moveto
+	1 setlinewidth
+	0 setlinecap
+	0 0 0 sethsbcolor
+	0 setgray 
+	} bind def
+	/fx FMLOCAL
+	/fy FMLOCAL
+	/fh FMLOCAL
+	/fw FMLOCAL
+	/llx FMLOCAL
+	/lly FMLOCAL
+	/urx FMLOCAL
+	/ury FMLOCAL
+/FMBEGINEPSF { 
+	end 
+	/FMEPSF save def 
+	/showpage {} def 
+	FMNORMALIZEGRAPHICS 
+	[/fy /fx /fh /fw /ury /urx /lly /llx] {exch def} forall 
+	fx fy translate 
+	rotate
+	fw urx llx sub div fh ury lly sub div scale 
+	llx neg lly neg translate 
+	} bind def
+/FMENDEPSF {
+	FMEPSF restore
+	FrameDict begin 
+	} bind def
+FrameDict begin 
+/setmanualfeed {
+%%BeginFeature *ManualFeed True
+	 statusdict /manualfeed true put
+%%EndFeature
+	} def
+/max {2 copy lt {exch} if pop} bind def
+/min {2 copy gt {exch} if pop} bind def
+/inch {72 mul} def
+/pagedimen { 
+	paperheight sub abs 16 lt exch 
+	paperwidth sub abs 16 lt and
+	{/papername exch def} {pop} ifelse
+	} def
+	/papersizedict FMLOCAL
+/setpapername { 
+	/papersizedict 14 dict def 
+	papersizedict begin
+	/papername /unknown def 
+		/Letter 8.5 inch 11.0 inch pagedimen
+		/LetterSmall 7.68 inch 10.16 inch pagedimen
+		/Tabloid 11.0 inch 17.0 inch pagedimen
+		/Ledger 17.0 inch 11.0 inch pagedimen
+		/Legal 8.5 inch 14.0 inch pagedimen
+		/Statement 5.5 inch 8.5 inch pagedimen
+		/Executive 7.5 inch 10.0 inch pagedimen
+		/A3 11.69 inch 16.5 inch pagedimen
+		/A4 8.26 inch 11.69 inch pagedimen
+		/A4Small 7.47 inch 10.85 inch pagedimen
+		/B4 10.125 inch 14.33 inch pagedimen
+		/B5 7.16 inch 10.125 inch pagedimen
+	end
+	} def
+/papersize {
+	papersizedict begin
+		/Letter {lettertray letter} def
+		/LetterSmall {lettertray lettersmall} def
+		/Tabloid {11x17tray 11x17} def
+		/Ledger {ledgertray ledger} def
+		/Legal {legaltray legal} def
+		/Statement {statementtray statement} def
+		/Executive {executivetray executive} def
+		/A3 {a3tray a3} def
+		/A4 {a4tray a4} def
+		/A4Small {a4tray a4small} def
+		/B4 {b4tray b4} def
+		/B5 {b5tray b5} def
+		/unknown {unknown} def
+	papersizedict dup papername known {papername} {/unknown} ifelse get
+	end
+	/FMdicttop countdictstack 1 add def 
+	statusdict begin stopped end 
+	countdictstack -1 FMdicttop {pop end} for 
+	} def
+/manualpapersize {
+	papersizedict begin
+		/Letter {letter} def
+		/LetterSmall {lettersmall} def
+		/Tabloid {11x17} def
+		/Ledger {ledger} def
+		/Legal {legal} def
+		/Statement {statement} def
+		/Executive {executive} def
+		/A3 {a3} def
+		/A4 {a4} def
+		/A4Small {a4small} def
+		/B4 {b4} def
+		/B5 {b5} def
+		/unknown {unknown} def
+	papersizedict dup papername known {papername} {/unknown} ifelse get
+	end
+	stopped 
+	} def
+/desperatepapersize {
+	statusdict /setpageparams known
+		{
+		paperwidth paperheight 0 1 
+		statusdict begin
+		{setpageparams} stopped pop 
+		end
+		} if
+	} def
+/savematrix {
+	orgmatrix currentmatrix pop
+	} bind def
+/restorematrix {
+	orgmatrix setmatrix
+	} bind def
+/dmatrix matrix def
+/dpi    72 0 dmatrix defaultmatrix dtransform
+    dup mul exch   dup mul add   sqrt def
+/freq dpi 18.75 div 8 div round dup 0 eq {pop 1} if 8 mul dpi exch div def
+/sangle 1 0 dmatrix defaultmatrix dtransform exch atan def
+/DiacriticEncoding [
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /space /exclam /quotedbl
+/numbersign /dollar /percent /ampersand /quotesingle /parenleft
+/parenright /asterisk /plus /comma /hyphen /period /slash /zero /one
+/two /three /four /five /six /seven /eight /nine /colon /semicolon
+/less /equal /greater /question /at /A /B /C /D /E /F /G /H /I /J /K
+/L /M /N /O /P /Q /R /S /T /U /V /W /X /Y /Z /bracketleft /backslash
+/bracketright /asciicircum /underscore /grave /a /b /c /d /e /f /g /h
+/i /j /k /l /m /n /o /p /q /r /s /t /u /v /w /x /y /z /braceleft /bar
+/braceright /asciitilde /.notdef /Adieresis /Aring /Ccedilla /Eacute
+/Ntilde /Odieresis /Udieresis /aacute /agrave /acircumflex /adieresis
+/atilde /aring /ccedilla /eacute /egrave /ecircumflex /edieresis
+/iacute /igrave /icircumflex /idieresis /ntilde /oacute /ograve
+/ocircumflex /odieresis /otilde /uacute /ugrave /ucircumflex
+/udieresis /dagger /.notdef /cent /sterling /section /bullet
+/paragraph /germandbls /registered /copyright /trademark /acute
+/dieresis /.notdef /AE /Oslash /.notdef /.notdef /.notdef /.notdef
+/yen /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/ordfeminine /ordmasculine /.notdef /ae /oslash /questiondown
+/exclamdown /logicalnot /.notdef /florin /.notdef /.notdef
+/guillemotleft /guillemotright /ellipsis /.notdef /Agrave /Atilde
+/Otilde /OE /oe /endash /emdash /quotedblleft /quotedblright
+/quoteleft /quoteright /.notdef /.notdef /ydieresis /Ydieresis
+/fraction /currency /guilsinglleft /guilsinglright /fi /fl /daggerdbl
+/periodcentered /quotesinglbase /quotedblbase /perthousand
+/Acircumflex /Ecircumflex /Aacute /Edieresis /Egrave /Iacute
+/Icircumflex /Idieresis /Igrave /Oacute /Ocircumflex /.notdef /Ograve
+/Uacute /Ucircumflex /Ugrave /dotlessi /circumflex /tilde /macron
+/breve /dotaccent /ring /cedilla /hungarumlaut /ogonek /caron
+] def
+/ReEncode { 
+	dup 
+	length 
+	dict begin 
+	{
+	1 index /FID ne 
+		{def} 
+		{pop pop} ifelse 
+	} forall 
+	0 eq {/Encoding DiacriticEncoding def} if 
+	currentdict 
+	end 
+	} bind def
+/graymode true def
+	/bwidth FMLOCAL
+	/bpside FMLOCAL
+	/bstring FMLOCAL
+	/onbits FMLOCAL
+	/offbits FMLOCAL
+	/xindex FMLOCAL
+	/yindex FMLOCAL
+	/x FMLOCAL
+	/y FMLOCAL
+/setpattern {
+	 /bwidth  exch def
+	 /bpside  exch def
+	 /bstring exch def
+	 /onbits 0 def  /offbits 0 def
+	 freq sangle landscape {90 add} if 
+		{/y exch def
+		 /x exch def
+		 /xindex x 1 add 2 div bpside mul cvi def
+		 /yindex y 1 add 2 div bpside mul cvi def
+		 bstring yindex bwidth mul xindex 8 idiv add get
+		 1 7 xindex 8 mod sub bitshift and 0 ne
+		 {/onbits  onbits  1 add def 1}
+		 {/offbits offbits 1 add def 0}
+		 ifelse
+		}
+		setscreen
+	 {} settransfer
+	 offbits offbits onbits add div FMsetgray
+	/graymode false def
+	} bind def
+/grayness {
+	FMsetgray
+	graymode not {
+		/graymode true def
+		orgxfer cvx settransfer
+		orgfreq organgle orgproc cvx setscreen
+		} if
+	} bind def
+	/HUE FMLOCAL
+	/SAT FMLOCAL
+	/BRIGHT FMLOCAL
+	/Colors FMLOCAL
+FMPrintInColor 
+	
+	{
+	/HUE 0 def
+	/SAT 0 def
+	/BRIGHT 0 def
+	% array of arrays Hue and Sat values for the separations [HUE BRIGHT]
+	/Colors   
+	[[0    0  ]    % black
+	 [0    0  ]    % white
+	 [0.00 1.0]    % red
+	 [0.37 1.0]    % green
+	 [0.60 1.0]    % blue
+	 [0.50 1.0]    % cyan
+	 [0.83 1.0]    % magenta
+	 [0.16 1.0]    % comment / yellow
+	 ] def
+      
+	/BEGINBITMAPCOLOR { 
+		BITMAPCOLOR} def
+	/BEGINBITMAPCOLORc { 
+		BITMAPCOLORc} def
+	/BEGINBITMAPTRUECOLOR { 
+		BITMAPTRUECOLOR } def
+	/BEGINBITMAPCOLORc { 
+		BITMAPTRUECOLORc } def
+	/K { 
+		Colors exch get dup
+		0 get /HUE exch store 
+		1 get /BRIGHT exch store
+		  HUE 0 eq BRIGHT 0 eq and
+			{1.0 SAT sub setgray}
+			{HUE SAT BRIGHT sethsbcolor} 
+		  ifelse
+		} def
+	/FMsetgray { 
+		/SAT exch 1.0 exch sub store 
+		  HUE 0 eq BRIGHT 0 eq and
+			{1.0 SAT sub setgray}
+			{HUE SAT BRIGHT sethsbcolor} 
+		  ifelse
+		} bind def
+	}
+	
+	{
+	/BEGINBITMAPCOLOR { 
+		BITMAPGRAY} def
+	/BEGINBITMAPCOLORc { 
+		BITMAPGRAYc} def
+	/BEGINBITMAPTRUECOLOR { 
+		BITMAPTRUEGRAY } def
+	/BEGINBITMAPTRUECOLORc { 
+		BITMAPTRUEGRAYc } def
+	/FMsetgray {setgray} bind def
+	/K { 
+		pop
+		} def
+	}
+ifelse
+/normalize {
+	transform round exch round exch itransform
+	} bind def
+/dnormalize {
+	dtransform round exch round exch idtransform
+	} bind def
+/lnormalize { 
+	0 dtransform exch cvi 2 idiv 2 mul 1 add exch idtransform pop
+	} bind def
+/H { 
+	lnormalize setlinewidth
+	} bind def
+/Z {
+	setlinecap
+	} bind def
+	/fillvals FMLOCAL
+/X { 
+	fillvals exch get
+	dup type /stringtype eq
+	{8 1 setpattern} 
+	{grayness}
+	ifelse
+	} bind def
+/V { 
+	gsave eofill grestore
+	} bind def
+/N { 
+	stroke
+	} bind def
+/M {newpath moveto} bind def
+/E {lineto} bind def
+/D {curveto} bind def
+/O {closepath} bind def
+	/n FMLOCAL
+/L { 
+ 	/n exch def
+	newpath
+	normalize
+	moveto 
+	2 1 n {pop normalize lineto} for
+	} bind def
+/Y { 
+	L 
+	closepath
+	} bind def
+	/x1 FMLOCAL
+	/x2 FMLOCAL
+	/y1 FMLOCAL
+	/y2 FMLOCAL
+	/rad FMLOCAL
+/R { 
+	/y2 exch def
+	/x2 exch def
+	/y1 exch def
+	/x1 exch def
+	x1 y1
+	x2 y1
+	x2 y2
+	x1 y2
+	4 Y 
+	} bind def
+/RR { 
+	/rad exch def
+	normalize
+	/y2 exch def
+	/x2 exch def
+	normalize
+	/y1 exch def
+	/x1 exch def
+	newpath
+	x1 y1 rad add moveto
+	x1 y2 x2 y2 rad arcto
+	x2 y2 x2 y1 rad arcto
+	x2 y1 x1 y1 rad arcto
+	x1 y1 x1 y2 rad arcto
+	closepath
+	16 {pop} repeat
+	} bind def
+/C { 
+	grestore
+	gsave
+	R 
+	clip
+	} bind def
+	/FMpointsize FMLOCAL
+/F { 
+	FMfonts exch get
+	FMpointsize scalefont
+	setfont
+	} bind def
+/Q { 
+	/FMpointsize exch def
+	F 
+	} bind def
+/T { 
+	moveto show
+	} bind def
+/RF { 
+	rotate
+	0 ne {-1 1 scale} if
+	} bind def
+/TF { 
+	gsave
+	moveto 
+	RF
+	show
+	grestore
+	} bind def
+/P { 
+	moveto
+	0 32 3 2 roll widthshow
+	} bind def
+/PF { 
+	gsave
+	moveto 
+	RF
+	0 32 3 2 roll widthshow
+	grestore
+	} bind def
+/S { 
+	moveto
+	0 exch ashow
+	} bind def
+/SF { 
+	gsave
+	moveto
+	RF
+	0 exch ashow
+	grestore
+	} bind def
+/B { 
+	moveto
+	0 32 4 2 roll 0 exch awidthshow
+	} bind def
+/BF { 
+	gsave
+	moveto
+	RF
+	0 32 4 2 roll 0 exch awidthshow
+	grestore
+	} bind def
+/G { 
+	gsave
+	newpath
+	normalize translate 0.0 0.0 moveto 
+	dnormalize scale 
+	0.0 0.0 1.0 5 3 roll arc 
+	closepath fill
+	grestore
+	} bind def
+/A { 
+	gsave
+	savematrix
+	newpath
+	2 index 2 div add exch 3 index 2 div sub exch 
+	normalize 2 index 2 div sub exch 3 index 2 div add exch 
+	translate 
+	scale 
+	0.0 0.0 1.0 5 3 roll arc 
+	restorematrix
+	stroke
+	grestore
+	} bind def
+	/x FMLOCAL
+	/y FMLOCAL
+	/w FMLOCAL
+	/h FMLOCAL
+	/xx FMLOCAL
+	/yy FMLOCAL
+	/ww FMLOCAL
+	/hh FMLOCAL
+	/FMsaveobject FMLOCAL
+	/FMoptop FMLOCAL
+	/FMdicttop FMLOCAL
+/BEGINPRINTCODE { 
+	/FMdicttop countdictstack 1 add def 
+	/FMoptop count 4 sub def 
+	/FMsaveobject save def
+	userdict begin 
+	/showpage {} def 
+	FMNORMALIZEGRAPHICS 
+	3 index neg 3 index neg translate
+	} bind def
+/ENDPRINTCODE {
+	count -1 FMoptop {pop pop} for 
+	countdictstack -1 FMdicttop {pop end} for 
+	FMsaveobject restore 
+	} bind def
+/gn { 
+	0 
+	{	46 mul 
+		cf read pop 
+		32 sub 
+		dup 46 lt {exit} if 
+		46 sub add 
+		} loop
+	add 
+	} bind def
+	/str FMLOCAL
+/cfs { 
+	/str sl string def 
+	0 1 sl 1 sub {str exch val put} for 
+	str def 
+	} bind def
+/ic [ 
+	0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0223
+	0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0223
+	0
+	{0 hx} {1 hx} {2 hx} {3 hx} {4 hx} {5 hx} {6 hx} {7 hx} {8 hx} {9 hx}
+	{10 hx} {11 hx} {12 hx} {13 hx} {14 hx} {15 hx} {16 hx} {17 hx} {18 hx}
+	{19 hx} {gn hx} {0} {1} {2} {3} {4} {5} {6} {7} {8} {9} {10} {11} {12}
+	{13} {14} {15} {16} {17} {18} {19} {gn} {0 wh} {1 wh} {2 wh} {3 wh}
+	{4 wh} {5 wh} {6 wh} {7 wh} {8 wh} {9 wh} {10 wh} {11 wh} {12 wh}
+	{13 wh} {14 wh} {gn wh} {0 bl} {1 bl} {2 bl} {3 bl} {4 bl} {5 bl} {6 bl}
+	{7 bl} {8 bl} {9 bl} {10 bl} {11 bl} {12 bl} {13 bl} {14 bl} {gn bl}
+	{0 fl} {1 fl} {2 fl} {3 fl} {4 fl} {5 fl} {6 fl} {7 fl} {8 fl} {9 fl}
+	{10 fl} {11 fl} {12 fl} {13 fl} {14 fl} {gn fl}
+	] def
+	/sl FMLOCAL
+	/val FMLOCAL
+	/ws FMLOCAL
+	/im FMLOCAL
+	/bs FMLOCAL
+	/cs FMLOCAL
+	/len FMLOCAL
+	/pos FMLOCAL
+/ms { 
+	/sl exch def 
+	/val 255 def 
+	/ws cfs 
+	/im cfs 
+	/val 0 def 
+	/bs cfs 
+	/cs cfs 
+	} bind def
+400 ms 
+/ip { 
+	is 
+	0 
+	cf cs readline pop 
+	{	ic exch get exec 
+		add 
+		} forall 
+	pop 
+	
+	} bind def
+/wh { 
+	/len exch def 
+	/pos exch def 
+	ws 0 len getinterval im pos len getinterval copy pop
+	pos len 
+	} bind def
+/bl { 
+	/len exch def 
+	/pos exch def 
+	bs 0 len getinterval im pos len getinterval copy pop
+	pos len 
+	} bind def
+/s1 1 string def
+/fl { 
+	/len exch def 
+	/pos exch def 
+	/val cf s1 readhexstring pop 0 get def
+	pos 1 pos len add 1 sub {im exch val put} for
+	pos len 
+	} bind def
+/hx { 
+	3 copy getinterval 
+	cf exch readhexstring pop pop 
+	} bind def
+	/h FMLOCAL
+	/w FMLOCAL
+	/d FMLOCAL
+	/lb FMLOCAL
+	/bitmapsave FMLOCAL
+	/is FMLOCAL
+	/cf FMLOCAL
+/wbytes { 
+	dup 
+	8 eq {pop} {1 eq {7 add 8 idiv} {3 add 4 idiv} ifelse} ifelse
+	} bind def
+/BEGINBITMAPBWc { 
+	1 {} COMMONBITMAPc
+	} bind def
+/BEGINBITMAPGRAYc { 
+	8 {} COMMONBITMAPc
+	} bind def
+/BEGINBITMAP2BITc { 
+	2 {} COMMONBITMAPc
+	} bind def
+/COMMONBITMAPc { 
+	/r exch def
+	/d exch def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/lb w d wbytes def 
+	sl lb lt {lb ms} if 
+	/bitmapsave save def 
+	r                    
+	/is im 0 lb getinterval def 
+	ws 0 lb getinterval is copy pop 
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{ip} image 
+	bitmapsave restore 
+	grestore
+	} bind def
+/BEGINBITMAPBW { 
+	1 {} COMMONBITMAP
+	} bind def
+/BEGINBITMAPGRAY { 
+	8 {} COMMONBITMAP
+	} bind def
+/BEGINBITMAP2BIT { 
+	2 {} COMMONBITMAP
+	} bind def
+/COMMONBITMAP { 
+	/r exch def
+	/d exch def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/bitmapsave save def 
+	r                    
+	/is w d wbytes string def
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{cf is readhexstring pop} image
+	bitmapsave restore 
+	grestore
+	} bind def
+	/proc1 FMLOCAL
+	/proc2 FMLOCAL
+	/newproc FMLOCAL
+/Fmcc {
+    /proc2 exch cvlit def
+    /proc1 exch cvlit def
+    /newproc proc1 length proc2 length add array def
+    newproc 0 proc1 putinterval
+    newproc proc1 length proc2 putinterval
+    newproc cvx
+} bind def
+/ngrayt 256 array def
+/nredt 256 array def
+/nbluet 256 array def
+/ngreent 256 array def
+	/gryt FMLOCAL
+	/blut FMLOCAL
+	/grnt FMLOCAL
+	/redt FMLOCAL
+	/indx FMLOCAL
+	/cynu FMLOCAL
+	/magu FMLOCAL
+	/yelu FMLOCAL
+	/k FMLOCAL
+	/u FMLOCAL
+/colorsetup {
+	currentcolortransfer
+	/gryt exch def
+	/blut exch def
+	/grnt exch def
+	/redt exch def
+	0 1 255 {
+		/indx exch def
+		/cynu 1 red indx get 255 div sub def
+		/magu 1 green indx get 255 div sub def
+		/yelu 1 blue indx get 255 div sub def
+		/k cynu magu min yelu min def
+		/u k currentundercolorremoval exec def
+		nredt indx 1 0 cynu u sub max sub redt exec put
+		ngreent indx 1 0 magu u sub max sub grnt exec put
+		nbluet indx 1 0 yelu u sub max sub blut exec put
+		ngrayt indx 1 k currentblackgeneration exec sub gryt exec put
+	} for
+	{255 mul cvi nredt exch get}
+	{255 mul cvi ngreent exch get}
+	{255 mul cvi nbluet exch get}
+	{255 mul cvi ngrayt exch get}
+	setcolortransfer
+	{pop 0} setundercolorremoval
+	{} setblackgeneration
+	} bind def
+	/tran FMLOCAL
+/fakecolorsetup {
+	/tran 256 string def
+	0 1 255 {/indx exch def 
+		tran indx
+		red indx get 77 mul
+		green indx get 151 mul
+		blue indx get 28 mul
+		add add 256 idiv put} for
+	currenttransfer
+	{255 mul cvi tran exch get 255.0 div}
+	exch Fmcc settransfer
+} bind def
+/BITMAPCOLOR { 
+	/d 8 def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/bitmapsave save def 
+	colorsetup
+	/is w d wbytes string def
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{cf is readhexstring pop} {is} {is} true 3 colorimage 
+	bitmapsave restore 
+	grestore
+	} bind def
+/BITMAPCOLORc { 
+	/d 8 def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/lb w d wbytes def 
+	sl lb lt {lb ms} if 
+	/bitmapsave save def 
+	colorsetup
+	/is im 0 lb getinterval def 
+	ws 0 lb getinterval is copy pop 
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{ip} {is} {is} true 3 colorimage
+	bitmapsave restore 
+	grestore
+	} bind def
+/BITMAPTRUECOLORc { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        
+        /is w string def
+        
+        ws 0 w getinterval is copy pop 
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        {ip} {gip} {bip} true 3 colorimage
+        bitmapsave restore 
+        grestore
+        } bind def
+/BITMAPTRUECOLOR { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        /is w string def
+        /gis w string def
+        /bis w string def
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        { cf is readhexstring pop } 
+        { cf gis readhexstring pop } 
+        { cf bis readhexstring pop } 
+        true 3 colorimage 
+        bitmapsave restore 
+        grestore
+        } bind def
+/BITMAPTRUEGRAYc { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        
+        /is w string def
+        
+        ws 0 w getinterval is copy pop 
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        {ip gip bip w gray} image
+        bitmapsave restore 
+        grestore
+        } bind def
+/ww FMLOCAL
+/r FMLOCAL
+/g FMLOCAL
+/b FMLOCAL
+/i FMLOCAL
+/gray { 
+        /ww exch def
+        /b exch def
+        /g exch def
+        /r exch def
+        0 1 ww 1 sub { /i exch def r i get .299 mul g i get .587 mul
+			b i get .114 mul add add r i 3 -1 roll floor cvi put } for
+        r
+        } bind def
+/BITMAPTRUEGRAY { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        /is w string def
+        /gis w string def
+        /bis w string def
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        { cf is readhexstring pop 
+          cf gis readhexstring pop 
+          cf bis readhexstring pop w gray}  image
+        bitmapsave restore 
+        grestore
+        } bind def
+/BITMAPGRAY { 
+	8 {fakecolorsetup} COMMONBITMAP
+	} bind def
+/BITMAPGRAYc { 
+	8 {fakecolorsetup} COMMONBITMAPc
+	} bind def
+/ENDBITMAP {
+	} bind def
+end 
+	/ALDsave FMLOCAL
+	/ALDmatrix matrix def ALDmatrix currentmatrix pop
+/StartALD {
+	/ALDsave save def
+	 savematrix
+	 ALDmatrix setmatrix
+	} bind def
+/InALD {
+	 restorematrix
+	} bind def
+/DoneALD {
+	 ALDsave restore
+	} bind def
+%%EndProlog
+%%BeginSetup
+(3.0) FMVERSION
+1 1 612 792 0 1 11 FMDOCUMENT
+0 0 /Times-Italic FMFONTDEFINE
+1 0 /Times-Roman FMFONTDEFINE
+2 0 /Times-Bold FMFONTDEFINE
+3 0 /Courier FMFONTDEFINE
+32 FMFILLS
+0 0 FMFILL
+1 0.1 FMFILL
+2 0.3 FMFILL
+3 0.5 FMFILL
+4 0.7 FMFILL
+5 0.9 FMFILL
+6 0.97 FMFILL
+7 1 FMFILL
+8 <0f1e3c78f0e1c387> FMFILL
+9 <0f87c3e1f0783c1e> FMFILL
+10 <cccccccccccccccc> FMFILL
+11 <ffff0000ffff0000> FMFILL
+12 <8142241818244281> FMFILL
+13 <03060c183060c081> FMFILL
+14 <c06030180c060381> FMFILL
+16 1 FMFILL
+17 0.9 FMFILL
+18 0.7 FMFILL
+19 0.5 FMFILL
+20 0.3 FMFILL
+21 0.1 FMFILL
+22 0.03 FMFILL
+23 0 FMFILL
+24 <f0e1c3870f1e3c78> FMFILL
+25 <f0783c1e0f87c3e1> FMFILL
+26 <3333333333333333> FMFILL
+27 <0000ffff0000ffff> FMFILL
+28 <7ebddbe7e7dbbd7e> FMFILL
+29 <fcf9f3e7cf9f3f7e> FMFILL
+30 <3f9fcfe7f3f9fc7e> FMFILL
+%%EndSetup
+%%Page: "31" 1
+%%BeginPaperSize: Letter
+%%EndPaperSize
+612 792 0 FMBEGINPAGE
+144.33 684 468.5 694 R
+7 X
+0 K
+V
+144.33 106.33 468.5 116.33 R
+V
+0 9 Q
+0 X
+(31) 459.35 110.33 T
+145.16 683.91 144.17 684 145.16 684.09 144.67 684 4 Y
+V
+467.34 684.09 468.33 684 467.34 683.91 467.83 684 4 Y
+V
+144.67 684 467.83 684 2 L
+0.5 H
+0 Z
+N
+1 10 Q
+7 X
+1 K
+(Chapter) 171 673.33 T
+(8Practical C++ Programming) 205.14 673.33 T
+144 579 252 670 R
+6 X
+0 K
+V
+0 F
+0 X
+(\245) 150 657.33 T
+(Teacher\325s Notes) 159 657.33 T
+(\245) 150 642.33 T
+(Live Demonstration) 159 642.33 T
+(\245) 150 627.33 T
+(Classroom) 159 627.33 T
+(Presentation) 159 615.33 T
+(Suggestions) 159 603.33 T
+(\245) 150 588.33 T
+(Review Questions) 159 588.33 T
+1 96 Q
+-9.6 (8) 425.94 606 S
+0 4 Q
+7 X
+1 K
+(8:) 331.4 553 T
+0 24 Q
+0 X
+0 K
+(More Control) 335.73 553 T
+(Statements) 364.4 527 T
+0 10 Q
+(Grammar, which knows how to control even kings...) 260.01 461.33 T
+1 F
+(\321 Moli\217re) 341.97 442.33 T
+0 18 Q
+(T) 144.33 406 T
+(eacher) 152.68 406 T
+(\325) 202.3 406 T
+(s Notes) 205.97 406 T
+1 10 Q
+1.06 (Here\325s where we teach students about the remainder of the control statements.) 144.33 385.33 P
+(These include) 144.33 372.33 T
+2 9 Q
+(for) 202.62 372.33 T
+1 10 Q
+(,) 214.1 372.33 T
+2 9 Q
+(switch) 219.1 372.33 T
+1 10 Q
+(, and) 243.56 372.33 T
+2 9 Q
+(break) 265.49 372.33 T
+1 10 Q
+(.) 287.96 372.33 T
+0.2 (The) 144.33 353.33 P
+2 9 Q
+0.18 (for) 162.57 353.33 P
+1 10 Q
+0.2 ( statement you find in other languages is nothing like the) 174.05 353.33 P
+2 9 Q
+0.18 (for) 405.82 353.33 P
+1 10 Q
+0.2 (statement in) 419.72 353.33 P
+0.37 (C++. It allows the programmer to explicitly control the way the control variable) 144.33 340.33 P
+0.79 (moves through the data. For example, in the pointer chapter we will use some-) 144.33 327.33 P
+(thing like:) 144.33 314.33 T
+3 8 Q
+-0.8 (for \050cur_ptr = first_ptr; cur_ptr != NULL; cur_ptr = cur_ptr->next\051) 162.33 296.67 S
+-0.8 (// ...) 178.32 286.67 S
+1 10 Q
+(to loop through a linked list.) 144.33 269.33 T
+1.99 (Some languages prohibit you from changing the control variable inside of a) 144.33 250.33 P
+1.14 (loop. C++ contains no such limitation. You can change the control variable at) 144.33 237.33 P
+0.51 (will. The figure on Slide) 144.33 224.33 P
+0.51 (164 is very good illustration of how C++ treats the) 246.87 224.33 P
+2 9 Q
+0.46 (for) 457.02 224.33 P
+1 10 Q
+1.5 (statement. It\325s merely a repackaging of statements that could easily go into a) 144.33 211.33 P
+2 9 Q
+(while) 144.33 198.33 T
+1 10 Q
+( statement.) 164.81 198.33 T
+1.86 (The) 144.33 179.33 P
+2 9 Q
+1.67 (switch) 164.24 179.33 P
+1 10 Q
+1.86 ( statement is somewhat complex. There are several style rules we) 188.7 179.33 P
+(always follow to make our code easier to read) 144.33 166.33 T
+(and more reliable. These are:) 330.32 166.33 T
+(\245) 144.33 147.33 T
+(Always end each) 162.33 147.33 T
+2 9 Q
+(case) 233.1 147.33 T
+1 10 Q
+( statement with) 249.07 147.33 T
+2 9 Q
+(break) 312.65 147.33 T
+1 10 Q
+( or) 335.12 147.33 T
+3 F
+(// Fall Through) 348.44 147.33 T
+1 F
+(.) 438.39 147.33 T
+(\245) 144.33 130.33 T
+(Always put a) 162.33 130.33 T
+2 9 Q
+(break) 217.57 130.33 T
+1 10 Q
+( at the end of the last) 240.04 130.33 T
+2 9 Q
+(case) 325.81 130.33 T
+1 10 Q
+(.) 341.79 130.33 T
+FMENDPAGE
+%%EndPage: "31" 2
+%%Page: "32" 2
+612 792 0 FMBEGINPAGE
+144.33 684 468.5 694 R
+7 X
+0 K
+V
+0 9 Q
+0 X
+(Chapter) 336.16 688 T
+(8: More Control Statements) 367.87 688 T
+145.16 683.91 144.17 684 145.16 684.09 144.67 684 4 Y
+V
+467.34 684.09 468.33 684 467.34 683.91 467.83 684 4 Y
+V
+144.67 684 467.83 684 2 L
+7 X
+V
+0.5 H
+0 Z
+0 X
+N
+144.36 106.34 468.36 116.35 R
+7 X
+V
+0 X
+(32) 459.37 110.35 T
+144.33 126 468.5 666 R
+7 X
+V
+1 10 Q
+0 X
+(\245) 144.33 659.33 T
+(Always include a) 162.33 659.33 T
+2 9 Q
+(default) 234.22 659.33 T
+1 10 Q
+( case even if it is only:) 261.19 659.33 T
+3 8 Q
+-0.8 (default:) 162.33 643.67 S
+-0.8 (// Do nothing) 178.32 633.67 S
+-0.8 (break;) 178.32 623.67 S
+1 10 Q
+1.97 (Finally we introduce the) 144.33 606.33 P
+2 9 Q
+1.77 (switch) 252.15 606.33 P
+1 10 Q
+1.97 (,) 276.62 606.33 P
+2 9 Q
+1.77 (break) 283.58 606.33 P
+1 10 Q
+1.97 (, and) 306.05 606.33 P
+2 9 Q
+1.77 (continue) 331.92 606.33 P
+1 10 Q
+1.97 ( statements. These state-) 364.88 606.33 P
+1.66 (ments can be tricky. The) 144.33 593.33 P
+2 9 Q
+1.49 (break) 253.66 593.33 P
+1 10 Q
+1.66 ( statement exits a) 276.13 593.33 P
+2 9 Q
+1.49 (switch) 354.39 593.33 P
+1 10 Q
+1.66 ( or looping statement) 378.85 593.33 P
+1.3 (\050for, while\051. The) 144.33 580.33 P
+2 9 Q
+1.17 (continue) 216.8 580.33 P
+1 10 Q
+1.3 ( statements starts a loop over from the top. It works) 249.76 580.33 P
+(only on loops not on switches.) 144.33 567.33 T
+0 18 Q
+(Live Demonstration) 144.33 531 T
+1 10 Q
+(Slide) 144.33 510.33 T
+(165) 167.38 510.33 T
+0 F
+(cent/cent.cc) 184.87 510.33 T
+1 F
+(Slide) 144.33 491.33 T
+(166) 167.38 491.33 T
+0 F
+(seven/seven.cc) 184.87 491.33 T
+1 F
+(Slide) 144.33 472.33 T
+(175) 167.38 472.33 T
+0 F
+(calc-fig/calc.cc) 184.87 472.33 T
+0 18 Q
+(Classr) 144.33 436 T
+(oom Pr) 190.66 436 T
+(esentation Suggestions) 243.46 436 T
+1 10 Q
+1.16 (Emphasis should be placed on the fact that) 144.33 415.33 P
+2 9 Q
+1.04 (for) 326.83 415.33 P
+1 10 Q
+1.16 ( is merely a repackaging of the) 338.31 415.33 P
+2 9 Q
+(while) 144.33 402.33 T
+1 10 Q
+( loop. This is illustrated by the figure on Slide) 164.81 402.33 T
+(164.) 351.09 402.33 T
+2.19 (If possible, show the programs on Slide) 144.33 383.33 P
+2.19 (165 and Slide) 318.47 383.33 P
+2.19 (166 live. Single step) 380.31 383.33 P
+(through them to show the students what happened.) 144.33 370.33 T
+144.33 333.45 468.5 358 C
+144.33 333.45 468.5 358 R
+7 X
+0 K
+V
+144.33 344.35 468.33 353.35 R
+V
+1 12 Q
+0 X
+(NOTE) 290.35 345.35 T
+90 72 522 720 C
+1 10 Q
+0 X
+0 K
+0.3 (Many people believe that the) 162.33 326.78 P
+2 9 Q
+0.27 (default) 282.35 326.78 P
+1 10 Q
+0.3 ( case of a) 309.31 326.78 P
+2 9 Q
+0.27 (switch) 350.46 326.78 P
+1 10 Q
+0.3 ( statement must be) 374.93 326.78 P
+1.88 (the last statement. This is not true, the) 162.33 313.78 P
+2 9 Q
+1.69 (default) 331.71 313.78 P
+1 10 Q
+1.88 ( may be first, last, or) 358.67 313.78 P
+(anywhere.) 162.33 300.78 T
+1.96 (Starting with Slide) 144.33 281.78 P
+1.96 (170 we begin to teach some of the style rules used with) 225.72 281.78 P
+2 9 Q
+2.21 (switch) 144.33 268.78 P
+1 10 Q
+2.46 (statements. We first present a code fragment that doesn\325t follow the) 173.26 268.78 P
+0.93 (rules, followed by a corrected fragment. Emphasize that these rules make your) 144.33 255.78 P
+(code clearer, easier to maintain and more reliable.) 144.33 242.78 T
+2.62 (For example, the code on Slide) 144.33 223.78 P
+2.62 (172 contains a problem. We\325ve just added) 284.29 223.78 P
+1.06 (\322case) 144.33 210.78 P
+1.06 (3.\323 We didn\325t have a) 168.47 210.78 P
+2 9 Q
+0.95 (break) 259.23 210.78 P
+1 10 Q
+1.06 ( at the end of \322case 2\323 on the previous page.) 281.7 210.78 P
+0.85 (Normally this would be OK as it was the last case in the statement. But we\325ve) 144.33 197.78 P
+0.69 (added \322case 3\323 and caused trouble at \322case 2.\323 In this example, if) 144.33 184.78 P
+3 F
+1.65 (control) 416.67 184.78 P
+1 F
+0.69 ( is) 458.65 184.78 P
+(2 the output is:) 144.33 171.78 T
+3 8 Q
+-0.8 (Working) 162.33 154.11 S
+-0.8 (Closing down) 162.33 144.11 S
+FMENDPAGE
+%%EndPage: "32" 3
+%%Page: "33" 3
+612 792 0 FMBEGINPAGE
+144.33 684 468.5 694 R
+7 X
+0 K
+V
+0 9 Q
+0 X
+(Chapter) 336.16 688 T
+(8: More Control Statements) 367.87 688 T
+145.16 683.91 144.17 684 145.16 684.09 144.67 684 4 Y
+V
+467.34 684.09 468.33 684 467.34 683.91 467.83 684 4 Y
+V
+144.67 684 467.83 684 2 L
+7 X
+V
+0.5 H
+0 Z
+0 X
+N
+144.36 106.34 468.36 116.35 R
+7 X
+V
+0 X
+(33) 459.37 110.35 T
+144.33 126 468.5 666 R
+7 X
+V
+1 10 Q
+0 X
+(This is not what the programmer wanted.) 144.33 659.33 T
+2.78 (Finally we present) 144.33 640.33 P
+2 9 Q
+2.5 (switch) 229 640.33 P
+1 10 Q
+2.78 (,) 253.47 640.33 P
+2 9 Q
+2.5 (break) 261.24 640.33 P
+1 10 Q
+2.78 (, and) 283.71 640.33 P
+2 9 Q
+2.5 (continue) 311.19 640.33 P
+1 10 Q
+2.78 (. The) 344.15 640.33 P
+2 9 Q
+2.5 (break) 372.74 640.33 P
+1 10 Q
+2.78 ( statement works) 395.21 640.33 P
+2.66 (inside of loops and) 144.33 627.33 P
+2 9 Q
+2.39 (switch) 233.27 627.33 P
+1 10 Q
+2.66 ( statements. The) 257.73 627.33 P
+2 9 Q
+2.39 (continue) 333.45 627.33 P
+1 10 Q
+2.66 ( statement works inside) 366.41 627.33 P
+(loops only.) 144.33 614.33 T
+0.62 (In our diagram we have) 144.33 595.33 P
+2 9 Q
+0.56 (continue) 244.84 595.33 P
+1 10 Q
+0.62 ( inside a) 277.79 595.33 P
+2 9 Q
+0.56 (switch) 315.45 595.33 P
+1 10 Q
+0.62 (. This works because the) 339.92 595.33 P
+2 9 Q
+0.56 (switch) 444.04 595.33 P
+1 10 Q
+1.25 (is inside a loop. The) 144.33 582.33 P
+2 9 Q
+1.12 (continue) 233.86 582.33 P
+1 10 Q
+1.25 ( doesn\325t care about the) 266.82 582.33 P
+2 9 Q
+1.12 (switch) 366.04 582.33 P
+1 10 Q
+1.25 (, it cares about the) 390.5 582.33 P
+(loop.) 144.33 569.33 T
+3.4 (If possible, step through the program on Slide) 144.33 550.33 P
+3.4 (175 to illustrate the paths) 353.85 550.33 P
+(outlined in the diagram.) 144.33 537.33 T
+0 18 Q
+(Review Questions) 144.33 501 T
+1 10 Q
+(1.) 144.33 480.33 T
+0.5 (Why do C++ programs count to five by saying \3220, 1, 2, 3, 4?\323 Why should) 162.33 480.33 P
+(you learn to count that way?) 162.33 467.33 T
+1.7 (C++ uses \322zero based\323 counting. For example, an array with 5 elements) 162.33 450.33 P
+(uses the numbers 0, 1, 2, 3, 4 to index the array. \050Page 118.\051) 162.33 437.33 T
+(2.) 144.33 420.33 T
+(Write a) 162.33 420.33 T
+2 9 Q
+(for) 194.53 420.33 T
+1 10 Q
+( statement to zero the following array:) 206 420.33 T
+3 8 Q
+-0.8 (int data[10];) 162.33 404.67 S
+1 10 Q
+(\050Did you call your index \322i\323? If so go back and give it a real name.\051) 162.33 389.33 T
+3 8 Q
+-0.8 (for \050data_index = 0; data_index < 10; ++data_index\051) 162.33 363.67 S
+-0.8 (data[data_index] = 0;) 178.32 353.67 S
+1 10 Q
+(\050Page 117.\051) 162.33 338.33 T
+(3.) 144.33 321.33 T
+(Why do we end each) 162.33 321.33 T
+2 9 Q
+(case) 248.65 321.33 T
+1 10 Q
+( with) 264.62 321.33 T
+2 9 Q
+(break) 287.38 321.33 T
+1 10 Q
+( or) 309.85 321.33 T
+3 F
+(// Fall through) 323.17 321.33 T
+1 F
+(?) 413.13 321.33 T
+2.82 (Without the) 162.33 304.33 P
+3 F
+6.76 (// Fall through) 217.93 304.33 P
+1 F
+2.82 ( we can\325t tell whether or not the) 321.4 304.33 P
+0.35 (programmer who wrote his code intended for the program to fall through to) 162.33 291.33 P
+0.26 (the next case or forgot to put in the break. The) 162.33 278.33 P
+3 F
+0.63 (// Fall through) 352.87 278.33 P
+1 F
+0.26 ( state-) 444.09 278.33 P
+0.34 (ment tells everyone, \322Yes, you are supposed to fall through to the next case) 162.33 265.33 P
+(here.\323 \050Page 123.\051) 162.33 252.33 T
+(4.) 144.33 235.33 T
+(Why do we always put a) 162.33 235.33 T
+2 9 Q
+(break) 263.37 235.33 T
+1 10 Q
+( at the end of each) 285.84 235.33 T
+2 9 Q
+(switch) 361.33 235.33 T
+1 10 Q
+(?) 385.79 235.33 T
+0.22 (Because some day we might add another) 162.33 218.33 P
+2 9 Q
+0.2 (case) 329.61 218.33 P
+1 10 Q
+0.22 ( onto the end of the) 345.59 218.33 P
+2 9 Q
+0.2 (switch) 426.88 218.33 P
+1 10 Q
+0.22 ( and) 451.34 218.33 P
+0.5 (forget to go back and put in the) 162.33 205.33 P
+2 9 Q
+0.45 (break) 294.02 205.33 P
+1 10 Q
+0.5 ( that was missing. Also, if we always) 316.49 205.33 P
+0.41 (put in the) 162.33 192.33 P
+2 9 Q
+0.37 (break) 203.82 192.33 P
+1 10 Q
+0.41 (, we don\325t have to think about whether or not we can safely) 226.28 192.33 P
+(omit it. \050Page 124.\051) 162.33 179.33 T
+(5.) 144.33 162.33 T
+(What will) 162.33 162.33 T
+2 9 Q
+(continue) 204.53 162.33 T
+1 10 Q
+(do inside of a) 239.73 162.33 T
+2 9 Q
+(while) 296.36 162.33 T
+1 10 Q
+(?) 316.84 162.33 T
+(It causes the program to jump to the top of the loop. \050Page 92.\051) 162.33 145.33 T
+FMENDPAGE
+%%EndPage: "33" 4
+%%Page: "34" 4
+612 792 0 FMBEGINPAGE
+144.33 684 468.5 694 R
+7 X
+0 K
+V
+0 9 Q
+0 X
+(Chapter) 336.16 688 T
+(8: More Control Statements) 367.87 688 T
+145.16 683.91 144.17 684 145.16 684.09 144.67 684 4 Y
+V
+467.34 684.09 468.33 684 467.34 683.91 467.83 684 4 Y
+V
+144.67 684 467.83 684 2 L
+7 X
+V
+0.5 H
+0 Z
+0 X
+N
+144.36 106.34 468.36 116.35 R
+7 X
+V
+0 X
+(34) 459.37 110.35 T
+144.33 126 468.5 666 R
+7 X
+V
+1 10 Q
+0 X
+(6.) 144.33 659.33 T
+(What will) 162.33 659.33 T
+2 9 Q
+(continue) 204.53 659.33 T
+1 10 Q
+(do inside of a) 239.73 659.33 T
+2 9 Q
+(for) 296.36 659.33 T
+1 10 Q
+(?) 307.84 659.33 T
+0.52 (It causes the program to update the loop counter and jump to the top of the) 162.33 642.33 P
+(loop. \050Pages 92, 125.\051) 162.33 629.33 T
+(7.) 144.33 612.33 T
+(What will) 162.33 612.33 T
+2 9 Q
+(continue) 204.53 612.33 T
+1 10 Q
+(do inside of a) 239.73 612.33 T
+2 9 Q
+(switch) 296.36 612.33 T
+1 10 Q
+(? \050This is a trick question.\051) 320.83 612.33 T
+1.77 (This is a trick question because you can\325t put a) 162.33 595.33 P
+2 9 Q
+1.6 (continue) 369.95 595.33 P
+1 10 Q
+1.77 ( inside a) 402.9 595.33 P
+2 9 Q
+1.6 (switch) 444.04 595.33 P
+1 10 Q
+0.42 (statement. The continue statement only works inside a loop such as a) 162.33 582.33 P
+2 9 Q
+0.38 (for) 445.78 582.33 P
+1 10 Q
+0.42 ( or) 457.26 582.33 P
+2 9 Q
+(while) 162.33 569.33 T
+1 10 Q
+( loop.) 182.81 569.33 T
+1.53 (The only way you can put a) 162.33 552.33 P
+2 9 Q
+1.38 (continue) 286.6 552.33 P
+1 10 Q
+1.53 ( inside a) 319.56 552.33 P
+2 9 Q
+1.38 (switch) 359.98 552.33 P
+1 10 Q
+1.53 ( is to put the) 384.44 552.33 P
+2 9 Q
+1.38 (switch) 444.04 552.33 P
+1 10 Q
+1.05 (inside a loop. This will put the) 162.33 539.33 P
+2 9 Q
+0.94 (continue) 294.07 539.33 P
+1 10 Q
+1.05 ( inside a loop. When executed the) 327.02 539.33 P
+(continue will start at the top of the loop. \050Page 125.\051) 162.33 526.33 T
+(8.) 144.33 509.33 T
+(What will) 162.33 509.33 T
+2 9 Q
+(break) 204.53 509.33 T
+1 10 Q
+(do inside of a) 229.25 509.33 T
+2 9 Q
+(while) 285.87 509.33 T
+1 10 Q
+(?) 306.35 509.33 T
+(It causes the program to exit the loop. \050Pages 91, 125.\051) 162.33 492.33 T
+(9.) 144.33 475.33 T
+(What will) 162.33 475.33 T
+2 9 Q
+(break) 204.53 475.33 T
+1 10 Q
+(do inside of a) 229.25 475.33 T
+2 9 Q
+(for) 285.87 475.33 T
+1 10 Q
+(?) 297.35 475.33 T
+(It causes the program to exit the loop. \050Pages 191, 25.\051) 162.33 458.33 T
+(10.) 144.33 441.33 T
+(What will) 162.33 441.33 T
+2 9 Q
+(break) 204.53 441.33 T
+1 10 Q
+(do inside of a) 229.25 441.33 T
+2 9 Q
+(switch) 285.87 441.33 T
+1 10 Q
+(? \050This is) 310.34 441.33 T
+0 F
+(not) 350.04 441.33 T
+1 F
+( a trick question.\051) 362.81 441.33 T
+(It causes the program to exit the switch. \050Pages 121, 125\051.) 162.33 424.33 T
+(11.) 144.33 407.33 T
+1.85 (Discuss the pros and cons of putting the) 162.33 407.33 P
+2 9 Q
+1.67 (default) 339.28 407.33 P
+1 10 Q
+1.85 ( statement at the end of) 366.24 407.33 P
+0.45 (every) 162.33 394.33 P
+2 9 Q
+0.4 (switch) 187.48 394.33 P
+1 10 Q
+0.45 (. Is there a case where putting the) 211.94 394.33 P
+2 9 Q
+0.4 (default) 351.82 394.33 P
+1 10 Q
+0.45 ( statement somewhere) 378.78 394.33 P
+(else might be useful?) 162.33 381.33 T
+0.91 (Advantage: If you always put the default at the end of the) 162.33 364.33 P
+2 9 Q
+0.82 (switch) 405.86 364.33 P
+1 10 Q
+0.91 (, you can) 430.32 364.33 P
+(always find it easily.) 162.33 351.33 T
+1.32 (Disadvantage: Suppose you want the fifth case of a ten case) 162.33 334.33 P
+2 9 Q
+1.18 (switch) 418.57 334.33 P
+1 10 Q
+1.32 ( state-) 443.04 334.33 P
+0.71 (ment to fall through to the default case. In this case the \322natural\323 place for) 162.33 321.33 P
+(the) 162.33 308.33 T
+2 9 Q
+(default) 177.04 308.33 T
+1 10 Q
+( statement is just after the fifth case, not the end.) 204.01 308.33 T
+FMENDPAGE
+%%EndPage: "34" 5
+%%Trailer
+%%BoundingBox: 0 0 612 792
+%%Pages: 4 1
+%%DocumentFonts: Times-Italic
+%%+ Times-Roman
+%%+ Times-Bold
+%%+ Courier

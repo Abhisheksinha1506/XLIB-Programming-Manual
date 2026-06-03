@@ -1,0 +1,43 @@
+The following bugs are in the first printing of the book:
+
+	pg. 31  the equation should not be divided by N.
+
+	pg. 359 there is a note indicating Section 14.1 
+	discusses how to use the wais.pl script.  It does not.
+	There is a tiny bit about it in Section 20.3.
+
+	pg. 371 EMAIL should be feed_email, and on the same line, there should
+	be a backslash (\) before the hyphen after the underscore.  Also, the open
+	command 11 lines further down should read:
+
+  		open (MESSAGE,"| mail $webmaster $FORM{feed_email}");
+
+	(just move the second double quote to the end)
+
+The following bugs are in the second printing of the book:
+
+	pg. 31  the equation should not be divided by N.
+	
+	pg. 359 there is a note indicating Section 14.1 
+	discusses how to use the wais.pl script.  It does not.
+	There is a tiny bit about it in Section 20.3.
+
+The above errors are fixed in the third printing of the book.
+
+The following bugs are in earlier versions of the examples in this archive,
+fixed in this version:
+
+	comments script: &evil_chacters should be &evil_characters
+
+	comments, register, and alias-search scripts: missing backslash (\) 
+	before the hyphen after the underscore.  You may want to allow 
+	the period character as a valid character.  I simply 
+	added <<\.>> after the <<+>>.
+
+	There have been some reports of problems with using the scripts with
+	Perl 5, which we haven't verified yet.
+
+	To use htget, you may need to run the following command (as 
+	superuser) to make perl happy:
+
+		cd /usr/include; h2ph * sys/*

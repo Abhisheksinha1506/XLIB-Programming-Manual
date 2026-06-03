@@ -1,0 +1,16 @@
+These files were originally compressed in UNIX format.  I created this
+PKZIP file so the files can be accessed by PC users.  In doing so, I
+changed some of the file extensions to meet the DOS 8+3 convention.
+
+Here are the ones I changed:
+
+makefile.unix  --> makefile.unx
+standard.fonts --> standard.fon
+troff.test     --> troff.tst
+two.font       --> two.fon
+
+
+--
+Ellen Siever
+Production Tools Specialist
+O'Reilly & Associates, Inc.

@@ -1,0 +1,1639 @@
+%%BoundingBox: (atend)
+%%Pages: (atend)
+%%DocumentFonts: (atend)
+%%EndComments
+%
+%
+/FMversion (3.0) def 
+	/FMPrintInColor systemdict /colorimage known
+		systemdict /currentcolortransfer known or def
+/FrameDict 195 dict def 
+systemdict /errordict known not {/errordict 10 dict def
+		errordict /rangecheck {stop} put} if
+FrameDict /tmprangecheck errordict /rangecheck get put 
+errordict /rangecheck {FrameDict /bug true put} put 
+FrameDict /bug false put 
+mark 
+currentfile 5 string readline
+00
+0000000000
+cleartomark 
+errordict /rangecheck FrameDict /tmprangecheck get put 
+FrameDict /bug get { 
+	/readline {
+		/gstring exch def
+		/gfile exch def
+		/gindex 0 def
+		{
+			gfile read pop 
+			dup 10 eq {exit} if 
+			dup 13 eq {exit} if 
+			gstring exch gindex exch put 
+			/gindex gindex 1 add def 
+		} loop
+		pop 
+		gstring 0 gindex getinterval true 
+		} def
+	} if
+/FMVERSION {
+	FMversion ne {
+		/Times-Roman findfont 18 scalefont setfont
+		100 100 moveto
+		(FrameMaker version does not match postscript_prolog!)
+		dup =
+		show showpage
+		} if
+	} def 
+/FMLOCAL {
+	FrameDict begin
+	0 def 
+	end 
+	} def 
+	/gstring FMLOCAL
+	/gfile FMLOCAL
+	/gindex FMLOCAL
+	/orgxfer FMLOCAL
+	/orgproc FMLOCAL
+	/organgle FMLOCAL
+	/orgfreq FMLOCAL
+	/yscale FMLOCAL
+	/xscale FMLOCAL
+	/manualfeed FMLOCAL
+	/paperheight FMLOCAL
+	/paperwidth FMLOCAL
+/FMDOCUMENT { 
+	array /FMfonts exch def 
+	/#copies exch def
+	FrameDict begin
+	0 ne dup {setmanualfeed} if
+	/manualfeed exch def
+	/paperheight exch def
+	/paperwidth exch def
+	/yscale exch def
+	/xscale exch def
+	currenttransfer cvlit /orgxfer exch def
+	currentscreen cvlit /orgproc exch def
+	/organgle exch def /orgfreq exch def
+	setpapername 
+	manualfeed {true} {papersize} ifelse 
+	{manualpapersize} {false} ifelse 
+	{desperatepapersize} if
+	end 
+	} def 
+	/pagesave FMLOCAL
+	/orgmatrix FMLOCAL
+	/landscape FMLOCAL
+/FMBEGINPAGE { 
+	FrameDict begin 
+	/pagesave save def
+	3.86 setmiterlimit
+	/landscape exch 0 ne def
+	landscape { 
+		90 rotate 0 exch neg translate pop 
+		}
+		{pop pop}
+		ifelse
+	xscale yscale scale
+	/orgmatrix matrix def
+	gsave 
+	} def 
+/FMENDPAGE {
+	grestore 
+	pagesave restore
+	end 
+	showpage
+	} def 
+/FMFONTDEFINE { 
+	FrameDict begin
+	findfont 
+	ReEncode 
+	1 index exch 
+	definefont 
+	FMfonts 3 1 roll 
+	put
+	end 
+	} def 
+/FMFILLS {
+	FrameDict begin
+	array /fillvals exch def
+	end 
+	} def 
+/FMFILL {
+	FrameDict begin
+	 fillvals 3 1 roll put
+	end 
+	} def 
+/FMNORMALIZEGRAPHICS { 
+	newpath
+	0.0 0.0 moveto
+	1 setlinewidth
+	0 setlinecap
+	0 0 0 sethsbcolor
+	0 setgray 
+	} bind def
+	/fx FMLOCAL
+	/fy FMLOCAL
+	/fh FMLOCAL
+	/fw FMLOCAL
+	/llx FMLOCAL
+	/lly FMLOCAL
+	/urx FMLOCAL
+	/ury FMLOCAL
+/FMBEGINEPSF { 
+	end 
+	/FMEPSF save def 
+	/showpage {} def 
+	FMNORMALIZEGRAPHICS 
+	[/fy /fx /fh /fw /ury /urx /lly /llx] {exch def} forall 
+	fx fy translate 
+	rotate
+	fw urx llx sub div fh ury lly sub div scale 
+	llx neg lly neg translate 
+	} bind def
+/FMENDEPSF {
+	FMEPSF restore
+	FrameDict begin 
+	} bind def
+FrameDict begin 
+/setmanualfeed {
+%%BeginFeature *ManualFeed True
+	 statusdict /manualfeed true put
+%%EndFeature
+	} def
+/max {2 copy lt {exch} if pop} bind def
+/min {2 copy gt {exch} if pop} bind def
+/inch {72 mul} def
+/pagedimen { 
+	paperheight sub abs 16 lt exch 
+	paperwidth sub abs 16 lt and
+	{/papername exch def} {pop} ifelse
+	} def
+	/papersizedict FMLOCAL
+/setpapername { 
+	/papersizedict 14 dict def 
+	papersizedict begin
+	/papername /unknown def 
+		/Letter 8.5 inch 11.0 inch pagedimen
+		/LetterSmall 7.68 inch 10.16 inch pagedimen
+		/Tabloid 11.0 inch 17.0 inch pagedimen
+		/Ledger 17.0 inch 11.0 inch pagedimen
+		/Legal 8.5 inch 14.0 inch pagedimen
+		/Statement 5.5 inch 8.5 inch pagedimen
+		/Executive 7.5 inch 10.0 inch pagedimen
+		/A3 11.69 inch 16.5 inch pagedimen
+		/A4 8.26 inch 11.69 inch pagedimen
+		/A4Small 7.47 inch 10.85 inch pagedimen
+		/B4 10.125 inch 14.33 inch pagedimen
+		/B5 7.16 inch 10.125 inch pagedimen
+	end
+	} def
+/papersize {
+	papersizedict begin
+		/Letter {lettertray letter} def
+		/LetterSmall {lettertray lettersmall} def
+		/Tabloid {11x17tray 11x17} def
+		/Ledger {ledgertray ledger} def
+		/Legal {legaltray legal} def
+		/Statement {statementtray statement} def
+		/Executive {executivetray executive} def
+		/A3 {a3tray a3} def
+		/A4 {a4tray a4} def
+		/A4Small {a4tray a4small} def
+		/B4 {b4tray b4} def
+		/B5 {b5tray b5} def
+		/unknown {unknown} def
+	papersizedict dup papername known {papername} {/unknown} ifelse get
+	end
+	/FMdicttop countdictstack 1 add def 
+	statusdict begin stopped end 
+	countdictstack -1 FMdicttop {pop end} for 
+	} def
+/manualpapersize {
+	papersizedict begin
+		/Letter {letter} def
+		/LetterSmall {lettersmall} def
+		/Tabloid {11x17} def
+		/Ledger {ledger} def
+		/Legal {legal} def
+		/Statement {statement} def
+		/Executive {executive} def
+		/A3 {a3} def
+		/A4 {a4} def
+		/A4Small {a4small} def
+		/B4 {b4} def
+		/B5 {b5} def
+		/unknown {unknown} def
+	papersizedict dup papername known {papername} {/unknown} ifelse get
+	end
+	stopped 
+	} def
+/desperatepapersize {
+	statusdict /setpageparams known
+		{
+		paperwidth paperheight 0 1 
+		statusdict begin
+		{setpageparams} stopped pop 
+		end
+		} if
+	} def
+/savematrix {
+	orgmatrix currentmatrix pop
+	} bind def
+/restorematrix {
+	orgmatrix setmatrix
+	} bind def
+/dmatrix matrix def
+/dpi    72 0 dmatrix defaultmatrix dtransform
+    dup mul exch   dup mul add   sqrt def
+/freq dpi 18.75 div 8 div round dup 0 eq {pop 1} if 8 mul dpi exch div def
+/sangle 1 0 dmatrix defaultmatrix dtransform exch atan def
+/DiacriticEncoding [
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /space /exclam /quotedbl
+/numbersign /dollar /percent /ampersand /quotesingle /parenleft
+/parenright /asterisk /plus /comma /hyphen /period /slash /zero /one
+/two /three /four /five /six /seven /eight /nine /colon /semicolon
+/less /equal /greater /question /at /A /B /C /D /E /F /G /H /I /J /K
+/L /M /N /O /P /Q /R /S /T /U /V /W /X /Y /Z /bracketleft /backslash
+/bracketright /asciicircum /underscore /grave /a /b /c /d /e /f /g /h
+/i /j /k /l /m /n /o /p /q /r /s /t /u /v /w /x /y /z /braceleft /bar
+/braceright /asciitilde /.notdef /Adieresis /Aring /Ccedilla /Eacute
+/Ntilde /Odieresis /Udieresis /aacute /agrave /acircumflex /adieresis
+/atilde /aring /ccedilla /eacute /egrave /ecircumflex /edieresis
+/iacute /igrave /icircumflex /idieresis /ntilde /oacute /ograve
+/ocircumflex /odieresis /otilde /uacute /ugrave /ucircumflex
+/udieresis /dagger /.notdef /cent /sterling /section /bullet
+/paragraph /germandbls /registered /copyright /trademark /acute
+/dieresis /.notdef /AE /Oslash /.notdef /.notdef /.notdef /.notdef
+/yen /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/ordfeminine /ordmasculine /.notdef /ae /oslash /questiondown
+/exclamdown /logicalnot /.notdef /florin /.notdef /.notdef
+/guillemotleft /guillemotright /ellipsis /.notdef /Agrave /Atilde
+/Otilde /OE /oe /endash /emdash /quotedblleft /quotedblright
+/quoteleft /quoteright /.notdef /.notdef /ydieresis /Ydieresis
+/fraction /currency /guilsinglleft /guilsinglright /fi /fl /daggerdbl
+/periodcentered /quotesinglbase /quotedblbase /perthousand
+/Acircumflex /Ecircumflex /Aacute /Edieresis /Egrave /Iacute
+/Icircumflex /Idieresis /Igrave /Oacute /Ocircumflex /.notdef /Ograve
+/Uacute /Ucircumflex /Ugrave /dotlessi /circumflex /tilde /macron
+/breve /dotaccent /ring /cedilla /hungarumlaut /ogonek /caron
+] def
+/ReEncode { 
+	dup 
+	length 
+	dict begin 
+	{
+	1 index /FID ne 
+		{def} 
+		{pop pop} ifelse 
+	} forall 
+	0 eq {/Encoding DiacriticEncoding def} if 
+	currentdict 
+	end 
+	} bind def
+/graymode true def
+	/bwidth FMLOCAL
+	/bpside FMLOCAL
+	/bstring FMLOCAL
+	/onbits FMLOCAL
+	/offbits FMLOCAL
+	/xindex FMLOCAL
+	/yindex FMLOCAL
+	/x FMLOCAL
+	/y FMLOCAL
+/setpattern {
+	 /bwidth  exch def
+	 /bpside  exch def
+	 /bstring exch def
+	 /onbits 0 def  /offbits 0 def
+	 freq sangle landscape {90 add} if 
+		{/y exch def
+		 /x exch def
+		 /xindex x 1 add 2 div bpside mul cvi def
+		 /yindex y 1 add 2 div bpside mul cvi def
+		 bstring yindex bwidth mul xindex 8 idiv add get
+		 1 7 xindex 8 mod sub bitshift and 0 ne
+		 {/onbits  onbits  1 add def 1}
+		 {/offbits offbits 1 add def 0}
+		 ifelse
+		}
+		setscreen
+	 {} settransfer
+	 offbits offbits onbits add div FMsetgray
+	/graymode false def
+	} bind def
+/grayness {
+	FMsetgray
+	graymode not {
+		/graymode true def
+		orgxfer cvx settransfer
+		orgfreq organgle orgproc cvx setscreen
+		} if
+	} bind def
+	/HUE FMLOCAL
+	/SAT FMLOCAL
+	/BRIGHT FMLOCAL
+	/Colors FMLOCAL
+FMPrintInColor 
+	
+	{
+	/HUE 0 def
+	/SAT 0 def
+	/BRIGHT 0 def
+	% array of arrays Hue and Sat values for the separations [HUE BRIGHT]
+	/Colors   
+	[[0    0  ]    % black
+	 [0    0  ]    % white
+	 [0.00 1.0]    % red
+	 [0.37 1.0]    % green
+	 [0.60 1.0]    % blue
+	 [0.50 1.0]    % cyan
+	 [0.83 1.0]    % magenta
+	 [0.16 1.0]    % comment / yellow
+	 ] def
+      
+	/BEGINBITMAPCOLOR { 
+		BITMAPCOLOR} def
+	/BEGINBITMAPCOLORc { 
+		BITMAPCOLORc} def
+	/BEGINBITMAPTRUECOLOR { 
+		BITMAPTRUECOLOR } def
+	/BEGINBITMAPCOLORc { 
+		BITMAPTRUECOLORc } def
+	/K { 
+		Colors exch get dup
+		0 get /HUE exch store 
+		1 get /BRIGHT exch store
+		  HUE 0 eq BRIGHT 0 eq and
+			{1.0 SAT sub setgray}
+			{HUE SAT BRIGHT sethsbcolor} 
+		  ifelse
+		} def
+	/FMsetgray { 
+		/SAT exch 1.0 exch sub store 
+		  HUE 0 eq BRIGHT 0 eq and
+			{1.0 SAT sub setgray}
+			{HUE SAT BRIGHT sethsbcolor} 
+		  ifelse
+		} bind def
+	}
+	
+	{
+	/BEGINBITMAPCOLOR { 
+		BITMAPGRAY} def
+	/BEGINBITMAPCOLORc { 
+		BITMAPGRAYc} def
+	/BEGINBITMAPTRUECOLOR { 
+		BITMAPTRUEGRAY } def
+	/BEGINBITMAPTRUECOLORc { 
+		BITMAPTRUEGRAYc } def
+	/FMsetgray {setgray} bind def
+	/K { 
+		pop
+		} def
+	}
+ifelse
+/normalize {
+	transform round exch round exch itransform
+	} bind def
+/dnormalize {
+	dtransform round exch round exch idtransform
+	} bind def
+/lnormalize { 
+	0 dtransform exch cvi 2 idiv 2 mul 1 add exch idtransform pop
+	} bind def
+/H { 
+	lnormalize setlinewidth
+	} bind def
+/Z {
+	setlinecap
+	} bind def
+	/fillvals FMLOCAL
+/X { 
+	fillvals exch get
+	dup type /stringtype eq
+	{8 1 setpattern} 
+	{grayness}
+	ifelse
+	} bind def
+/V { 
+	gsave eofill grestore
+	} bind def
+/N { 
+	stroke
+	} bind def
+/M {newpath moveto} bind def
+/E {lineto} bind def
+/D {curveto} bind def
+/O {closepath} bind def
+	/n FMLOCAL
+/L { 
+ 	/n exch def
+	newpath
+	normalize
+	moveto 
+	2 1 n {pop normalize lineto} for
+	} bind def
+/Y { 
+	L 
+	closepath
+	} bind def
+	/x1 FMLOCAL
+	/x2 FMLOCAL
+	/y1 FMLOCAL
+	/y2 FMLOCAL
+	/rad FMLOCAL
+/R { 
+	/y2 exch def
+	/x2 exch def
+	/y1 exch def
+	/x1 exch def
+	x1 y1
+	x2 y1
+	x2 y2
+	x1 y2
+	4 Y 
+	} bind def
+/RR { 
+	/rad exch def
+	normalize
+	/y2 exch def
+	/x2 exch def
+	normalize
+	/y1 exch def
+	/x1 exch def
+	newpath
+	x1 y1 rad add moveto
+	x1 y2 x2 y2 rad arcto
+	x2 y2 x2 y1 rad arcto
+	x2 y1 x1 y1 rad arcto
+	x1 y1 x1 y2 rad arcto
+	closepath
+	16 {pop} repeat
+	} bind def
+/C { 
+	grestore
+	gsave
+	R 
+	clip
+	} bind def
+	/FMpointsize FMLOCAL
+/F { 
+	FMfonts exch get
+	FMpointsize scalefont
+	setfont
+	} bind def
+/Q { 
+	/FMpointsize exch def
+	F 
+	} bind def
+/T { 
+	moveto show
+	} bind def
+/RF { 
+	rotate
+	0 ne {-1 1 scale} if
+	} bind def
+/TF { 
+	gsave
+	moveto 
+	RF
+	show
+	grestore
+	} bind def
+/P { 
+	moveto
+	0 32 3 2 roll widthshow
+	} bind def
+/PF { 
+	gsave
+	moveto 
+	RF
+	0 32 3 2 roll widthshow
+	grestore
+	} bind def
+/S { 
+	moveto
+	0 exch ashow
+	} bind def
+/SF { 
+	gsave
+	moveto
+	RF
+	0 exch ashow
+	grestore
+	} bind def
+/B { 
+	moveto
+	0 32 4 2 roll 0 exch awidthshow
+	} bind def
+/BF { 
+	gsave
+	moveto
+	RF
+	0 32 4 2 roll 0 exch awidthshow
+	grestore
+	} bind def
+/G { 
+	gsave
+	newpath
+	normalize translate 0.0 0.0 moveto 
+	dnormalize scale 
+	0.0 0.0 1.0 5 3 roll arc 
+	closepath fill
+	grestore
+	} bind def
+/A { 
+	gsave
+	savematrix
+	newpath
+	2 index 2 div add exch 3 index 2 div sub exch 
+	normalize 2 index 2 div sub exch 3 index 2 div add exch 
+	translate 
+	scale 
+	0.0 0.0 1.0 5 3 roll arc 
+	restorematrix
+	stroke
+	grestore
+	} bind def
+	/x FMLOCAL
+	/y FMLOCAL
+	/w FMLOCAL
+	/h FMLOCAL
+	/xx FMLOCAL
+	/yy FMLOCAL
+	/ww FMLOCAL
+	/hh FMLOCAL
+	/FMsaveobject FMLOCAL
+	/FMoptop FMLOCAL
+	/FMdicttop FMLOCAL
+/BEGINPRINTCODE { 
+	/FMdicttop countdictstack 1 add def 
+	/FMoptop count 4 sub def 
+	/FMsaveobject save def
+	userdict begin 
+	/showpage {} def 
+	FMNORMALIZEGRAPHICS 
+	3 index neg 3 index neg translate
+	} bind def
+/ENDPRINTCODE {
+	count -1 FMoptop {pop pop} for 
+	countdictstack -1 FMdicttop {pop end} for 
+	FMsaveobject restore 
+	} bind def
+/gn { 
+	0 
+	{	46 mul 
+		cf read pop 
+		32 sub 
+		dup 46 lt {exit} if 
+		46 sub add 
+		} loop
+	add 
+	} bind def
+	/str FMLOCAL
+/cfs { 
+	/str sl string def 
+	0 1 sl 1 sub {str exch val put} for 
+	str def 
+	} bind def
+/ic [ 
+	0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0223
+	0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0223
+	0
+	{0 hx} {1 hx} {2 hx} {3 hx} {4 hx} {5 hx} {6 hx} {7 hx} {8 hx} {9 hx}
+	{10 hx} {11 hx} {12 hx} {13 hx} {14 hx} {15 hx} {16 hx} {17 hx} {18 hx}
+	{19 hx} {gn hx} {0} {1} {2} {3} {4} {5} {6} {7} {8} {9} {10} {11} {12}
+	{13} {14} {15} {16} {17} {18} {19} {gn} {0 wh} {1 wh} {2 wh} {3 wh}
+	{4 wh} {5 wh} {6 wh} {7 wh} {8 wh} {9 wh} {10 wh} {11 wh} {12 wh}
+	{13 wh} {14 wh} {gn wh} {0 bl} {1 bl} {2 bl} {3 bl} {4 bl} {5 bl} {6 bl}
+	{7 bl} {8 bl} {9 bl} {10 bl} {11 bl} {12 bl} {13 bl} {14 bl} {gn bl}
+	{0 fl} {1 fl} {2 fl} {3 fl} {4 fl} {5 fl} {6 fl} {7 fl} {8 fl} {9 fl}
+	{10 fl} {11 fl} {12 fl} {13 fl} {14 fl} {gn fl}
+	] def
+	/sl FMLOCAL
+	/val FMLOCAL
+	/ws FMLOCAL
+	/im FMLOCAL
+	/bs FMLOCAL
+	/cs FMLOCAL
+	/len FMLOCAL
+	/pos FMLOCAL
+/ms { 
+	/sl exch def 
+	/val 255 def 
+	/ws cfs 
+	/im cfs 
+	/val 0 def 
+	/bs cfs 
+	/cs cfs 
+	} bind def
+400 ms 
+/ip { 
+	is 
+	0 
+	cf cs readline pop 
+	{	ic exch get exec 
+		add 
+		} forall 
+	pop 
+	
+	} bind def
+/wh { 
+	/len exch def 
+	/pos exch def 
+	ws 0 len getinterval im pos len getinterval copy pop
+	pos len 
+	} bind def
+/bl { 
+	/len exch def 
+	/pos exch def 
+	bs 0 len getinterval im pos len getinterval copy pop
+	pos len 
+	} bind def
+/s1 1 string def
+/fl { 
+	/len exch def 
+	/pos exch def 
+	/val cf s1 readhexstring pop 0 get def
+	pos 1 pos len add 1 sub {im exch val put} for
+	pos len 
+	} bind def
+/hx { 
+	3 copy getinterval 
+	cf exch readhexstring pop pop 
+	} bind def
+	/h FMLOCAL
+	/w FMLOCAL
+	/d FMLOCAL
+	/lb FMLOCAL
+	/bitmapsave FMLOCAL
+	/is FMLOCAL
+	/cf FMLOCAL
+/wbytes { 
+	dup 
+	8 eq {pop} {1 eq {7 add 8 idiv} {3 add 4 idiv} ifelse} ifelse
+	} bind def
+/BEGINBITMAPBWc { 
+	1 {} COMMONBITMAPc
+	} bind def
+/BEGINBITMAPGRAYc { 
+	8 {} COMMONBITMAPc
+	} bind def
+/BEGINBITMAP2BITc { 
+	2 {} COMMONBITMAPc
+	} bind def
+/COMMONBITMAPc { 
+	/r exch def
+	/d exch def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/lb w d wbytes def 
+	sl lb lt {lb ms} if 
+	/bitmapsave save def 
+	r                    
+	/is im 0 lb getinterval def 
+	ws 0 lb getinterval is copy pop 
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{ip} image 
+	bitmapsave restore 
+	grestore
+	} bind def
+/BEGINBITMAPBW { 
+	1 {} COMMONBITMAP
+	} bind def
+/BEGINBITMAPGRAY { 
+	8 {} COMMONBITMAP
+	} bind def
+/BEGINBITMAP2BIT { 
+	2 {} COMMONBITMAP
+	} bind def
+/COMMONBITMAP { 
+	/r exch def
+	/d exch def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/bitmapsave save def 
+	r                    
+	/is w d wbytes string def
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{cf is readhexstring pop} image
+	bitmapsave restore 
+	grestore
+	} bind def
+	/proc1 FMLOCAL
+	/proc2 FMLOCAL
+	/newproc FMLOCAL
+/Fmcc {
+    /proc2 exch cvlit def
+    /proc1 exch cvlit def
+    /newproc proc1 length proc2 length add array def
+    newproc 0 proc1 putinterval
+    newproc proc1 length proc2 putinterval
+    newproc cvx
+} bind def
+/ngrayt 256 array def
+/nredt 256 array def
+/nbluet 256 array def
+/ngreent 256 array def
+	/gryt FMLOCAL
+	/blut FMLOCAL
+	/grnt FMLOCAL
+	/redt FMLOCAL
+	/indx FMLOCAL
+	/cynu FMLOCAL
+	/magu FMLOCAL
+	/yelu FMLOCAL
+	/k FMLOCAL
+	/u FMLOCAL
+/colorsetup {
+	currentcolortransfer
+	/gryt exch def
+	/blut exch def
+	/grnt exch def
+	/redt exch def
+	0 1 255 {
+		/indx exch def
+		/cynu 1 red indx get 255 div sub def
+		/magu 1 green indx get 255 div sub def
+		/yelu 1 blue indx get 255 div sub def
+		/k cynu magu min yelu min def
+		/u k currentundercolorremoval exec def
+		nredt indx 1 0 cynu u sub max sub redt exec put
+		ngreent indx 1 0 magu u sub max sub grnt exec put
+		nbluet indx 1 0 yelu u sub max sub blut exec put
+		ngrayt indx 1 k currentblackgeneration exec sub gryt exec put
+	} for
+	{255 mul cvi nredt exch get}
+	{255 mul cvi ngreent exch get}
+	{255 mul cvi nbluet exch get}
+	{255 mul cvi ngrayt exch get}
+	setcolortransfer
+	{pop 0} setundercolorremoval
+	{} setblackgeneration
+	} bind def
+	/tran FMLOCAL
+/fakecolorsetup {
+	/tran 256 string def
+	0 1 255 {/indx exch def 
+		tran indx
+		red indx get 77 mul
+		green indx get 151 mul
+		blue indx get 28 mul
+		add add 256 idiv put} for
+	currenttransfer
+	{255 mul cvi tran exch get 255.0 div}
+	exch Fmcc settransfer
+} bind def
+/BITMAPCOLOR { 
+	/d 8 def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/bitmapsave save def 
+	colorsetup
+	/is w d wbytes string def
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{cf is readhexstring pop} {is} {is} true 3 colorimage 
+	bitmapsave restore 
+	grestore
+	} bind def
+/BITMAPCOLORc { 
+	/d 8 def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/lb w d wbytes def 
+	sl lb lt {lb ms} if 
+	/bitmapsave save def 
+	colorsetup
+	/is im 0 lb getinterval def 
+	ws 0 lb getinterval is copy pop 
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{ip} {is} {is} true 3 colorimage
+	bitmapsave restore 
+	grestore
+	} bind def
+/BITMAPTRUECOLORc { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        
+        /is w string def
+        
+        ws 0 w getinterval is copy pop 
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        {ip} {gip} {bip} true 3 colorimage
+        bitmapsave restore 
+        grestore
+        } bind def
+/BITMAPTRUECOLOR { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        /is w string def
+        /gis w string def
+        /bis w string def
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        { cf is readhexstring pop } 
+        { cf gis readhexstring pop } 
+        { cf bis readhexstring pop } 
+        true 3 colorimage 
+        bitmapsave restore 
+        grestore
+        } bind def
+/BITMAPTRUEGRAYc { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        
+        /is w string def
+        
+        ws 0 w getinterval is copy pop 
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        {ip gip bip w gray} image
+        bitmapsave restore 
+        grestore
+        } bind def
+/ww FMLOCAL
+/r FMLOCAL
+/g FMLOCAL
+/b FMLOCAL
+/i FMLOCAL
+/gray { 
+        /ww exch def
+        /b exch def
+        /g exch def
+        /r exch def
+        0 1 ww 1 sub { /i exch def r i get .299 mul g i get .587 mul
+			b i get .114 mul add add r i 3 -1 roll floor cvi put } for
+        r
+        } bind def
+/BITMAPTRUEGRAY { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        /is w string def
+        /gis w string def
+        /bis w string def
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        { cf is readhexstring pop 
+          cf gis readhexstring pop 
+          cf bis readhexstring pop w gray}  image
+        bitmapsave restore 
+        grestore
+        } bind def
+/BITMAPGRAY { 
+	8 {fakecolorsetup} COMMONBITMAP
+	} bind def
+/BITMAPGRAYc { 
+	8 {fakecolorsetup} COMMONBITMAPc
+	} bind def
+/ENDBITMAP {
+	} bind def
+end 
+	/ALDsave FMLOCAL
+	/ALDmatrix matrix def ALDmatrix currentmatrix pop
+/StartALD {
+	/ALDsave save def
+	 savematrix
+	 ALDmatrix setmatrix
+	} bind def
+/InALD {
+	 restorematrix
+	} bind def
+/DoneALD {
+	 ALDsave restore
+	} bind def
+%%EndProlog
+%%BeginSetup
+(3.0) FMVERSION
+1 1 612 792 0 1 12 FMDOCUMENT
+0 0 /Times-Bold FMFONTDEFINE
+1 0 /Times-Roman FMFONTDEFINE
+2 0 /Courier FMFONTDEFINE
+3 0 /Courier-Bold FMFONTDEFINE
+4 0 /Times-BoldItalic FMFONTDEFINE
+5 0 /Times-Italic FMFONTDEFINE
+32 FMFILLS
+0 0 FMFILL
+1 0.1 FMFILL
+2 0.3 FMFILL
+3 0.5 FMFILL
+4 0.7 FMFILL
+5 0.9 FMFILL
+6 0.97 FMFILL
+7 1 FMFILL
+8 <0f1e3c78f0e1c387> FMFILL
+9 <0f87c3e1f0783c1e> FMFILL
+10 <cccccccccccccccc> FMFILL
+11 <ffff0000ffff0000> FMFILL
+12 <8142241818244281> FMFILL
+13 <03060c183060c081> FMFILL
+14 <c06030180c060381> FMFILL
+16 1 FMFILL
+17 0.9 FMFILL
+18 0.7 FMFILL
+19 0.5 FMFILL
+20 0.3 FMFILL
+21 0.1 FMFILL
+22 0.03 FMFILL
+23 0 FMFILL
+24 <f0e1c3870f1e3c78> FMFILL
+25 <f0783c1e0f87c3e1> FMFILL
+26 <3333333333333333> FMFILL
+27 <0000ffff0000ffff> FMFILL
+28 <7ebddbe7e7dbbd7e> FMFILL
+29 <fcf9f3e7cf9f3f7e> FMFILL
+30 <3f9fcfe7f3f9fc7e> FMFILL
+%%EndSetup
+%%Page: "138" 8
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(prog.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(138) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Pr) 320.36 660 T
+(ototype) 357.68 660 T
+2 12 Q
+(#include) 108 628 T
+(<iostream.h>) 172.76 628 T
+(int) 108 600 T
+(result;) 151.18 600 T
+(//) 230.33 600 T
+(the) 251.92 600 T
+(result) 280.7 600 T
+(of) 331.08 600 T
+(the) 352.67 600 T
+(calculations) 381.45 600 T
+(char) 108 586 T
+(oper_char;) 151.18 586 T
+(//) 230.33 586 T
+(operator) 251.92 586 T
+(the) 316.68 586 T
+(user) 345.47 586 T
+(specif) 381.45 586 T
+(ied) 424.63 586 T
+(int) 108 572 T
+(value;) 151.18 572 T
+(//) 230.33 572 T
+(value) 251.92 572 T
+(specif) 295.1 572 T
+(ied) 338.27 572 T
+(after) 367.06 572 T
+(the) 410.23 572 T
+(operator) 439.02 572 T
+(int) 108 544 T
+(main\050\051) 136.78 544 T
+({) 108 530 T
+(result) 136.78 516 T
+(=) 187.16 516 T
+(0;) 201.55 516 T
+(//) 223.14 516 T
+(initialize) 244.73 516 T
+(the) 323.88 516 T
+(result) 352.67 516 T
+(//) 136.78 488 T
+(Loop) 158.37 488 T
+(forever) 194.35 488 T
+(\050or) 251.92 488 T
+(till) 280.7 488 T
+(we) 316.68 488 T
+(hit) 338.27 488 T
+(the) 367.06 488 T
+(break) 395.84 488 T
+(statement\051) 439.02 488 T
+(while) 136.78 474 T
+(\0501\051) 179.96 474 T
+({) 208.74 474 T
+(cout) 165.57 460 T
+(<<) 201.55 460 T
+("Result:) 223.14 460 T
+(") 287.9 460 T
+(<<) 302.29 460 T
+(result) 323.88 460 T
+(<<) 374.25 460 T
+('\134n';) 395.84 460 T
+(cout) 165.57 432 T
+(<<) 201.55 432 T
+("Enter) 223.14 432 T
+(operator) 273.51 432 T
+(and) 338.27 432 T
+(number:) 367.06 432 T
+(";) 424.63 432 T
+(cin) 165.57 418 T
+(>>) 194.35 418 T
+(oper_char) 215.94 418 T
+(>>) 287.9 418 T
+(value;) 309.49 418 T
+(if) 165.57 390 T
+(\050oper_char) 187.16 390 T
+(=) 266.31 390 T
+('+'\051) 280.7 390 T
+({) 316.68 390 T
+(result) 194.35 376 T
+(+=) 244.73 376 T
+(value;) 266.31 376 T
+(}) 165.57 362 T
+(else) 179.96 362 T
+({) 215.94 362 T
+(cout) 194.35 348 T
+(<<) 230.33 348 T
+("Unknown) 251.92 348 T
+(operator) 316.68 348 T
+(") 381.45 348 T
+(<<) 395.84 348 T
+(oper_char) 417.43 348 T
+(<<) 489.39 348 T
+('\134n';) 510.98 348 T
+(}) 165.57 334 T
+(}) 136.78 320 T
+(return) 136.78 306 T
+(\0500\051;) 187.16 306 T
+(}) 108 292 T
+FMENDPAGE
+%%EndPage: "138" 9
+%%Page: "148" 18
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(prog.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(148) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Debug Output) 285.49 660 T
+2 12 Q
+(Result:) 144 628 T
+(0) 201.57 628 T
+(Enter) 144 604 T
+(operator) 187.18 604 T
+(and) 251.94 604 T
+(number:) 280.73 604 T
+(+) 338.29 604 T
+(123) 352.68 604 T
+(Result:) 144 580 T
+(123) 201.57 580 T
+(Enter) 144 556 T
+(operator) 187.18 556 T
+(and) 251.94 556 T
+(number:) 280.73 556 T
+(+) 338.29 556 T
+(52) 352.68 556 T
+(##) 144 532 T
+(after) 165.59 532 T
+(cin) 208.76 532 T
+(+) 237.55 532 T
+(##) 144 508 T
+(after) 165.59 508 T
+(if) 208.76 508 T
+(+) 230.35 508 T
+(Result:) 144 484 T
+(175) 201.57 484 T
+(Enter) 144 460 T
+(operator) 187.18 460 T
+(and) 251.94 460 T
+(number:) 280.73 460 T
+(x) 338.29 460 T
+(37) 352.68 460 T
+(##) 144 436 T
+(after) 165.59 436 T
+(cin) 208.76 436 T
+(x) 237.55 436 T
+(##) 144 412 T
+(after) 165.59 412 T
+(if) 208.76 412 T
+(+) 230.35 412 T
+(Result:) 144 388 T
+(212) 201.57 388 T
+1 18 Q
+(Y) 108 360 T
+(ou should now be able to spot the problem.) 119.19 360 T
+FMENDPAGE
+%%EndPage: "148" 19
+%%Page: "150" 20
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(prog.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(150) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Finished Pr) 166.84 687 T
+(ogram) 345.2 687 T
+2 12 Q
+([File: calc3/calc3.cc]) 81 655 T
+(#include) 81 641 T
+(<iostream.h>) 145.76 641 T
+(int) 81 627 T
+(result;) 124.18 627 T
+(//) 203.33 627 T
+(the) 224.92 627 T
+(result) 253.71 627 T
+(of) 304.08 627 T
+(the) 325.67 627 T
+(calculations) 354.45 627 T
+(char) 81 613 T
+(oper_char;) 124.18 613 T
+(//) 203.33 613 T
+(operator) 224.92 613 T
+(the) 289.68 613 T
+(user) 318.47 613 T
+(specif) 354.45 613 T
+(ied) 397.63 613 T
+(int) 81 599 T
+(value;) 124.18 599 T
+(//) 203.33 599 T
+(value) 224.92 599 T
+(specif) 268.1 599 T
+(ied) 311.27 599 T
+(after) 340.06 599 T
+(the) 383.23 599 T
+(operator) 412.02 599 T
+(main\050\051) 81 585 T
+({) 81 571 T
+(result) 109.78 557 T
+(=) 160.16 557 T
+(0;) 174.55 557 T
+(//) 196.14 557 T
+(initialize) 217.73 557 T
+(the) 296.88 557 T
+(result) 325.67 557 T
+(//) 109.78 529 T
+(loop) 131.37 529 T
+(forever) 167.35 529 T
+(\050or) 224.92 529 T
+(until) 253.71 529 T
+(break) 296.88 529 T
+(reached\051) 340.06 529 T
+(while) 109.78 515 T
+(\0501\051) 152.96 515 T
+({) 181.74 515 T
+(cout) 138.57 501 T
+(<<) 174.55 501 T
+("Result:) 196.14 501 T
+(") 260.9 501 T
+(<<) 275.29 501 T
+(result) 296.88 501 T
+(<<) 347.25 501 T
+('\134n';) 368.84 501 T
+(cout) 138.57 487 T
+(<<) 174.55 487 T
+("Enter) 196.14 487 T
+(operator) 246.51 487 T
+(and) 311.27 487 T
+(number:) 340.06 487 T
+(";) 397.63 487 T
+(cin) 138.57 459 T
+(>>) 167.35 459 T
+(oper_char) 188.94 459 T
+(>>) 260.9 459 T
+(value;) 282.49 459 T
+(if) 138.57 431 T
+(\050\050oper_char) 160.16 431 T
+(==) 246.51 431 T
+('q'\051) 268.1 431 T
+(||) 304.08 431 T
+(\050oper_char) 325.67 431 T
+(==) 404.82 431 T
+('Q'\051\051) 426.41 431 T
+(break;) 167.35 417 T
+(if) 138.57 389 T
+(\050oper_char) 160.16 389 T
+(==) 239.31 389 T
+('+'\051) 260.9 389 T
+({) 296.88 389 T
+(result) 167.35 375 T
+(+=) 217.73 375 T
+(value;) 239.31 375 T
+(}) 138.57 361 T
+(else) 152.96 361 T
+(if) 188.94 361 T
+(\050oper_char) 210.53 361 T
+(==) 289.68 361 T
+('-'\051) 311.27 361 T
+({) 347.25 361 T
+(result) 167.35 347 T
+(-=) 217.73 347 T
+(value;) 239.31 347 T
+(}) 138.57 333 T
+(else) 152.96 333 T
+(if) 188.94 333 T
+(\050oper_char) 210.53 333 T
+(==) 289.68 333 T
+('*'\051) 311.27 333 T
+({) 347.25 333 T
+(result) 167.35 319 T
+(*=) 217.73 319 T
+(value;) 239.31 319 T
+(}) 138.57 305 T
+(else) 152.96 305 T
+(if) 188.94 305 T
+(\050oper_char) 210.53 305 T
+(==) 289.68 305 T
+('/'\051) 311.27 305 T
+({) 347.25 305 T
+(if) 167.35 291 T
+(\050value) 188.94 291 T
+(==) 239.31 291 T
+(0\051) 260.9 291 T
+({) 282.49 291 T
+(cout) 196.14 277 T
+(<<) 232.12 277 T
+("Error:Divide) 253.71 277 T
+(by) 354.45 277 T
+(zero\134n";) 376.04 277 T
+(cout) 196.14 263 T
+(<<) 232.12 263 T
+(") 253.71 263 T
+(operation) 282.49 263 T
+(ignored\134n";) 354.45 263 T
+(}) 167.35 249 T
+(else) 181.74 249 T
+(result) 196.14 235 T
+(/=) 246.51 235 T
+(value;) 268.1 235 T
+(}) 138.57 221 T
+(else) 152.96 221 T
+({) 188.94 221 T
+(cout) 167.35 207 T
+(<<) 203.33 207 T
+("Unknown) 224.92 207 T
+(operator) 289.68 207 T
+(") 354.45 207 T
+(<<) 368.84 207 T
+(oper_char) 390.43 207 T
+(<<) 462.39 207 T
+('\134n';) 483.98 207 T
+(}) 138.57 193 T
+(}) 109.78 179 T
+(return) 109.78 165 T
+(\0500\051;) 160.16 165 T
+(}) 81 151 T
+FMENDPAGE
+%%EndPage: "150" 21
+%%Page: "157" 27
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(prog.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(157) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(A far T) 98.36 687 T
+(oo T) 209.01 687 T
+(ypical Pr) 275.35 687 T
+(ogram) 413.68 687 T
+2 12 Q
+([File: guess/bad.cc]) 81 655 T
+(#include) 81 641 T
+(<iostream.h>) 145.76 641 T
+(#include) 81 627 T
+(<stdlib.h>) 145.76 627 T
+(int) 81 613 T
+(g,) 124.18 613 T
+(l,) 145.76 613 T
+(h,) 167.35 613 T
+(c,) 188.94 613 T
+(n;) 210.53 613 T
+(char) 81 599 T
+(line[80];) 124.18 599 T
+(main\050\051) 81 585 T
+({) 81 571 T
+(while) 109.78 557 T
+(\0501\051) 152.96 557 T
+({) 181.74 557 T
+(/*Not) 138.57 543 T
+(Really*/) 181.74 543 T
+(g) 138.57 529 T
+(=) 152.96 529 T
+(rand\050\051) 167.35 529 T
+(%) 217.73 529 T
+(100) 232.12 529 T
+(+) 260.9 529 T
+(1;) 275.29 529 T
+(l) 138.57 515 T
+(=) 152.96 515 T
+(0;) 167.35 515 T
+(h) 138.57 501 T
+(=) 152.96 501 T
+(100;) 167.35 501 T
+(c) 138.57 487 T
+(=) 152.96 487 T
+(0;) 167.35 487 T
+(while) 138.57 473 T
+(\0501\051) 181.74 473 T
+({) 210.53 473 T
+(cout) 167.35 459 T
+(<<) 203.33 459 T
+("Bounds) 224.92 459 T
+(") 282.49 459 T
+(<<) 296.88 459 T
+(l) 318.47 459 T
+(<<) 332.86 459 T
+(") 354.45 459 T
+(-) 368.84 459 T
+(") 383.23 459 T
+(<<) 397.63 459 T
+(h) 419.21 459 T
+(<<) 433.61 459 T
+('\134n';) 455.19 459 T
+(cout) 167.35 445 T
+(<<) 203.33 445 T
+("Value[") 224.92 445 T
+(<<) 289.68 445 T
+(c) 311.27 445 T
+(<<) 325.67 445 T
+("]?) 347.25 445 T
+(";) 376.04 445 T
+(++c;) 167.35 431 T
+(cin) 167.35 417 T
+(>>) 196.14 417 T
+(n;) 217.73 417 T
+(if) 167.35 403 T
+(\050n) 188.94 403 T
+(==) 210.53 403 T
+(g\051) 232.12 403 T
+(break;) 196.14 389 T
+(if) 167.35 375 T
+(\050n) 188.94 375 T
+(<) 210.53 375 T
+(g\051) 224.92 375 T
+(l) 196.14 361 T
+(=) 210.53 361 T
+(n;) 224.92 361 T
+(else) 167.35 347 T
+(h) 196.14 333 T
+(=) 210.53 333 T
+(n;) 224.92 333 T
+(}) 138.57 319 T
+(cout) 138.57 305 T
+(<<) 174.55 305 T
+("Bingo\134n";) 196.14 305 T
+(}) 109.78 291 T
+(return) 109.78 277 T
+(\0500\051;) 160.16 277 T
+(}) 81 263 T
+FMENDPAGE
+%%EndPage: "157" 28
+%%Page: "158" 28
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(prog.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(158) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(A Better V) 177.71 687 T
+(ersion) 340.3 687 T
+2 12 Q
+([File: guess/good.cc]) 81 655 T
+(/********************************************************) 81 641 T
+(*) 88.2 627 T
+(guess) 102.59 627 T
+(--) 145.76 627 T
+(a) 167.35 627 T
+(simple) 181.74 627 T
+(guessing) 232.12 627 T
+(game) 296.88 627 T
+(*) 483.98 627 T
+(*) 88.2 613 T
+(*) 483.98 613 T
+(*) 88.2 599 T
+(Usage:) 102.59 599 T
+(*) 483.98 599 T
+(*) 88.2 585 T
+(guess) 138.57 585 T
+(*) 483.98 585 T
+(*) 88.2 571 T
+(*) 483.98 571 T
+(*) 88.2 557 T
+(A) 138.57 557 T
+(random) 152.96 557 T
+(number) 203.33 557 T
+(is) 253.71 557 T
+(chosen) 275.29 557 T
+(between) 325.67 557 T
+(1) 383.23 557 T
+(and) 397.63 557 T
+(100.) 426.41 557 T
+(*) 483.98 557 T
+(*) 88.2 543 T
+(The) 138.57 543 T
+(player) 167.35 543 T
+(is) 217.73 543 T
+(given) 239.31 543 T
+(a) 282.49 543 T
+(set) 296.88 543 T
+(of) 325.67 543 T
+(bounds) 347.25 543 T
+(and) 397.63 543 T
+(*) 483.98 543 T
+(*) 88.2 529 T
+(must) 138.57 529 T
+(choose) 174.55 529 T
+(a) 224.92 529 T
+(number) 239.31 529 T
+(between) 289.68 529 T
+(them.) 347.25 529 T
+(*) 483.98 529 T
+(*) 88.2 515 T
+(If) 138.57 515 T
+(the) 160.16 515 T
+(player) 188.94 515 T
+(chooses) 239.31 515 T
+(the) 296.88 515 T
+(correct) 325.67 515 T
+(number) 383.23 515 T
+(he) 433.61 515 T
+(wins*) 455.19 515 T
+(*) 88.2 501 T
+(Otherwise) 138.57 501 T
+(the) 210.53 501 T
+(bounds) 239.31 501 T
+(are) 289.68 501 T
+(adjusted) 318.47 501 T
+(to) 383.23 501 T
+(ref) 404.82 501 T
+(lect) 426.41 501 T
+(*) 483.98 501 T
+(*) 88.2 487 T
+(the) 138.57 487 T
+(players) 167.35 487 T
+(guess) 224.92 487 T
+(and) 268.1 487 T
+(the) 296.88 487 T
+(game) 325.67 487 T
+(continues) 361.65 487 T
+(*) 483.98 487 T
+(*) 88.2 473 T
+(*) 483.98 473 T
+(*) 88.2 459 T
+(Restrictions:) 102.59 459 T
+(*) 483.98 459 T
+(*) 88.2 445 T
+(The) 138.57 445 T
+(random) 167.35 445 T
+(number) 217.73 445 T
+(is) 268.1 445 T
+(generated) 289.68 445 T
+(by) 361.65 445 T
+(the) 383.23 445 T
+(statement) 412.02 445 T
+(*) 483.98 445 T
+(*) 88.2 431 T
+(rand\050\051) 138.57 431 T
+(%) 188.94 431 T
+(100.) 203.33 431 T
+(Because) 246.51 431 T
+(rand\050\051) 304.08 431 T
+(returns) 354.45 431 T
+(a) 412.02 431 T
+(number) 426.41 431 T
+(*) 483.98 431 T
+(*) 88.2 417 T
+(0) 138.57 417 T
+(<=) 152.96 417 T
+(rand\050\051) 174.55 417 T
+(<=) 224.92 417 T
+(maxint) 246.51 417 T
+(this) 304.08 417 T
+(slightly) 340.06 417 T
+(favors) 404.82 417 T
+(*) 483.98 417 T
+(*) 88.2 403 T
+(the) 138.57 403 T
+(lower) 167.35 403 T
+(numbers.) 210.53 403 T
+(*) 483.98 403 T
+(********************************************************/) 88.2 389 T
+(#include) 81 375 T
+(<iostream.h>) 145.76 375 T
+(#include) 81 361 T
+(<stdlib.h>) 145.76 361 T
+(int) 81 347 T
+(number_to_guess;) 124.18 347 T
+(//) 253.71 347 T
+(random) 275.29 347 T
+(number) 325.67 347 T
+(to) 376.04 347 T
+(be) 397.63 347 T
+(guessed) 419.21 347 T
+(//) 81 319 T
+(current) 102.59 319 T
+(lower) 160.16 319 T
+(limit) 203.33 319 T
+(of) 246.51 319 T
+(player's) 268.1 319 T
+(range) 332.86 319 T
+(int) 81 305 T
+(low_limit;) 124.18 305 T
+(//) 81 277 T
+(current) 102.59 277 T
+(upper) 160.16 277 T
+(limit) 203.33 277 T
+(of) 246.51 277 T
+(player's) 268.1 277 T
+(range) 332.86 277 T
+(int) 81 263 T
+(high_limit;) 124.18 263 T
+(int) 81 235 T
+(guess_count;) 124.18 235 T
+(//) 253.71 235 T
+(number) 275.29 235 T
+(of) 325.67 235 T
+(times) 347.25 235 T
+(player) 390.43 235 T
+(guessed) 440.8 235 T
+(int) 81 221 T
+(player_number;) 124.18 221 T
+(//) 253.71 221 T
+(number) 275.29 221 T
+(gotten) 325.67 221 T
+(from) 376.04 221 T
+(the) 412.02 221 T
+(player) 440.8 221 T
+(char) 81 207 T
+(line[80];) 124.18 207 T
+(//) 253.71 207 T
+(input) 275.29 207 T
+(buffer) 318.47 207 T
+(for) 368.84 207 T
+(a) 397.63 207 T
+(single) 412.02 207 T
+(line) 462.39 207 T
+(main\050\051) 81 193 T
+({) 81 179 T
+(while) 109.78 165 T
+(\0501\051) 152.96 165 T
+({) 181.74 165 T
+(/*) 138.57 151 T
+(*) 145.76 137 T
+(Not) 160.16 137 T
+(a) 188.94 137 T
+(pure) 203.33 137 T
+(random) 239.31 137 T
+(number,) 289.68 137 T
+(see) 347.25 137 T
+(restrictions) 376.04 137 T
+(*/) 145.76 123 T
+(number_to_guess) 138.57 109 T
+(=) 253.71 109 T
+(rand\050\051) 268.1 109 T
+(%) 318.47 109 T
+(100) 332.86 109 T
+(+) 361.65 109 T
+(1;) 376.04 109 T
+FMENDPAGE
+%%EndPage: "158" 29
+%%Trailer
+%%BoundingBox: 0 0 612 792
+%%Pages: 29 1
+%%DocumentFonts: Times-Bold
+%%+ Times-Roman
+%%+ Courier
+%%+ Courier-Bold
+%%+ Times-BoldItalic
+%%+ Times-Italic

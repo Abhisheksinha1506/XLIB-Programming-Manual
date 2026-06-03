@@ -1,0 +1,243 @@
+<HTML>
+<HEAD>
+<TITLE>
+Obtaining Configuration Software
+</TITLE>
+</HEAD>
+<BODY>
+<H1>Software Portability with imake</H1>
+<H2>
+Obtaining Configuration Software
+</H2>
+<UL>
+<LI><A HREF="#section1">Obtaining the Distributions</A>
+<UL>
+<LI><A HREF="#section2">World Wide Web</A>
+<LI><A HREF="#section3">FTP</A>
+<LI><A HREF="#section4">FTPMAIL</A>
+</UL>
+</UL>
+<P>
+[
+This document consists of the text of the Appendix A of
+<I>Software Portability with imake</I>, by Paul DuBois.
+Copyright (c) 1996 O'Reilly and Associates, Inc.
+All rights reserved.
+Permission is granted to copy this document for personal use only.
+This copyright notice must be retained in all copies.
+]
+<P>
+This appendix describes how to obtain the software discussed in this book.
+Most distributions are provided as <I>tar</I> files that have been
+compressed with <I>gzip</I> or <I>compress</I>.
+These are indicated by filename suffixes of <I>.gz</I> and
+<I>.Z</I>, respectively.
+The distributions are listed below.
+<P>
+<I>imake</I> configuration tools (<I>itools.tar.gz</I>, <I>itools.tar.Z</I>)
+<P>
+The configuration software described in this book.
+The distribution contains
+<I>imake</I>, <I>xmkmf</I>, <I>imboot</I>, <I>makedepend</I>,
+<I>mkdirhier</I>, <I>msub</I>, <I>bsdinst</I>, <I>install.sh</I>, <I>imdent</I>,
+the X11 configuration files, and some other miscellaneous utilities.
+Instructions for building and installing this distribution are given in
+Appendix B, <I>Installing Configuration Software</I>.
+<P>
+TOUR configuration files (<I>TOUR.tar.gz</I>, <I>TOUR.tar.Z</I>)
+<P>
+The examples in Chapter 2, <I>A Tour of imake</I>,
+are based on the X11 configuration files.
+The TOUR distribution
+contains an alternate set of configuration files that can be used
+for working through the examples.
+The TOUR files are similar to the X11
+files, but they're simpler and easier to understand.
+<P>
+Starter project configuration files (<I>SP.tar.gz</I>, <I>SP.tar.Z</I>)
+<P>
+The starter project files described in
+Chapter 9, <I>A Configuration Starter Project</I>.
+<P>
+Demonstration project configuration files (<I>DP.tar.gz</I>, <I>DP.tar.Z</I>)
+<P>
+The demonstration project files developed in
+Chapter 11, <I>Introduction to Configuration File Writing</I>,
+and
+Chapter 12, <I>Writing Rule Macros</I>.
+<P>
+Extensible-architecture configuration files (<I>EA.tar.gz</I>, <I>EA.tar.Z</I>)
+<P>
+The configuration files implementing the extensible architecture described in
+Chapter 15, <I>Designing Extensible Configuration Files</I>,
+and
+Chapter 16, <I>Creating Extensible Configuration Files</I>.
+<P>
+der Mouse <I>cpp</I> (<I>mouse-cpp.tar.gz</I>, <I>mouse-cpp.tar.Z</I>)
+<P>
+A public implementation of <I>cpp</I> by der Mouse.
+You might find it useful if your C preprocessor doesn't work with <I>imake</I>.
+<P>
+DECUS <I>cpp</I> (<I>DECUS-cpp.tar.gz</I>, <I>DECUS-cpp.tar.Z</I>)
+<P>
+Another public implementation of <I>cpp</I>.
+<P>
+This handbook's configuration files (<I>bookcf.tar.gz</I>, <I>bookcf.tar.Z</I>)
+<P>
+The configuration files used in connection with the writing of
+<I>Software Portability with imake</I>.
+<P>
+Errata sheet (<I>Errata</I>)
+<P>
+Last and, I hope, least, the current list of known errors in this book.
+<P>
+<H2>
+<A NAME="section1">Obtaining the Distributions</A>
+</H2>
+<P>
+The software is available electronically
+via World Wide Web, FTP, or FTPMAIL. 
+Use a Web browser or FTP if you are directly on the Internet.
+Use FTPMAIL if you are not on the Internet but can exchange electronic
+mail with Internet sites.
+<P>
+After you obtain a distribution, you need to unpack it.
+To uncompress and extract files from a distribution that has been compressed
+with <I>gzip</I> (e.g., <I>itools.tar.gz</I>),
+use this command:
+<PRE>
+   % gunzip &lt; itools.tar.gz | tar xf -
+</PRE>
+Or, on System V systems:
+<PRE>
+   % gunzip &lt; itools.tar.gz | tar xof -
+</PRE>
+For a distribution that has been compressed with <I>compress</I>
+(e.g., <I>itools.tar.Z</I>), use this command instead:
+<PRE>
+   % zcat itools.tar.Z | tar xf -
+</PRE>
+Or, on System V systems:
+<PRE>
+   % zcat itools.tar.Z | tar xof -
+</PRE>
+If <I>zcat</I> is not available on your system, use separate
+<I>uncompress</I> and <I>tar</I> commands:
+<PRE>
+   % uncompress itools.tar.Z
+   % tar xf itools.tar
+</PRE>
+Or, on System V systems:
+<PRE>
+   % uncompress itools.tar.Z
+   % tar xof itools.tar
+</PRE>
+<P>
+<H3>
+<A NAME="section2">World Wide Web</A>
+</H3>
+<P>
+To use the World Wide Web, you need a machine with direct access to the
+Internet.
+The software may be obtained with a Web browser using the following URL:
+<PRE>
+   http://www.primate.wisc.edu/software/imake-book
+</PRE>
+This will take you to an index page containing links to the available
+distributions.
+Select the link corresponding to the distribution in which you're interested.
+<P>
+<H3>
+<A NAME="section3">FTP</A>
+</H3>
+To use FTP, you need a machine with direct access to the
+Internet.
+The software may be obtained from any of the hosts below.
+The last host is likely to have the most up-to-date distributions.
+<P><TABLE BORDER CELLPADDING=2>
+<TR>
+<TD>Machine</TD>
+<TD>Directory</TD>
+</TR>
+<P>
+<P>
+<TR>
+<TD>ftp.uu.net</TD>
+<TD>/published/oreilly/nutshell/imake</TD>
+</TR>
+<TR>
+<TD>ftp.ora.com</TD>
+<TD>/pub/examples/nutshell/imake</TD>
+</TR>
+<TR>
+<TD>ftp.primate.wisc.edu</TD>
+<TD>/pub/imake-book</TD>
+</TR>
+<P>
+</TABLE><P>
+<P>
+A sample session is shown, with what you should type in 
+boldface:
+<PRE>
+   % ftp ftp.uu.net
+   Connected to ftp.uu.net.
+   220 FTP server (Version 6.21 Tue Mar 12 22:09:55 EST 1996) ready.
+   Name (ftp.uu.net:dubois): anonymous
+   331 Guest login OK, send domain style e-mail address as password.
+   Password: dubois@ora.com			<I>(Use your user name and host here)</I>
+   230 Guest login OK, access restrictions apply.
+   ftp&gt; cd /published/oreilly/nutshell/imake
+   250 CWD command successful.
+   ftp&gt; binary			<I>(Very important! You must specify binary transfer for compressed files.)</I>
+   200 Type set to I.
+   ftp&gt; get itools.tar.gz
+   200 PORT command successful.
+   150 Opening BINARY mode data connection for itools.tar.gz.
+   226 Transfer complete.
+   ftp&gt; quit
+   221 Goodbye.
+   % 
+</PRE>
+<P>
+<H3>
+<A NAME="section4">FTPMAIL</A>
+</H3>
+FTPMAIL is a mail server available to anyone who can exchange
+electronic mail with Internet sites.
+This includes 
+most workstations that have an email connection to the outside 
+world, and CompuServe users.
+You do not need to be directly on the Internet.  
+Here's how to do it.
+<P>
+You send mail to <I>ftpmail@decwrl.dec.com</I>.  In the message body, give 
+the name of the anonymous FTP host and the FTP commands you want to 
+run.  The server will run anonymous FTP for you and mail the files 
+back to you.  To get a complete help file, send a
+message with no subject and the single word "help" in the body.
+The following is an example mail session that should get you 
+a listing of the files in the selected directory and the file
+<I>itools.tar.gz</I>.
+The listing is useful in case there are other files you may be interested in.
+<PRE>
+   % mail ftpmail@decwrl.dec.com
+   Subject:
+   reply dubois@ora.com	<I>(where you want files mailed)</I>
+   connect ftp.uu.net
+   cd /published/oreilly/nutshell/imake
+   dir
+   binary
+   uuencode	<I>(or btoa if you have it)</I>
+   get itools.tar.gz
+   quit
+   .	<I>(or CONTROL-D)</I>
+   <TT>%
+</PRE>
+A signature at the end of the message is acceptable as long as
+it appears after "quit."
+<P>
+All retrieved files will be split into 60KB chunks and mailed to
+you.  You then remove the mail headers and concatenate them into one 
+file, and then </TT><I>uudecode</I> or <I>atob</I> it.
+</BODY>
+</HTML>

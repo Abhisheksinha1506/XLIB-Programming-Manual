@@ -1,0 +1,24 @@
+		Y2K Mini-Scanner - Information
+		------------------------------
+
+IT IS IMPORTANT TO NOTE THAT THIS SYSTEM WILL ONLY REPORT THE FIRST
+INSTANCE OF ANY SEARCH STRING ON ANY SINGLE LINE OF CODE. 
+
+e.g if a line ("jjhdte999") is scanned, only 'dte' will be reported (not '99')
+
+any lines preceded by a '~' will not be processed (commented)
+Individual file size should not exceed 5Mb
+
+
+
+The program needs two inputs (apart from source files).
+
+1) SString.txt - the search strings to be found
+2) SSubs.txt - the code block names ('function', 'proc' etc.) to show where the SString was found
+
+Both SString.txt and SSubs.txt should reside in the '\searchstrings' directory
+
+Usage.
+
+1) Select the files you wish to scan (MENU 'File, Specify')
+2) Specify the scanning method i.e. 'Fast' or 'Slow'(MENU 'File, Process)

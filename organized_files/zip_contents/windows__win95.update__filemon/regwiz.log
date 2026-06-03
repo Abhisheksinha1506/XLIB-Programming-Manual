@@ -1,0 +1,1017 @@
+FILEMON is loaded
+ 000    GetAttrib   D:\WINDOWS
+ 001    GetAttrib   D:\WINDOWS
+ 002       QryDir   D:\WINDOWS
+ 003    GetAttrib   D:\WINDOWS
+ 004    GetAttrib   D:\WINDOWS\SYSTEM\REGWIZ.EXE
+ 005         Open   D:\WINDOWS\SYSTEM\REGWIZ.EXE
+ 006        CkDir   D:\WINDOWS
+ 007    GetAttrib   D:\WINDOWS
+ 008    GetAttrib   D:\WINDOWS\SYSTEM\REGWIZ.EXE
+ 009       QryDir   D:\WINDOWS\SYSTEM\REGWIZ.EXE
+ 010         Open   D:\WINDOWS\SYSTEM\REGWIZ.EXE
+ 011       QryDir   D:\WINDOWS\SYSTEM\REGWIZ.EXE
+ 012     DiskInfo   
+ 013         Open   D:\WINDOWS\SYSTEM\TAPI32.DLL
+ 014       QryDir   D:\WINDOWS\SYSTEM\TAPI32.DLL
+ 015    GetAttrib   D:\WINDOWS\SYSTEM\TAPI.DLL
+ 016         Open   D:\WINDOWS\SYSTEM\TAPI.DLL
+ 017        Ioctl   SubFunction: 0008
+ 018    GetAttrib   D:\WINDOWS\SYSTEM\TOOLHELP.DLL
+ 019         Open   D:\WINDOWS\SYSTEM\TOOLHELP.DLL
+ 020        Ioctl   SubFunction: 0008
+ 021        CkDir   D:\WINDOWS
+ 022      FndOpen   D:\WINDOWS\WIN.INI
+ 023         Open   D:\WINDOWS\WIN.INI
+ 024        Ioctl   SubFunction: 0008
+ 025    GetAttrib   D:\WINDOWS\TELEPHON.INI
+ 026         Open   D:\WINDOWS\TELEPHON.INI
+ 027        Ioctl   SubFunction: 0008
+ 028    GetAttrib   D:\WINDOWS\SYSTEM\TAPIEXE.EXE
+ 029         Open   D:\WINDOWS\SYSTEM\TAPIEXE.EXE
+ 030        Ioctl   SubFunction: 0008
+ 031    GetAttrib   D:\WINDOWS\SYSTEM\TAPIADDR.DLL
+ 032         Open   D:\WINDOWS\SYSTEM\TAPIADDR.DLL
+ 033        Ioctl   SubFunction: 0008
+ 034    GetAttrib   D:\WINDOWS\SYSTEM\UNIMDM.TSP
+ 035         Open   D:\WINDOWS\SYSTEM\UNIMDM.TSP
+ 036        Ioctl   SubFunction: 0008
+ 037    GetAttrib   D:\WINDOWS\SYSTEM\UMDM16.DLL
+ 038         Open   D:\WINDOWS\SYSTEM\UMDM16.DLL
+ 039        Ioctl   SubFunction: 0008
+ 040    GetAttrib   D:\WINDOWS\SYSTEM\PRODINV.DLL
+ 041       QryDir   D:\WINDOWS\SYSTEM\PRODINV.DLL
+ 042         Open   D:\WINDOWS\SYSTEM\PRODINV.DLL
+ 043       QryDir   D:\WINDOWS\SYSTEM\PRODINV.DLL
+ 044    GetAttrib   D:\WINDOWS\SYSTEM\TAPIEXE.EXE
+ 045         Open   D:\WINDOWS\SYSTEM\TAPIEXE.EXE
+ 046        Ioctl   SubFunction: 0008
+ 047    GetAttrib   D:\WINDOWS\SYSTEM\TAPIADDR.DLL
+ 048         Open   D:\WINDOWS\SYSTEM\TAPIADDR.DLL
+ 049        Ioctl   SubFunction: 0008
+ 050    GetAttrib   D:\WINDOWS\SYSTEM\UNIMDM.TSP
+ 051         Open   D:\WINDOWS\SYSTEM\UNIMDM.TSP
+ 052        Ioctl   SubFunction: 0008
+ 053    GetAttrib   D:\WINDOWS\SYSTEM\UMDM16.DLL
+ 054         Open   D:\WINDOWS\SYSTEM\UMDM16.DLL
+ 055        Ioctl   SubFunction: 0008
+ 056         Open   D:\WINDOWS\SYSTEM\UMDM32.DLL
+ 057       QryDir   D:\WINDOWS\SYSTEM\UMDM32.DLL
+ 058     DiskInfo   
+ 059    GetAttrib   D:\WINDOWS\SYSTEM\MODEMUI.DLL
+ 060         Open   D:\WINDOWS\SYSTEM\MODEMUI.DLL
+ 061    GetAttrib   D:\WINDOWS\SYSTEM\MODEMUI.DLL
+ 062         Open   D:\WINDOWS\SYSTEM\MODEMUI.DLL
+ 063        Ioctl   SubFunction: 0008
+ 064    GetAttrib   D:\WINDOWS\SYSTEM\MODEMUI.DLL
+ 065         Open   D:\WINDOWS\SYSTEM\MODEMUI.DLL
+ 066    GetAttrib   D:\WINDOWS\SYSTEM\MODEMUI.DLL
+ 067         Open   D:\WINDOWS\SYSTEM\MODEMUI.DLL
+ 068        Ioctl   SubFunction: 0008
+ 069    GetAttrib   D:\PROGRA~1\THEMIC~1
+ 070       QryDir   D:\PROGRA~1\THEMIC~1\SIGNUP.EXE
+ 071    GetAttrib   D:\PROGRA~1\THEMIC~1\SIGNUP.EXE
+ 072    GetAttrib   D:\WINDOWS
+ 073         Open   E:\MSOFFICE\WINWORD\WINWORD.EXE
+ 074         Open   E:\MSOFFICE\WINWORD\WINWORD.EXE
+ 075 e  GetAttrib   D:\WINDOWS\LOTUS.INI
+ 076 e  GetAttrib   D:\WINDOWS\LOTUS.INI
+ 077        Ioctl   SubFunction: 0008
+ 078        Ioctl   SubFunction: 0008
+ 079      FndOpen   C:\*.*
+ 080        Ioctl   SubFunction: 0008
+ 081      FndOpen   D:\*.*
+ 082        Ioctl   SubFunction: 0008
+ 083      FndOpen   E:\*.*
+ 084        Ioctl   SubFunction: 0008
+ 085      FndOpen   F:\*.*
+ 086        Ioctl   SubFunction: 0008
+ 087 e    FndOpen   G:\*.*
+ 088        Ioctl   SubFunction: 0008
+ 089      FndOpen   H:\*.*
+ 090    GetAttrib   C:
+ 091 e  GetAttrib   C:\MSOFFICE\SETUP
+ 092 e  GetAttrib   C:\MSOFFICE\SETUP
+ 093    GetAttrib   C:\MSOFFICE
+ 094 e    FndOpen   C:\MSOFFICE\MSOFFICE.EXE
+ 095 e  GetAttrib   C:\OFFICE\WPWIN
+ 096 e  GetAttrib   C:\OFFICE\WPWIN
+ 097 e  GetAttrib   C:\WPWIN
+ 098     DiskInfo   
+ 099        Ioctl   SubFunction: 0008
+ 100 e  GetAttrib   C:\WPWIN60
+ 101 e  GetAttrib   C:\EXCEL
+ 102    GetAttrib   C:
+ 103 e    FndOpen   C:\MAIN123W.EXE
+ 104 e  GetAttrib   C:\123R4W
+ 105 e  GetAttrib   C:\QPW
+ 106 e  GetAttrib   C:\QUICKENW
+ 107 e  GetAttrib   C:\PROJ
+ 108 e  GetAttrib   C:\WINPROJ
+ 109 e  GetAttrib   C:\NOTES
+ 110 e  GetAttrib   C:\ACCESS
+ 111 e  GetAttrib   C:\WORKS
+ 112 e  GetAttrib   C:\MSWORKS
+ 113 e  GetAttrib   C:\ENCARTA
+ 114 e  GetAttrib   C:\POWERPNT
+ 115 e  GetAttrib   C:\POWERPNT
+ 116 e  GetAttrib   C:\HGW
+ 117 e  GetAttrib   C:\HGW
+ 118 e  GetAttrib   C:\HGW
+ 119 e  GetAttrib   C:\HGW
+ 120 e  GetAttrib   C:\HGW
+ 121 e  GetAttrib   C:\HGW
+ 122 e  GetAttrib   C:\HGW
+ 123 e  GetAttrib   C:\HGW
+ 124 e  GetAttrib   C:\HG3
+ 125 e  GetAttrib   C:\HGW
+ 126 e  GetAttrib   C:\HG
+ 127 e  GetAttrib   C:\FOXPROW
+ 128 e  GetAttrib   C:\FPW26
+ 129 e  GetAttrib   C:\VB
+ 130 e  GetAttrib   C:\MSVC20\BIN
+ 131 e  GetAttrib   C:\AOL20
+ 132 e  GetAttrib   C:\WAOL
+ 133 e  GetAttrib   C:\BC4
+ 134 e  GetAttrib   C:\CSERVE
+ 135 e  GetAttrib   C:\AMIPRO
+ 136 e  GetAttrib   C:\PRODIGY
+ 137 e  GetAttrib   C:\ALDUS
+ 138 e  GetAttrib   C:\IBOX
+ 139 e  GetAttrib   C:\DBASE
+ 140 e  GetAttrib   C:\DBASE
+ 141 e  GetAttrib   C:\PDOXWIN
+ 142 e  GetAttrib   C:\PDOX45
+ 143 e  GetAttrib   C:\MSPUB
+ 144 e  GetAttrib   C:\MOSAIC
+ 145 e  GetAttrib   C:\BS
+ 146 e  GetAttrib   C:\WP60
+ 147 e  GetAttrib   C:\123R4D
+ 148 e  GetAttrib   C:\MSMONEY
+ 149 e  GetAttrib   C:\MSMONEY
+ 150 e  GetAttrib   C:\PSDWIN
+ 151 e  GetAttrib   C:\APPROACH
+ 152 e  GetAttrib   C:\TPW
+ 153 e  GetAttrib   C:\QCWIN
+ 154 e  GetAttrib   C:\WINDOWS\CORELDRW
+ 155 e  GetAttrib   C:\WINDOWS\CHARISMA
+ 156 e  GetAttrib   C:\CHARISMA
+ 157 e  GetAttrib   C:\CHARISMA
+ 158 e  GetAttrib   C:\PWPLUS
+ 159 e  GetAttrib   C:\DEASE
+ 160 e  GetAttrib   C:\DEASE
+ 161 e  GetAttrib   C:\DEWIN
+ 162 e  GetAttrib   C:\CLIPPER5\LIB
+ 163 e  GetAttrib   C:\CLIPPER5\BIN
+ 164 e  GetAttrib   C:\SB4W
+ 165 e  GetAttrib   C:\QPRO
+ 166 e  GetAttrib   C:\FOXPRO2
+ 167 e  GetAttrib   C:\FOXPRO2
+ 168 e  GetAttrib   C:\CIE
+ 169 e  GetAttrib   C:\PERSUASI
+ 170 e  GetAttrib   C:\ALDUS
+ 171 e  GetAttrib   C:\PERSUASI
+ 172 e  GetAttrib   C:\BASEBALL
+ 173 e  GetAttrib   C:\WP
+ 174 e  GetAttrib   C:\WP50
+ 175 e  GetAttrib   C:\WP51
+ 176 e  GetAttrib   C:\WP60
+ 177 e  GetAttrib   C:\WORD
+ 178    GetAttrib   C:
+ 179 e    FndOpen   C:\WORD.EXE
+ 180 e  GetAttrib   C:\MSTOOLS
+ 181 e  GetAttrib   C:\WINWORD
+ 182 e  GetAttrib   C:\WINWORD
+ 183 e  GetAttrib   C:\MSKIDS
+ 184 e  GetAttrib   C:\ENCARTA
+ 185 e  GetAttrib   C:\FLTSIM5
+ 186 e  GetAttrib   C:\MSKIDS
+ 187 e  GetAttrib   C:\MSKIDS
+ 188 e  GetAttrib   C:\MSKIDS
+ 189 e  GetAttrib   C:\MSKIDS
+ 190 e  GetAttrib   C:\MSMONEY
+ 191 e  GetAttrib   C:\ACCESS
+ 192 e  GetAttrib   C:\MSOFFICE\ACCESS
+ 193 e  GetAttrib   C:\ACCESS
+ 194 e  GetAttrib   C:\MSOFFICE\ACCESS
+ 195 e  GetAttrib   C:\VFP
+ 196 e  GetAttrib   C:\MSWINE
+ 197 e  GetAttrib   C:\MSKIDS
+ 198 e  GetAttrib   C:\ACCESS
+ 199 e  GetAttrib   C:\MSOFFICE\ACCESS
+ 200 e  GetAttrib   C:\ACCESS
+ 201 e  GetAttrib   C:\MSOFFICE\ACCESS
+ 202 e  GetAttrib   C:\WORLDMPC
+ 203 e  GetAttrib   C:\SPACE
+ 204 e  GetAttrib   C:\CAVO
+ 205 e  GetAttrib   C:\DBASEWIN\BIN
+ 206 e  GetAttrib   C:\DELPHI
+ 207 e  GetAttrib   C:\DELPHI\BIN
+ 208 e  GetAttrib   C:\DISNEY\LKASB
+ 209 e  GetAttrib   C:\LKSTUDIO
+ 210 e  GetAttrib   C:\MYMWIN2
+ 211 e  GetAttrib   C:\ORAWIN\BIN
+ 212 e  GetAttrib   C:\PB4
+ 213 e  GetAttrib   C:\PB4NT
+ 214 e  GetAttrib   C:\TLC\RR1
+ 215 e  GetAttrib   C:\TLCWIN\RR2WIN
+ 216 e  GetAttrib   C:\SCENES
+ 217 e  GetAttrib   C:\GUPTA
+ 218 e  GetAttrib   C:\C\DLAB
+ 219    GetAttrib   C:\WINDOWS
+ 220 e    FndOpen   C:\WINDOWS\HEGAMES.INI
+ 221 e  GetAttrib   C:\DINO3D
+ 222 e  GetAttrib   C:\KIDPIX
+ 223 e  GetAttrib   C:\KIDPIX
+ 224 e  GetAttrib   C:\MSKIDS\LEAOPARD
+ 225 e  GetAttrib   C:\LOSTCITY
+ 226 e  GetAttrib   C:\MBWINCD
+ 227 e  GetAttrib   C:\OTWIN
+ 228 e  GetAttrib   C:\MECC\OTII
+ 229 e  GetAttrib   C:\PGA486
+ 230 e  GetAttrib   C:\PLAYWRLD
+ 231 e  GetAttrib   C:\PUTTPUTT
+ 232 e  GetAttrib   C:\RELENT
+ 233 e  GetAttrib   C:\KA\SPIDERCM
+ 234 e  GetAttrib   C:\CRAYOLA
+ 235 e  GetAttrib   C:\KA\TREE
+ 236 e  GetAttrib   C:\TREEHSE
+ 237    GetAttrib   D:
+ 238 e  GetAttrib   D:\MSOFFICE\SETUP
+ 239 e  GetAttrib   D:\MSOFFICE\SETUP
+ 240 e  GetAttrib   D:\MSOFFICE
+ 241 e  GetAttrib   D:\OFFICE\WPWIN
+ 242 e  GetAttrib   D:\OFFICE\WPWIN
+ 243 e  GetAttrib   D:\WPWIN
+ 244 e  GetAttrib   D:\WPWIN60
+ 245 e  GetAttrib   D:\EXCEL
+ 246    GetAttrib   D:
+ 247 e    FndOpen   D:\MAIN123W.EXE
+ 248 e  GetAttrib   D:\123R4W
+ 249 e  GetAttrib   D:\QPW
+ 250 e  GetAttrib   D:\QUICKENW
+ 251 e  GetAttrib   D:\PROJ
+ 252 e  GetAttrib   D:\WINPROJ
+ 253 e  GetAttrib   D:\NOTES
+ 254 e  GetAttrib   D:\ACCESS
+ 000 e  GetAttrib   D:\WORKS
+ 001 e  GetAttrib   D:\MSWORKS
+ 002 e  GetAttrib   D:\ENCARTA
+ 003        Ioctl   SubFunction: 0008
+ 004      FndOpen   C:\*.*
+ 005     DiskInfo   
+ 006 e  GetAttrib   D:\POWERPNT
+ 007 e  GetAttrib   D:\POWERPNT
+ 008 e  GetAttrib   D:\HGW
+ 009 e  GetAttrib   D:\HGW
+ 010 e  GetAttrib   D:\HGW
+ 011 e  GetAttrib   D:\HGW
+ 012 e  GetAttrib   D:\HGW
+ 013 e  GetAttrib   D:\HGW
+ 014 e  GetAttrib   D:\HGW
+ 015 e  GetAttrib   D:\HGW
+ 016 e  GetAttrib   D:\HG3
+ 017 e  GetAttrib   D:\HGW
+ 018 e  GetAttrib   D:\HG
+ 019 e  GetAttrib   D:\FOXPROW
+ 020 e  GetAttrib   D:\FPW26
+ 021 e  GetAttrib   D:\VB
+ 022 e  GetAttrib   D:\MSVC20\BIN
+ 023 e  GetAttrib   D:\AOL20
+ 024 e  GetAttrib   D:\WAOL
+ 025 e  GetAttrib   D:\BC4
+ 026 e  GetAttrib   D:\CSERVE
+ 027 e  GetAttrib   D:\AMIPRO
+ 028 e  GetAttrib   D:\PRODIGY
+ 029 e  GetAttrib   D:\ALDUS
+ 030 e  GetAttrib   D:\IBOX
+ 031 e  GetAttrib   D:\DBASE
+ 032 e  GetAttrib   D:\DBASE
+ 033 e  GetAttrib   D:\PDOXWIN
+ 034 e  GetAttrib   D:\PDOX45
+ 035 e  GetAttrib   D:\MSPUB
+ 036 e  GetAttrib   D:\MOSAIC
+ 037 e  GetAttrib   D:\BS
+ 038 e  GetAttrib   D:\WP60
+ 039 e  GetAttrib   D:\123R4D
+ 040 e  GetAttrib   D:\MSMONEY
+ 041 e  GetAttrib   D:\MSMONEY
+ 042 e  GetAttrib   D:\PSDWIN
+ 043 e  GetAttrib   D:\APPROACH
+ 044 e  GetAttrib   D:\TPW
+ 045 e  GetAttrib   D:\QCWIN
+ 046 e  GetAttrib   D:\WINDOWS\CORELDRW
+ 047 e  GetAttrib   D:\WINDOWS\CHARISMA
+ 048 e  GetAttrib   D:\CHARISMA
+ 049 e  GetAttrib   D:\CHARISMA
+ 050 e  GetAttrib   D:\PWPLUS
+ 051 e  GetAttrib   D:\DEASE
+ 052 e  GetAttrib   D:\DEASE
+ 053 e  GetAttrib   D:\DEWIN
+ 054 e  GetAttrib   D:\CLIPPER5\LIB
+ 055 e  GetAttrib   D:\CLIPPER5\BIN
+ 056 e  GetAttrib   D:\SB4W
+ 057 e  GetAttrib   D:\QPRO
+ 058 e  GetAttrib   D:\FOXPRO2
+ 059 e  GetAttrib   D:\FOXPRO2
+ 060 e  GetAttrib   D:\CIE
+ 061 e  GetAttrib   D:\PERSUASI
+ 062 e  GetAttrib   D:\ALDUS
+ 063 e  GetAttrib   D:\PERSUASI
+ 064 e  GetAttrib   D:\BASEBALL
+ 065 e  GetAttrib   D:\WP
+ 066 e  GetAttrib   D:\WP50
+ 067 e  GetAttrib   D:\WP51
+ 068 e  GetAttrib   D:\WP60
+ 069 e  GetAttrib   D:\WORD
+ 070    GetAttrib   D:
+ 071 e    FndOpen   D:\WORD.EXE
+ 072    GetAttrib   D:\MSTOOLS
+ 073 e    FndOpen   D:\MSTOOLS\WORD.COM
+ 074 e  GetAttrib   D:\WINWORD
+ 075 e  GetAttrib   D:\WINWORD
+ 076 e  GetAttrib   D:\MSKIDS
+ 077 e  GetAttrib   D:\ENCARTA
+ 078 e  GetAttrib   D:\FLTSIM5
+ 079 e  GetAttrib   D:\MSKIDS
+ 080 e  GetAttrib   D:\MSKIDS
+ 081 e  GetAttrib   D:\MSKIDS
+ 082 e  GetAttrib   D:\MSKIDS
+ 083 e  GetAttrib   D:\MSMONEY
+ 084 e  GetAttrib   D:\ACCESS
+ 085 e  GetAttrib   D:\MSOFFICE\ACCESS
+ 086 e  GetAttrib   D:\ACCESS
+ 087 e  GetAttrib   D:\MSOFFICE\ACCESS
+ 088 e  GetAttrib   D:\VFP
+ 089 e  GetAttrib   D:\MSWINE
+ 090 e  GetAttrib   D:\MSKIDS
+ 091 e  GetAttrib   D:\ACCESS
+ 092 e  GetAttrib   D:\MSOFFICE\ACCESS
+ 093 e  GetAttrib   D:\ACCESS
+ 094 e  GetAttrib   D:\MSOFFICE\ACCESS
+ 095 e  GetAttrib   D:\WORLDMPC
+ 096 e  GetAttrib   D:\SPACE
+ 097 e  GetAttrib   D:\CAVO
+ 098 e  GetAttrib   D:\DBASEWIN\BIN
+ 099 e  GetAttrib   D:\DELPHI
+ 100 e  GetAttrib   D:\DELPHI\BIN
+ 101 e  GetAttrib   D:\DISNEY\LKASB
+ 102 e  GetAttrib   D:\LKSTUDIO
+ 103 e  GetAttrib   D:\MYMWIN2
+ 104 e  GetAttrib   D:\ORAWIN\BIN
+ 105 e  GetAttrib   D:\PB4
+ 106 e  GetAttrib   D:\PB4NT
+ 107 e  GetAttrib   D:\TLC\RR1
+ 108 e  GetAttrib   D:\TLCWIN\RR2WIN
+ 109 e  GetAttrib   D:\SCENES
+ 110 e  GetAttrib   D:\GUPTA
+ 111 e  GetAttrib   D:\MSTOOLS\C\DLAB
+ 112    GetAttrib   D:\WINDOWS
+ 113 e    FndOpen   D:\WINDOWS\HEGAMES.INI
+ 114        Ioctl   SubFunction: 0008
+ 115      FndOpen   D:\*.*
+ 116     DiskInfo   
+ 117        Ioctl   SubFunction: 0008
+ 118      FndOpen   E:\*.*
+ 119     DiskInfo   
+ 120        Ioctl   SubFunction: 0008
+ 121      FndOpen   F:\*.*
+ 122     DiskInfo   
+ 123        Ioctl   SubFunction: 0008
+ 124 e    FndOpen   G:\*.*
+ 125     DiskInfo   
+ 126        Ioctl   SubFunction: 0008
+ 127      FndOpen   H:\*.*
+ 128     DiskInfo   
+ 129 e  GetAttrib   D:\DINO3D
+ 130 e  GetAttrib   D:\KIDPIX
+ 131 e  GetAttrib   D:\KIDPIX
+ 132 e  GetAttrib   D:\MSKIDS\LEAOPARD
+ 133 e  GetAttrib   D:\LOSTCITY
+ 134 e  GetAttrib   D:\MBWINCD
+ 135 e  GetAttrib   D:\OTWIN
+ 136 e  GetAttrib   D:\MECC\OTII
+ 137 e  GetAttrib   D:\PGA486
+ 138 e  GetAttrib   D:\PLAYWRLD
+ 139 e  GetAttrib   D:\PUTTPUTT
+ 140 e  GetAttrib   D:\RELENT
+ 141 e  GetAttrib   D:\KA\SPIDERCM
+ 142 e  GetAttrib   D:\CRAYOLA
+ 143 e  GetAttrib   D:\KA\TREE
+ 144 e  GetAttrib   D:\TREEHSE
+ 145    GetAttrib   E:
+ 146 e  GetAttrib   E:\MSOFFICE\SETUP
+ 147        Ioctl   SubFunction: 000D
+ 148 e  GetAttrib   E:\MSOFFICE\SETUP
+ 149    GetAttrib   E:\MSOFFICE
+ 150 e    FndOpen   E:\MSOFFICE\MSOFFICE.EXE
+ 151 e  GetAttrib   E:\OFFICE\WPWIN
+ 152 e  GetAttrib   E:\OFFICE\WPWIN
+ 153 e  GetAttrib   E:\WPWIN
+ 154 e  GetAttrib   E:\WPWIN60
+ 155 e  GetAttrib   E:\EXCEL
+ 156    GetAttrib   E:
+ 157 e    FndOpen   E:\MAIN123W.EXE
+ 158 e  GetAttrib   E:\123R4W
+ 159 e  GetAttrib   E:\QPW
+ 160    GetAttrib   E:\QUICKENW
+ 161      FndOpen   E:\QUICKENW\QW.EXE
+ 162         Open   E:\QUICKENW\QW.EXE
+ 163 e  GetAttrib   E:\PROJ
+ 164 e  GetAttrib   E:\WINPROJ
+ 165 e  GetAttrib   E:\NOTES
+ 166    GetAttrib   E:\ACCESS
+ 167      FndOpen   E:\ACCESS\MSACCESS.EXE
+ 168         Open   E:\ACCESS\MSACCESS.EXE
+ 169         Open   E:\ACCESS\MSACCESS.EXE
+ 170        Ioctl   SubFunction: 000D
+ 171        Ioctl   SubFunction: 000D
+ 172 e  GetAttrib   E:\WORKS
+ 173 e  GetAttrib   E:\MSWORKS
+ 174 e  GetAttrib   E:\ENCARTA
+ 175 e  GetAttrib   E:\POWERPNT
+ 176 e  GetAttrib   E:\POWERPNT
+ 177 e  GetAttrib   E:\HGW
+ 178 e  GetAttrib   E:\HGW
+ 179 e  GetAttrib   E:\HGW
+ 180 e  GetAttrib   E:\HGW
+ 181 e  GetAttrib   E:\HGW
+ 182        Ioctl   SubFunction: 000D
+ 183        Ioctl   SubFunction: 000D
+ 184 e  GetAttrib   E:\HGW
+ 185 e  GetAttrib   E:\HGW
+ 186 e  GetAttrib   E:\HGW
+ 187 e  GetAttrib   E:\HG3
+ 188 e  GetAttrib   E:\HGW
+ 189 e  GetAttrib   E:\HG
+ 190 e  GetAttrib   E:\FOXPROW
+ 191 e  GetAttrib   E:\FPW26
+ 192    GetAttrib   E:\VB
+ 193      FndOpen   E:\VB\VB.EXE
+ 194         Open   E:\VB\VB.EXE
+ 195        Ioctl   SubFunction: 000D
+ 196        Ioctl   SubFunction: 000D
+ 197         Open   E:\VB\VB.EXE
+ 198 e  GetAttrib   E:\MSVC20\BIN
+ 199 e  GetAttrib   E:\AOL20
+ 200 e  GetAttrib   E:\WAOL
+ 201 e  GetAttrib   E:\BC4
+ 202 e  GetAttrib   E:\CSERVE
+ 203 e  GetAttrib   E:\AMIPRO
+ 204 e  GetAttrib   E:\PRODIGY
+ 205 e  GetAttrib   E:\ALDUS
+ 206 e  GetAttrib   E:\IBOX
+ 207 e  GetAttrib   E:\DBASE
+ 208 e  GetAttrib   E:\DBASE
+ 209 e  GetAttrib   E:\PDOXWIN
+ 210 e  GetAttrib   E:\PDOX45
+ 211    GetAttrib   E:\MSPUB
+ 212      FndOpen   E:\MSPUB\MSPUB.EXE
+ 213         Open   E:\MSPUB\MSPUB.EXE
+ 214         Open   E:\MSPUB\MSPUB.EXE
+ 215 e  GetAttrib   E:\MOSAIC
+ 216 e  GetAttrib   E:\BS
+ 217 e  GetAttrib   E:\WP60
+ 218 e  GetAttrib   E:\123R4D
+ 219 e  GetAttrib   E:\MSMONEY
+ 220 e  GetAttrib   E:\MSMONEY
+ 221 e  GetAttrib   E:\PSDWIN
+ 222 e  GetAttrib   E:\APPROACH
+ 223 e  GetAttrib   E:\TPW
+ 224 e       Open   D:\WINDOWS\OEMINFO.INI
+ 225 e  GetAttrib   E:\QCWIN
+ 226 e  GetAttrib   E:\WINDOWS\CORELDRW
+ 227 e  GetAttrib   E:\WINDOWS\CHARISMA
+ 228 e  GetAttrib   E:\CHARISMA
+ 229 e  GetAttrib   E:\CHARISMA
+ 230 e  GetAttrib   E:\PWPLUS
+ 231 e  GetAttrib   E:\DEASE
+ 232 e  GetAttrib   E:\DEASE
+ 233 e  GetAttrib   E:\DEWIN
+ 234 e  GetAttrib   E:\CLIPPER5\LIB
+ 235 e  GetAttrib   E:\CLIPPER5\BIN
+ 236 e  GetAttrib   E:\SB4W
+ 237 e  GetAttrib   E:\QPRO
+ 238 e  GetAttrib   E:\FOXPRO2
+ 239 e  GetAttrib   E:\FOXPRO2
+ 240 e  GetAttrib   E:\CIE
+ 241 e  GetAttrib   E:\PERSUASI
+ 242 e  GetAttrib   E:\ALDUS
+ 243 e  GetAttrib   E:\PERSUASI
+ 244 e  GetAttrib   E:\BASEBALL
+ 245 e  GetAttrib   E:\WP
+ 246 e  GetAttrib   E:\WP50
+ 247 e  GetAttrib   E:\WP51
+ 248 e  GetAttrib   E:\WP60
+ 249 e  GetAttrib   E:\WORD
+ 250    GetAttrib   E:
+ 251 e    FndOpen   E:\WORD.EXE
+ 252    GetAttrib   E:\MSTOOLS
+ 253 e    FndOpen   E:\MSTOOLS\WORD.COM
+ 254 e  GetAttrib   E:\WINWORD
+ 000 e  GetAttrib   E:\WINWORD
+ 001 e  GetAttrib   E:\MSKIDS
+ 002 e  GetAttrib   E:\ENCARTA
+ 003 e  GetAttrib   E:\FLTSIM5
+ 004 e  GetAttrib   E:\MSKIDS
+ 005 e  GetAttrib   E:\MSKIDS
+ 006 e  GetAttrib   E:\MSKIDS
+ 007 e  GetAttrib   E:\MSKIDS
+ 008 e  GetAttrib   E:\MSMONEY
+ 009    GetAttrib   E:\ACCESS
+ 010 e    FndOpen   E:\ACCESS\SCWIZ.DLL
+ 011 e  GetAttrib   E:\MSOFFICE\ACCESS
+ 012    GetAttrib   E:\ACCESS
+ 013 e    FndOpen   E:\ACCESS\WZCS.MDA
+ 014 e  GetAttrib   E:\MSOFFICE\ACCESS
+ 015 e  GetAttrib   E:\VFP
+ 016 e  GetAttrib   E:\MSWINE
+ 017 e  GetAttrib   E:\MSKIDS
+ 018    GetAttrib   E:\ACCESS
+ 019 e    FndOpen   E:\ACCESS\SWU2016.DLL
+ 020 e  GetAttrib   E:\MSOFFICE\ACCESS
+ 021    GetAttrib   E:\ACCESS
+ 022 e    FndOpen   E:\ACCESS\SETUPWIZ.MDB
+ 023 e  GetAttrib   E:\MSOFFICE\ACCESS
+ 024 e  GetAttrib   E:\WORLDMPC
+ 025 e  GetAttrib   E:\SPACE
+ 026 e  GetAttrib   E:\CAVO
+ 027 e  GetAttrib   E:\DBASEWIN\BIN
+ 028 e  GetAttrib   E:\DELPHI
+ 029 e  GetAttrib   E:\DELPHI\BIN
+ 030 e  GetAttrib   E:\DISNEY\LKASB
+ 031 e  GetAttrib   E:\LKSTUDIO
+ 032 e  GetAttrib   E:\MYMWIN2
+ 033 e  GetAttrib   E:\ORAWIN\BIN
+ 034 e  GetAttrib   E:\PB4
+ 035 e  GetAttrib   E:\PB4NT
+ 036 e  GetAttrib   E:\TLC\RR1
+ 037 e  GetAttrib   E:\TLCWIN\RR2WIN
+ 038 e  GetAttrib   E:\SCENES
+ 039 e  GetAttrib   E:\GUPTA
+ 040 e  GetAttrib   E:\ACCESS\C\DLAB
+ 041 e  GetAttrib   E:\WINDOWS
+ 042 e  GetAttrib   E:\DINO3D
+ 043 e  GetAttrib   E:\KIDPIX
+ 044 e  GetAttrib   E:\KIDPIX
+ 045 e  GetAttrib   E:\MSKIDS\LEAOPARD
+ 046 e  GetAttrib   E:\LOSTCITY
+ 047 e  GetAttrib   E:\MBWINCD
+ 048 e  GetAttrib   E:\OTWIN
+ 049 e  GetAttrib   E:\MECC\OTII
+ 050 e  GetAttrib   E:\PGA486
+ 051 e  GetAttrib   E:\PLAYWRLD
+ 052 e  GetAttrib   E:\PUTTPUTT
+ 053 e  GetAttrib   E:\RELENT
+ 054 e  GetAttrib   E:\KA\SPIDERCM
+ 055 e  GetAttrib   E:\CRAYOLA
+ 056 e  GetAttrib   E:\KA\TREE
+ 057 e  GetAttrib   E:\TREEHSE
+ 058    GetAttrib   F:
+ 059 e  GetAttrib   F:\MSOFFICE\SETUP
+ 060 e  GetAttrib   F:\MSOFFICE\SETUP
+ 061 e  GetAttrib   F:\MSOFFICE
+ 062 e  GetAttrib   F:\OFFICE\WPWIN
+ 063 e  GetAttrib   F:\OFFICE\WPWIN
+ 064 e  GetAttrib   F:\WPWIN
+ 065 e  GetAttrib   F:\WPWIN60
+ 066 e  GetAttrib   F:\EXCEL
+ 067    GetAttrib   F:
+ 068 e    FndOpen   F:\MAIN123W.EXE
+ 069 e  GetAttrib   F:\123R4W
+ 070 e  GetAttrib   F:\QPW
+ 071 e  GetAttrib   F:\QUICKENW
+ 072 e  GetAttrib   F:\PROJ
+ 073 e  GetAttrib   F:\WINPROJ
+ 074 e  GetAttrib   F:\NOTES
+ 075 e  GetAttrib   F:\WORKS
+ 076 e  GetAttrib   F:\MSWORKS
+ 077 e  GetAttrib   F:\ENCARTA
+ 078 e  GetAttrib   F:\POWERPNT
+ 079 e  GetAttrib   F:\POWERPNT
+ 080 e  GetAttrib   F:\HGW
+ 081 e  GetAttrib   F:\HGW
+ 082 e  GetAttrib   F:\HGW
+ 083 e  GetAttrib   F:\HGW
+ 084 e  GetAttrib   F:\HGW
+ 085 e  GetAttrib   F:\HGW
+ 086 e  GetAttrib   F:\HGW
+ 087 e  GetAttrib   F:\HGW
+ 088 e  GetAttrib   F:\HG3
+ 089 e  GetAttrib   F:\HGW
+ 090 e  GetAttrib   F:\HG
+ 091 e  GetAttrib   F:\FOXPROW
+ 092 e  GetAttrib   F:\FPW26
+ 093 e  GetAttrib   F:\MSVC20\BIN
+ 094 e  GetAttrib   F:\AOL20
+ 095 e  GetAttrib   F:\WAOL
+ 096 e  GetAttrib   F:\BC4
+ 097    GetAttrib   F:\CSERVE
+ 098 e    FndOpen   F:\CSERVE\WINCIM.EXE
+ 099 e  GetAttrib   F:\AMIPRO
+ 100 e  GetAttrib   F:\PRODIGY
+ 101 e  GetAttrib   F:\ALDUS
+ 102 e  GetAttrib   F:\IBOX
+ 103 e  GetAttrib   F:\DBASE
+ 104 e  GetAttrib   F:\DBASE
+ 105 e  GetAttrib   F:\PDOXWIN
+ 106 e  GetAttrib   F:\PDOX45
+ 107 e  GetAttrib   F:\MOSAIC
+ 108 e  GetAttrib   F:\BS
+ 109 e  GetAttrib   F:\WP60
+ 110 e  GetAttrib   F:\123R4D
+ 111 e  GetAttrib   F:\MSMONEY
+ 112 e  GetAttrib   F:\MSMONEY
+ 113 e  GetAttrib   F:\PSDWIN
+ 114 e  GetAttrib   F:\APPROACH
+ 115 e  GetAttrib   F:\TPW
+ 116 e  GetAttrib   F:\QCWIN
+ 117 e  GetAttrib   F:\WINDOWS\CORELDRW
+ 118 e  GetAttrib   F:\WINDOWS\CHARISMA
+ 119 e  GetAttrib   F:\CHARISMA
+ 120 e  GetAttrib   F:\CHARISMA
+ 121 e  GetAttrib   F:\PWPLUS
+ 122 e  GetAttrib   F:\DEASE
+ 123 e  GetAttrib   F:\DEASE
+ 124 e  GetAttrib   F:\DEWIN
+ 125 e  GetAttrib   F:\CLIPPER5\LIB
+ 126 e  GetAttrib   F:\CLIPPER5\BIN
+ 127 e  GetAttrib   F:\SB4W
+ 128 e  GetAttrib   F:\QPRO
+ 129 e  GetAttrib   F:\FOXPRO2
+ 130 e  GetAttrib   F:\FOXPRO2
+ 131 e  GetAttrib   F:\CIE
+ 132 e  GetAttrib   F:\PERSUASI
+ 133 e  GetAttrib   F:\ALDUS
+ 134 e  GetAttrib   F:\PERSUASI
+ 135 e  GetAttrib   F:\BASEBALL
+ 136 e  GetAttrib   F:\WP
+ 137 e  GetAttrib   F:\WP50
+ 138 e  GetAttrib   F:\WP51
+ 139 e  GetAttrib   F:\WP60
+ 140 e  GetAttrib   F:\WORD
+ 141    GetAttrib   F:
+ 142 e    FndOpen   F:\WORD.EXE
+ 143    GetAttrib   F:\MSTOOLS
+ 144 e    FndOpen   F:\MSTOOLS\WORD.COM
+ 145 e  GetAttrib   F:\WINWORD
+ 146 e  GetAttrib   F:\WINWORD
+ 147 e  GetAttrib   F:\MSKIDS
+ 148 e  GetAttrib   F:\ENCARTA
+ 149 e  GetAttrib   F:\FLTSIM5
+ 150 e  GetAttrib   F:\MSKIDS
+ 151 e  GetAttrib   F:\MSKIDS
+ 152 e  GetAttrib   F:\MSKIDS
+ 153 e  GetAttrib   F:\MSKIDS
+ 154 e  GetAttrib   F:\MSMONEY
+ 155 e  GetAttrib   F:\ACCESS
+ 156 e  GetAttrib   F:\MSOFFICE\ACCESS
+ 157 e  GetAttrib   F:\ACCESS
+ 158 e  GetAttrib   F:\MSOFFICE\ACCESS
+ 159 e  GetAttrib   F:\VFP
+ 160 e  GetAttrib   F:\MSWINE
+ 161 e  GetAttrib   F:\MSKIDS
+ 162 e  GetAttrib   F:\ACCESS
+ 163 e  GetAttrib   F:\MSOFFICE\ACCESS
+ 164 e  GetAttrib   F:\ACCESS
+ 165 e  GetAttrib   F:\MSOFFICE\ACCESS
+ 166 e  GetAttrib   F:\WORLDMPC
+ 167 e  GetAttrib   F:\SPACE
+ 168 e  GetAttrib   F:\CAVO
+ 169 e  GetAttrib   F:\DBASEWIN\BIN
+ 170 e  GetAttrib   F:\DELPHI
+ 171 e  GetAttrib   F:\DELPHI\BIN
+ 172 e  GetAttrib   F:\DISNEY\LKASB
+ 173 e  GetAttrib   F:\LKSTUDIO
+ 174 e  GetAttrib   F:\MYMWIN2
+ 175 e  GetAttrib   F:\ORAWIN\BIN
+ 176 e  GetAttrib   F:\PB4
+ 177 e  GetAttrib   F:\PB4NT
+ 178 e  GetAttrib   F:\TLC\RR1
+ 179 e  GetAttrib   F:\TLCWIN\RR2WIN
+ 180 e  GetAttrib   F:\SCENES
+ 181 e  GetAttrib   F:\GUPTA
+ 182 e  GetAttrib   F:\MSTOOLS\C\DLAB
+ 183 e  GetAttrib   F:\WINDOWS
+ 184 e  GetAttrib   F:\DINO3D
+ 185 e  GetAttrib   F:\KIDPIX
+ 186 e  GetAttrib   F:\KIDPIX
+ 187 e  GetAttrib   F:\MSKIDS\LEAOPARD
+ 188 e  GetAttrib   F:\LOSTCITY
+ 189 e  GetAttrib   F:\MBWINCD
+ 190 e  GetAttrib   F:\OTWIN
+ 191 e  GetAttrib   F:\MECC\OTII
+ 192 e  GetAttrib   F:\PGA486
+ 193 e  GetAttrib   F:\PLAYWRLD
+ 194 e  GetAttrib   F:\PUTTPUTT
+ 195 e  GetAttrib   F:\RELENT
+ 196 e  GetAttrib   F:\KA\SPIDERCM
+ 197 e  GetAttrib   F:\CRAYOLA
+ 198 e  GetAttrib   F:\KA\TREE
+ 199 e  GetAttrib   F:\TREEHSE
+ 200    GetAttrib   G:
+ 201 e  GetAttrib   G:\MSOFFICE\SETUP
+ 202 e  GetAttrib   G:\MSOFFICE\SETUP
+ 203 e  GetAttrib   G:\MSOFFICE
+ 204 e  GetAttrib   G:\OFFICE\WPWIN
+ 205 e  GetAttrib   G:\OFFICE\WPWIN
+ 206 e  GetAttrib   G:\WPWIN
+ 207 e  GetAttrib   G:\WPWIN60
+ 208 e  GetAttrib   G:\EXCEL
+ 209    GetAttrib   G:
+ 210 e    FndOpen   G:\MAIN123W.EXE
+ 211 e  GetAttrib   G:\123R4W
+ 212 e  GetAttrib   G:\QPW
+ 213 e  GetAttrib   G:\QUICKENW
+ 214 e  GetAttrib   G:\PROJ
+ 215 e  GetAttrib   G:\WINPROJ
+ 216 e  GetAttrib   G:\NOTES
+ 217 e  GetAttrib   G:\WORKS
+ 218 e  GetAttrib   G:\MSWORKS
+ 219 e  GetAttrib   G:\ENCARTA
+ 220 e  GetAttrib   G:\POWERPNT
+ 221 e  GetAttrib   G:\POWERPNT
+ 222 e  GetAttrib   G:\HGW
+ 223 e  GetAttrib   G:\HGW
+ 224 e  GetAttrib   G:\HGW
+ 225 e  GetAttrib   G:\HGW
+ 226 e  GetAttrib   G:\HGW
+ 227 e  GetAttrib   G:\HGW
+ 228 e  GetAttrib   G:\HGW
+ 229 e  GetAttrib   G:\HGW
+ 230 e  GetAttrib   G:\HG3
+ 231 e  GetAttrib   G:\HGW
+ 232 e  GetAttrib   G:\HG
+ 233 e  GetAttrib   G:\FOXPROW
+ 234 e  GetAttrib   G:\FPW26
+ 235 e  GetAttrib   G:\MSVC20\BIN
+ 236 e  GetAttrib   G:\AOL20
+ 237 e  GetAttrib   G:\WAOL
+ 238 e  GetAttrib   G:\BC4
+ 239 e  GetAttrib   G:\CSERVE
+ 240    GetAttrib   G:\AMIPRO
+ 241      FndOpen   G:\AMIPRO\AMIPRO.EXE
+ 242         Open   G:\AMIPRO\AMIPRO.EXE
+ 243         Open   G:\AMIPRO\AMIPRO.EXE
+ 244 e  GetAttrib   G:\PRODIGY
+ 245 e  GetAttrib   G:\ALDUS
+ 246 e  GetAttrib   G:\IBOX
+ 247 e  GetAttrib   G:\DBASE
+ 248 e  GetAttrib   G:\DBASE
+ 249 e  GetAttrib   G:\PDOXWIN
+ 250 e  GetAttrib   G:\PDOX45
+ 251 e  GetAttrib   G:\MOSAIC
+ 252 e  GetAttrib   G:\BS
+ 253 e  GetAttrib   G:\WP60
+ 254 e  GetAttrib   G:\123R4D
+ 000 e  GetAttrib   G:\MSMONEY
+ 001 e  GetAttrib   G:\MSMONEY
+ 002 e  GetAttrib   G:\PSDWIN
+ 003 e  GetAttrib   G:\APPROACH
+ 004 e  GetAttrib   G:\TPW
+ 005 e  GetAttrib   G:\QCWIN
+ 006 e  GetAttrib   G:\WINDOWS\CORELDRW
+ 007 e  GetAttrib   G:\WINDOWS\CHARISMA
+ 008 e  GetAttrib   G:\CHARISMA
+ 009 e  GetAttrib   G:\CHARISMA
+ 010 e  GetAttrib   G:\PWPLUS
+ 011 e  GetAttrib   G:\DEASE
+ 012 e  GetAttrib   G:\DEASE
+ 013 e  GetAttrib   G:\DEWIN
+ 014 e  GetAttrib   G:\CLIPPER5\LIB
+ 015 e  GetAttrib   G:\CLIPPER5\BIN
+ 016 e  GetAttrib   G:\SB4W
+ 017 e  GetAttrib   G:\QPRO
+ 018 e  GetAttrib   G:\FOXPRO2
+ 019 e  GetAttrib   G:\FOXPRO2
+ 020 e  GetAttrib   G:\CIE
+ 021 e  GetAttrib   G:\PERSUASI
+ 022 e  GetAttrib   G:\ALDUS
+ 023 e  GetAttrib   G:\PERSUASI
+ 024 e  GetAttrib   G:\BASEBALL
+ 025 e  GetAttrib   G:\WP
+ 026 e  GetAttrib   G:\WP50
+ 027 e  GetAttrib   G:\WP51
+ 028 e  GetAttrib   G:\WP60
+ 029 e  GetAttrib   G:\WORD
+ 030    GetAttrib   G:
+ 031 e    FndOpen   G:\WORD.EXE
+ 032 e  GetAttrib   G:\MSTOOLS
+ 033 e  GetAttrib   G:\WINWORD
+ 034 e  GetAttrib   G:\WINWORD
+ 035 e  GetAttrib   G:\MSKIDS
+ 036 e  GetAttrib   G:\ENCARTA
+ 037 e  GetAttrib   G:\FLTSIM5
+ 038 e  GetAttrib   G:\MSKIDS
+ 039 e  GetAttrib   G:\MSKIDS
+ 040 e  GetAttrib   G:\MSKIDS
+ 041 e  GetAttrib   G:\MSKIDS
+ 042 e  GetAttrib   G:\MSMONEY
+ 043 e  GetAttrib   G:\ACCESS
+ 044 e  GetAttrib   G:\MSOFFICE\ACCESS
+ 045 e  GetAttrib   G:\ACCESS
+ 046 e  GetAttrib   G:\MSOFFICE\ACCESS
+ 047 e  GetAttrib   G:\VFP
+ 048 e  GetAttrib   G:\MSWINE
+ 049 e  GetAttrib   G:\MSKIDS
+ 050 e  GetAttrib   G:\ACCESS
+ 051 e  GetAttrib   G:\MSOFFICE\ACCESS
+ 052 e  GetAttrib   G:\ACCESS
+ 053 e  GetAttrib   G:\MSOFFICE\ACCESS
+ 054 e  GetAttrib   G:\WORLDMPC
+ 055 e  GetAttrib   G:\SPACE
+ 056 e  GetAttrib   G:\CAVO
+ 057 e  GetAttrib   G:\DBASEWIN\BIN
+ 058 e  GetAttrib   G:\DELPHI
+ 059 e  GetAttrib   G:\DELPHI\BIN
+ 060 e  GetAttrib   G:\DISNEY\LKASB
+ 061 e  GetAttrib   G:\LKSTUDIO
+ 062 e  GetAttrib   G:\MYMWIN2
+ 063 e  GetAttrib   G:\ORAWIN\BIN
+ 064 e  GetAttrib   G:\PB4
+ 065 e  GetAttrib   G:\PB4NT
+ 066 e  GetAttrib   G:\TLC\RR1
+ 067 e  GetAttrib   G:\TLCWIN\RR2WIN
+ 068 e  GetAttrib   G:\SCENES
+ 069 e  GetAttrib   G:\GUPTA
+ 070 e  GetAttrib   G:\C\DLAB
+ 071 e  GetAttrib   G:\WINDOWS
+ 072 e  GetAttrib   G:\DINO3D
+ 073 e  GetAttrib   G:\KIDPIX
+ 074 e  GetAttrib   G:\KIDPIX
+ 075 e  GetAttrib   G:\MSKIDS\LEAOPARD
+ 076 e  GetAttrib   G:\LOSTCITY
+ 077 e  GetAttrib   G:\MBWINCD
+ 078 e  GetAttrib   G:\OTWIN
+ 079 e  GetAttrib   G:\MECC\OTII
+ 080 e  GetAttrib   G:\PGA486
+ 081 e  GetAttrib   G:\PLAYWRLD
+ 082 e  GetAttrib   G:\PUTTPUTT
+ 083 e  GetAttrib   G:\RELENT
+ 084 e  GetAttrib   G:\KA\SPIDERCM
+ 085 e  GetAttrib   G:\CRAYOLA
+ 086 e  GetAttrib   G:\KA\TREE
+ 087 e  GetAttrib   G:\TREEHSE
+ 088    GetAttrib   H:
+ 089 e  GetAttrib   H:\MSOFFICE\SETUP
+ 090 e  GetAttrib   H:\MSOFFICE\SETUP
+ 091 e  GetAttrib   H:\MSOFFICE
+ 092 e  GetAttrib   H:\OFFICE\WPWIN
+ 093 e  GetAttrib   H:\OFFICE\WPWIN
+ 094 e  GetAttrib   H:\WPWIN
+ 095 e  GetAttrib   H:\WPWIN60
+ 096 e  GetAttrib   H:\EXCEL
+ 097    GetAttrib   H:
+ 098 e    FndOpen   H:\MAIN123W.EXE
+ 099 e  GetAttrib   H:\123R4W
+ 100 e  GetAttrib   H:\QPW
+ 101 e  GetAttrib   H:\QUICKENW
+ 102 e  GetAttrib   H:\PROJ
+ 103 e  GetAttrib   H:\WINPROJ
+ 104 e  GetAttrib   H:\NOTES
+ 105 e  GetAttrib   H:\WORKS
+ 106 e  GetAttrib   H:\MSWORKS
+ 107 e  GetAttrib   H:\ENCARTA
+ 108 e  GetAttrib   H:\POWERPNT
+ 109 e  GetAttrib   H:\POWERPNT
+ 110 e  GetAttrib   H:\HGW
+ 111 e  GetAttrib   H:\HGW
+ 112 e  GetAttrib   H:\HGW
+ 113 e  GetAttrib   H:\HGW
+ 114 e  GetAttrib   H:\HGW
+ 115 e  GetAttrib   H:\HGW
+ 116 e  GetAttrib   H:\HGW
+ 117 e  GetAttrib   H:\HGW
+ 118 e  GetAttrib   H:\HG3
+ 119 e  GetAttrib   H:\HGW
+ 120 e  GetAttrib   H:\HG
+ 121 e  GetAttrib   H:\FOXPROW
+ 122 e  GetAttrib   H:\FPW26
+ 123    GetAttrib   H:\MSVC20\BIN
+ 124      FndOpen   H:\MSVC20\BIN\MSVC.EXE
+ 125         Open   H:\MSVC20\BIN\MSVC.EXE
+ 126         Open   H:\MSVC20\BIN\MSVC.EXE
+ 127 e  GetAttrib   H:\AOL20
+ 128 e  GetAttrib   H:\WAOL
+ 129 e  GetAttrib   H:\BC4
+ 130 e  GetAttrib   H:\CSERVE
+ 131 e  GetAttrib   H:\PRODIGY
+ 132 e  GetAttrib   H:\ALDUS
+ 133 e  GetAttrib   H:\IBOX
+ 134 e  GetAttrib   H:\DBASE
+ 135 e  GetAttrib   H:\DBASE
+ 136 e  GetAttrib   H:\PDOXWIN
+ 137 e  GetAttrib   H:\PDOX45
+ 138 e  GetAttrib   H:\MOSAIC
+ 139 e  GetAttrib   H:\BS
+ 140 e  GetAttrib   H:\WP60
+ 141 e  GetAttrib   H:\123R4D
+ 142 e  GetAttrib   H:\MSMONEY
+ 143 e  GetAttrib   H:\MSMONEY
+ 144 e  GetAttrib   H:\PSDWIN
+ 145 e  GetAttrib   H:\APPROACH
+ 146 e  GetAttrib   H:\TPW
+ 147 e  GetAttrib   H:\QCWIN
+ 148 e  GetAttrib   H:\WINDOWS\CORELDRW
+ 149 e  GetAttrib   H:\WINDOWS\CHARISMA
+ 150 e  GetAttrib   H:\CHARISMA
+ 151 e  GetAttrib   H:\CHARISMA
+ 152 e  GetAttrib   H:\PWPLUS
+ 153 e  GetAttrib   H:\DEASE
+ 154 e  GetAttrib   H:\DEASE
+ 155 e  GetAttrib   H:\DEWIN
+ 156 e  GetAttrib   H:\CLIPPER5\LIB
+ 157 e  GetAttrib   H:\CLIPPER5\BIN
+ 158 e  GetAttrib   H:\SB4W
+ 159 e  GetAttrib   H:\QPRO
+ 160 e  GetAttrib   H:\FOXPRO2
+ 161 e  GetAttrib   H:\FOXPRO2
+ 162 e  GetAttrib   H:\CIE
+ 163 e  GetAttrib   H:\PERSUASI
+ 164 e  GetAttrib   H:\ALDUS
+ 165 e  GetAttrib   H:\PERSUASI
+ 166 e  GetAttrib   H:\BASEBALL
+ 167 e  GetAttrib   H:\WP
+ 168 e  GetAttrib   H:\WP50
+ 169 e  GetAttrib   H:\WP51
+ 170 e  GetAttrib   H:\WP60
+ 171 e  GetAttrib   H:\WORD
+ 172    GetAttrib   H:
+ 173 e    FndOpen   H:\WORD.EXE
+ 174 e  GetAttrib   H:\MSTOOLS
+ 175 e  GetAttrib   H:\WINWORD
+ 176 e  GetAttrib   H:\WINWORD
+ 177 e  GetAttrib   H:\MSKIDS
+ 178 e  GetAttrib   H:\ENCARTA
+ 179 e  GetAttrib   H:\FLTSIM5
+ 180 e  GetAttrib   H:\MSKIDS
+ 181 e  GetAttrib   H:\MSKIDS
+ 182 e  GetAttrib   H:\MSKIDS
+ 183 e  GetAttrib   H:\MSKIDS
+ 184 e  GetAttrib   H:\MSMONEY
+ 185 e  GetAttrib   H:\ACCESS
+ 186 e  GetAttrib   H:\MSOFFICE\ACCESS
+ 187 e  GetAttrib   H:\ACCESS
+ 188 e  GetAttrib   H:\MSOFFICE\ACCESS
+ 189 e  GetAttrib   H:\VFP
+ 190 e  GetAttrib   H:\MSWINE
+ 191 e  GetAttrib   H:\MSKIDS
+ 192 e  GetAttrib   H:\ACCESS
+ 193 e  GetAttrib   H:\MSOFFICE\ACCESS
+ 194 e  GetAttrib   H:\ACCESS
+ 195 e  GetAttrib   H:\MSOFFICE\ACCESS
+ 196 e  GetAttrib   H:\WORLDMPC
+ 197 e  GetAttrib   H:\SPACE
+ 198 e  GetAttrib   H:\CAVO
+ 199 e  GetAttrib   H:\DBASEWIN\BIN
+ 200 e  GetAttrib   H:\DELPHI
+ 201 e  GetAttrib   H:\DELPHI\BIN
+ 202 e  GetAttrib   H:\DISNEY\LKASB
+ 203 e  GetAttrib   H:\LKSTUDIO
+ 204 e  GetAttrib   H:\MYMWIN2
+ 205 e  GetAttrib   H:\ORAWIN\BIN
+ 206 e  GetAttrib   H:\PB4
+ 207 e  GetAttrib   H:\PB4NT
+ 208 e  GetAttrib   H:\TLC\RR1
+ 209 e  GetAttrib   H:\TLCWIN\RR2WIN
+ 210 e  GetAttrib   H:\SCENES
+ 211 e  GetAttrib   H:\GUPTA
+ 212 e  GetAttrib   H:\C\DLAB
+ 213 e  GetAttrib   H:\WINDOWS
+ 214 e  GetAttrib   H:\DINO3D
+ 215 e  GetAttrib   H:\KIDPIX
+ 216 e  GetAttrib   H:\KIDPIX
+ 217 e  GetAttrib   H:\MSKIDS\LEAOPARD
+ 218 e  GetAttrib   H:\LOSTCITY
+ 219 e  GetAttrib   H:\MBWINCD
+ 220 e  GetAttrib   H:\OTWIN
+ 221 e  GetAttrib   H:\MECC\OTII
+ 222 e  GetAttrib   H:\PGA486
+ 223 e  GetAttrib   H:\PLAYWRLD
+ 224 e  GetAttrib   H:\PUTTPUTT
+ 225 e  GetAttrib   H:\RELENT
+ 226 e  GetAttrib   H:\KA\SPIDERCM
+ 227 e  GetAttrib   H:\CRAYOLA
+ 228 e  GetAttrib   H:\KA\TREE
+ 229 e  GetAttrib   H:\TREEHSE
+ 230    GetAttrib   D:\WINDOWS\TELEPHON.INI
+ 231         Open   D:\WINDOWS\TELEPHON.INI
+ 232        Ioctl   SubFunction: 0008
+ 233    GetAttrib   D:\WINDOWS\SYSTEM\TAPIEXE.EXE
+ 234         Open   D:\WINDOWS\SYSTEM\TAPIEXE.EXE
+ 235        Ioctl   SubFunction: 0008
+ 236        CkDir   H:
+ 237    GetAttrib   D:\WINDOWS\SYSTEM\TAPIADDR.DLL
+ 238         Open   D:\WINDOWS\SYSTEM\TAPIADDR.DLL
+ 239        Ioctl   SubFunction: 0008
+ 240    GetAttrib   D:\WINDOWS\SYSTEM\UNIMDM.TSP
+ 241         Open   D:\WINDOWS\SYSTEM\UNIMDM.TSP
+ 242        Ioctl   SubFunction: 0008
+ 243    GetAttrib   D:\WINDOWS\SYSTEM\TAPIEXE.EXE
+ 244         Open   D:\WINDOWS\SYSTEM\TAPIEXE.EXE
+ 245        Ioctl   SubFunction: 0008
+ 246    GetAttrib   D:\WINDOWS\SYSTEM\TAPIADDR.DLL
+ 247         Open   D:\WINDOWS\SYSTEM\TAPIADDR.DLL
+ 248        Ioctl   SubFunction: 0008
+ 249    GetAttrib   D:\WINDOWS\SYSTEM\UNIMDM.TSP
+ 250         

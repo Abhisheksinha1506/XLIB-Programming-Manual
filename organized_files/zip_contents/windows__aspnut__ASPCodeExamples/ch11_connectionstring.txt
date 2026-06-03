@@ -1,0 +1,28 @@
+ <%@ LANGUAGE="VBSCRIPT" %>
+ <% Response.Buffer = True %>
+ <HTML>
+ <HEAD>
+ <TITLE>ADO Examples</TITLE>
+ </HEAD>
+ <BODY>
+ <%
+ ' Include the ADOVBS.INC so we can use the ADO constants.
+ %>
+ <!-- #include virtual = "/bc_SSIncludes/adovbs.inc" -->
+ <%
+ ' Instantiate an ADO Connection object.
+ Set objDBConn = Server.CreateObject("ADODB.Connection") 
+ 
+ ' Construct the connection string for the Connection object.
+ strConn = _
+ 	"Provider={SQL Server};Data Source=SalesDB;User ID=sa;Password=;"
+ 
+ ' Using the ConnectionTimeout property increase the amount of
+ ' time ADO will wait while establishing a connection to the
+ ' data provider before it raises an error.
+ objDBConn.ConnectionTimeout = 60
+ 
+ ' Using the connection string, open the connection.
+ objDBConn.Open strConn
+ .
+ .

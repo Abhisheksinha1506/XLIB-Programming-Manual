@@ -1,0 +1,139 @@
+@database JISConvert_1.03e
+
+Copyright (c) 1993 by Dwight Hubbard, Kalona, Iowa USA
+All Rights Reserved
+
+$VER: JISConvert.Guide 1.03e
+
+@node main "JIS Convert 1.03e"
+
+  JISConvert is a conversion utility to translate  Japanese  language  text
+between different  formats.   The  purpose  of  this  documentation  is  to
+explain how to install and operate JISConvert.
+  This documentation is written under the assumption that  the  reader  has
+read and  understands  the  "User's  Guide"  that  came  with  their  Amiga
+computer.
+
+==========================================================================
+
+Click on one of the gadgets below for more specific information.
+
+    @{ " Program and contact information    " link Info      }
+    @{ " Copyright Information              " link Copyright }
+    @{ " Distribtuion Conditions            " link Distribution }
+    @{ " Program Requirements               " link Requirements }
+    @{ " Installation                       " link Install }
+    @{ " Program Operation                  " link Reference }
+
+@endnode
+
+@node Info "Program Version information"
+                           JIS Convert for Amiga
+                               Version 1.03E
+                             (English Version)
+
+          A Japanese Text conversion utility for Amiga computers.
+
+Dwight Hubbard                      or            Dwight Hubbard
+1419 Angle Rd. SW                                 728-1 Enobi
+Kalona, IA 52247                                  Gushikawa City, Okinawa
+USA                                               Japan
+
+                    Internet: d.hubbard1@genie.geis.com
+@endnode
+
+@node Copyright "JIS Convert Copyright"
+
+Copyright 1993 by Dwight Hubbard Kalona, Iowa USA
+
+All rights reserved.  No part of  this  documentation  may  be  changed  or
+altered in any manner.   Without prior written permission of the Copyright
+holder Dwight Hubbard.
+
+This software's half width Katakana conversion code based on software
+written by Ken Lunde.
+
+Dwight Hubbard, disclaims all warranties as to this software, whether
+express or implied, including without limitation any implied warranties of
+merchantability, fitness for a particular purpose, functionality, data
+integrity or protection.
+@endnode
+
+@node Distribution "Distribution and usage Conditions"
+
+This software may used for non-commercial use for no cost.   This
+software may be distributed as long as the following conditions are met:
+
+          The original archive containing this software  and  the  software
+          therein is not modified in any manner.
+
+          No fee exceeding $6 US (or equivalent  at  the  current  exchange
+          rate) is charged to cover duplication and media costs.
+
+@endnode
+
+@node Install "Installation"
+
+JISConvert requires no installation.  JISConvert may be moved to other
+disk volumes or directories by dragging it's icon to the new location.
+See the Amiga Users Guide that was included with the computer for more
+information.
+
+@endnode
+
+@node Reference "Reference Guide"
+
+                        JISConvert Reference Guide
+
+==========================================================================
+
+
+    @{ " Input File Selection               " link Input     }
+    @{ " Output File Selection              " link Output    }
+    @{ " Output File Format Selection       " link Format    }
+    @{ " Program Options                    " link Options }
+
+@endnode
+
+@node Input "Input File"
+
+The "Input File"  gadget  is  used  to  select  the  file  that  is  to  be
+converted.
+
+@endnode
+
+@node Output "Output File"
+
+The "Output File" gadget is used to select the  file  to  be  created  with
+the converted output.  The output file can not be  the  same  file  as  the
+input file.
+
+@endnode
+
+@node Format "Output File Format"
+
+This is the format the input file will be converted to.  The various
+formats supported are EUC, New JIS, Old JIS, Nec JIS and Shift JIS.
+
+@endnode
+
+@node Options "Program Options"
+
+There are two conversion options:
+
+Convert half size katakana to full size - This converts half width
+          Katakana characters to their full width equivalents.
+
+Repair files with ESC chars stripped -  This option attempts to put the
+          missing ESC characters back into a damaged file.  However, this
+          option can cause mangled output if it is used on a file that
+          does not have the ESC codes stripped off.
+
+@endnode
+
+@node Requirements "Program Requirements"
+
+JISConvert will run on all Amiga models that have at minimum of 60K of
+free memory.  JISConvert requires AmigaDos 2.04 or newer to operate.
+
+@endnode

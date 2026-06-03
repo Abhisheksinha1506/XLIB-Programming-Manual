@@ -1,0 +1,14 @@
+<% 
+
+' The following code sets the Status property of the Response
+' object to 404 Not Found. Unless other content is generated for
+' the page, the status code will be interpreted by itself by
+' the client.
+strStatusText = "404 Not Found The Web server cannot find the "
+strStatusText = strStatusText & "file or script you asked "
+strStatusText = strStatusText & "for. Please check the URL "
+strStatusText = strStatusText & "to ensure that the path "
+strStatusText = strStatusText & "is correct."
+Response.Status = strStatusText
+
+%>

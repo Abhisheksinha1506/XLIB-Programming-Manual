@@ -1,0 +1,89 @@
+Mon Jun 30 19:48:59 1997  George Reese  <borg@athens>
+
+	* Raised version number to 1.0a3
+
+	* MsqlResultSet.java: Added patch sent in by Dave Glowacki
+	(dglo@SSEC.WISC.EDU) to have result_set.close() wait for the
+	reading of the final row.  Fixes a problem where in doing multiple
+	queries in quick succession caused a 'Non-query sent to
+	executeQuery()' error.
+
+Sun Jun 15 20:15:52 1997  George Reese  <borg@athens>
+
+	* MsqlResultSet.java: Added patches sent in by Dave Glowacki
+	(dglo@SSEC.WISC.EDU) to set the data size to 0 on a null column as
+	well as do better error handling.
+
+	* MsqlStatement.java: Fixed getUpdateCount() to return -1 when the
+	current result is a ResultSet or there are no more results.
+	Reported by Greg Whitehead (grw@Casbah.Market.NET)
+
+Sun Apr 20 18:00:01 1997  George Reese  <borg@athens>
+
+	* MsqlColumn.java: Added breaks to each case in the switch() in
+	the constructor... everything was falling through of course to the
+	last case and the type was always 0 (reported by Somchai Lismiroratana)
+
+Sat Apr 19 09:11:28 1997  George Reese  <borg@athens>
+
+	* Raised version number to 1.0a2
+	
+	* Fixed a problem with a NumberFormatException being thrown inside
+	a call to execute() when no rows were updated (reported by several
+	people)
+
+	* Fixed a couple of places where a wait() call was not properly
+	looping until the wait condition was met (thanks to Steven Hugg
+	<hugg@proxicom.com> for point this one out)
+
+	* Changed MsqlOutputStream and MsqlInputStream to use buffered
+	streams (many people suggested this)
+
+
+Prior changes:
+	
+v1.0a1
+	* Removed the MsqlJava communication layer
+	* Rewrote the entire driver to support the following:
+	  - mSQL 2.0b5
+	  - JDK 1.1
+	* The driver class is now COM.imaginary.sql.msql.MsqlDriver
+	* The driver now supports connections to random ports.  In other
+	  words, it will now connect to the port specified in the JDBC
+          URL.  It defaults to port 1114.
+	* Now supports ALL getXXX() methods from java.sql.ResultSet
+	* Supports dates stored as long and string in the database
+	* Special threading to allow for row access while the rows
+	  are still being read.
+
+v0.96
+	* Updated with respect to JDK 1.1 beta 3
+
+v0.95
+	* Updated with respect to the JDK 1.1 beta 2
+	* Fixed a problem with getting columns by name
+
+v0.94
+	* Updated with respect to JDBC 1.0.1
+	* Fixed to allow static loading
+	  i.e. - Class.forName("imaginary.sql.iMsqlDriver");
+
+v0.92
+	* Updated with respect to JDBC 0.65
+		result sets may be retrieved by column name
+		Environment is now DriverManager
+		moved some stuff from the ResultSet to ResultSetMetaData
+	* Updated to MsqlJava 1.1.1
+	* Fixed a bug in connect that would connect only with "nobody"
+	  as a user id.  It now uses the user id passed to
+	  DriverManager.getConnection().
+	* Removed the synchronized and final keywords from all methods.
+	  multi-threaded applications should concern themselves with
+	  locking down at the proper time.
+
+v0.91
+	* Updated driver to JDBC 0.54
+	* Added support for the ResultSetMetaData interface.
+
+v0.9
+	* Original release for JDBC 0.5

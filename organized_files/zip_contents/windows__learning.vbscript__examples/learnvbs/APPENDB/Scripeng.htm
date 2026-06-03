@@ -1,0 +1,20 @@
+<HTML>
+<HEAD>
+<SCRIPT LANGUAGE="VBScript">
+   Dim CRLF 
+   CRLF = Chr(13) & Chr(10)
+
+   Sub cmdShowEngine_OnClick
+      Dim sMsg
+      sMsg = "Script Engine: " & ScriptEngine() & CRLF _
+           & "Version      : " & ScriptEngineMajorVersion() & CRLF _
+           & "Minor Version: " & ScriptEngineMinorVersion() & CRLF _
+           & "Build        : " & ScriptEngineBuildVersion()
+      MsgBox sMsg
+   End Sub
+</SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white">
+<INPUT TYPE="button" NAME="cmdShowEngine"
+</BODY>
+</HTML>

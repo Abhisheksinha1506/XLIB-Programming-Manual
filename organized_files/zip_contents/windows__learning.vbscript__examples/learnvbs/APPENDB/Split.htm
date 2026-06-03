@@ -1,0 +1,23 @@
+<HTML>
+<HEAD>
+<SCRIPT LANGUAGE="vbscript">
+    Dim sString
+    Dim sMyArray
+    sString = "One,Two,Three,Four,Five"
+</SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white">
+<FONT FACE="arial">
+<CENTER>
+<H3>Split()</H3>
+<BR><BR>    
+<SCRIPT LANGUAGE="vbscript">    
+    Dim i
+    myArray = Split(sString, ",")    
+    For i = 0 to UBound(myArray)
+	Document.Write myArray(i) & "<BR>"
+    Next
+</SCRIPT>    
+</CENTER>    
+</BODY>
+</HTML>

@@ -1,0 +1,21 @@
+Apply this patch in the config directory of the EA distribution.
+
+*** Project.tmpl.orig	Thu Oct 17 13:39:29 1996
+--- Project.tmpl	Thu Oct 17 09:09:26 1996
+***************
+*** 376,382 ****
+  #define LibDir $(USRLIBDIR)/X11
+  #endif
+  #ifndef ConfigDir
+! #define ConfigDir /usr/local/lib/config/SP
+  #endif
+  #ifndef FontDir
+  #define FontDir $(LIBDIR)/fonts
+--- 376,382 ----
+  #define LibDir $(USRLIBDIR)/X11
+  #endif
+  #ifndef ConfigDir
+! #define ConfigDir /usr/local/lib/config/EA
+  #endif
+  #ifndef FontDir
+  #define FontDir $(LIBDIR)/fonts

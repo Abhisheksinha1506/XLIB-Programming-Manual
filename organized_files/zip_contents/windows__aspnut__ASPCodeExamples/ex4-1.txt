@@ -1,0 +1,16 @@
+' <<<<<<<<<<<<<<< FROM GLOBAL.ASA >>>>>>>>>>>>>>>>>>
+' This code resides in the GLOBAL.ASA file at the
+' root of the current application.
+' See Chapter 11 for more details on the GLOBAL.ASA file.
+
+Sub Application_OnStart
+
+   Application.Contents.Item(1) = "Georgia"
+   Application.Contents(2) = "Kentucky"
+   Application(3) = "Alabama"
+
+   Application.Contents.Item("STATE_FOURTH") = "California"
+   Application.Contents("STATE_FIFTH") = "Oregon"
+   Application("STATE_SIXTH") = "Washington"
+
+End Sub

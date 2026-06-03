@@ -1,0 +1,28 @@
+<HTML>
+<HEAD>
+<SCRIPT LANGUAGE="vbscript">
+OPTION EXPLICIT
+   Public myPublicVar
+   Private myPrivateVar
+   Sub cmdButton1_OnClick
+       myPublicVar = myPublicVar + 1
+       Alert myPublicVar
+   End Sub
+   Sub cmdButton2_OnClick
+       myPrivateVar = myPrivateVar + 2
+       Alert myPrivateVar
+   End Sub
+</SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white">
+<H3>public1</H3>
+<INPUT TYPE="button" NAME="cmdButton1" VALUE="Show myPublicVar"><BR>
+<INPUT TYPE="button" NAME="cmdButton2" VALUE="Show myPrivateVar"><BR>
+<INPUT TYPE="button" NAME="cmdButton3" VALUE="Show myPrivateVar"><BR>
+<SCRIPT LANGUAGE="vbscript">
+   Sub cmdButton3_OnClick
+       Alert myPrivateVar
+   End Sub
+</SCRIPT>
+</BODY>
+</HTML>

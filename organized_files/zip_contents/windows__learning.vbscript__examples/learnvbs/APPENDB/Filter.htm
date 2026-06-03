@@ -1,0 +1,34 @@
+<HTML>
+<HEAD>
+    <SCRIPT LANGUAGE="vbscript">
+Dim blnInclude
+
+Sub cmdButton_OnClick
+
+    myArray = array("this", "that", "the other", "something")
+    myFilter = filter(myArray, "thi", blnInclude)	
+	sMsg = ""
+	for i = 0 to uBound(myFilter)
+	   sMsg = sMsg & myFilter(i) & Chr(13) & Chr(10)
+	next
+
+	msgbox sMsg, 0, "Filter"
+
+End Sub
+    </SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white">
+<FONT FACE="arial">
+<CENTER>
+<H3>Filter()</H3>
+Stored words = "this", "that", "the other" & "something"<BR>
+Check this option to INCLUDE words containing "thi"
+    <INPUT LANGUAGE="VBScript" TYPE=radio ONCLICK="blnInclude = True" NAME="optInclude"><BR>
+Check this option to DISCLUDE words containing "thi"
+    <INPUT LANGUAGE="VBScript" TYPE=radio ONCLICK="blnInclude = False" NAME="optInclude">
+<BR><BR>
+    <FORM NAME="frmForm1">
+        <INPUT TYPE=button VALUE="Filter Now!" NAME="cmdButton">
+    </FORM>
+</BODY>
+</HTML>

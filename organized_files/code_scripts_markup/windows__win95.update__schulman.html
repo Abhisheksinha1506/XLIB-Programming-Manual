@@ -1,0 +1,238 @@
+<!doctype html public "-//IETF//DTD HTML//EN">
+<HTML><HEAD><TITLE>Unauthorized Windows 95 Update</TITLE></HEAD>
+<BODY BACKGROUND="back.gif">
+
+<I>But first, a word from our sponsor, O'Reilly & Associates...
+<A HREF="http://software.ora.com/download/">
+<IMG ALT="[WebSite, the Web server for Windows 95 and NT]"
+WIDTH=468 HEIGHT=60 
+SRC="wsfreead.gif"></A><BR>
+WebSite, the Web server for Windows 95 and Windows NT</I><HR>
+
+<H1><I>Unauthorized Windows 95</I> Update</H1>
+<I>by Andrew Schulman<BR>
+Senior Editor, O'Reilly &amp  Associates<BR>
+<A HREF="mailto:andrew@ora.com">andrew@ora.com</A></I><BR><BR>
+<A HREF="http://www.sonic.net/~undoc/bookstore.html#unreskit">
+<IMG SRC="unauthw.gif" WIDTH=131 HEIGHT=162 
+ALT="[Image: cover of Unauthorized Windows 95]"></A>
+<A HREF="http://www.sonic.net/~undoc/bookstore.html#unreskit">
+<I>Click here to order</I></A> *
+<I><A HREF="http://www.sonic.net/~undoc/bookstore.html">The "Undocumented" Bookstore</I></A>
+<H3>This page last updated May 22, 1997</H3>
+<HR>
+
+<UL>
+
+<P><LI>My <I>Web Review</I> article on Microsoft's strange
+advertising campaign for ActiveX: <A
+HREF="http://webreview.com/97/05/23/feature/">"InactiveX: What you
+won't find in Hell's Kitchen"</A>.
+
+<P><LI>I'm starting to put together something I'm calling <A
+HREF="http://www.sonic.net/~undoc/bookstore.html">The "Undocumented" Bookstore</A>, based on
+amazon.com's "associates program." The store features books on
+operating-system internals and undocumented features, plus related
+topics such as reverse engineering, intellectual property,
+interoperability and compatibility, innovation, antitrust, and the
+history of technology.
+
+<P><LI><A HREF="ntaddsys.html">Adding New System Services to the
+Windows NT Kernel</A> by Prasad Dabak, Sandeep Phadke, and Milind
+Borate. This is a brief excerpt from their forthcoming book,
+<I>Unauthorized Windows NT</I>, to be published by O'Reilly.
+ 
+<P><LI><A HREF="ntnodiff.html">Differences Between NT Server and
+Workstation are Minimal: Registry Settings Used to Force Use of
+Microsoft Web Server</A>
+
+<P><LI><A HREF="ntwk4.html">
+Microsoft Deliberately Limiting NT Workstation 4.0 as a Web Server</A>
+
+<P><LI><IMG WIDTH=31 HEIGHT=12 SRC="new.gif" ALT="NEW!">
+<A HREF="http://www.tbcnet.com/~clive/vcomwinp.html">Windows Source 3 now 
+available!</A> Version 3 of Windows Source -- a disassembly toolkit for
+Windows that works with the famous "Sourcer" disassembler from V
+Communications -- now does Win32 (PE) executables for Win95 and WinNT,
+Win95 VxDs, etc. I wrote the first two versions of Windows Source, and
+then turned it over to Clive Turvey, who's done a great job. His web page
+also has some free utilities: VXDLIB, DUMPPE, and DUMPLX.
+
+<P><LI><IMG WIDTH=31 HEIGHT=12 SRC="new.gif" ALT="NEW!"> <A
+HREF="http://www.ntinternals.com/crashme.htm">NTCrash</A> by Mark
+Russinovich and Bryce Cogswell, from their excellent <A
+HREF="http://www.ntinternals.com/">NT Internals</A> site. The authors
+say: "This program will very quickly crash NT by just executing
+random system calls with garbage parameters into Win32K.SYS. It
+graphically demonstrates <B>the instability introduced by Microsoft's
+quick move of the USER and GDI portions of Win32 into the kernel</B>.
+This program has been used to isolate and identify 13 distinct
+Win32K.SYS functions that either lack parameter validation, or
+perform it incorrectly." Showing once again that you can
+have a successful system or a secure one, but not both.<BR>
+Also see their <A
+HREF="http://www.ntinternals.com/cpuhog.htm">CPUHog</A>, "a 5 line
+Windows program [which requires no special privileges!!]
+that will bring an NT system to its knees by setting
+itself to the highest priority allowable for non-privileged
+applications, and then sitting in an infinite while() loop. NT is
+hung so badly by this that it is impossible to even start Task
+Manager so that the program can be killed." The code is simply:
+
+<PRE>
+SetThreadPriority( GetCurrentThread(),
+		THREAD_PRIORITY_TIME_CRITICAL );
+while(1);
+</PRE>
+
+<P><LI><A HREF="ftp://ftp.ora.com/pub/examples/windows/win95.update/dumpb.zip">
+DUMPB</A>, a program to massage Win32 disassembly listings generated
+by Microsoft's LINK /DUMPBIN /DISASM. Requires LINK.EXE and Clive
+Turvey's <A HREF="http://www.tbcnet.com/~clive/dumppe.zip">DUMPPE.EXE</A>.
+If you downloaded DUMPB before December 13, and found it didn't work too well,
+please try it again. I've posted a 
+<IMG WIDTH=31 HEIGHT=12 SRC="new.gif" ALT="NEW!"> version that fixes many problems
+with the original version.
+
+<P><LI><IMG WIDTH=31 HEIGHT=12 SRC="new.gif" ALT="NEW!"><A HREF="registry.html">
+Inside the Windows 95 Registry</A>. Includes cool new <B>REGMON</B>
+registry-monitoring utility by Mark Russinovich and Bryce Cogswell.
+
+<P><LI><A HREF="dirty.html">"Dirty Little Secrets about
+Windows 95"</A>: An excerpt from an important new book by Matt
+Pietrek, <I>Windows 95 System Programming Secrets</I>. The book is
+published by IDG Books, who also published my <I>Unauthorized Windows
+95</I> prior to my joining O'Reilly.
+
+<P><LI><A HREF="softram.html">SoftRAM 95: "False and Misleading"</A>:
+SoftRAM95 was probably the only real non-Microsoft success story
+related to Windows 95. The vendor, Syncronys Softcorp (SYCR), sold
+about 600,000 copies of this supposed "RAM compression" product. Its
+stock went from 3 cents to 32 dollars. In late 1995, an investigation
+by the US Federal Trade Commission (FTC) forced Syncronys to recall
+the product, the company has failed to issue a much-promised
+"upgrade," and now the FTC has charged Syncronys with "false and
+misleading" claims. Several independent examinations have concluded
+that the product does not even <I>attempt</I> to do what it is
+supposed to do.  This isn't just another bug. This is a fascinating
+story, with many lessons for the PC software industry.
+
+<!--
+<P><LI><IMG WIDTH=31 HEIGHT=12 SRC="new.gif" ALT="NEW!">
+<A HREF="http://dev1.ora.com/andrew/wincgi/">Win-CGI experiments</A> by
+Andrew Schulman. These are some programs I'm doing with the
+Win-CGI interface, as preparation for a book I'm editing for O'Reilly
+on Win-CGI. Win-CGI is a version of the Common Gateway Interface (CGI)
+for Windows applications: it's a great, simple way to do Windows
+client/server programming on the web.<BR>
+Check out the 
+<A HREF="http://dev1.ora.com/andcgi/wregcgi.exe">WREGCGI</A> (a remote
+registry browser), 
+<A HREF="http://dev1.ora.com/andcgi/httphead.exe">HTTPHEAD</A> 
+(find out what web server any site is
+running), and 
+<A HREF="http://dev1.ora.com/andcgi/cgihello.exe">CGIHELLO</A>
+(tells you who you are, and what web browser you're running).<BR>
+If you've had problems with this link in the past, please note
+that it is now on an O'Reilly WebSite server on WinNT, and should be
+available 24 hours a day.
+-->
+
+<P><LI><IMG WIDTH=31 HEIGHT=12 SRC="new.gif" ALT="NEW!">
+<A HREF="http://www.ntinternals.com/ntfsdos.htm"> NTFS
+File Redirector for DOS/Windows</A>, version 1.1, by (who else?) Mark
+Russinovich and Bryce Cogswell.<BR>
+What are the implications of this for NT security? In a white paper <A
+HREF="http://www.microsoft.com/ntserver/ntfs_mb.htm">"Windows NT File
+System: Built for Data Security"</A>, Microsoft denies there are any
+implications: "Despite reports, this utility [NTFSDOS] does not
+affect the ability of the Windows NT Server operating system to
+secure critical business data. The availability of this utility does,
+however, underscore one of the most important and fundamental
+necessities of network security the need for physically securing
+server hardware." Uh, okay, if you say so.  
+
+<P><LI><IMG WIDTH=31 HEIGHT=12 SRC="new.gif" ALT="NEW!"><A HREF="ntfmon.html">
+NT File Monitor</A> by Mark Russinovich and Bryce Cogswell. A nice
+complement to 
+the <A HREF="#w95fmon">Windows 95 File Monitor</A> by Stan Mitchell.
+
+<P><LI><A HREF="msinet.html">Can Microsoft Catch Up
+to the Internet? A Software Developer's Persective</A>. An attempt by
+Andrew Schulman to figure out whether the Windows API is being
+eclipsed in importance by the Web.
+<LI><A HREF="msinet2.html"><B>Part 2</B></A>
+
+<P><LI><IMG WIDTH=31 HEIGHT=12 SRC="new.gif" ALT="NEW!"><A HREF="sd96/sd96.html">Windows
+and the Web: Which API Do You Want to Use Today?</A>: Slides (using
+HTML, not PowerPoint) I prepared for a talk at the O'Reilly booth at
+Software Development (SD) 96. I'll probably rewrite this as a web
+article soon, but in the meantime here are the slides. Illustrates
+some interesting uses of URLs, has some C WinSock code, and a little
+Java code.
+
+<P><LI><A HREF="vxdmon.html">Cool new
+VXDMON program</A> by Mark Russinovich and Bryce Cogswell. VXDMON
+uses the Pentium's cycle counter to provide performance and control-flow
+information and any and all exported Virtual Machine Monitor (VMM) and
+Virtual Device Driver (VxD) services under Windows 95. The program is
+still a little rough, but it provides a never-before-seen view into how
+Windows works. This is a <IMG WIDTH=31 HEIGHT=12 SRC="new.gif" ALT="NEW!"> version
+with complete online help.
+
+<P><LI><A HREF="http://www.ora.com/www/win/brochure/index.html">Windows 95:
+What It Isn't, What It Is, Why It Matters</A>: a lengthy online
+brochure describing the architecture of Windows 95, how it differs
+from Microsoft's description of that architecture, and how this 
+difference can have real-world consequences for end users. In particular, 
+Win95's "separate address spaces" aren't really separate. Surprisingly, 
+this topic was not discussed at all in <I>Unauthorized Windows 95</I>.
+
+<P><LI>Two sections that were accidentally dropped from the "Industry Section"
+section of <I>Unauthorized Windows 95</I>: 
+<UL>
+<LI><A HREF="consolid.html">Consolidation of the PC Software Industry</A>
+<LI><A HREF="bagel.html">Windows 95: Like Toasting a Bagel?</A>
+</UL>
+
+<P><LI><A HREF="regwiz.html">Inside the Windows 95 Registration
+Wizard</A>: Computer espionage, benign record-keeping, or
+anti-competitive practice? Using Stan Mitchell's excellent <A
+NAME="w95fmon" HREF="filemon.zip">FILEMON</A> utility (a
+file-monitoring program and VxD for Windows 95, to appear in Stan's
+forthcoming book, <I>Inside the Windows 95 File System</I>) to look
+under the hood of RegWiz and ProdInv, Win95's controversial
+online-registration and "product inventory" software. 
+
+<P><LI><A HREF="unauthw.html">Updates (source code and programs) to the
+book <I>Unauthorized Windows 95</I></A>
+
+<P><LI><IMG WIDTH=31 HEIGHT=12 SRC="new.gif">
+<A HREF="links.html">Links to other articles at other sites</A>:
+Windows 95; Windows Tools (information on disassemblers, debuggers, etc.);
+Intel; Internet; Internet tools; miscellaneous Microsoft Windows, DOS.
+</UL>
+<HR>
+
+<b>For more information, visit these other O'Reilly online areas:</b>
+<P>
+<A HREF="http://www.ora.com/">
+<IMG WIDTH=48 HEIGHT=66 ALT="[O'Reilly Home]"
+SRC="http://www.ora.com/graphics/ora-nav.gif"></A>
+<b><A HREF="http://www.ora.com/">Our homepage</A></b>, 
+with product information, feature articles, and more.
+<P>
+<A HREF="http://website.ora.com">
+<IMG WIDTH=66 HEIGHT=66 ALT="[WebSite Home Page]"
+SRC="http://software.ora.com/images/homeicon.gif"></A>
+<b><A HREF="http://software.ora.com">WebSite Central</A></b>, 
+home of O'Reilly's hot, new, Windows Web server.
+<P>
+<A HREF="http://www.ora.com/windows/">
+<IMG WIDTH=48 HEIGHT=66 ALT="[O'Reilly Windows Center]"
+SRC="http://www.ora.com/win/graphics/win-nav.gif"></A>
+<b><A HREF="http://www.ora.com/windows/">The O'Reilly Windows Center</A></b> 
+has Win 95 programming information, articles, and links.
+<A HREF="ftp://ftp.ora.com/pub/examples/windows/win95.update/schulman.html">
+FTP site, with newer versions</A>.
+</BODY></HTML>

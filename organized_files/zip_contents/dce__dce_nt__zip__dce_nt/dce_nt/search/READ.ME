@@ -1,0 +1,63 @@
+The source files in this directory form a complete distributed
+program, searchit, that was developed for the O'Reilly & Associates
+book "Distributing Applications Across DCE and Windows NT."
+
+                                                                        D
+        _________________________________________________________________
+
+                                                Remote_search Application
+
+
+              This appendix describes the searchit application that
+              allows client users to search a file on a server system for
+              a string. This example application uses customized binding
+              handles to enable clients to pass a remote filename and
+              search string along with the binding information to the
+              server. We also show the use of [comm_status] and [fault_
+              status] ACF attributes for error handling purposes.
+
+              SEARCH.IDL- Example D-1 is an interface definition file
+              that contains procedure declarations and defines data
+              types so that clients and servers can interpret each
+              other's data. This file is compiled with the attribute
+              configuration file to produce stub files and header files.
+
+              SEARCH.ACF- Example D-2 is an attribute configuration file
+              declares the [comm_status] and [fault_status] for use with
+              the remote procedure. This enables Microsoft RPC clients
+              to catch exceptions and return them as status variables
+              through error_status_t declared in the remote procedure.
+
+              CLIENT.C- Example D-3 is a client application program that
+              takes a hostname, filename, and search string as arguments
+              on the client command line.
+
+              SERVER.C- Example D-4 is a server initialization file that
+              prepares the remote_search server to handle incoming remote
+              procedure calls. During server startup, the file invokes
+              RPC routines to register the interface and to set the
+              server so it listens for incoming calls.
+
+              MANAGER.C- Example D-5 is a file containing the remote
+              procedure. This procedure responds to client requests to
+              search for a string in a file specified by the client.
+
+              MAKEFILE.UNX- Example D-6 is a description file (makefile)
+              used by the ULTRIX make program to build (compile and link)
+              executable client and server programs for ULTRIX.
+
+              MAKEFILE.OSF- Example D-7 is a description file used by the
+              OSF/1 make program to build executable client and server
+              programs for OSF/1.
+
+              MAKEFILE.NT- Example D-8 is a description file used by the
+              Microsoft Windows NT nmake program to build an executable
+              client and server program for Microsoft Windows NT.
+
+              MAKEFILE.DOS- Example D-9 is a description file used by
+              the DOS nmake program to build an executable DOS client
+              program.
+
+              MAKEFILE.COM- Example D-10 is a description file used
+              by OpenVMS systems to build executable client and server
+              programs for OpenVMS.

@@ -1,0 +1,71 @@
+create or replace PACKAGE PS_stack 
+IS
+	/* Remove the stack from memory. */
+	PROCEDURE destroy (stack_in IN VARCHAR2);
+
+	/* Create a new stack. */
+	PROCEDURE make (stack_in IN VARCHAR2);
+
+	/* Put a new item on the top of the stack. */
+	PROCEDURE push (stack_in IN VARCHAR2, item_in IN VARCHAR2);
+
+	/* Pop an item off the top (LIFO) or bottom (FIFO) of the stack. */
+	FUNCTION pop 
+		(stack_in IN VARCHAR2, 
+		stack_type_in IN VARCHAR2 := 'LIFO') 
+	RETURN VARCHAR2;
+
+END PS_stack;
+/
+create or replace PACKAGE BODY PS_stack 
+IS
+	PROCEDURE destroy (stack_in IN VARCHAR2) IS
+	/*
+	|| A pass-through directly to the list package.
+	*/
+	BEGIN
+		PS_list.destroy (stack_in);
+	END;
+
+	PROCEDURE make (stack_in IN VARCHAR2) IS
+	/*
+	|| A pass-through directly to the list package.
+	*/
+	BEGIN
+		PS_list.make (stack_in);
+	END;
+
+	PROCEDURE push (stack_in IN VARCHAR2, item_in IN VARCHAR2) IS
+	/*
+	|| A pass-through directly to the list package. Remember: push always
+	|| adds an item to the end of the list.
+	*/
+	BEGIN
+		PS_list.appenditem (stack_in, item_in);
+	END;
+
+	FUNCTION pop 
+	   (stack_in IN VARCHAR2, stack_type_in IN VARCHAR2 := 'LIFO') 
+		RETURN VARCHAR2
+	IS
+		/* The row of the item to pop. If FIFO, pop first item. */
+		row_to_pop INTEGER := 1;
+
+		/* Return value for the function. */
+		return_value VARCHAR2(100) := NULL;
+	BEGIN
+		IF UPPER (stack_type_in) = 'LIFO'
+		THEN
+			/* Pop the very last item in the list. */
+			row_to_pop := PS_list.nitems (stack_in);
+		END IF;
+
+		/* Get the value with getitem, then remove the item. */
+		return_value := PS_list.getitem (stack_in, row_to_pop);
+		PS_list.deleteitem (stack_in, row_to_pop);
+
+		RETURN return_value;
+	END;
+
+END PS_stack;
+/

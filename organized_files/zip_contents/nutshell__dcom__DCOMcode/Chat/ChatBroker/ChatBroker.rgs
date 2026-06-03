@@ -1,0 +1,11 @@
+HKCR
+{
+	NoRemove AppID
+	{
+		{3284B5F3-6893-11D2-87CE-006008CDD9AE} = s 'ChatBroker'
+		'ChatBroker.EXE'
+		{
+			val AppID = s {3284B5F3-6893-11D2-87CE-006008CDD9AE}
+		}
+	}
+}

@@ -1,0 +1,213 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN"><HTML><HEAD><TITLE>Java Power Reference: Class java.lang.ClassLoader</TITLE><META NAME="Author" CONTENT="David Flanagan"><META NAME="Copyright" CONTENT="Copyright (c) 1998, 1999 O'Reilly & Associates"><META NAME="Description" CONTENT="Java Power Reference: Class java.lang.ClassLoader"><META HTTP-EQUIV="Content-Type" CONTENT="text/html;CHARSET=iso-8859-1"><style type="text/css">A {text-decoration: none;}</style></HEAD><BODY BGCOLOR="#ffffff" LINK="#e2000c" VLINK="#e2000c"><a name="top"><script>if (window == top) document.write('<img src="../../images/smmenu.jpg" usemap="#menu" ismap border=0><map name="menu"><area shape=rect coords="98,0,140,22" href="../../help.htm" onmouseover="status=\'Help\'; return true;"><area shape=rect coords="-5,0,85,30" href="../../packages.htm" onmouseover="status=\'Package List\'; return true;"></map><p>');</script>
+<table border=0 cellspacing=0 cellpadding=0 width=100%>
+<tr><td valign=bottom><font face=helvetica size=5><b>ClassLoader</b></font></td>
+<td align=right valign=bottom><font face=helvetica size=4><b>JDK 1.0</b></font></td></tr>
+<tr><td colspan=2><hr noshade size=3 width=100%></td></tr>
+<tr><td valign=top><font face=helvetica>
+<a href="index.htm" onmouseover="status='Package java.lang'; return true;">java.lang</a></font></td>
+<td align=right valign=top nowrap><font face=helvetica><i></i></font></td></tr>
+</table>
+<p><table width=100% border=0 cellspacing=0 cellpadding=2><tr bgcolor=black><td nowrap><font face=helvetica size=+1 color=white><b>Synopsis</b></font></td><td align=right><a onmouseover="status='Back to Top';return true;" href="#top"><font face=helvetica color=white><b>^</b></font></a>&nbsp;&nbsp;<a onmouseover="status='Explain this Section';return true;" target="HELPWINDOW" href="../../help.htm#synopsis"><font face=helvetica color=white><b>?</b></font></a></td></tr></table>
+<font face=helvetica>
+</font>
+<table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc"><tr valign=top><td width=0 nowrap><font face=helvetica>public&nbsp;abstract&nbsp;class&nbsp;</font></td><td width=1000><font face=helvetica>ClassLoader {</font></td>
+</tr></table>
+<table border=0 cellspacing=0 cellpadding=1 bgcolor="#ccccff"><tr><td width=10000><font face=helvetica><i>
+//&nbsp;Protected Constructors</i></font></td></tr></table>
+<a name=m4><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>protected&nbsp;<b>ClassLoader</b>(</font></td>
+<td width=10000><font face=helvetica>);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m4><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/v20.gif" alt="2.0 " align=top>protected&nbsp;<b>ClassLoader</b>(</font></td>
+<td width=10000><font face=helvetica><a href="0.htm" onmouseover="status='java.lang.ClassLoader'; return true;">ClassLoader</a>&nbsp;parent);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<table border=0 cellspacing=0 cellpadding=1 bgcolor="#ccccff"><tr><td width=10000><font face=helvetica><i>
+//&nbsp;Public Class Methods</i></font></td></tr></table>
+<a name=m74><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/v20.gif" alt="2.0 " align=top>public&nbsp;static&nbsp;<a href="0.htm" onmouseover="status='java.lang.ClassLoader'; return true;">ClassLoader</a>&nbsp;<b>getSystemClassLoader</b>(</font></td>
+<td width=10000><font face=helvetica>);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m75><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/v11.gif" alt="1.1 " align=top>public&nbsp;static&nbsp;<a href="" onclick="return false;" onmouseover="status='java.net.URL: No information available'; return true;"><font color=black>URL</font></a>&nbsp;<b>getSystemResource</b>(</font></td>
+<td width=10000><font face=helvetica><a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;name);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m76><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/v11.gif" alt="1.1 " align=top>public&nbsp;static&nbsp;<a href="" onclick="return false;" onmouseover="status='java.io.InputStream: No information available'; return true;"><font color=black>InputStream</font></a>&nbsp;<b>getSystemResourceAsStream</b>(</font></td>
+<td width=10000><font face=helvetica><a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;name);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m77><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/v20.gif" alt="2.0 " align=top>public&nbsp;static&nbsp;<a href="" onclick="return false;" onmouseover="status='java.util.Enumeration: No information available'; return true;"><font color=black>Enumeration</font></a>&nbsp;<b>getSystemResources</b>(</font></td>
+<td width=10000><font face=helvetica><a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;name) throws&nbsp;<a href="" onclick="return false;" onmouseover="status='java.io.IOException: No information available'; return true;"><font color=black>IOException</font></a>;</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<table border=0 cellspacing=0 cellpadding=1 bgcolor="#ccccff"><tr><td width=10000><font face=helvetica><i>
+//&nbsp;Property Accessor Methods (by property name)</i></font></td></tr></table>
+<a name=m69><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/v20.gif" alt="2.0 " align=top>public&nbsp;final&nbsp;<a href="0.htm" onmouseover="status='java.lang.ClassLoader'; return true;">ClassLoader</a>&nbsp;get<b>Parent</b>(</font></td>
+<td width=10000><font face=helvetica>);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<table border=0 cellspacing=0 cellpadding=1 bgcolor="#ccccff"><tr><td width=10000><font face=helvetica><i>
+//&nbsp;Public Instance Methods</i></font></td></tr></table>
+<a name=m70><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/v11.gif" alt="1.1 " align=top>public&nbsp;<a href="" onclick="return false;" onmouseover="status='java.net.URL: No information available'; return true;"><font color=black>URL</font></a>&nbsp;<b>getResource</b>(</font></td>
+<td width=10000><font face=helvetica><a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;name);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m71><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/v11.gif" alt="1.1 " align=top>public&nbsp;<a href="" onclick="return false;" onmouseover="status='java.io.InputStream: No information available'; return true;"><font color=black>InputStream</font></a>&nbsp;<b>getResourceAsStream</b>(</font></td>
+<td width=10000><font face=helvetica><a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;name);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m73><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/v20.gif" alt="2.0 " align=top>public&nbsp;final&nbsp;<a href="" onclick="return false;" onmouseover="status='java.util.Enumeration: No information available'; return true;"><font color=black>Enumeration</font></a>&nbsp;<b>getResources</b>(</font></td>
+<td width=10000><font face=helvetica><a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;name) throws&nbsp;<a href="" onclick="return false;" onmouseover="status='java.io.IOException: No information available'; return true;"><font color=black>IOException</font></a>;</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m80><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/v11.gif" alt="1.1 " align=top>public&nbsp;<a href="10.htm" onmouseover="status='java.lang.Class'; return true;">Class</a>&nbsp;<b>loadClass</b>(</font></td>
+<td width=10000><font face=helvetica><a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;name) throws&nbsp;<a href="15.htm" onmouseover="status='java.lang.ClassNotFoundException'; return true;">ClassNotFoundException</a>;</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<table border=0 cellspacing=0 cellpadding=1 bgcolor="#ccccff"><tr><td width=10000><font face=helvetica><i>
+//&nbsp;Protected Instance Methods</i></font></td></tr></table>
+<a name=m41><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/v11.gif" alt="1.1 " align=top>protected&nbsp;final&nbsp;<a href="10.htm" onmouseover="status='java.lang.Class'; return true;">Class</a>&nbsp;<b>defineClass</b>(</font></td>
+<td width=10000><font face=helvetica><a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;name, byte[&nbsp;]&nbsp;b, int&nbsp;off, int&nbsp;len) throws&nbsp;<a href="11.htm" onmouseover="status='java.lang.ClassFormatError'; return true;">ClassFormatError</a>;</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m41><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/v20.gif" alt="2.0 " align=top>protected&nbsp;final&nbsp;<a href="10.htm" onmouseover="status='java.lang.Class'; return true;">Class</a>&nbsp;<b>defineClass</b>(</font></td>
+<td width=10000><font face=helvetica><a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;name, byte[&nbsp;]&nbsp;b, int&nbsp;off, int&nbsp;len, <a href="" onclick="return false;" onmouseover="status='java.security.ProtectionDomain: No information available'; return true;"><font color=black>ProtectionDomain</font></a>&nbsp;protectionDomain) throws&nbsp;<a href="11.htm" onmouseover="status='java.lang.ClassFormatError'; return true;">ClassFormatError</a>;</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m44><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/v20.gif" alt="2.0 " align=top>protected&nbsp;<a href="13.htm" onmouseover="status='java.lang.Package'; return true;">Package</a>&nbsp;<b>definePackage</b>(</font></td>
+<td width=10000><font face=helvetica><a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;name, <a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;specTitle, <a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;specVersion, <a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;specVendor, <a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;implTitle, <a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;implVersion, <a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;implVendor, <a href="" onclick="return false;" onmouseover="status='java.net.URL: No information available'; return true;"><font color=black>URL</font></a>&nbsp;sealBase) throws&nbsp;<a href="14.htm" onmouseover="status='java.lang.IllegalArgumentException'; return true;">IllegalArgumentException</a>;</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m51><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/v20.gif" alt="2.0 " align=top>protected&nbsp;<a href="10.htm" onmouseover="status='java.lang.Class'; return true;">Class</a>&nbsp;<b>findClass</b>(</font></td>
+<td width=10000><font face=helvetica><a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;name) throws&nbsp;<a href="15.htm" onmouseover="status='java.lang.ClassNotFoundException'; return true;">ClassNotFoundException</a>;</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m52><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/v20.gif" alt="2.0 " align=top>protected&nbsp;<a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;<b>findLibrary</b>(</font></td>
+<td width=10000><font face=helvetica><a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;libname);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i> constant&nbsp;</i></font></font></td>
+</table></a>
+<a name=m53><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/v11.gif" alt="1.1 " align=top>protected&nbsp;final&nbsp;<a href="10.htm" onmouseover="status='java.lang.Class'; return true;">Class</a>&nbsp;<b>findLoadedClass</b>(</font></td>
+<td width=10000><font face=helvetica><a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;name);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i> native&nbsp;</i></font></font></td>
+</table></a>
+<a name=m55><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/v20.gif" alt="2.0 " align=top>protected&nbsp;<a href="" onclick="return false;" onmouseover="status='java.net.URL: No information available'; return true;"><font color=black>URL</font></a>&nbsp;<b>findResource</b>(</font></td>
+<td width=10000><font face=helvetica><a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;name);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i> constant&nbsp;</i></font></font></td>
+</table></a>
+<a name=m56><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/v20.gif" alt="2.0 " align=top>protected&nbsp;<a href="" onclick="return false;" onmouseover="status='java.util.Enumeration: No information available'; return true;"><font color=black>Enumeration</font></a>&nbsp;<b>findResources</b>(</font></td>
+<td width=10000><font face=helvetica><a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;name) throws&nbsp;<a href="" onclick="return false;" onmouseover="status='java.io.IOException: No information available'; return true;"><font color=black>IOException</font></a>;</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m60><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>protected&nbsp;final&nbsp;<a href="10.htm" onmouseover="status='java.lang.Class'; return true;">Class</a>&nbsp;<b>findSystemClass</b>(</font></td>
+<td width=10000><font face=helvetica><a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;name) throws&nbsp;<a href="15.htm" onmouseover="status='java.lang.ClassNotFoundException'; return true;">ClassNotFoundException</a>;</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m67><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/v20.gif" alt="2.0 " align=top>protected&nbsp;<a href="13.htm" onmouseover="status='java.lang.Package'; return true;">Package</a>&nbsp;<b>getPackage</b>(</font></td>
+<td width=10000><font face=helvetica><a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;name);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m68><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/v20.gif" alt="2.0 " align=top>protected&nbsp;<a href="13.htm" onmouseover="status='java.lang.Package'; return true;">Package</a>[&nbsp;]&nbsp;<b>getPackages</b>(</font></td>
+<td width=10000><font face=helvetica>);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m80><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>protected&nbsp;<a href="10.htm" onmouseover="status='java.lang.Class'; return true;">Class</a>&nbsp;<b>loadClass</b>(</font></td>
+<td width=10000><font face=helvetica><a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;name, boolean&nbsp;resolve) throws&nbsp;<a href="15.htm" onmouseover="status='java.lang.ClassNotFoundException'; return true;">ClassNotFoundException</a>;</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i> synchronized&nbsp;</i></font></font></td>
+</table></a>
+<a name=m84><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>protected&nbsp;final&nbsp;void&nbsp;<b>resolveClass</b>(</font></td>
+<td width=10000><font face=helvetica><a href="10.htm" onmouseover="status='java.lang.Class'; return true;">Class</a>&nbsp;c);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m86><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/v11.gif" alt="1.1 " align=top>protected&nbsp;final&nbsp;void&nbsp;<b>setSigners</b>(</font></td>
+<td width=10000><font face=helvetica><a href="10.htm" onmouseover="status='java.lang.Class'; return true;">Class</a>&nbsp;c, <a href="1.htm" onmouseover="status='java.lang.Object'; return true;">Object</a>[&nbsp;]&nbsp;signers);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<table border=0 cellspacing=0 cellpadding=1 bgcolor="#ccccff"><tr><td width=10000><font face=helvetica><i>
+//&nbsp;Deprecated Methods</i></font></td></tr></table>
+<a name=m41><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/deprecated.gif" alt="&nbsp;#  " align=top>protected&nbsp;final&nbsp;<a href="10.htm" onmouseover="status='java.lang.Class'; return true;">Class</a>&nbsp;<b>defineClass</b>(</font></td>
+<td width=10000><font face=helvetica>byte[&nbsp;]&nbsp;b, int&nbsp;off, int&nbsp;len) throws&nbsp;<a href="11.htm" onmouseover="status='java.lang.ClassFormatError'; return true;">ClassFormatError</a>;</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc"><tr><td width=10000><font face=helvetica>}</font></td></tr></table><p><table width=100% border=0 cellspacing=0 cellpadding=2><tr bgcolor=black><td nowrap><font face=helvetica size=+1 color=white><b>Hierarchy</b></font></td><td align=right><a onmouseover="status='Back to Top';return true;" href="#top"><font face=helvetica color=white><b>^</b></font></a>&nbsp;&nbsp;<a onmouseover="status='Explain this Section';return true;" target="HELPWINDOW" href="../../help.htm#hierarchy_figure"><font face=helvetica color=white><b>?</b></font></a></td></tr></table>
+<font face=helvetica>
+<p>
+<table border=0 cellpadding=0 cellspacing=0><tr><td><img src="../../images/classlcap.gif" alt="["></td><td align=center background="../../images/classbg.gif"><font face=helvetica><a href="1.htm" onmouseover="status='java.lang.Object'; return true;">Object</a></font></td><td><img src="../../images/classrcap.gif" alt="]"></td></tr><tr><td></td><td align=center><img src="../../images/ibar.gif" alt="&nbsp;&nbsp;&nbsp;|"></td><td></td></tr><tr><td><img src="../../images/rootlcap.gif" alt="["></td><td align=center background="../../images/rootbg.gif"><font face=helvetica><b><a href="0.htm" onmouseover="status='java.lang.ClassLoader'; return true;">ClassLoader</a></b></font></td><td><img src="../../images/rootrcap.gif" alt="]"></td></tr></table></font>
+<p><table width=100% border=0 cellspacing=0 cellpadding=2><tr bgcolor=black><td nowrap><font face=helvetica size=+1 color=white><b>JavaBeans Properties</b></font></td><td align=right><a onmouseover="status='Back to Top';return true;" href="#top"><font face=helvetica color=white><b>^</b></font></a>&nbsp;&nbsp;<a onmouseover="status='Explain this Section';return true;" target="HELPWINDOW" href="../../help.htm#property_table"><font face=helvetica color=white><b>?</b></font></a></td></tr></table>
+<font face=helvetica>
+<p>
+<table border=0 cellspacing=0 cellpadding=0>
+<tr bgcolor="#ccccff"><td><font face=helvetica><b>&nbsp;&nbsp;Name&nbsp;&nbsp;</b></font></td><td><font face=helvetica><b>&nbsp;&nbsp;Type&nbsp;&nbsp;</b></font></td><td><font face=helvetica><b>&nbsp;&nbsp;Access&nbsp;&nbsp;</b></font></td><td><font face=helvetica><b>&nbsp;&nbsp;Default&nbsp;&nbsp;</b></font></td><td><font face=helvetica><b>&nbsp;&nbsp;Flags&nbsp;&nbsp;</b></font></tr>
+<tr bgcolor="#ffffcc"><td>&nbsp;&nbsp;<font face=helvetica>parent</font>&nbsp;&nbsp;</td><td>&nbsp;&nbsp;<font face=helvetica><a href="0.htm" onmouseover="status='java.lang.ClassLoader'; return true;">ClassLoader</a></font>&nbsp;&nbsp;</td><td>&nbsp;&nbsp;<font face=helvetica>get</font>&nbsp;&nbsp;</td><td>&nbsp;</td><td>&nbsp;&nbsp;<font face=helvetica>read-only </font>&nbsp;&nbsp;</td></tr>
+</table>
+</font>
+<p><table width=100% border=0 cellspacing=0 cellpadding=2><tr bgcolor=black><td nowrap><font face=helvetica size=+1 color=white><b>Inherited Properties</b></font></td><td align=right><a onmouseover="status='Back to Top';return true;" href="#top"><font face=helvetica color=white><b>^</b></font></a>&nbsp;&nbsp;<a onmouseover="status='Explain this Section';return true;" target="HELPWINDOW" href="../../help.htm#inherited_properties"><font face=helvetica color=white><b>?</b></font></a></td></tr></table>
+<font face=helvetica>
+<table><tr><td valign=top><font face=helvetica><a href="1.htm" onmouseover="status='java.lang.Object'; return true;">Object</a>: </font></td><td><font face=helvetica>class</font></td></tr></table></font>
+<p><table width=100% border=0 cellspacing=0 cellpadding=2><tr bgcolor=black><td nowrap><font face=helvetica size=+1 color=white><b>Inherited Methods</b></font></td><td align=right><a onmouseover="status='Back to Top';return true;" href="#top"><font face=helvetica color=white><b>^</b></font></a>&nbsp;&nbsp;<a onmouseover="status='Explain this Section';return true;" target="HELPWINDOW" href="../../help.htm#inherited_methods"><font face=helvetica color=white><b>?</b></font></a></td></tr></table>
+<font face=helvetica>
+<table><tr><td valign=top><font face=helvetica><a href="1.htm" onmouseover="status='java.lang.Object'; return true;">Object</a>: </font></td><td><font face=helvetica>clone(), equals(), finalize(), hashCode(), notify(), notifyAll(), toString(), wait(), wait(), wait()</font></td></tr></table></font>
+<p><table width=100% border=0 cellspacing=0 cellpadding=2><tr bgcolor=black><td nowrap><font face=helvetica size=+1 color=white><b>Passed To</b></font></td><td align=right><a onmouseover="status='Back to Top';return true;" href="#top"><font face=helvetica color=white><b>^</b></font></a>&nbsp;&nbsp;<a onmouseover="status='Explain this Section';return true;" target="HELPWINDOW" href="../../help.htm#passed_to_list"><font face=helvetica color=white><b>?</b></font></a></td></tr></table>
+<font face=helvetica>
+<a href="10.htm" onmouseover="status='java.lang.Class'; return true;">Class</a>.forName(), <a href="0.htm" onmouseover="status='java.lang.ClassLoader'; return true;">ClassLoader</a>.ClassLoader(), <a href="64.htm" onmouseover="status='java.lang.Thread'; return true;">Thread</a>.setContextClassLoader()</font>
+<p><table width=100% border=0 cellspacing=0 cellpadding=2><tr bgcolor=black><td nowrap><font face=helvetica size=+1 color=white><b>Returned By</b></font></td><td align=right><a onmouseover="status='Back to Top';return true;" href="#top"><font face=helvetica color=white><b>^</b></font></a>&nbsp;&nbsp;<a onmouseover="status='Explain this Section';return true;" target="HELPWINDOW" href="../../help.htm#returned_by_list"><font face=helvetica color=white><b>?</b></font></a></td></tr></table>
+<font face=helvetica>
+<a href="10.htm" onmouseover="status='java.lang.Class'; return true;">Class</a>.getClassLoader(), <a href="0.htm" onmouseover="status='java.lang.ClassLoader'; return true;">ClassLoader</a>.{getParent(), getSystemClassLoader()}, <a href="27.htm" onmouseover="status='java.lang.SecurityManager'; return true;">SecurityManager</a>.currentClassLoader(), <a href="64.htm" onmouseover="status='java.lang.Thread'; return true;">Thread</a>.getContextClassLoader()</font>
+<p><table width=100% border=0 cellspacing=0 cellpadding=2><tr bgcolor=black><td nowrap><font face=helvetica size=+1 color=white><b>Uses</b></font></td><td align=right><a onmouseover="status='Back to Top';return true;" href="#top"><font face=helvetica color=white><b>^</b></font></a>&nbsp;&nbsp;<a onmouseover="status='Explain this Section';return true;" target="HELPWINDOW" href="../../help.htm#uses_list"><font face=helvetica color=white><b>?</b></font></a></td></tr></table>
+<font face=helvetica>
+<a href="20.htm" onmouseover="status='java.lang.Boolean'; return true;">Boolean</a>, <a href="10.htm" onmouseover="status='java.lang.Class'; return true;">Class</a>, <a href="11.htm" onmouseover="status='java.lang.ClassFormatError'; return true;">ClassFormatError</a>, <a href="15.htm" onmouseover="status='java.lang.ClassNotFoundException'; return true;">ClassNotFoundException</a>, <a href="14.htm" onmouseover="status='java.lang.IllegalArgumentException'; return true;">IllegalArgumentException</a>, <a href="25.htm" onmouseover="status='java.lang.NoClassDefFoundError'; return true;">NoClassDefFoundError</a>, <a href="1.htm" onmouseover="status='java.lang.Object'; return true;">Object</a>, <a href="13.htm" onmouseover="status='java.lang.Package'; return true;">Package</a>, <a href="5.htm" onmouseover="status='java.lang.RuntimePermission'; return true;">RuntimePermission</a>, <a href="26.htm" onmouseover="status='java.lang.SecurityException'; return true;">SecurityException</a>, <a href="27.htm" onmouseover="status='java.lang.SecurityManager'; return true;">SecurityManager</a>, <a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>, <a href="28.htm" onmouseover="status='java.lang.StringBuffer'; return true;">StringBuffer</a>, <a href="29.htm" onmouseover="status='java.lang.System'; return true;">System</a>, <a href="30.htm" onmouseover="status='java.lang.Throwable'; return true;">Throwable</a>, <a href="31.htm" onmouseover="status='java.lang.UnsatisfiedLinkError'; return true;">UnsatisfiedLinkError</a></font>
+<p><table width=100% border=0 cellspacing=0 cellpadding=2><tr bgcolor=black><td nowrap><font face=helvetica size=+1 color=white><b>Used By</b></font></td><td align=right><a onmouseover="status='Back to Top';return true;" href="#top"><font face=helvetica color=white><b>^</b></font></a>&nbsp;&nbsp;<a onmouseover="status='Explain this Section';return true;" target="HELPWINDOW" href="../../help.htm#used_by_list"><font face=helvetica color=white><b>?</b></font></a></td></tr></table>
+<font face=helvetica>
+<a href="10.htm" onmouseover="status='java.lang.Class'; return true;">Class</a>, <a href="13.htm" onmouseover="status='java.lang.Package'; return true;">Package</a>, <a href="48.htm" onmouseover="status='java.lang.Runtime'; return true;">Runtime</a>, <a href="27.htm" onmouseover="status='java.lang.SecurityManager'; return true;">SecurityManager</a>, <a href="64.htm" onmouseover="status='java.lang.Thread'; return true;">Thread</a></font>
+<DIV ALIGN=CENTER><HR SIZE="1" NOSHADE><FONT SIZE="2" FACE="helvetica, arial, verdana">Java Power Reference. Created by <a href="http://www.davidflanagan.com" target="_top">David Flanagan.</a><br>Copyright &#169; 1999 <a href="http://www.oreilly.com" target="_top">O'Reilly &amp; Associates.</a>All Rights Reserved.</FONT><BR><FONT SIZE="1" FACE="helvetica, arial, verdana"><B>This file may not be distributed on the Internet.</B></FONT></DIV>

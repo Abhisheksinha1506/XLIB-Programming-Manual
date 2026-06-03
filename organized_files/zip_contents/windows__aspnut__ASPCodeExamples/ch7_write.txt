@@ -1,0 +1,26 @@
+<% 
+strDirCommand = "Dir /w"
+
+' The following code writes an entire HTML table to the HTTP
+' response body.
+Response.Write "<TABLE>"
+Response.Write "<TR>"
+Response.Write "<TD WIDTH = 50%\>"
+Response.Write "Command"
+Response.Write "</TD>"
+Response.Write "<TD WIDTH = 50%\>"
+Response.Write "Description"
+Response.Write "</TD>"
+Response.Write "</TR>"
+Response.Write "<TR>"
+Response.Write "<TD WIDTH = 50%\>"
+Response.Write Chr(34) & strDirCommand & Chr(34)
+Response.Write "</TD>"
+Response.Write "<TD WIDTH = 50%\>"
+Response.Write "This allows you to see a list of the files in<BR>"
+Response.Write "your current folder."
+Response.Write "</TD>"
+Response.Write "</TR>"
+Response.Write "</TABLE>"
+
+%>

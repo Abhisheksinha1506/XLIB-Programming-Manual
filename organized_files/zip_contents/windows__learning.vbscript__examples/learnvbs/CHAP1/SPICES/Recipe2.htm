@@ -1,0 +1,254 @@
+<HTML>
+<HEAD>
+<TITLE>
+Web Wonder Spices - Recipes Page
+</TITLE>
+</HEAD>
+<!-- 
+***************************************************
+*		Example page 			  *
+* Web Wonder Spices does not, as far as I know,	  *
+* exist. 					  *
+*					          *
+* Paul Lomax                                      *
+***************************************************
+-->
+
+<BODY BGCOLOR="white">
+<CENTER>
+<IMG SRC="taj.gif">
+<IMG SRC="spices.gif">
+<P>
+<FONT FACE="Arial" SIZE=2>
+<h2>Welcome to our Recipes Page</h2>
+</CENTER>
+<BLOCKQUOTE>
+To view our tasty mouthwatering recipes from 
+around the world, simply click on the hyperlink.
+Don't forget to use Web Wonder Spices, ideal for 
+those cook-while-you-surf meals.
+<P>
+</BLOCKQUOTE>
+<CENTER>
+<TABLE>
+<TR>
+<TD WIDTH=200><FONT SIZE=2>
+<A HREF="">Coq-Au-Vin</A><BR>
+The classic french taste, sprinkled with Web Wonder
+Spices and Herbs
+<TD><A ID="Time1" HREF=""><IMG SRC="clock.gif" ALT="Cooking Time" BORDER=0></A>&nbsp;
+<A ID="Cals1" HREF=""><IMG SRC="BIKE.GIF" ALT="Calories" BORDER=0></A>&nbsp;
+<A ID="ingre1" HREF=""><IMG SRC="SALTPEP.GIF" ALT="Main Ingredients" BORDER=0></A>
+</TR>
+
+<TR>
+<TD WIDTH=200><FONT SIZE=2>
+<A HREF="">Lancashire Hot Pot</A><BR>
+Need a winter warmer?  Northern English cuisine
+at its finest
+<TD><A ID="Time2" HREF=""><IMG SRC="clock.gif" ALT="Cooking Time" BORDER=0></A>&nbsp;
+<A ID="Cals2" HREF=""><IMG SRC="BIKE.GIF" ALT="Calories" BORDER=0></A>&nbsp;
+<A ID="Ingre2" HREF=""><IMG SRC="SALTPEP.GIF" ALT="Main Ingredients" BORDER=0></A>
+</TR>
+
+<TR>
+<TD WIDTH=200><FONT SIZE=2>
+<A HREF="">Sharwarma</A><BR>
+Arabic fast food, a cheap and quick snack. 
+<TD><A ID="Time3" HREF=""><IMG SRC="clock.gif" ALT="Cooking Time" BORDER=0></A>&nbsp;
+<A ID="Cals3" HREF=""><IMG SRC="BIKE.GIF" ALT="Calories" BORDER=0></A>&nbsp;
+<A ID="Ingre3" HREF=""><IMG SRC="SALTPEP.GIF" ALT="Main Ingredients" BORDER=0></A>
+</TR>
+</TABLE>
+
+<P>
+<I><Font Size=-1>Copyright &copy; 1904 Web Wonder Spices Inc.</I>
+
+<SCRIPT LANGUAGE="vbscript">
+Dim intCurrentRecipe
+
+Sub Time1_MouseMove(s,b,x,y)
+   parent.valuepage.document.valueform.cooktime.value = 120
+   parent.valuepage.document.valueform.calval.value = ""
+   CheckCurrentRecipe(1)
+End Sub
+
+Sub Time1_onMouseMove(s,b,x,y)
+   parent.valuepage.document.valueform.cooktime.value = 120
+   parent.valuepage.document.valueform.calval.value = ""
+   CheckCurrentRecipe(1)
+End Sub
+
+Sub Time2_MouseMove(s,b,x,y)
+   parent.valuepage.document.valueform.cooktime.value = 90
+   parent.valuepage.document.valueform.calval.value = ""
+   CheckCurrentRecipe(2)
+End Sub
+
+Sub Time2_onMouseMove(s,b,x,y)
+   parent.valuepage.document.valueform.cooktime.value = 90
+   parent.valuepage.document.valueform.calval.value = ""
+   CheckCurrentRecipe(2)
+End Sub
+
+Sub Time3_MouseMove(s,b,x,y)
+   parent.valuepage.document.valueform.cooktime.value = 15
+   parent.valuepage.document.valueform.calval.value = ""
+   CheckCurrentRecipe(3)
+End Sub
+
+Sub Time3_onMouseMove(s,b,x,y)
+   parent.valuepage.document.valueform.cooktime.value = 15
+   parent.valuepage.document.valueform.calval.value = ""
+   CheckCurrentRecipe(3)
+End Sub
+
+Sub Cals1_MouseMove(s,b,x,y)
+   parent.valuepage.document.valueform.calval.value = 1500
+   parent.valuepage.document.valueform.cooktime.value = ""
+   CheckCurrentRecipe(1)
+End Sub
+
+Sub Cals1_onMouseMove(s,b,x,y)
+   parent.valuepage.document.valueform.calval.value = 1500
+   parent.valuepage.document.valueform.cooktime.value = ""
+   CheckCurrentRecipe(1)
+End Sub
+
+Sub Cals2_MouseMove(s,b,x,y)
+   parent.valuepage.document.valueform.calval.value = 3000
+   parent.valuepage.document.valueform.cooktime.value = ""
+   CheckCurrentRecipe(2)
+End Sub
+
+Sub Cals2_onMouseMove(s,b,x,y)
+   parent.valuepage.document.valueform.calval.value = 3000
+   parent.valuepage.document.valueform.cooktime.value = ""
+   CheckCurrentRecipe(2)
+End Sub
+
+Sub Cals3_MouseMove(s,b,x,y)
+   parent.valuepage.document.valueform.calval.value = 750
+   parent.valuepage.document.valueform.cooktime.value = ""
+   CheckCurrentRecipe(3)
+End Sub
+
+Sub Cals3_onMouseMove(s,b,x,y)
+   parent.valuepage.document.valueform.calval.value = 750
+   parent.valuepage.document.valueform.cooktime.value = ""
+   CheckCurrentRecipe(3)
+End Sub
+
+Sub CheckCurrentRecipe(ByVal RecipeNo)
+   If intCurrentRecipe <> RecipeNo Then
+     ShowBlankRecipe
+   End If
+   intCurrentRecipe = RecipeNo
+End Sub
+
+Sub ShowBlankRecipe
+   Parent.ingredientspage.Document.Open
+   Parent.ingredientspage.Document.Write "<HTML><BODY BGCOLOR=white>"
+   Parent.ingredientspage.Document.Write "</BODY></HTML>"
+   Parent.ingredientspage.Document.Close
+End Sub
+
+Sub ingre1_MouseMove(s,b,x,y)
+   Parent.ingredientspage.Document.Open
+   Parent.ingredientspage.Document.Write "<HTML><BODY BGCOLOR=white>"
+   Parent.ingredientspage.Document.Write "<CENTER><FONT FACE=ARIAL SIZE=2>"
+   Parent.ingredientspage.Document.Write "<H3>Ingredients for Coq-Au-Vin</H3>"
+   Parent.ingredientspage.Document.Write "2 tsp Garlic<BR>"
+   Parent.ingredientspage.Document.Write "1 Big Chicken<BR>"
+   Parent.ingredientspage.Document.Write "10 Carrots<BR>"
+   Parent.ingredientspage.Document.Write "1 Onion<BR>"
+   Parent.ingredientspage.Document.Write "2 Pints Red Wine<BR>"
+   Parent.ingredientspage.Document.Write "1 Potato<BR>"
+   Parent.ingredientspage.Document.Write "1pkt Herbs de Provence"
+   Parent.ingredientspage.Document.Write "</BODY></HTML>"
+   Parent.ingredientspage.Document.Close
+   intCurrentRecipe = 1
+End Sub
+
+Sub ingre1_onMouseMove(s,b,x,y)
+   Parent.ingredientspage.Document.Open
+   Parent.ingredientspage.Document.Write "<HTML><BODY BGCOLOR=white>"
+   Parent.ingredientspage.Document.Write "<CENTER><FONT FACE=ARIAL SIZE=2>"
+   Parent.ingredientspage.Document.Write "<H3>Ingredients for Coq-Au-Vin</H3>"
+   Parent.ingredientspage.Document.Write "2 tsp Garlic<BR>"
+   Parent.ingredientspage.Document.Write "1 Big Chicken<BR>"
+   Parent.ingredientspage.Document.Write "10 Carrots<BR>"
+   Parent.ingredientspage.Document.Write "1 Onion<BR>"
+   Parent.ingredientspage.Document.Write "2 Pints Red Wine<BR>"
+   Parent.ingredientspage.Document.Write "1 Potato<BR>"
+   Parent.ingredientspage.Document.Write "1pkt Herbs de Provence"
+   Parent.ingredientspage.Document.Write "</BODY></HTML>"
+   Parent.ingredientspage.Document.Close
+   intCurrentRecipe = 1
+End Sub
+
+Sub ingre2_MouseMove(s,b,x,y)
+   Parent.ingredientspage.Document.Open
+   Parent.ingredientspage.Document.Write "<HTML><BODY BGCOLOR=white>"
+   Parent.ingredientspage.Document.Write "<CENTER><FONT FACE=ARIAL SIZE=2>"
+   Parent.ingredientspage.Document.Write "<H3>Ingredients for Lancashire Hot Pot</H3>"
+   Parent.ingredientspage.Document.Write "5kg Potatoes<BR>"
+   Parent.ingredientspage.Document.Write "1 Onion<BR>"
+   Parent.ingredientspage.Document.Write "10 Rashers Bacon<BR>"
+   Parent.ingredientspage.Document.Write "4 Carrots<BR>"
+   Parent.ingredientspage.Document.Write "Cheese<BR>"
+   Parent.ingredientspage.Document.Write "</BODY></HTML>"
+   Parent.ingredientspage.Document.Close
+   intCurrentRecipe = 2
+End Sub
+
+Sub ingre2_onMouseMove(s,b,x,y)
+   Parent.ingredientspage.Document.Open
+   Parent.ingredientspage.Document.Write "<HTML><BODY BGCOLOR=white>"
+   Parent.ingredientspage.Document.Write "<CENTER><FONT FACE=ARIAL SIZE=2>"
+   Parent.ingredientspage.Document.Write "<H3>Ingredients for Lancashire Hot Pot</H3>"
+   Parent.ingredientspage.Document.Write "5kg Potatoes<BR>"
+   Parent.ingredientspage.Document.Write "1 Onion<BR>"
+   Parent.ingredientspage.Document.Write "10 Rashers Bacon<BR>"
+   Parent.ingredientspage.Document.Write "4 Carrots<BR>"
+   Parent.ingredientspage.Document.Write "Cheese<BR>"
+   Parent.ingredientspage.Document.Write "</BODY></HTML>"
+   Parent.ingredientspage.Document.Close
+   intCurrentRecipe = 2
+End Sub
+
+Sub ingre3_MouseMove(s,b,x,y)
+   Parent.ingredientspage.Document.Open
+   Parent.ingredientspage.Document.Write "<HTML><BODY BGCOLOR=white>"
+   Parent.ingredientspage.Document.Write "<CENTER><FONT FACE=ARIAL SIZE=2>"
+   Parent.ingredientspage.Document.Write "<H3>Ingredients for Sharwarma</H3>"
+   Parent.ingredientspage.Document.Write "10 Pitta Breads<BR>"
+   Parent.ingredientspage.Document.Write "Sliced Grilled Chicken<BR>"
+   Parent.ingredientspage.Document.Write "Yoghurt<BR>"
+   Parent.ingredientspage.Document.Write "Chilli Sauce<BR>"
+   Parent.ingredientspage.Document.Write "Various Spices<BR>"
+   Parent.ingredientspage.Document.Write "Chopped Mixed Salad<BR>"
+   Parent.ingredientspage.Document.Write "</BODY></HTML>"
+   Parent.ingredientspage.Document.Close
+   intCurrentRecipe = 3
+End Sub
+
+Sub ingre3_onMouseMove(s,b,x,y)
+   Parent.ingredientspage.Document.Open
+   Parent.ingredientspage.Document.Write "<HTML><BODY BGCOLOR=white>"
+   Parent.ingredientspage.Document.Write "<CENTER><FONT FACE=ARIAL SIZE=2>"
+   Parent.ingredientspage.Document.Write "<H3>Ingredients for Sharwarma</H3>"
+   Parent.ingredientspage.Document.Write "10 Pitta Breads<BR>"
+   Parent.ingredientspage.Document.Write "Sliced Grilled Chicken<BR>"
+   Parent.ingredientspage.Document.Write "Yoghurt<BR>"
+   Parent.ingredientspage.Document.Write "Chilli Sauce<BR>"
+   Parent.ingredientspage.Document.Write "Various Spices<BR>"
+   Parent.ingredientspage.Document.Write "Chopped Mixed Salad<BR>"
+   Parent.ingredientspage.Document.Write "</BODY></HTML>"
+   Parent.ingredientspage.Document.Close
+   intCurrentRecipe = 3
+End Sub
+
+</SCRIPT>
+</HTML>
+

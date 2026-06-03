@@ -1,0 +1,106 @@
+dbCompare 1.10
+(C) Copyright AZ Databases, Inc. 1996 
+Authors:      Katrin Zanevsky, Andrew Zanevsky
+Release Date: version 1.00 - June 1996
+              version 1.10 - July 1996
+
+
+SOFTWARE LICENSE AGREEMENT
+
+AZ Databases, Inc. grants you the right to use the software product
+dbCompare as follows.
+
+1. This software product is distributed free as a shareware.
+2. Under no circumstance shall AZ Databases, Inc. be held liable 
+   for any direct or indirect damages that may arise from use of 
+   this product. You understand and accept risks of using 
+   shareware software on your database system.
+   Potential problems include but are not limited to the following:
+   - Performance overhead imposed by dbCompare may slow down or even
+     lock some of your transactions.
+   - Disk space needs to be reserved for dbCompare temporary files.
+   - tempdb database may overflow.
+   - The number of user connections may exceed the limit set on your 
+     server due to dbCompare login.
+3. You may install this product on any number of SQL Servers or 
+   client machines in your company.
+4. You will not resell the whole product or any part of it without
+   prior written permission of AZ Databases, Inc.
+5. You have the right to redistribute this product free of charge
+   if the recipient accepts all the terms outlined here.
+6. If you redistribute this product you agree not to make any 
+   alterations and must preserve all comments in the source code and 
+   documentation indicating rights and authorship of AZ Databases, Inc.
+7. You have the right to alter the product software for your company 
+   exclusive use only. By making alterations you will wave your
+   rights to limited technical support of this product by
+   AZ Databases, Inc.
+8. AZ Databases, Inc. reserves the right to discontinue further 
+   development and support of this product at any time in its sole 
+   discretion. 
+
+
+SUPPORT
+
+AZ Databases, Inc. does not make any guarantee or commitment of support.
+We do, however, intend to answer user questions, resolve problems, and 
+possibly release new enhanced versions of the product. You are encouraged 
+to contact us with suggestions on further improvements of the software.
+
+For technical support contact AZ Databases, Inc. at:
+	fax and voice-mail: 847/419-0190
+	e-mail:	71232.3446@compuserve.com
+
+AZ Databases, Inc. provides consulting, development, and database 
+administration services for clients using Microsoft SQL Server 
+and Sybase systems. We distribute this product dbCompare as a 
+shareware in order to help your business to manage database 
+systems and to demonstrate our expertise in SQL Server area. 
+We will appreciate any business and client referrals that you may 
+have for us. Even if you are a single-person shop and will never buy 
+our services, we will provide you with our best help and assistance 
+on using this and other products of AZ Databases, Inc.
+
+
+REGISTRATION
+
+AZ Databases, Inc. is continually improving and enhancing it's
+software products. In order to promptly receive new product releases 
+please register your product. Send the following information:
+
+a. Name ____________________________________________________________
+b. Position ________________________________________________________
+c. Company name ____________________________________________________
+d. Street address __________________________________________________
+e. City, state, zip ________________________________________________
+f. Telephone (optional) ____________________________________________
+g. Fax (optional) __________________________________________________
+h. E-mail (optional, preferred) ____________________________________
+
+   Business facts about your company:
+i. Type of business ________________________________________________
+j. Ownership: 	__private 	__public
+k. Number of employees _____________________________________________
+l. Does your company outsource or consider outsourcing SQL Server 
+   development, DBA, and support? 	__Yes	__No
+
+   Technical information about your SQL Server software and hardware:
+m. How many SQL Servers do you have? _______________________________
+n. What is the size of your largest database? ______________________
+o. How many users concurrently access them? ________________________
+
+All other information that you supply will be kept strictly 
+confidential and will never be redistributed without your explicit 
+written permission. 
+We ask your permission to include your company name in our list of 
+clients, that may be used for promotional and advertisement purposes.
+It will not include any personal or contact information and will be
+limited to a line like "Company X, Chicago". Please check here if
+you do not allow us to use your company name in such way: ___.
+
+* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+* Send your registration to:                                    *
+*       e-mail (preferred): 71232.3446@compuserve.com           *
+*       fax and voice-mail: 847/419-0190                        *
+*       mail: 89 Manchester Dr., Buffalo Grove, IL 60089        *
+* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *

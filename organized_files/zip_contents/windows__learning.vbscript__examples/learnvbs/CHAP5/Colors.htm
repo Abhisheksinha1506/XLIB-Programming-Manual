@@ -1,0 +1,66 @@
+<HTML>
+ <HEAD>
+  <SCRIPT LANGUAGE="vbscript">
+   Document.bgColor = "White"
+   
+   Sub cmdChangeBGColor_OnClick
+     intIndex = Document.Colors.Background.SelectedIndex
+     strColorChoice = Document.Colors.Background.Options(intIndex).Text
+     Document.bgColor = strColorChoice 
+   End Sub
+
+   Sub cmdChangeFGColor_OnClick
+     intIndex = Document.Colors.ForeGround.SelectedIndex
+     strColorChoice = Document.Colors.ForeGround.Options(intIndex).Text
+     Document.fgColor = strColorChoice 
+   End Sub
+  </SCRIPT>
+ </HEAD>
+
+ <BODY>
+  <CENTER>
+   <H2>COLOR CHANGING EXAMPLE</H2>
+   <FORM NAME="Colors">
+    <SELECT NAME="BackGround">
+     <OPTION>White
+     <OPTION>Black
+     <OPTION>Blue
+     <OPTION>Red
+     <OPTION>Yellow
+     <OPTION>Fushia
+     <OPTION>Gray
+     <OPTION>Lime
+     <OPTION>Maroon
+     <OPTION>Navy
+     <OPTION>Olive
+     <OPTION>Purple
+     <OPTION>Silver
+     <OPTION>Teal
+    </SELECT>
+
+    <INPUT TYPE="button" NAME="cmdChangeBGColor" VALUE="Change the Background">
+    <P>
+
+    <SELECT NAME="ForeGround">
+     <OPTION>White
+     <OPTION>Black
+     <OPTION>Blue
+     <OPTION>Red
+     <OPTION>Yellow
+     <OPTION>Aqua
+     <OPTION>Fushia
+     <OPTION>Gray
+     <OPTION>Lime
+     <OPTION>Maroon
+     <OPTION>Navy
+     <OPTION>Olive
+     <OPTION>Purple
+     <OPTION>Silver
+     <OPTION>Teal
+    </SELECT>
+    <INPUT TYPE="button" NAME="cmdChangeFGColor" VALUE="Change the Foreground">
+   
+   </FORM>
+  </CENTER>
+ </BODY>
+</HTML>

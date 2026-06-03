@@ -1,0 +1,442 @@
+<!doctype html public "-//IETF//DTD HTML//EN">
+<HTML><HEAD><TITLE>Can Microsoft Catch Up to the Internet? Part 2</TITLE>
+</HEAD><BODY BACKGROUND="back.gif">
+<I>But first, a word from our sponsor, O'Reilly & Associates...
+<A HREF="http://software.ora.com/download/">
+<IMG ALT="[WebSite, the Web server for Windows 95 and NT]"
+SRC="wsfreead.gif"></A><BR>
+WebSite, the Web server for Windows 95 and Windows NT</I><HR>
+
+<H1>Can Microsoft Catch Up to the Internet?</H1>
+<H2>A Software Developer's Perspective</H2>
+<H1>Part 2</H1>
+<I>Last updated: February 9, 1997 (added links to 
+<A HREF="books.html">The "Undocumented" Bookstore</A>)<BR>
+by Andrew Schulman<BR> 
+Senior Editor, O'Reilly & Associates<BR> 
+<A HREF="mailto:andrew@ora.com">andrew@ora.com</A></I>
+<HR>
+<H2><B><A HREF="msinet.html">Back to Part 1</A></B></H2>
+
+<B>If you read Part 1 a while ago, some of Part 2 might sound a
+little familiar. I chopped out the last eight paragraphs of Part 1,
+rewrote them, and made them the beginning of Part 2.</B>
+<HR>
+
+<H2>Applications on the Web</H2>
+
+For myself, while I do all my work in Windows 95, I spend less and
+less time using the standard Microsoft applications, and more and
+more time on the Internet (and Netscape rather than the Microsoft
+Internet Explorer is now my default web browser). Even when writing
+my Windows-related articles on the 
+<A HREF="regwiz.html">Win95 Registration Wizard</A> and
+<A HREF="softram.html">SoftRAM95</A>, 
+I rely almost totally on the web, both for gathering
+information and for disseminating it.<P>
+
+For example, my article on SoftRAM95 contains over 100 links to
+information on the Internet, and embeds a <A
+HREF="http://qs.secapl.com/cgi-bin/qsx">stock-quote application</A>
+running on another machine. Thanks to <A
+HREF="http://www.dejanews.com">DejaNews</A>, I can list every
+newsgroup message posted by a particular person, and then -- and this
+is the clincher -- <I>link</I> to that listing (<A
+HREF="http://dejanews.dejanews.com/cgi-bin/dnauthor-profile.tcl?author=72143.2726@compuserve.com%20(Rainer%20Poertner)">Click
+here for an example</A>; on the other hand, this URL once changed out
+from under me, and that too is an important fact of web life). I got
+tired of telling people where to buy my book, so now I just have a
+link to an online order form at amazon.com, who cleverly have made
+their entire catalog directly linkable via the ISBN number, <A
+HREF="http://www.amazon.com/exec/obidos/ISBN=1568841698/andrewschulmanswA/">
+like this</A>. (I'm in the process of building an <A
+HREF="books.html">online "bookstore"</A> based on amazon.com's
+"associates program.") Readers can register with the <A
+HREF="#urlmind">URL-minder</A> to receive email about updates to my
+web pages. A <A HREF="#digits">web counter</A> -- running on another
+machine -- produces a GIF file that tells how many times one of my
+pages has been accessed.<P>
+
+A stock-quote server, a newsgroup search engine, and online book
+order forms, a reminder server, an access counter: these are all
+applications. PC developers are used to thinking of "killer apps"
+like Word and Excel as applications, but services like the
+URL-minder, Book Stacks, and DejaNews, are applications too: Common
+Gateway Interface (CGI) scripts, running on some other machine, which
+-- thanks to the ridiculously simple &lt;FORM&gt; statement in HTML
+-- you can link to and embed into your document. And if "link to and
+embed" sounds like OLE, but <I>much</I> simpler than OLE, that's
+good. Just as the network is the computer, the document is now a
+progam.<P>
+
+It's important to realize that this ability to combine multiple
+programs in a single document exists <I>today</I>; the web sites you
+access probably use it all the time. CGI and perl are the glue that
+hold this distributed computation together. While Java is important,
+and possibly crucial to the next phase of the web, it's important to
+remember that web in many ways today is already "active." Code runs
+on the web server, not the client, but in some ways this is a
+bandwidth issue.<P>
+
+At any rate, web applications are becoming increasingly important,
+while standalone monolithic apps like WinWord, Excel, and PowerPoint
+are becoming less interesting. HTML is the crucial document format
+now (even Microsoft recognizes this, with its plan to make HTML the
+basis for its 
+<A HREF="http://www.winmag.com/flanga/win96.htm">"Nashville" 
+integrated shell</A>).<P>
+
+As another example of the new type of application, consider the 
+<A HREF="http://www.niyp.com/">NYNEX Yellow Pages</A>, which are now online. 
+It's easy
+to forsee the Yellow Pages becoming a new interface to the web,
+similar to Yahoo but much more extensive. This is not just some
+online database, but a major new application. This shift -- the
+merging of network and computer, of content and program, of software
+development and online publishing -- requires a major change of focus
+by developers.<P>
+
+
+<H2>Caught by Surprise</H2>
+
+Something is definitely going on here. Indeed, at its <A
+HREF="http://www.microsoft.com/internet/"> "Microsoft Internet
+Strategy Workshop"</A> held for industry analysts on December 7,
+1995, the company declared that "Microsoft views the internet as the
+most strategic business opportunity since the advent of the PC."
+Earlier, Bill Gates stated in his <A
+HREF="http://nytsyn.com/live/Gates/229_081795_154223_7143.html">
+syndicated column (August 16)</A>: "The surging popularity of the
+Internet is the most important single development in the computer
+industry since the IBM PC was introduced in 1981."<P>
+
+But look again at that statement, "most important single
+development." Microsoft had almost nothing to do with this most
+important single development! It was largely surprised by it. Well
+okay, Microsoft and Intel are largely responsible for the huge number
+of cheap, powerful PCs that exist, and something like 75% of all Web
+access comes from these Wintel machines, and the Winsock API is used
+by all the major web browsers for Windows, and Win95 includes a
+bundled-in TCP/IP stack.<P>
+
+But this is all <I>plumbing</I>, and few would deny that Microsoft is
+pretty good at plumbing. As for the web itself, Microsoft until quite
+recently just wished it would go away; Microsoft was focusing on its
+proprietary Microsoft Network (MSN). Now Microsoft is trying to catch
+up, in an area that moves much faster than MS's typical two-year
+product cycles.<P>
+
+
+<H2>Catch Up</H2>
+
+Can Microsoft wrest control of the web API away from the new web
+companies like Netscape?<P>
+
+On the one hand, recall that this isn't the first time Microsoft has
+trailed behind the real world, trying to play catch up. Microsoft in
+fact is very good at catch up. There's an interesting business book
+by Steven P. Schnaars, 
+<A HREF="books.html#schnaars"><I>Managing Imitation Strategies: How Later Entrants Seize Markets
+from Pioneers</I></A> (Macmillan Free Press, 1994); you won't be surprised
+to hear that Microsoft figures prominently among the 28 case studies
+in this book.<P>
+
+So, even if Microsoft has failed in the leadership business (look at
+OS/2), it has succeeded brilliantly in overtaking leaders (look at
+how MS-DOS overtook CP/M, how Excel overtook Lotus 1-2-3, how Windows
+overtook the Mac). Meanwhile, it's not as if Netscape has been
+flawless (its implementation of JavaScript, to take one example, has
+serious problems).<P>
+
+And Microsoft has one key advantage: its ownership of Windows. While
+Netscape and Microsoft will compete head-to-head on web features -- and
+users and developers will benefit from this competition -- it will be
+difficult for Netscape to compete with Microsoft's planned integration
+of the web browser with the "Nashville" shell. Microsoft can leverage
+its control of the operating system to attempt to wrest control of the
+web.<P>
+
+In fact, the conventional wisdom is that "Microsoft will integrate
+its web browser into the operating system, and that will be that.
+When that happens, Netscape is toast."<P>
+
+But I'm not so sure. Microsoft will put its web browser into the next
+version of Windows, and then we'll wait for large numbers of users to
+upgrade, or for large numbers of machines preloaded with that version
+of Windows to be sold.<P>
+
+Remember, the Microsoft Internet Explorer (MSIE) today is free, yet
+MSIE has at best 10% market share. Netscape has actually been making
+money by selling web browsers. One reason, I think, is that Netscape
+is much more focused on Windows 3.1 -- where most customers still are
+-- than Microsoft is.<P> 
+
+This is an important point. Often Unix advocates whine that
+Microsoft's solutions are "not portable." But with 80% or more market
+share, they don't need to be any more portable than they are. By
+relying on the Windows API, you have the vast majority of machines
+taken care of. Yet, Microsoft no longer has a Windows strategy;
+it has a Win32 strategy. It is pushing Win95 and WinNT; these still 
+account for a small percentage of Windows PCs. This will
+change over time, obviously, but right now Netscape is better able to
+serve all those Windows 3.1 and 3.11 customers.<P>
+
+Another key advantage Microsoft has is <I>money</I>, a lot of money,
+to fund its attempt to catch up to the web. It can give MSIE away for
+free ("Why pay $50 for Netscape's browser when you can get a great
+browser that's free?" asks the 
+<A HREF="http://www.microsoft.com/ie/msie.htm">MSIE home page</A>). But
+while this raises some interesting antitrust issues, the fact is that
+IBM also had money to burn at one point. Money can't -- at least not
+by itself -- buy you love.<P>
+
+
+<H2>Microsoft and Standards: Undocumented MSIE</H2>
+
+In its attempt to catch up to the web, Microsoft obviously has to
+contend with the fact that the web is based on open standards such as
+HTML, HTTP, MIME, and CGI, and that Microsoft's entire experience is
+with closed, proprietary standards such as the MS-DOS and Windows
+APIs.  My "undocumented" books were largely devoted to showing just
+how proprietary these APIs were.<P>
+
+Now, a Microsoft document on <A
+HREF="http://www.microsoft.com/intdev/intover.htm"> Creating
+Platforms for Innovative Internet Software</A> (March 1996) says
+that "Standards Are the Key to the Internet's Success. The force
+behind the success and power of the Internet is, quite simply,
+standards." Given Microsoft's reputation in the area of standards, it
+is not surprising that this overview devotes a section to
+"Microsoft's View of Standards": "So the natural question is: How is
+Microsoft going to participate in this world created and based on
+standards?"<P>
+
+Unfortunately, Microsoft gives only a very vague answer to this
+excellent question. But one clue is its reference to MSIE as
+"Microsoft's standards-based Internet browser application."<P>
+
+MSIE provides a useful clue to Microsoft's view of standards, because
+both MSIE versions 1 and 2 make heavy use of undocumented Win95
+functions provided by SHELL32.DLL. So does MSN and the rest of the
+"Windows 95 Internet Jumpstart Kit." According to Netscape chairman
+Jim Clark, when Netscape asked Microsoft for information about
+undocumented Win95 APIs, Microsoft in return asked for a 20% stake in
+Netscape (Reuters, September 27, 1995)! Is this what Microsoft means
+by "standards-based"?<P>
+
+The best way to start answering this question is to quote from a new
+(1995) Microsoft Press book, <I>Programming the Windows 95 User
+Interface</I> by Nancy Winnick Cluts, a writer with the Microsoft
+Developer Network. This book is largely a description of the
+interfaces provided by SHELL32.DLL. According to the Introduction (p.
+xv):<P>
+
+"Microsoft Windows 95 sports an exciting new user interface,
+redesigned to make it easier and faster for both beginners and power
+users to get their work done. But there's even better news for
+developers: you can incorporate the new functionality that has been
+implemented for this interface in your own applications.<P>
+
+"No longer will a developer have to reverse-engineer a control used
+in the interface - the software development kit now contains the
+controls. No longer will a developer need to find a third party to
+add support for long filenames - the operating system itself now
+permits long filenames. No longer will a developer have to figure out
+some way to hack into the interface code - extensibility is now built
+in."<P>
+
+This promise that independent software vendors (ISVs) no longer need
+reverse-engineer or "hack into" the Windows user interface is
+significant on several counts. It is an acknowledgment, first off,
+that in the past ISVs <I>have</I> had to do this. Second, it would
+seem (if one's not reading too much into what may be casually-made
+statement) to condone the common practice of reverse-engineering
+Microsoft code in order to reveal undocumented APIs. But third, it
+appears to maintain that Microsoft now, in contrast to the past,
+provides everything ISVs need to write applications that integrate
+well with the Windows shell.<P>
+
+The Microsoft Press book for the most part documents various APIs
+provided by SHELL32.DLL in Windows 95. As noted on p. 265, when using
+SHELL32.DLL, developers must include the SHELLAPI.H header file. This
+file documents a little over forty different shell APIs (<CODE>find
+"WINSHELLAPI" \msvc32\include\shellapi.h | wc</CODE>).<P>
+
+But meanwhile, SHELL32.DLL exports many unnamed APIs. These are not
+included in SHELLAPI.H, nor are they discussed in the Microsoft Press
+book, nor do they seem to appear anywhere in the MSDN, despite
+extensive searching by many developers interested in the undocumented
+"Name Space" or "Virtual Folders" interface provided by SHELL32.DLL
+(see <A HREF="http://webzone1.co.uk/www/huey/_w95vf.htm">Mark
+Hughes's pages</A> of information on extending the Windows 95 shell
+"name space").<P>
+
+So it is simply not true that ISVs no longer have to reverse engineer or
+"hack into" the Windows shell in order to figure out how to best
+integrate applications with the shell: see Mark Hughes' pages for
+messages from typical third-party developers trying to
+reverse-engineer this information.<P> 
+
+At the same time, it is well known that Netscape too has undocumented
+interfaces. As one example, Microsoft has complained that Netscape
+won't document how to host Netscape plug-ins.<P>
+
+Apparently, some of the APIs requested by Netscape, such as the Phone
+Book API, have been subsequently documented -- after Microsoft had a
+nice head start. A Microsoft document on the previously-undocumented
+("b-list" as Microsoft calls it) "Windows 95 Explorer Name Space
+Extension Mechanism" is planned to appear on the April 1996 MSDN. And
+in the MSIE 3.0 alpha, MSIE is just tiny shell around SHDOCVW.DLL,
+the "Shell extension DLL for DocView host," which in turn relies on
+undocumented SHELL32 APIs. We can assume SHDOCVW.DLL will be
+documented, but in the meantime Microsoft again has used undocumented
+interfaces to give itself a nice head start over ISVs.<P>
+
+When Microsoft says that it going to fully participate in the web
+standards process, it is also worth remembering that Microsoft has for
+years maintained that its Windows API is <I>already</I> an open standard.
+For example, here's Brad Silverberg again (formerly VP in charge of
+Windows and DOS, and now in charge of Microsoft's Internet strategy),
+quoted in the somewhat fawning book by Michael A.
+Cusumano and Richard W. Selby, <I>Microsoft Secrets: How the World's
+Most Powerful Software Company Creates Technology, Shapes Markets,
+and Manages People</I> (Free Press, 1995, p. 168):
+
+<BLOCKQUOTE>
+"But once you have those interfaces, you're pretty much locked.
+You can't just change them and break applications. A system like
+we have, we don't own it; the ISVs [independent software vendors]
+own it."
+</BLOCKQUOTE>
+
+Now, Brad's a nice guy and everything, but if he thinks that ISVs
+rather than Microsoft own the Windows API, you sort of have to wonder
+how he intends to adapt to the web "world created and based on standards."<P>
+
+(The <I>Microsoft Secrets</I> book, unfortunately, really isn't all
+that useful. See <A HREF="http://www.wdj.com/notgone/703book.htm">Ron
+Burk's review</A> from <I>Window's Developers Journal</I>. As Burk points
+outs, the authors just accepted at face value what Microsoft
+officials such as Brad Silverberg told them. If you want a good book
+on Microsoft history and business practices, I suggest <A
+HREF="books.html#gates"><I>Gates</I></A> by Stephen Manes and Paul
+Andrews.)
+
+<H2>Where Do <I>You</I> Want To Go Today?</H2>
+
+Even if Microsoft <I>can</I> catch up to the web, do you want to go
+along for the ride? Have ISVs benefited by following Microsoft's
+direction? Look at the sales of Win95-related products: the only
+winner other than Microsoft was a company, Syncronys Softcorp, whose
+<A HREF="softram.html">SoftRAM95</A> product is widely regarded as 
+fraudulent. Microsoft tells
+developers to "ride our coattails," but experience shows that these
+coattails can be quite slippery.<P>
+
+For developers, the real question is not whether Microsoft "wins," or
+"Netscape" wins, but what sort of applications you want to write,
+what sort of API you want to be using, and where you want to look for
+direction.<P> 
+
+For years, the answer was simple: the Windows API, then Win32. There
+was little point to alternatives such as OS/2; even long-time Mac
+developers were writing to the Windows API. You went to a Microsoft
+developer's conference every year, subscribed to <I>Microsoft Systems
+Journal</I>, subscribed to the Microsoft Development Network (MSDN)
+CD-ROMs, got the latest Microsoft software development kits (SDKs),
+and you knew where you were headed for the next year or so.<P>
+
+Now, it's not so simple. If you had been looking to Microsoft for
+direction, the explosion of the web would have until just a few
+months ago have passed you by. While Microsoft was holding its
+conferences, putting out MSJ, issuing new SDKs, the real world had a
+different agenda. The web exploded, without any direction (and
+without much notice) from Microsoft. With this track record, do
+you really want to look to Microsoft for future directions?<P>
+
+The fact is that Microsoft no longer solely sets the agenda for the
+PC software industry. It once did. There is now, for the first time
+in about five years, genuine competition in the systems software
+business: which means genuine competition over APIs. And Netscape,
+while at least as annoying a company to deal with as Microsoft, has
+at least been in the forefront of the web explosion.<P>
+
+So sure, attend the Microsoft conferences, keep reading <I>MSJ</I>,
+keep getting the MSDN. But don't mistake Microsoft's "vision," or any
+single vendor's "vision," for reality.<P>
+
+In particular, it's worth remembering that the web exploded thanks to
+a few very simple standards. The ability of URLs such as http://xxx,
+ftp://xxx, gopher://xxx, telnet://xxx, and even file:///xxx to unify
+previously disparate services is one example. The ability to create
+worldwide hyperdocuments with a few simple HTML tags like &lt;A
+HREF&gt;, &lt;IMG SRC&gt;, and &lt;FORM ACTION&gt; is another. The
+standard was stretched, for sure (the &lt;IMG&gt; tag hack created by
+Netscape's Marc Andreesen is widely regarded as having fueled the
+explosion of the web), and one wishes HTML had been kept consistent
+with SGML, but definitely HTML, HTTP, MIME, CGI, and so on, are the
+right sort of solution, compared with the OLE beast.<P>
+
+Microsoft's latest solution to the web is "ActiveX." This,
+unfortunately, feels like another overly-complex solution like OLE.
+It's not clear how real ActiveX can be, without support for Windows
+3.1, and without active support from Netscape (NCompass does have a
+Netscape plug-in that supports OLE: this plug-in seems to be the key
+to any hope ActiveX has of becoming important).<P> 
+
+And even if ActiveX is the answer, it's not clear what the question
+is. What is the problem that ActiveX is a solution to? Telling
+developers to "activate the Internet" (Microsoft's latest slogan)
+sounds like encouragement to go off and do more
+superficially-exciting pages, with less emphasis on content. Yet what
+the web needs most is more and more content (major apps like the
+NYNEX Yellow Pages), and easier ways to find it. What most web users
+want is "information at your fingertips," not Microsoft's apparent
+vision for "scrolling marquees at your fingertips" (or even Sun's
+"tumbling dukes at your fingertips"). It's the content, stupid!<P>
+
+With compilers that today come on multiple CD-ROMs, whereas fairly
+nice compilers not so long ago fit on a single floppy, have we really
+made progress under Microsoft's reign? Many developers feel
+instinctively that we took a wrong turn about five years ago: we've
+made a lot of progress, but not entirely in the right direction.
+Software has become bigger, and more complex, and users ignore 95% of
+the new features we spend so much time on. It would be nice if one
+side-effect of the web were to get us back on track.<P>
+
+<HR><B>More to come!</B> This is the second part of a several-part
+article, which I'll be posting as I write it.  <form method="GET"
+action="http://www.netmind.com/cgi-bin/uncgi/url-mind"> Enter your
+email address to receive email when (actually, unfortunately up to a
+week after) I post Part 3. This uses the free <A NAME="urlmind"
+HREF="http://www.netmind.com/URL-minder/URL-minder.html"> URL-minder
+service</A> ("Your own personal web robot!") from NetMind.<BR> Your
+Internet email address: <input type=text size=40
+name="required-email"> <input type=hidden
+value="ftp://ftp.ora.com/pub/examples/windows/win95.update/msinet3.html"
+name=url> <input type=submit value=" Register "> </form>
+<HR>
+The digits.com <A NAME="digits"
+HREF="http://www.digits.com/web_counter/">Web-Counter</A> claims that
+this page has been accessed <IMG
+SRC="http://counter.digits.com/wc?-d&6&-z&schulman_msinet2"
+ALIGN=absmiddle HEIGHT=20 BORDER=1> times since March 21, 1996.
+<HR>
+
+<P><b>For more information, visit these other O'Reilly online
+areas:</b><P> <A HREF="http://www.ora.com/"> <IMG ALT="[O'Reilly
+Home]" SRC="http://www.ora.com/graphics/ora-nav.gif"></A> <b><A
+HREF="http://www.ora.com/">Our homepage</A></b>, with product
+information, feature articles, and more.  <P> <A
+HREF="http://website.ora.com"> <IMG ALT="[WebSite Home Page]"
+SRC="http://website.ora.com/images/homeicon.gif"></A> <b><A
+HREF="http://website.ora.com">WebSite Central</A></b>, home of
+O'Reilly's hot, new, Windows Web server.  <P> <A
+HREF="http://www.ora.com/windows/"> <IMG ALT="[O'Reilly Windows
+Center]" SRC="http://www.ora.com/win/graphics/win-nav.gif"></A> <b><A
+HREF="http://www.ora.com/windows/">The O'Reilly Windows
+Center</A></b> has Win 95 programming information, articles, and
+links.  <A
+HREF="ftp://ftp.ora.com/pub/examples/windows/win95.update"> FTP site,
+with newer versions</A>.  </BODY></HTML>
+

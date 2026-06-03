@@ -1,0 +1,24 @@
+// This example is from the book _Java Threads_ by Scott Oaks and Henry Wong. 
+// Written by Scott Oaks and Henry Wong.
+// Copyright (c) 1997 O'Reilly & Associates.
+// You may study, use, modify, and distribute this example for any purpose.
+// This example is provided WITHOUT WARRANTY either expressed or implied.
+
+// Sample ServerHandler -- Chapter 5, p. 110.  This example requires the
+// AsyncInputStream class and the TCPServer class to run (see also
+// ServerHandler.java.1, which does not require AsyncInputStream).
+
+import java.net.*;
+import java.io.*;
+
+public class ServerHandler extends TCPServer {
+    public void run(Socket data) {
+        try {
+            InputStream is =
+                new AsyncInputStream(data.getInputStream());
+            OutputStream os = data.getOutputStream();
+
+            // Process the data socket here !!
+        } catch (Exception e) {}
+    }
+}

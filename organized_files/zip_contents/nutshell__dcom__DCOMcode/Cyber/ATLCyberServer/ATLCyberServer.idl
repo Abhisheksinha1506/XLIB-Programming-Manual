@@ -1,0 +1,60 @@
+// ATLCyberServer.idl : IDL source for ATLCyberServer.dll
+//
+
+// This file will be processed by the MIDL tool to
+// produce the type library (ATLCyberServer.tlb) and marshalling code.
+
+import "oaidl.idl";
+import "ocidl.idl";
+#include "olectl.h"
+
+
+	
+
+	[
+		object,
+		uuid(926AC9E5-6C4A-11D2-87D1-006008CDD9AE),
+		dual,
+		helpstring("IATLCyberOcr Interface"),
+		pointer_default(unique)
+	]
+	interface IATLCyberOcr : IDispatch
+	{
+		[propget, id(1), helpstring("property OCRServerName")] HRESULT OCRServerName([out, retval] BSTR *pVal);
+		[propput, id(1), helpstring("property OCRServerName")] HRESULT OCRServerName([in] BSTR newVal);
+		[id(2), helpstring("method OcrImage")] HRESULT OcrImage([in] BSTR Image, [out, retval] BSTR *pText);
+	};
+
+
+	[
+		object,
+		uuid(926AC9C3-6C4A-11D2-87D1-006008CDD9AE),
+		dual,
+		helpstring("IOcrProcessor Interface"),
+		pointer_default(unique)
+	]
+	interface IOcrProcessor : IDispatch
+	{
+		[id(1), helpstring("method OcrWholeImage")] HRESULT OcrWholeImage([in] VARIANT binaryImageArray, [out, retval] BSTR *pOcrText);
+	};
+
+
+[
+	uuid(926AC9D6-6C4A-11D2-87D1-006008CDD9AE),
+	version(1.0),
+	helpstring("ATLCyberServer 1.0 Type Library")
+]
+library ATLCYBERSERVERLib
+{
+	importlib("stdole32.tlb");
+	importlib("stdole2.tlb");
+
+	[
+		uuid(926AC9E6-6C4A-11D2-87D1-006008CDD9AE),
+		helpstring("ATLCyberOcr Class")
+	]
+	coclass ATLCyberOcr
+	{
+		[default] interface IATLCyberOcr;
+	};
+};

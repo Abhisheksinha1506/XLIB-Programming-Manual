@@ -1,0 +1,15 @@
+<%
+
+' Dimension local variables. 
+Dim fsoObject	' FileSystemObject
+' Instantiate the FileSystemObject variable.
+Set fsoObject = Server.CreateObject("Scripting.FileSystemObject")
+' Use the FileSystemObject object's CopyFolder method
+' to copy the Temp directory and all its contents from
+' the C drive to the D drive, overwriting if necessary.
+fsoObject.CopyFolder "c:\temp", "d:\temp", True
+.
+.
+.
+
+%>

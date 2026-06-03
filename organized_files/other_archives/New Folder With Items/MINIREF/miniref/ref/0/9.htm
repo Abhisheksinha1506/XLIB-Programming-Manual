@@ -1,0 +1,418 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN"><HTML><HEAD><TITLE>Java Power Reference: Class java.lang.String</TITLE><META NAME="Author" CONTENT="David Flanagan"><META NAME="Copyright" CONTENT="Copyright (c) 1998, 1999 O'Reilly & Associates"><META NAME="Description" CONTENT="Java Power Reference: Class java.lang.String"><META HTTP-EQUIV="Content-Type" CONTENT="text/html;CHARSET=iso-8859-1"><style type="text/css">A {text-decoration: none;}</style></HEAD><BODY BGCOLOR="#ffffff" LINK="#e2000c" VLINK="#e2000c"><a name="top"><script>if (window == top) document.write('<img src="../../images/smmenu.jpg" usemap="#menu" ismap border=0><map name="menu"><area shape=rect coords="98,0,140,22" href="../../help.htm" onmouseover="status=\'Help\'; return true;"><area shape=rect coords="-5,0,85,30" href="../../packages.htm" onmouseover="status=\'Package List\'; return true;"></map><p>');</script>
+<table border=0 cellspacing=0 cellpadding=0 width=100%>
+<tr><td valign=bottom><font face=helvetica size=5><b>String</b></font></td>
+<td align=right valign=bottom><font face=helvetica size=4><b>JDK 1.0</b></font></td></tr>
+<tr><td colspan=2><hr noshade size=3 width=100%></td></tr>
+<tr><td valign=top><font face=helvetica>
+<a href="index.htm" onmouseover="status='Package java.lang'; return true;">java.lang</a></font></td>
+<td align=right valign=top nowrap><font face=helvetica><i> serializable comparable</i></font></td></tr>
+</table>
+<p><table width=100% border=0 cellspacing=0 cellpadding=2><tr bgcolor=black><td nowrap><font face=helvetica size=+1 color=white><b>Synopsis</b></font></td><td align=right><a onmouseover="status='Back to Top';return true;" href="#top"><font face=helvetica color=white><b>^</b></font></a>&nbsp;&nbsp;<a onmouseover="status='Explain this Section';return true;" target="HELPWINDOW" href="../../help.htm#synopsis"><font face=helvetica color=white><b>?</b></font></a></td></tr></table>
+<font face=helvetica>
+</font>
+<table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc"><tr valign=top><td width=0 nowrap><font face=helvetica>public&nbsp;final&nbsp;class&nbsp;</font></td><td width=1000><font face=helvetica>String implements&nbsp;<a href="" onclick="return false;" onmouseover="status='java.io.Serializable: No information available'; return true;"><font color=black>Serializable</font></a>,&nbsp;<a href="52.htm" onmouseover="status='java.lang.Comparable'; return true;">Comparable</a> {</font></td>
+</tr></table>
+<table border=0 cellspacing=0 cellpadding=1 bgcolor="#ccccff"><tr><td width=10000><font face=helvetica><i>
+//&nbsp;Public Constructors</i></font></td></tr></table>
+<a name=m31><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;<b>String</b>(</font></td>
+<td width=10000><font face=helvetica>);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m31><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;<b>String</b>(</font></td>
+<td width=10000><font face=helvetica><a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;value);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m31><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;<b>String</b>(</font></td>
+<td width=10000><font face=helvetica><a href="28.htm" onmouseover="status='java.lang.StringBuffer'; return true;">StringBuffer</a>&nbsp;buffer);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m31><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/v11.gif" alt="1.1 " align=top>public&nbsp;<b>String</b>(</font></td>
+<td width=10000><font face=helvetica>byte[&nbsp;]&nbsp;bytes);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m31><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;<b>String</b>(</font></td>
+<td width=10000><font face=helvetica>char[&nbsp;]&nbsp;value);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m31><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/v11.gif" alt="1.1 " align=top>public&nbsp;<b>String</b>(</font></td>
+<td width=10000><font face=helvetica>byte[&nbsp;]&nbsp;bytes, <a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;enc) throws&nbsp;<a href="" onclick="return false;" onmouseover="status='java.io.UnsupportedEncodingException: No information available'; return true;"><font color=black>UnsupportedEncodingException</font></a>;</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m31><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;<b>String</b>(</font></td>
+<td width=10000><font face=helvetica>char[&nbsp;]&nbsp;value, int&nbsp;offset, int&nbsp;count);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m31><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/v11.gif" alt="1.1 " align=top>public&nbsp;<b>String</b>(</font></td>
+<td width=10000><font face=helvetica>byte[&nbsp;]&nbsp;bytes, int&nbsp;offset, int&nbsp;length);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m31><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/v11.gif" alt="1.1 " align=top>public&nbsp;<b>String</b>(</font></td>
+<td width=10000><font face=helvetica>byte[&nbsp;]&nbsp;bytes, int&nbsp;offset, int&nbsp;length, <a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;enc) throws&nbsp;<a href="" onclick="return false;" onmouseover="status='java.io.UnsupportedEncodingException: No information available'; return true;"><font color=black>UnsupportedEncodingException</font></a>;</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<table border=0 cellspacing=0 cellpadding=1 bgcolor="#ccccff"><tr><td width=10000><font face=helvetica><i>
+//&nbsp;Public Constants</i></font></td></tr></table>
+<a name=f554><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr>
+<td width=10000><font face=helvetica><img src="../../images/v20.gif" alt="2.0 " align=top>public&nbsp;final&nbsp;static&nbsp;<a href="" onclick="return false;" onmouseover="status='java.util.Comparator: No information available'; return true;"><font color=black>Comparator</font></a>&nbsp;<b>CASE_INSENSITIVE_ORDER</b>;</font></td><td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td></tr></table></a>
+<table border=0 cellspacing=0 cellpadding=1 bgcolor="#ccccff"><tr><td width=10000><font face=helvetica><i>
+//&nbsp;Public Class Methods</i></font></td></tr></table>
+<a name=m562><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;static&nbsp;<a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;<b>copyValueOf</b>(</font></td>
+<td width=10000><font face=helvetica>char[&nbsp;]&nbsp;data);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m562><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;static&nbsp;<a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;<b>copyValueOf</b>(</font></td>
+<td width=10000><font face=helvetica>char[&nbsp;]&nbsp;data, int&nbsp;offset, int&nbsp;count);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m187><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;static&nbsp;<a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;<b>valueOf</b>(</font></td>
+<td width=10000><font face=helvetica><a href="1.htm" onmouseover="status='java.lang.Object'; return true;">Object</a>&nbsp;obj);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m187><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;static&nbsp;<a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;<b>valueOf</b>(</font></td>
+<td width=10000><font face=helvetica>long&nbsp;l);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m187><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;static&nbsp;<a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;<b>valueOf</b>(</font></td>
+<td width=10000><font face=helvetica>char[&nbsp;]&nbsp;data);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m187><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;static&nbsp;<a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;<b>valueOf</b>(</font></td>
+<td width=10000><font face=helvetica>boolean&nbsp;b);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m187><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;static&nbsp;<a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;<b>valueOf</b>(</font></td>
+<td width=10000><font face=helvetica>double&nbsp;d);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m187><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;static&nbsp;<a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;<b>valueOf</b>(</font></td>
+<td width=10000><font face=helvetica>char&nbsp;c);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m187><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;static&nbsp;<a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;<b>valueOf</b>(</font></td>
+<td width=10000><font face=helvetica>int&nbsp;i);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m187><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;static&nbsp;<a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;<b>valueOf</b>(</font></td>
+<td width=10000><font face=helvetica>float&nbsp;f);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m187><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;static&nbsp;<a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;<b>valueOf</b>(</font></td>
+<td width=10000><font face=helvetica>char[&nbsp;]&nbsp;data, int&nbsp;offset, int&nbsp;count);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<table border=0 cellspacing=0 cellpadding=1 bgcolor="#ccccff"><tr><td width=10000><font face=helvetica><i>
+//&nbsp;Property Accessor Methods (by property name)</i></font></td></tr></table>
+<a name=m566><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/v11.gif" alt="1.1 " align=top>public&nbsp;byte[&nbsp;]&nbsp;get<b>Bytes</b>(</font></td>
+<td width=10000><font face=helvetica>);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m566><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/v11.gif" alt="1.1 " align=top>public&nbsp;byte[&nbsp;]&nbsp;get<b>Bytes</b>(</font></td>
+<td width=10000><font face=helvetica><a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;enc) throws&nbsp;<a href="" onclick="return false;" onmouseover="status='java.io.UnsupportedEncodingException: No information available'; return true;"><font color=black>UnsupportedEncodingException</font></a>;</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<table border=0 cellspacing=0 cellpadding=1 bgcolor="#ccccff"><tr><td width=10000><font face=helvetica><i>
+//&nbsp;Public Instance Methods</i></font></td></tr></table>
+<a name=m559><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;char&nbsp;<b>charAt</b>(</font></td>
+<td width=10000><font face=helvetica>int&nbsp;index);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m155><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;int&nbsp;<b>compareTo</b>(</font></td>
+<td width=10000><font face=helvetica><a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;anotherString);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m560><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/v20.gif" alt="2.0 " align=top>public&nbsp;int&nbsp;<b>compareToIgnoreCase</b>(</font></td>
+<td width=10000><font face=helvetica><a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;str);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m561><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;<a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;<b>concat</b>(</font></td>
+<td width=10000><font face=helvetica><a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;str);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m563><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;boolean&nbsp;<b>endsWith</b>(</font></td>
+<td width=10000><font face=helvetica><a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;suffix);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m564><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;boolean&nbsp;<b>equalsIgnoreCase</b>(</font></td>
+<td width=10000><font face=helvetica><a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;anotherString);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m569><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;void&nbsp;<b>getChars</b>(</font></td>
+<td width=10000><font face=helvetica>int&nbsp;srcBegin, int&nbsp;srcEnd, char[&nbsp;]&nbsp;dst, int&nbsp;dstBegin);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m570><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;int&nbsp;<b>indexOf</b>(</font></td>
+<td width=10000><font face=helvetica><a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;str);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m570><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;int&nbsp;<b>indexOf</b>(</font></td>
+<td width=10000><font face=helvetica>int&nbsp;ch);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m570><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;int&nbsp;<b>indexOf</b>(</font></td>
+<td width=10000><font face=helvetica><a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;str, int&nbsp;fromIndex);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m570><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;int&nbsp;<b>indexOf</b>(</font></td>
+<td width=10000><font face=helvetica>int&nbsp;ch, int&nbsp;fromIndex);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m571><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;<a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;<b>intern</b>(</font></td>
+<td width=10000><font face=helvetica>);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i> native&nbsp;</i></font></font></td>
+</table></a>
+<a name=m572><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;int&nbsp;<b>lastIndexOf</b>(</font></td>
+<td width=10000><font face=helvetica>int&nbsp;ch);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m572><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;int&nbsp;<b>lastIndexOf</b>(</font></td>
+<td width=10000><font face=helvetica><a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;str);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m572><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;int&nbsp;<b>lastIndexOf</b>(</font></td>
+<td width=10000><font face=helvetica><a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;str, int&nbsp;fromIndex);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m572><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;int&nbsp;<b>lastIndexOf</b>(</font></td>
+<td width=10000><font face=helvetica>int&nbsp;ch, int&nbsp;fromIndex);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m573><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;int&nbsp;<b>length</b>(</font></td>
+<td width=10000><font face=helvetica>);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m574><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;boolean&nbsp;<b>regionMatches</b>(</font></td>
+<td width=10000><font face=helvetica>int&nbsp;toffset, <a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;other, int&nbsp;ooffset, int&nbsp;len);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m574><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;boolean&nbsp;<b>regionMatches</b>(</font></td>
+<td width=10000><font face=helvetica>boolean&nbsp;ignoreCase, int&nbsp;toffset, <a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;other, int&nbsp;ooffset, int&nbsp;len);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m575><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;<a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;<b>replace</b>(</font></td>
+<td width=10000><font face=helvetica>char&nbsp;oldChar, char&nbsp;newChar);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m576><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;boolean&nbsp;<b>startsWith</b>(</font></td>
+<td width=10000><font face=helvetica><a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;prefix);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m576><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;boolean&nbsp;<b>startsWith</b>(</font></td>
+<td width=10000><font face=helvetica><a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;prefix, int&nbsp;toffset);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m577><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;<a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;<b>substring</b>(</font></td>
+<td width=10000><font face=helvetica>int&nbsp;beginIndex);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m577><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;<a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;<b>substring</b>(</font></td>
+<td width=10000><font face=helvetica>int&nbsp;beginIndex, int&nbsp;endIndex);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m578><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;char[&nbsp;]&nbsp;<b>toCharArray</b>(</font></td>
+<td width=10000><font face=helvetica>);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m579><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;<a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;<b>toLowerCase</b>(</font></td>
+<td width=10000><font face=helvetica>);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m579><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/v11.gif" alt="1.1 " align=top>public&nbsp;<a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;<b>toLowerCase</b>(</font></td>
+<td width=10000><font face=helvetica><a href="" onclick="return false;" onmouseover="status='java.util.Locale: No information available'; return true;"><font color=black>Locale</font></a>&nbsp;locale);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m581><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;<a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;<b>toUpperCase</b>(</font></td>
+<td width=10000><font face=helvetica>);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m581><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/v11.gif" alt="1.1 " align=top>public&nbsp;<a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;<b>toUpperCase</b>(</font></td>
+<td width=10000><font face=helvetica><a href="" onclick="return false;" onmouseover="status='java.util.Locale: No information available'; return true;"><font color=black>Locale</font></a>&nbsp;locale);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m582><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;<a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;<b>trim</b>(</font></td>
+<td width=10000><font face=helvetica>);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<table border=0 cellspacing=0 cellpadding=1 bgcolor="#ccccff"><tr><td width=10000><font face=helvetica><i>
+//&nbsp;Methods implementing <a href="52.htm" onmouseover="status='java.lang.Comparable'; return true;">Comparable</a></i></font></td></tr></table>
+<a name=m155><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/v20.gif" alt="2.0 " align=top>public&nbsp;int&nbsp;<b>compareTo</b>(</font></td>
+<td width=10000><font face=helvetica><a href="1.htm" onmouseover="status='java.lang.Object'; return true;">Object</a>&nbsp;o);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<table border=0 cellspacing=0 cellpadding=1 bgcolor="#ccccff"><tr><td width=10000><font face=helvetica><i>
+//&nbsp;Public methods overriding <a href="1.htm" onmouseover="status='java.lang.Object'; return true;">Object</a></i></font></td></tr></table>
+<a name=m180><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;boolean&nbsp;<b>equals</b>(</font></td>
+<td width=10000><font face=helvetica><a href="1.htm" onmouseover="status='java.lang.Object'; return true;">Object</a>&nbsp;anObject);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m181><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;int&nbsp;<b>hashCode</b>(</font></td>
+<td width=10000><font face=helvetica>);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m186><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/vnone.gif" alt="&nbsp;&nbsp;&nbsp;&nbsp;" align=top>public&nbsp;<a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a>&nbsp;<b>toString</b>(</font></td>
+<td width=10000><font face=helvetica>);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<table border=0 cellspacing=0 cellpadding=1 bgcolor="#ccccff"><tr><td width=10000><font face=helvetica><i>
+//&nbsp;Deprecated Methods</i></font></td></tr></table>
+<a name=m566><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/deprecated.gif" alt="&nbsp;#  " align=top>public&nbsp;void&nbsp;<b>getBytes</b>(</font></td>
+<td width=10000><font face=helvetica>int&nbsp;srcBegin, int&nbsp;srcEnd, byte[&nbsp;]&nbsp;dst, int&nbsp;dstBegin);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m31><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/deprecated.gif" alt="&nbsp;#  " align=top>public&nbsp;<b>String</b>(</font></td>
+<td width=10000><font face=helvetica>byte[&nbsp;]&nbsp;ascii, int&nbsp;hibyte);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<a name=m31><table border=0 cellspacing=0 cellpadding=0 bgcolor="#ccffcc">
+<tr valign=top>
+<td width=0 nowrap><font face=helvetica><img src="../../images/deprecated.gif" alt="&nbsp;#  " align=top>public&nbsp;<b>String</b>(</font></td>
+<td width=10000><font face=helvetica>byte[&nbsp;]&nbsp;ascii, int&nbsp;hibyte, int&nbsp;offset, int&nbsp;count);</font></td>
+<td width=0 nowrap><font face=helvetica><font face=helvetica><i>&nbsp;</i></font></font></td>
+</table></a>
+<table border=0 cellspacing=0 cellpadding=0 bgcolor="#ffffcc"><tr><td width=10000><font face=helvetica>}</font></td></tr></table><p><table width=100% border=0 cellspacing=0 cellpadding=2><tr bgcolor=black><td nowrap><font face=helvetica size=+1 color=white><b>Hierarchy</b></font></td><td align=right><a onmouseover="status='Back to Top';return true;" href="#top"><font face=helvetica color=white><b>^</b></font></a>&nbsp;&nbsp;<a onmouseover="status='Explain this Section';return true;" target="HELPWINDOW" href="../../help.htm#hierarchy_figure"><font face=helvetica color=white><b>?</b></font></a></td></tr></table>
+<font face=helvetica>
+<p>
+<table border=0 cellpadding=0 cellspacing=0><tr><td><img src="../../images/classlcap.gif" alt="["></td><td align=center background="../../images/classbg.gif"><font face=helvetica><a href="1.htm" onmouseover="status='java.lang.Object'; return true;">Object</a></font></td><td><img src="../../images/classrcap.gif" alt="]"></td><td><img src="../../images/ell.gif" alt="&nbsp;|-"></td><td><img src="../../images/ifacelcap.gif" alt="<"></td><td background="../../images/ifacebg.gif"><font face=helvetica><i><a href="52.htm" onmouseover="status='java.lang.Comparable'; return true;">Comparable</a></i></font></td><td><img src="../../images/ifacercap.gif" alt=">"></td></tr><tr><td></td><td align=center><img src="../../images/ibar.gif" alt="&nbsp;&nbsp;&nbsp;|"></td><td></td><td align=center><img src="../../images/dibar.gif" alt="&nbsp;&nbsp;&nbsp;|"></td><td></td><td></td><td></td></tr><tr><td><img src="../../images/rootlcap.gif" alt="["></td><td align=center background="../../images/rootbg.gif"><font face=helvetica><b><a href="9.htm" onmouseover="status='java.lang.String'; return true;">String</a></b></font></td><td><img src="../../images/rootrcap.gif" alt="]"></td><td><img src="../../images/htee.gif" alt="-|-"></td><td><img src="../../images/ifacelcap.gif" alt="<"></td><td background="../../images/ifacebg.gif"><font face=helvetica><i><a href="" onclick="return false;" onmouseover="status='java.io.Serializable: No information available'; return true;"><font color=black>Serializable</font></a></i></font></td><td><img src="../../images/ifacercap.gif" alt=">"></td></tr></table></font>
+<p><table width=100% border=0 cellspacing=0 cellpadding=2><tr bgcolor=black><td nowrap><font face=helvetica size=+1 color=white><b>JavaBeans Properties</b></font></td><td align=right><a onmouseover="status='Back to Top';return true;" href="#top"><font face=helvetica color=white><b>^</b></font></a>&nbsp;&nbsp;<a onmouseover="status='Explain this Section';return true;" target="HELPWINDOW" href="../../help.htm#property_table"><font face=helvetica color=white><b>?</b></font></a></td></tr></table>
+<font face=helvetica>
+<p>
+<table border=0 cellspacing=0 cellpadding=0>
+<tr bgcolor="#ccccff"><td><font face=helvetica><b>&nbsp;&nbsp;Name&nbsp;&nbsp;</b></font></td><td><font face=helvetica><b>&nbsp;&nbsp;Type&nbsp;&nbsp;</b></font></td><td><font face=helvetica><b>&nbsp;&nbsp;Access&nbsp;&nbsp;</b></font></td><td><font face=helvetica><b>&nbsp;&nbsp;Default&nbsp;&nbsp;</b></font></td><td><font face=helvetica><b>&nbsp;&nbsp;Flags&nbsp;&nbsp;</b></font></tr>
+<tr bgcolor="#ffffcc"><td>&nbsp;&nbsp;<font face=helvetica>bytes</font>&nbsp;&nbsp;</td><td>&nbsp;&nbsp;<font face=helvetica>byte[&nbsp;]</font>&nbsp;&nbsp;</td><td>&nbsp;&nbsp;<font face=helvetica>get</font>&nbsp;&nbsp;</td><td>&nbsp;</td><td>&nbsp;&nbsp;<font face=helvetica>read-only </font>&nbsp;&nbsp;</td></tr>
+</table>
+</font>
+<p><table width=100% border=0 cellspacing=0 cellpadding=2><tr bgcolor=black><td nowrap><font face=helvetica size=+1 color=white><b>Inherited Properties</b></font></td><td align=right><a onmouseover="status='Back to Top';return true;" href="#top"><font face=helvetica color=white><b>^</b></font></a>&nbsp;&nbsp;<a onmouseover="status='Explain this Section';return true;" target="HELPWINDOW" href="../../help.htm#inherited_properties"><font face=helvetica color=white><b>?</b></font></a></td></tr></table>
+<font face=helvetica>
+<table><tr><td valign=top><font face=helvetica><a href="1.htm" onmouseover="status='java.lang.Object'; return true;">Object</a>: </font></td><td><font face=helvetica>class</font></td></tr></table></font>
+<p><table width=100% border=0 cellspacing=0 cellpadding=2><tr bgcolor=black><td nowrap><font face=helvetica size=+1 color=white><b>Inherited Methods</b></font></td><td align=right><a onmouseover="status='Back to Top';return true;" href="#top"><font face=helvetica color=white><b>^</b></font></a>&nbsp;&nbsp;<a onmouseover="status='Explain this Section';return true;" target="HELPWINDOW" href="../../help.htm#inherited_methods"><font face=helvetica color=white><b>?</b></font></a></td></tr></table>
+<font face=helvetica>
+<table><tr><td valign=top><font face=helvetica><a href="1.htm" onmouseover="status='java.lang.Object'; return true;">Object</a>: </font></td><td><font face=helvetica>clone(), finalize(), notify(), notifyAll(), wait(), wait(), wait()</font></td></tr></table></font>
+<p><table width=100% border=0 cellspacing=0 cellpadding=2><tr bgcolor=black><td nowrap><font face=helvetica size=+1 color=white><b>Passed To</b></font></td><td align=right><a onmouseover="status='Back to Top';return true;" href="#top"><font face=helvetica color=white><b>^</b></font></a>&nbsp;&nbsp;<a onmouseover="status='Explain this Section';return true;" target="HELPWINDOW" href="../../help.htm#passed_to_list"><font face=helvetica color=white><b>?</b></font></a></td></tr></table>
+<font face=helvetica>
+184 methods</font>
+<p><table width=100% border=0 cellspacing=0 cellpadding=2><tr bgcolor=black><td nowrap><font face=helvetica size=+1 color=white><b>Returned By</b></font></td><td align=right><a onmouseover="status='Back to Top';return true;" href="#top"><font face=helvetica color=white><b>^</b></font></a>&nbsp;&nbsp;<a onmouseover="status='Explain this Section';return true;" target="HELPWINDOW" href="../../help.htm#returned_by_list"><font face=helvetica color=white><b>?</b></font></a></td></tr></table>
+<font face=helvetica>
+72 methods</font>
+<p><table width=100% border=0 cellspacing=0 cellpadding=2><tr bgcolor=black><td nowrap><font face=helvetica size=+1 color=white><b>Uses</b></font></td><td align=right><a onmouseover="status='Back to Top';return true;" href="#top"><font face=helvetica color=white><b>^</b></font></a>&nbsp;&nbsp;<a onmouseover="status='Explain this Section';return true;" target="HELPWINDOW" href="../../help.htm#uses_list"><font face=helvetica color=white><b>?</b></font></a></td></tr></table>
+<font face=helvetica>
+<a href="81.htm" onmouseover="status='java.lang.Character'; return true;">Character</a>, <a href="10.htm" onmouseover="status='java.lang.Class'; return true;">Class</a>, <a href="52.htm" onmouseover="status='java.lang.Comparable'; return true;">Comparable</a>, <a href="55.htm" onmouseover="status='java.lang.Double'; return true;">Double</a>, <a href="92.htm" onmouseover="status='java.lang.Float'; return true;">Float</a>, <a href="82.htm" onmouseover="status='java.lang.Integer'; return true;">Integer</a>, <a href="78.htm" onmouseover="status='java.lang.InternalError'; return true;">InternalError</a>, <a href="80.htm" onmouseover="status='java.lang.Long'; return true;">Long</a>, <a href="125.htm" onmouseover="status='java.lang.Math'; return true;">Math</a>, <a href="1.htm" onmouseover="status='java.lang.Object'; return true;">Object</a>, <a href="28.htm" onmouseover="status='java.lang.StringBuffer'; return true;">StringBuffer</a>, <a href="127.htm" onmouseover="status='java.lang.StringIndexOutOfBoundsException'; return true;">StringIndexOutOfBoundsException</a>, <a href="29.htm" onmouseover="status='java.lang.System'; return true;">System</a>, <a href="74.htm" onmouseover="status='java.lang.ThreadLocal'; return true;">ThreadLocal</a></font>
+<p><table width=100% border=0 cellspacing=0 cellpadding=2><tr bgcolor=black><td nowrap><font face=helvetica size=+1 color=white><b>Used By</b></font></td><td align=right><a onmouseover="status='Back to Top';return true;" href="#top"><font face=helvetica color=white><b>^</b></font></a>&nbsp;&nbsp;<a onmouseover="status='Explain this Section';return true;" target="HELPWINDOW" href="../../help.htm#used_by_list"><font face=helvetica color=white><b>?</b></font></a></td></tr></table>
+<font face=helvetica>
+67 classes</font>
+<DIV ALIGN=CENTER><HR SIZE="1" NOSHADE><FONT SIZE="2" FACE="helvetica, arial, verdana">Java Power Reference. Created by <a href="http://www.davidflanagan.com" target="_top">David Flanagan.</a><br>Copyright &#169; 1999 <a href="http://www.oreilly.com" target="_top">O'Reilly &amp; Associates.</a>All Rights Reserved.</FONT><BR><FONT SIZE="1" FACE="helvetica, arial, verdana"><B>This file may not be distributed on the Internet.</B></FONT></DIV>

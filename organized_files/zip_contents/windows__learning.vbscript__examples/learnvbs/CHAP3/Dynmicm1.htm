@@ -1,0 +1,36 @@
+<HTML>
+<HEAD>
+<SCRIPT LANGUAGE="vbscript">
+Dim myArray(), strMsg
+
+strMsg = "myArray" & vbCrLf
+
+Sub cmdButtonOne_OnClick
+
+ReDim myArray(10,5)
+strMsg = strMsg & "Dimension 1: " & UBound(myArray,1) & " elements " & vbCrLf 
+strMsg = strMsg & "Dimension 2: " & UBound(myArray,2) & " elements"
+Alert strMsg
+
+End Sub
+
+Sub cmdButtonTwo_OnClick
+
+ReDim myArray(4,10,2)
+strMsg = strMsg & "Dimension 1: " & UBound(myArray,1) & " elements " & vbCrLf 
+strMsg = strMsg & "Dimension 2: " & UBound(myArray,2) & " elements"
+strMsg = strMsg & "Dimension 3: " & UBound(myArray,3) & " elements"
+Alert strMsg
+
+End Sub
+
+</SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white">
+<CENTRE>
+<INPUT TYPE="button" NAME="cmdButtonOne" VALUE="Click One">
+<P>
+<INPUT TYPE="button" NAME="cmdButtonTwo" VALUE="Click Two">
+</CENTER>
+</BODY>
+</HTML>

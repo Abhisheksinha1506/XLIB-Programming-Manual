@@ -1,0 +1,14 @@
+;------------------------------------
+; WPHNBK.DEF module definition file
+;------------------------------------
+
+NAME           WPHNBK
+
+DESCRIPTION    'Windows RPC Phonebook'
+EXETYPE        WINDOWS
+STUB           'WINSTUB.EXE'
+CODE           PRELOAD FIXED DISCARDABLE
+DATA           PRELOAD FIXED MULTIPLE
+HEAPSIZE       8192
+STACKSIZE      8192
+EXPORTS        WndProc

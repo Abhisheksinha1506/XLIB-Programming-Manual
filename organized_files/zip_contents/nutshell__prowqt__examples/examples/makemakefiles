@@ -1,0 +1,9 @@
+./makemakefiles.freebsd
+./makemakefiles.linux
+./makemakefiles.sco-gcc
+./makemakefiles.solaris-gcc
+./makemakefiles.solaris-cc
+./makemakefiles.win32-borland
+./makemakefiles.win32-symantec
+./makemakefiles.win32-msvc
+./makemakefiles.win32-msvc-dsp

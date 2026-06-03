@@ -1,0 +1,8 @@
+OBJS	=  r90.obj i90.obj f90.obj
+
+.asm.obj:
+	optasm $* /T/L;
+
+JIS90.exe: $(OBJS)
+	olink $(OBJS), JIS90, JIS90/m;
+	mapsym jis90

@@ -1,0 +1,22 @@
+#
+# Makefile for Borland's Turbo-C++ compiler
+#
+CC=tcc
+#
+# Flags 
+#     	-N  -- Check for stack overflow
+#	-v  -- Enable debugging
+#	-w  -- Turn on all warnings
+#	-ml -- Large model
+#
+CFLAGS=-N -v -w -ml
+all:	swap1.exe swap2.exe
+
+swap1.exe: swap1.cpp
+	$(CC) $(CFLAGS) -eswap1 swap1.cpp
+
+swap2.exe: swap2.cpp
+	$(CC) $(CFLAGS) -eswap2 swap2.cpp
+
+clean:
+	erase swap1.exe swap2.exe

@@ -1,0 +1,12 @@
+<% 
+
+' The following code determines whether or not the client
+' has security clearance for a certain page. If he/she does
+' not, he/she is redirected to another URL.
+[...Code to determine user's clearance for the current page...]
+
+If Not(strUserSecurity = "ADMIN" or "SUPERADMIN") Then
+	Response.Redirect "/security/noclearance.asp?usrid=09563"
+End If
+
+%>

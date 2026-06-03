@@ -1,0 +1,43 @@
+ <%@ LANGUAGE="VBSCRIPT" %>
+ <%Response.Buffer = True%>
+ 
+ <HTML>
+ <HEAD>
+ <TITLE>ADO Examples</TITLE>
+ </HEAD>
+ <BODY>
+ <%
+ ' Include the ADOVBS.INC so we can use the ADO constants.
+ %>
+ <!-- #include virtual = "/MySSIncludes/adovbs.inc" -->
+ <%
+ ' Instantiate an ADO Connection object.
+ Set objDBConn = Server.CreateObject("ADODB.Connection") 
+ 
+ ' Construct the connection string for the Connection object.
+ strConn = "driver={MyDBType};;uid=sa;pwd=;database=SalesDB"
+ 
+ ' Using the connection string, open the connection.
+ objDBConn.Open strConn
+ 
+ ' Check to see if attempting to open a connection to the
+ ' provider resulted in ADO adding Error objects to the 
+ ' Connection's Errors collection.
+ If objDBConn.Errors.Count > 0 Then
+ 	' An error occurred and ADO added an Error object to
+ 	' the Connection's Errors collection. Clear the Response
+ 	' buffer and alert the user as to the error.
+ 	Response.Clear
+ 	Response.Write "One or more errors have occurred.<BR>"
+ 	For intCounter = 0 to objDBConn.Errors.Count
+ 		Response.Write "The " & intCounter & " error's "
+ 		Response.Write "error number is " & _
+ 			objDBConn.Errors(intCounter).Number & ".<BR>"
+ 		Response.Write "The description for this "
+ 		Response.Write "error is <BR>" & _
+ 			objDBConn.Errors(intCounter).Description & ".<BR>"
+ 	Next
+ 	Response.End
+ End If
+ .
+ .

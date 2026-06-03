@@ -1,0 +1,33 @@
+<HTML>
+<HEAD><TITLE>Testing the Script Debugger</TITLE></HEAD>
+<BODY>
+<SCRIPT LANGUAGE="VBSCRIPT">
+
+Dim sTest
+sTest = Array("Hello World", "Some Data", "AnyData") 
+
+Sub cmdButton1_OnClick
+    Dim iTest	
+    iTest = Document.frmForm1.txtText1.Value       
+    Alert sGetValue(iTest)     
+End Sub
+
+Function sGetValue(iVal)
+    If iVal > UBound(sTest) Then
+        sGetValue = "Number too big"
+    Elseif iVal < 0 Then 
+        sGetValue = "Number too small"
+    Else
+        sGetValue = sTest(iVal)
+    End If
+End Function
+
+</SCRIPT>
+
+<FORM NAME=frmForm1>
+   Input a Number (0-2): <INPUT TYPE=text NAME=txtText1> <P>
+   <INPUT TYPE=button NAME=cmdButton1 VALUE="OK">
+</FORM>
+
+</BODY>
+</HTML>

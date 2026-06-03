@@ -1,0 +1,18 @@
+<%
+
+ ' Dimension local variables.
+Dim objNextLink
+Dim intListCount
+
+' Create an instance of the NextLink object.
+Set objNextLink = Server.CreateObject("MSWC.NextLink") 
+
+' Retrieve a count of the pages listed in the Content Linking 
+' list file.
+intListCount = _
+	objNextLink.GetListCount("/Content/MyContentLinkList.txt")
+
+' Free the memory consumed by the NextLink object.
+Set objNextLink = Nothing
+
+%>

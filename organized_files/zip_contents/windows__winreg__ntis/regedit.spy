@@ -1,0 +1,79 @@
+
+*********  Initialization completed  ********
+
+_RegQueryValueEx        Regedit   C10CE078  SZ    12             'SHELL32'  'SHELL32.DLL'
+_RegQueryValueEx        Regedit   C10CE078  SZ    13             'COMDLG32'  'COMDLG32.DLL'
+_RegOpenKey             Regedit   HKCU      C11837E0          'Control Panel\Desktop'
+_RegQueryValueEx        Regedit   C11837E0  0           NOFILE   'SmoothScroll'  ''
+_RegCloseKey            Regedit   C11837E0          
+_RegOpenKey             Regedit   HKCU      C11837E0          'Software\Microsoft\Windows\CurrentVersion\Policies\System'
+_RegQueryValueEx        Regedit   C11837E0  0           NOFILE   'DisableRegistryTools'  ''
+_RegCloseKey            Regedit   C11837E0          
+_RegOpenKey             Regedit   HKCU      C11837E0          'Software\Microsoft\Windows\CurrentVersion\Applets\Regedit'
+_RegQueryValueEx        Regedit   C11837E0  DW    4              'FindFlags'  '0000000E'
+_RegQueryValueEx        Regedit   C11837E0  BIN   60             'View'  '2C 00 00 00 00 00 00 00 01 00 00 00 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF 58 00 00 00 58 00 00 00 0F 03 00 00 F3 01 00 00 0B 01 00 00 78 00 00 00 20 01 00 00 01 00 00 00 '
+_RegCloseKey            Regedit   C11837E0          
+_RegOpenKey             Regedit   HKCU      C11837E0          'Control Panel\Desktop'
+_RegQueryValueEx        Regedit   C11837E0  0           NOFILE   'SmoothScroll'  ''
+_RegCloseKey            Regedit   C11837E0          
+_RegOpenKey             Regedit   HKCU      C11837E0          'Control Panel\Desktop'
+_RegQueryValueEx        Regedit   C11837E0  0           NOFILE   'SmoothScroll'  ''
+_RegCloseKey            Regedit   C11837E0          
+_RegOpenKey             Regedit   HKCU      C11898A8          'Control Panel\Desktop'
+_RegQueryValueEx        Regedit   C11898A8  0           NOFILE   'SmoothScroll'  ''
+_RegCloseKey            Regedit   C11898A8          
+_RegOpenKey             Regedit   HKCU      C11898A8          'Control Panel\Desktop'
+_RegQueryValueEx        Regedit   C11898A8  0           NOFILE   'SmoothScroll'  ''
+_RegCloseKey            Regedit   C11898A8          
+_RegEnumKey             Regedit   HKCR      0             'CLSID'
+_RegEnumKey             Regedit   HKCU      0             'InstallLocationsMRU'
+_RegEnumKey             Regedit   HKLM      0             'SOFTWARE'
+_RegEnumKey             Regedit   HKU       0             '.Default'
+_RegEnumKey             Regedit   HKCC      0             'Display'
+_RegEnumKey             Regedit   HKDD      0             'Config Manager'
+_RegOpenKey             Regspy95  HKLM      00000000  NOFILE  'System\CurrentControlSet\Control\SessionManager\KnownVxDs'
+
+			Module Table:
+
+Monbase   C:\WNETFIN\MONBASE.EXE
+Explorer  C:\WINDOWS\EXPLORER.EXE
+Regedit   C:\WINDOWS\REGEDIT.EXE
+Findfast  C:\MSOFFICE\OFFICE\FINDFAST.EXE
+Regspy95  C:\REGISTRY\REGSPY\REGSPY95.EXE
+Winedit   C:\PROGRAM FILES\WINEDIT\WINEDIT.EXE
+Msoffice  C:\MSOFFICE\OFFICE\MSOFFICE.EXE
+Start     C:\WINDOWS\COMMAND\START.EXE
+
+			Legend:
+
+  HKCR   - HKEY_CLASSES_ROOT
+  HKCU   - HKEY_CURRENT_USER
+  HKLM   - HKEY_LOCAL_MACHINE
+  HKU    - HKEY_USERS
+  HKPD   - HKEY_PERFORMANCE_DATA
+  HKCC   - HKEY_CURRENT_CONFIG
+  HKDD   - HKEY_DYN_DATA
+
+  NOFILE - ERROR_FILE_NOT_FOUND
+  NOMORE - ERROR_NO_MORE_ITEMS
+  LOCK   - ERROR_LOCK_FAILED
+  PARAM  - ERROR_INVALID_PARAMETER
+  OUTOFM - ERROR_OUTOFMEMORY
+  KEYDEL - ERROR_KEY_DELETED
+  IOFAIL - ERROR_REGISTRY_IO_FAILED
+  CORRUP - ERROR_REGISTRY_CORRUPT
+  CANTWR - ERROR_CANTWRITE
+  CANTRE - ERROR_CANTREAD
+  CANTOP - ERROR_CANTOPEN
+  BADKEY - ERROR_BADKEY
+  MORDAT - ERROR_MORE_DATA
+  BADDB  - ERROR_BADDB
+  ACCESS - ERROR_ACCESS_DENIED
+
+  SZ     - REG_SZ
+  BIN    - REG_BINARY
+  DW     - REG_DWORD
+
+  ENUM   - REGTYPE_ENUM
+  CLASS  - REGTYPE_CLASS
+  VXD    - REGTYPE_VXD

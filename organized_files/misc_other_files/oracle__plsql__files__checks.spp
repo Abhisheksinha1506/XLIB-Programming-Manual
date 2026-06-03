@@ -1,0 +1,83 @@
+PACKAGE checks 
+IS
+	/* Convert number to words */
+	FUNCTION num2words (number_in IN NUMBER) RETURN VARCHAR2;
+
+	/* Since a package, must assert my purity level. */
+	PRAGMA RESTRICT_REFERENCES (num2words, WNDS);
+
+END checks;
+	
+PACKAGE BODY checks 
+IS
+	/* Table structure to hold names of numeric components. */	
+	TYPE numwords_tabtype IS TABLE OF VARCHAR2(20) 
+		INDEX BY BINARY_INTEGER;
+	words_table numwords_tabtype;
+
+	FUNCTION num2words (number_in IN NUMBER) RETURN VARCHAR2
+	IS
+		my_number NUMBER;
+	BEGIN
+		/* Sorry, I don't do cents in this program! */
+		my_number := FLOOR (number_in);
+
+		/* $1000+ */
+		IF my_number >= 1000
+		THEN
+			/* Break up into two recursive calls to num2words. */
+			RETURN num2words (my_number/1000) || 
+					 ' Thousand ' ||
+					 num2words (MOD (my_number, 1000));
+		END IF;
+
+		/* $100-999 */
+		IF my_number >= 100
+		THEN
+			/* Break up into two recursive calls to num2words. */
+			RETURN num2words (my_number/100) || 
+					 ' Hundred ' ||
+					 num2words (MOD (my_number, 100));
+		END IF;
+
+		/* $20-$99 */
+		IF my_number >= 20
+		THEN
+			/* Break up into tens word and then final dollar amount. */
+			RETURN words_table (FLOOR (my_number/10)) || 
+					 ' ' ||
+					 num2words (MOD (my_number, 10));
+		END IF;
+
+		/* Down to 19 or less. Get word from "upper register" of table. */
+		RETURN words_table (my_number + 10);
+
+	END num2words;
+
+BEGIN
+	/* Initialization section of package. Run just once per session. */
+
+	/* Manually construct the tens names. */
+	words_table (1) := 'Ten';	
+	words_table (2) := 'Twenty';
+	words_table (3) := 'Thirty';
+	words_table (4) := 'Forty';
+	words_table (5) := 'Fifty';
+	words_table (6) := 'Sixty';
+	words_table (7) := 'Seventy';
+	words_table (8) := 'Eighty';
+	words_table (9) := 'Ninety';
+
+	/* Return NULL for zero. */
+	words_table (10) := NULL;
+
+	/* Construct number names for one through nineteen. */
+	FOR day_index IN 1 .. 19
+	LOOP
+		words_table (day_index + 10) :=
+			INITCAP (TO_CHAR (TO_DATE (to_char(day_index) || 
+												'-JAN-94'),
+									'DDSP'));
+	END LOOP;
+
+END checks;

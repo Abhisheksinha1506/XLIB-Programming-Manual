@@ -1,0 +1,1610 @@
+
+/* Copyright (c) 1988 by the Oracle Corporation */
+
+
+SQL*FORMS_VERSION = 03.00.16.12.02
+TERSE = ON
+
+DEFINE FORM
+
+   NAME = XVFRMEDT
+   TITLE = XRay Vision Form Editor
+   DEFAULT_MENU_APPLICATION = DEFAULT
+
+   DEFINE PROCEDURE
+
+      NAME = renumber_lines
+      DEFINITION = <<<
+      PROCEDURE renumber_lines (owner_in IN CHAR, form_in IN CHAR,
+                                sqtno_in IN NUMBER)
+      IS
+         CURSOR line_cur IS
+          SELECT sqtline FROM form_sqltxt
+           WHERE sqtapowner = UPPER(owner_in)
+             AND sqtapname  = form_in
+             AND sqtno = sqtno_in
+          ORDER BY sqtline;
+         ctr NUMBER := 1;
+      BEGIN
+         UPDATE form_sqltxt
+            SET sqtline = sqtline + 99999
+          WHERE sqtapowner = UPPER(owner_in)
+            AND sqtapname  = form_in
+            AND sqtno = sqtno_in;
+         FOR line_rec IN line_cur
+         LOOP
+            UPDATE form_sqltxt SET sqtline = ctr
+             WHERE sqtapowner = UPPER(owner_in)
+               AND sqtapname  = form_in
+               AND sqtno = sqtno_in
+               AND sqtline = line_rec.sqtline;
+            ctr := ctr + 1;
+         END LOOP;
+      /*
+         GO_BLOCK ('code'); GO_RECORD (1);
+         LOOP
+            :code.sqtline := ctr;
+            EXIT WHEN :SYSTEM.LAST_RECORD = 'TRUE';
+            ctr := ctr + 1;
+            DOWN;
+         END LOOP;
+         GO_RECORD (1);
+      */
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = goto_phrase
+      DEFINITION = <<<
+      PROCEDURE goto_phrase (direction_in IN CHAR, phrase_in IN CHAR,
+                             match_in IN CHAR := NULL)
+      IS
+         startrec NUMBER(5);
+         currec   NUMBER(5);
+         another_record BOOLEAN;
+         match_case BOOLEAN := (match_in = 'MATCH' OR
+                                match_in IS NULL AND :search.match_case ='X');
+         dont_match_case BOOLEAN := (match_in = 'NO_MATCH' OR
+                       match_in IS NULL AND :search.match_case IS NULL);
+      BEGIN
+      IF direction_in = 'SETUP'
+      THEN
+         GO_BLOCK ('search');
+         IF    phrase_in = 'NEXT'
+         THEN  search_direction ('D'); :search.match_type := 'Find';
+         ELSIF phrase_in = 'PREVIOUS'
+         THEN  search_direction ('U'); :search.match_type := 'Find';
+         ELSIF phrase_in = 'FILTER' THEN  :search.match_type := 'Filter';
+         END IF;
+         IF phrase_in = 'FILTER'
+         THEN set_banners ('search.header', 'Filter Code for Phrase');
+         ELSE set_banners ('search.header', 'Find Next Occurrence of Phrase');
+         END IF;
+      ELSIF direction_in = 'FILTER'
+      THEN
+         GO_BLOCK ('code'); EXECUTE_QUERY;
+      ELSE
+         GO_BLOCK ('code');
+         startrec := :SYSTEM.TRIGGER_RECORD;
+         another_record := NOT (:SYSTEM.LAST_RECORD = 'TRUE' AND
+                                :SYSTEM.CURSOR_RECORD = 1);
+         WHILE another_record
+         LOOP
+            IF direction_in = 'PREVIOUS'
+            THEN IF :SYSTEM.CURSOR_RECORD = 1
+                    THEN LAST_RECORD;  ELSE UP; END IF;
+            ELSIF direction_in = 'NEXT'
+            THEN IF :SYSTEM.LAST_RECORD = 'TRUE'
+                    THEN FIRST_RECORD; ELSE DOWN; END IF;
+            END IF;
+            currec := :SYSTEM.CURSOR_RECORD;
+            IF dont_match_case
+            THEN
+            another_record :=
+               INSTR (UPPER(:SYSTEM.CURSOR_VALUE), UPPER(phrase_in)) = 0 AND
+               currec != startrec;
+            ELSIF match_case
+            THEN
+            another_record :=
+               INSTR (:SYSTEM.CURSOR_VALUE, phrase_in) = 0 AND
+               currec != startrec;
+            END IF;
+         END LOOP;
+         IF currec = startrec
+         THEN MESSAGE (' Phrase '''||phrase_in||''' not found...');
+         END IF;
+      END IF;
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = display_code
+      DEFINITION = <<<
+      PROCEDURE display_code (owner_in IN CHAR,
+                              form_in IN CHAR,
+                              proc_in IN CHAR,
+                              trig_in IN CHAR := NULL,
+                              block_in IN CHAR := NULL,
+                              field_in IN CHAR := NULL)
+      IS
+         sqtno NUMBER;
+         owner_int VARCHAR2(50) := UPPER (owner_in);
+         form_int VARCHAR2(100) := UPPER (form_in);
+         proc_int VARCHAR2(100) := UPPER (proc_in);
+         trig_int VARCHAR2(100) := UPPER (trig_in);
+         block_int VARCHAR2(100) := UPPER (block_in);
+         field_int VARCHAR2(100) := UPPER (field_in);
+      --
+         PROCEDURE check_sqtno (sqtno_in IN NUMBER, name_in IN CHAR)
+         IS
+         BEGIN
+         IF sqtno IS NULL
+         THEN
+            MESSAGE (' No code found for object '||name_in||'...');
+            GO_BLOCK ('select');
+            RAISE FORM_TRIGGER_FAILURE;
+         END IF;
+         END;
+      --
+      BEGIN
+         IF :SYSTEM.CURSOR_BLOCK != 'SELECT'
+         THEN
+            :select.owner_name := owner_int;
+            :select.form_name := form_int;
+            :select.proc_name := proc_int;
+            :select.trig_name := trig_int;
+            :select.block_name := block_int;
+            :select.field_name := field_int;
+         END IF;
+         IF proc_in IS NOT NULL
+         THEN
+            sqtno := get_sqtno (owner_int, form_int, 'P', proc_int,
+                                block_int, field_int);
+            check_sqtno (sqtno, proc_int);
+            :header.object_name := 'Form ' ||
+                 UPPER(form_int) || '''s Procedure ' || proc_int;
+         ELSE
+            sqtno := get_sqtno (owner_int, form_int, 'T',
+                                trig_int, block_int, field_int);
+            check_sqtno (sqtno, trig_int);
+            IF block_in IS NULL
+            THEN
+               :header.object_name := 'Form-level '|| trig_int;
+            ELSIF field_in IS NULL
+            THEN
+               :header.object_name := 'Block '|| block_int
+                                      ||'''s '|| trig_int;
+            ELSE
+               :header.object_name :=
+                  'Field '||block_int||'.'||
+                            field_int||'''s '||trig_int;
+            END IF;
+            :header.object_name := 'Form ' ||
+                 form_int || '''s ' || :header.object_name || ' Trigger';
+         END IF;
+         set_banners ('header.object_name', :header.object_name);
+         :header.sqtapowner := owner_int;
+         :header.sqtapname := form_int;
+         :header.sqtno := sqtno;
+         GO_BLOCK ('code');
+         EXECUTE_QUERY;
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = get_sqtno
+      DEFINITION = <<<
+      FUNCTION get_sqtno (owner_in IN OUT CHAR,
+                          form_in IN OUT CHAR,
+                          type_in IN CHAR,
+                          name_in IN OUT CHAR,
+                          block_in IN OUT CHAR := NULL,
+                          field_in IN OUT CHAR := NULL)
+      RETURN NUMBER
+      IS
+         CURSOR proc_cur (owner_in IN CHAR, form_in IN CHAR,
+                          name_in IN CHAR)
+         IS
+            SELECT proctext
+              FROM form_procedure
+             WHERE procapowner = owner_in
+               AND procapname  = form_in
+               AND UPPER(procname) = name_in;
+         proc_rec proc_cur%ROWTYPE;
+         --
+         CURSOR pref_cur IS
+         SELECT UPPER(reffowner) reffowner,
+                reffapp,
+                UPPER(reffproc) reffproc
+           FROM form_reference
+          WHERE refapowner = owner_in
+            AND refapname = form_in
+            AND UPPER(refproc) = name_in;
+         pref_rec pref_cur%ROWTYPE;
+         --
+         CURSOR trig_cur (owner_in IN CHAR, form_in IN CHAR,
+                          name_in IN CHAR,
+                          block_in IN CHAR, field_in IN CHAR)
+         IS
+            SELECT trgsql
+              FROM form_trg
+             WHERE trgapowner = owner_in
+               AND trgapname  = form_in
+               AND (UPPER(trgblk) = block_in OR
+                    (trgblk IS NULL AND block_in IS NULL))
+               AND (UPPER(trgfld) = field_in OR
+                    (trgfld IS NULL AND field_in IS NULL))
+               AND UPPER(trgtype) = name_in;
+         trig_rec trig_cur%ROWTYPE;
+         --
+         CURSOR tref_cur IS
+         SELECT UPPER(reffowner) reffowner,
+                reffapp,
+                UPPER(refftrgtyp) refftrgtyp,
+                UPPER(reffblk) reffblk, UPPER(refffld) refffld
+           FROM form_reference
+          WHERE refapowner = owner_in
+            AND refapname = form_in
+            AND (UPPER(refblk) = block_in OR
+                   (refblk IS NULL AND block_in IS NULL))
+            AND (UPPER(reffld) = field_in OR
+                   (reffld IS NULL AND field_in IS NULL))
+            AND UPPER(reftrgtyp) = name_in;
+         tref_rec tref_cur%ROWTYPE;
+         --
+      BEGIN
+         IF type_in = 'P'
+         THEN
+            OPEN proc_cur (owner_in, form_in, name_in);
+            FETCH proc_cur INTO proc_rec;
+            IF proc_cur%NOTFOUND
+            THEN CLOSE proc_cur; RETURN (NULL);
+            ELSE
+               CLOSE proc_cur;
+               OPEN pref_cur; FETCH pref_cur INTO pref_rec;
+               IF pref_cur%FOUND
+               THEN
+                  owner_in := pref_rec.reffowner;
+                  form_in := pref_rec.reffapp;
+                  name_in := pref_rec.reffproc;
+                  OPEN proc_cur (owner_in, form_in, name_in);
+                  FETCH proc_cur INTO proc_rec;
+                  CLOSE proc_cur;
+               END IF;
+               CLOSE pref_cur;
+               RETURN (proc_rec.proctext);
+            END IF;
+         ELSIF type_in = 'T'
+         THEN
+            OPEN trig_cur (owner_in, form_in, name_in,
+                           block_in, field_in);
+            FETCH trig_cur INTO trig_rec;
+            IF trig_cur%NOTFOUND
+            THEN CLOSE trig_cur; RETURN (NULL);
+            ELSE
+               CLOSE trig_cur;
+               OPEN tref_cur; FETCH tref_cur INTO tref_rec;
+               IF tref_cur%FOUND
+               THEN
+                  owner_in := tref_rec.reffowner;
+                  form_in := tref_rec.reffapp;
+                  name_in := tref_rec.refftrgtyp;
+                  block_in := tref_rec.reffblk;
+                  field_in := tref_rec.refffld;
+                  OPEN trig_cur (owner_in, form_in, name_in,
+                                 block_in, field_in);
+                  FETCH trig_cur INTO trig_rec;
+                  CLOSE trig_cur;
+               END IF;
+               CLOSE tref_cur;
+               RETURN (trig_rec.trgsql);
+            END IF;
+         END IF;
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = search_direction
+      DEFINITION = <<<
+      PROCEDURE search_direction (dir_in IN CHAR)
+      IS
+      BEGIN
+         IF dir_in = 'U'
+         THEN
+            :search.up := 'X'; :search.down := NULL;
+         ELSE
+            :search.down := 'X'; :search.up := NULL;
+         END IF;
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = select_object
+      DEFINITION = <<<
+      PROCEDURE select_object (type_in IN CHAR)
+      IS
+      BEGIN
+         IF type_in = 'STARTUP'
+         THEN
+            GO_BLOCK ('select');
+            CLEAR_BLOCK;
+            DEFAULT_VALUE ('NOT SET', 'GLOBAL.xray_userid');
+            IF :GLOBAL.xray_userid = 'NOT SET'
+            THEN
+               ERASE ('GLOBAL.xray_userid');
+               :select.owner_name := USER;
+            ELSE
+               :select.owner_name := :GLOBAL.xray_userid;
+            END IF;
+         ELSE
+            GO_BLOCK ('select');
+         END IF;
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = set_banners
+      DEFINITION = <<<
+      PROCEDURE set_banners (header_field IN CHAR, header_value IN CHAR,
+                             footer_field IN CHAR := NULL,
+                             footer_value IN CHAR := NULL,
+                             header_display IN CHAR := NULL,
+                             footer_display IN CHAR := NULL) is
+         anum NUMBER;
+         pad_to NUMBER;
+      begin
+      --
+      IF header_field IS NOT NULL then
+         anum := LENGTH (header_value);
+         pad_to := FIELD_CHARACTERISTIC(header_field,display_length);
+         copy(SUBSTR(lpad(header_value,round((anum+pad_to)/2),' '),1,pad_to),
+              header_field);
+         IF header_display IS NOT NULL
+         THEN
+            DISPLAY_FIELD (header_field, header_display);
+         END IF;
+      END IF;
+      --
+      IF footer_field IS NOT NULL then
+         anum := LENGTH (footer_value);
+         pad_to := FIELD_CHARACTERISTIC(footer_field,display_length);
+         copy(SUBSTR(lpad(footer_value,round((anum+pad_to)/2),' '),1,pad_to),
+              footer_field);
+         IF footer_display IS NOT NULL
+         THEN
+            DISPLAY_FIELD (footer_field, footer_display);
+         END IF;
+      END IF;
+      end;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = set_sqtline
+      DEFINITION = <<<
+      PROCEDURE set_sqtline
+      IS
+         rstat VARCHAR2(30) := :SYSTEM.RECORD_STATUS;
+         currline NUMBER := :code.sqtline;
+      BEGIN
+         IF rstat != 'NEW'
+         THEN
+            IF :SYSTEM.LAST_RECORD = 'TRUE'
+            THEN
+               CREATE_RECORD;
+               :code.sqtline := currline + 1;
+            ELSE
+               DOWN;
+               IF :code.sqtline > currline + 1
+               THEN currline := currline + 1;
+               ELSE currline := currline + (:code.sqtline - currline)/2;
+               END IF;
+               UP;
+               CREATE_RECORD;
+               :code.sqtline := currline;
+            END IF;
+            :code.sqttext := '--new';
+         END IF;
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = xv_lov
+      DEFINITION = <<<
+      PROCEDURE xv_lov (lov_type_in IN VARCHAR2,
+                     list_in IN VARCHAR2,
+                     list_type_in IN VARCHAR2 := 'VALUE',
+                     field_in IN VARCHAR2 := :SYSTEM.TRIGGER_FIELD)
+      IS
+      BEGIN
+         :GLOBAL.lov_type := lov_type_in;
+         :GLOBAL.lov_list := list_in;
+         :GLOBAL.lov_list_type := list_type_in;
+      --
+         DEFAULT_VALUE ('', 'GLOBAL.xray_location');
+         CALL (:GLOBAL.xray_location||'XVLOV', NO_HIDE, DO_REPLACE);
+         IF NOT FORM_SUCCESS
+         THEN
+            MESSAGE (' Location "'||:GLOBAL.xray_location||
+                     '" does not correctly point to Xray Vision code.');
+            RAISE FORM_TRIGGER_FAILURE;
+         END IF;
+      --
+         DEFAULT_VALUE ('NOT SET', 'GLOBAL.lov_value');
+         IF :GLOBAL.lov_value = 'NOT SET'
+         THEN
+            ERASE ('GLOBAL.lov_value');
+         ELSE
+            COPY (:GLOBAL.lov_value, field_in);
+         END IF;
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE TRIGGER
+
+      NAME = POST-COMMIT
+      TRIGGER_TYPE = V3
+      TEXT = <<<
+      renumber_lines (:header.sqtapowner, :header.sqtapname, :header.sqtno);
+      >>>
+
+   ENDDEFINE TRIGGER
+
+   DEFINE TRIGGER
+
+      NAME = KEY-EXIT
+      TRIGGER_TYPE = V3
+      DESCRIPTION = CANCEL/EXIT
+      TEXT = <<<
+      DECLARE blk VARCHAR2(80) := :SYSTEM.TRIGGER_BLOCK;
+      BEGIN
+      IF    blk = 'CODE'
+      THEN  EXIT_FORM;
+      ELSIF blk = 'SELECT'
+      THEN
+         IF   :header.sqtno IS NULL
+         THEN EXIT_FORM (NO_VALIDATE);
+         ELSE GO_BLOCK ('code');
+         END IF;
+      ELSIF blk = 'SEARCH'
+      THEN  GO_BLOCK ('code');
+      END IF;
+      END;
+      >>>
+
+   ENDDEFINE TRIGGER
+
+   DEFINE TRIGGER
+
+      NAME = KEY-STARTUP
+      TRIGGER_TYPE = V3
+      TEXT = <<<
+      DEFAULT_VALUE ('NOT SET', 'GLOBAL.xv_context_owner');
+      DEFAULT_VALUE ('NOT SET', 'GLOBAL.xv_context_form');
+      IF :GLOBAL.xv_context_owner = 'NOT SET' OR
+         :GLOBAL.xv_context_form = 'NOT SET'
+      THEN
+         select_object ('STARTUP');
+      ELSE
+         display_code (:GLOBAL.xv_context_owner, :GLOBAL.xv_context_form,
+                       :GLOBAL.xv_context_proc, :GLOBAL.xv_context_trig,
+                       :GLOBAL.xv_context_block, :GLOBAL.xv_context_field);
+      END IF;
+      >>>
+
+   ENDDEFINE TRIGGER
+
+   DEFINE BLOCK
+
+      NAME = header
+      DESCRIPTION = form_app
+      ROWS_DISPLAYED = 1
+      BASE_LINE = 1
+      LINES_PER_ROW = 0
+      ARRAY_SIZE = 0
+
+      DEFINE FIELD
+
+         NAME = SQTAPOWNER
+         DATATYPE = CHAR
+         LENGTH = 30
+         DISPLAY_LENGTH = 30
+         QUERY_LENGTH = 30
+         MANDATORY = ON
+         DISPLAYED = OFF
+         PAGE = 0
+         LINE = 4
+         COLUMN = 20
+         HELP = Enter value for : APPOWNER
+         EDIT_WORD_WRAP = OFF
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = SQTNO
+         DATATYPE = CHAR
+         LENGTH = 30
+         DISPLAY_LENGTH = 30
+         QUERY_LENGTH = 30
+         MANDATORY = ON
+         DISPLAYED = OFF
+         PAGE = 0
+         LINE = 4
+         COLUMN = 20
+         HELP = Enter value for : APPOWNER
+         EDIT_WORD_WRAP = OFF
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = SQTAPNAME
+         DATATYPE = CHAR
+         LENGTH = 30
+         DISPLAY_LENGTH = 14
+         QUERY_LENGTH = 30
+         BASE_TABLE = OFF
+         DISPLAYED = OFF
+         PAGE = 0
+         LINE = 2
+         COLUMN = 64
+         HELP = Enter value for : APPNAME
+         EDIT_WORD_WRAP = OFF
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = ins_direction
+         DATATYPE = CHAR
+         LENGTH = 1
+         DISPLAY_LENGTH = 1
+         QUERY_LENGTH = 1
+         DISPLAYED = OFF
+         PAGE = 0
+         LINE = 5
+         COLUMN = 1
+         EDIT_WORD_WRAP = OFF
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = OBJECT_NAME
+         DATATYPE = CHAR
+         LENGTH = 100
+         DISPLAY_LENGTH = 78
+         QUERY_LENGTH = 0
+         BASE_TABLE = OFF
+         PAGE = 1
+         LINE = 3
+         COLUMN = 2
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+   ENDDEFINE BLOCK
+
+   DEFINE BLOCK
+
+      NAME = code
+      DESCRIPTION = form_sqltxt
+      TABLE = form_sqltxt
+      ROWS_DISPLAYED = 15
+      BASE_LINE = 5
+      LINES_PER_ROW = 1
+      ARRAY_SIZE = 0
+      ORDERING = <<<
+      SQTLINE
+      >>>
+
+      DEFINE TRIGGER
+
+         NAME = PRE-QUERY
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         :code.sqtapowner := UPPER (:header.sqtapowner);
+         :code.sqtapname  := :header.sqtapname;
+         :code.sqtno      := :header.sqtno;
+         IF :search.match_type = 'Filter'
+         THEN
+            IF :search.match_case = 'X'
+            THEN
+               :code.sqttext := '# LIKE ''%'||:search.phrase||'%''';
+            ELSE
+               :code.sqttext := '# LIKE ''%'||UPPER(:search.phrase)||'%''' ||
+                                ' OR ' ||
+                                'sqttext LIKE ''%'||:search.phrase||'%''';
+            END IF;
+         END IF;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = PRE-INSERT
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         :code.sqtapowner := UPPER (:header.sqtapowner);
+         :code.sqtapname  := :header.sqtapname;
+         :code.sqtno      := :header.sqtno;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-CLRFRM
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Clear Filter
+         TEXT = <<<
+         :search.match_type := NULL;
+         EXECUTE_QUERY;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-COMMIT
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Save Changes
+         TEXT = <<<
+         COMMIT_FORM;
+         IF FORM_SUCCESS THEN EXECUTE_QUERY; END IF;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-CREREC
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Insert Line
+         TEXT = <<<
+         set_sqtline;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-DELREC
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Delete Line
+         TEXT = <<<
+         IF :SYSTEM.CURSOR_RECORD = '1'
+         THEN
+            DOWN; :code.sqtline := 1;
+            UP;
+         END IF;
+         DELETE_RECORD;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-DOWN
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Down
+         TEXT = <<<
+         IF :SYSTEM.LAST_RECORD = 'TRUE'
+         THEN
+            set_sqtline;
+         ELSE
+            DOWN;
+         END IF;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-ENTQRY
+         TRIGGER_TYPE = V3
+         DESCRIPTION = SELECT OBJECT
+         TEXT = <<<
+         GO_BLOCK ('select');
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-MENU
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Filter By
+         TEXT = <<<
+         goto_phrase ('SETUP', 'FILTER');
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-NXTBLK
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Find Down
+         TEXT = <<<
+         goto_phrase ('SETUP', 'NEXT');
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-NXTFLD
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Down
+         TEXT = <<<
+         DOWN;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-NXTKEY
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Previous Zap
+         TEXT = <<<
+         goto_phrase ('PREVIOUS', 'zap', 'NO_MATCH');
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-NXTSET
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Next Zap
+         TEXT = <<<
+         goto_phrase ('NEXT', 'zap', 'NO_MATCH');
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-PRVBLK
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Find Up
+         TEXT = <<<
+         goto_phrase ('SETUP', 'PREVIOUS');
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-PRVFLD
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Up
+         TEXT = <<<
+         UP;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE FIELD
+
+         NAME = SQTAPOWNER
+         DATATYPE = CHAR
+         LENGTH = 30
+         DISPLAY_LENGTH = 30
+         QUERY_LENGTH = 30
+         MANDATORY = ON
+         DISPLAYED = OFF
+         PAGE = 0
+         LINE = 0
+         COLUMN = 20
+         HELP = Enter value for : SQTAPOWNER
+         EDIT_WORD_WRAP = OFF
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = SQTAPNAME
+         DATATYPE = CHAR
+         LENGTH = 30
+         DISPLAY_LENGTH = 30
+         QUERY_LENGTH = 30
+         MANDATORY = ON
+         DISPLAYED = OFF
+         PAGE = 0
+         LINE = 2
+         COLUMN = 20
+         HELP = Enter value for : SQTAPNAME
+         EDIT_WORD_WRAP = OFF
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = SQTNO
+         DATATYPE = NUMBER
+         LENGTH = 44
+         DISPLAY_LENGTH = 10
+         QUERY_LENGTH = 44
+         MANDATORY = ON
+         DISPLAYED = OFF
+         PAGE = 0
+         LINE = 4
+         COLUMN = 20
+         HELP = Enter value for : SQTNO
+         EDIT_WORD_WRAP = OFF
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = SQTLINE
+         DATATYPE = NUMBER
+         LENGTH = 44
+         DISPLAY_LENGTH = 5
+         QUERY_LENGTH = 44
+         DISPLAYED = OFF
+         PAGE = 0
+         LINE = 2
+         COLUMN = 73
+         HELP = Enter value for : SQTLINE
+         EDIT_WORD_WRAP = OFF
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = SQTTEXT
+         DATATYPE = CHAR
+         LENGTH = 80
+         DISPLAY_LENGTH = 78
+         QUERY_LENGTH = 80
+         PAGE = 1
+         LINE = 1
+         COLUMN = 2
+         HELP = Enter value for : SQTTEXT
+
+      ENDDEFINE FIELD
+
+   ENDDEFINE BLOCK
+
+   DEFINE BLOCK
+
+      NAME = select
+      ROWS_DISPLAYED = 1
+      BASE_LINE = 1
+      LINES_PER_ROW = 0
+      ARRAY_SIZE = 0
+
+      DEFINE TRIGGER
+
+         NAME = POST-FIELD
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         DECLARE currfld VARCHAR2(80) := :SYSTEM.TRIGGER_FIELD;
+                 currval VARCHAR2(100) := UPPER (NAME_IN (:SYSTEM.TRIGGER_FIELD));
+         BEGIN
+         IF currfld LIKE '%PROC_NAME' AND currval IS NOT NULL
+         THEN
+            :select.trig_name := NULL;
+            :select.block_name := NULL;
+            :select.field_name := NULL;
+         ELSIF currfld LIKE '%TRIG_NAME' AND currval IS NOT NULL
+         THEN
+            :select.proc_name := NULL;
+         END IF;
+         END;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = ON-VALIDATE-FIELD
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         DECLARE currfld VARCHAR2(80) := :SYSTEM.CURSOR_FIELD;
+                 currval VARCHAR2(100) :=
+                         UPPER (NAME_IN (:SYSTEM.CURSOR_FIELD));
+         BEGIN
+         COPY (currval, currfld);
+         END;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-COMMIT
+         TRIGGER_TYPE = V3
+         DESCRIPTION = DISPLAY CODE
+         TEXT = <<<
+         ENTER;
+         display_code (:select.owner_name, :select.form_name,
+                       :select.proc_name, :select.trig_name,
+                       :select.block_name, :select.field_name);
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-DOWN
+         TRIGGER_TYPE = V3
+         DESCRIPTION = DOWN
+         TEXT = <<<
+         NEXT_FIELD;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-LISTVAL
+         TRIGGER_TYPE = V3
+         DESCRIPTION = LIST
+         TEXT = <<<
+         LIST_VALUES;
+         IF :SYSTEM.CURSOR_VALUE IS NOT NULL THEN NEXT_FIELD; END IF;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-NXTFLD
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Next Field
+         TEXT = <<<
+         NEXT_FIELD;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-OTHERS
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         NULL;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-PRVFLD
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Previous Field
+         TEXT = <<<
+         PREVIOUS_FIELD;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-UP
+         TRIGGER_TYPE = V3
+         DESCRIPTION = UP
+         TEXT = <<<
+         PREVIOUS_FIELD;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE FIELD
+
+         NAME = FORM_NAME
+         DATATYPE = CHAR
+         LENGTH = 100
+         DISPLAY_LENGTH = 28
+         QUERY_LENGTH = 0
+         PAGE = 2
+         LINE = 5
+         COLUMN = 15
+         HELP = % Enter name of form. Press [List] to select from forms in database.
+         LOV_TEXT = <<<
+         SELECT appname, UPPER(appowner)
+           INTO :select.form_name, :select.owner_name
+           FROM form_app
+          WHERE appowner = :select.owner_name OR :select.owner_name IS NULL
+         ORDER BY appname
+         >>>
+         LOV_TITLE = Select Form
+         AUTOHELP = ON
+
+         DEFINE TRIGGER
+
+            NAME = ON-VALIDATE-FIELD
+            TRIGGER_TYPE = V3
+            TEXT = <<<
+            DECLARE
+            CURSOR form_cur IS
+            SELECT appname FROM form_app
+             WHERE (appowner = :select.owner_name OR
+                               :select.owner_name IS NULL)
+               AND (appname LIKE :select.form_name || '%' OR
+                    appname LIKE UPPER(:select.form_name) || '%');
+            form_name VARCHAR2(100);
+            BEGIN
+               OPEN form_cur; FETCH form_cur INTO form_name;
+               IF form_cur%FOUND
+               THEN
+                  :select.form_name := form_name;
+                  CLOSE form_cur;
+               ELSE
+                  CLOSE form_cur;
+                  MESSAGE (' This form is not in the database.' ||
+                             ' Please try again.');
+                  RAISE FORM_TRIGGER_FAILURE;
+               END IF;
+            END;
+            >>>
+
+         ENDDEFINE TRIGGER
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = PROC_NAME
+         DATATYPE = CHAR
+         LENGTH = 100
+         DISPLAY_LENGTH = 28
+         QUERY_LENGTH = 0
+         PAGE = 2
+         LINE = 6
+         COLUMN = 15
+         HELP = % Enter name of procedure. Press [List] to select from procedures in database.
+         LOV_TEXT = <<<
+         SELECT UPPER(procname), procapname, UPPER(procapowner)
+           INTO :select.proc_name, :select.form_name, :select.owner_name
+           FROM form_procedure
+          WHERE (procapowner = :select.owner_name OR
+                 :select.owner_name IS NULL)
+            AND (procapname = :select.form_name OR
+                 :select.form_name IS NULL)
+          MINUS
+         SELECT UPPER(refproc), refapname, UPPER(refapowner)
+           FROM form_reference
+          WHERE (refapowner = :select.owner_name OR
+                 :select.owner_name IS NULL)
+            AND (refapname = :select.form_name OR
+                 :select.form_name IS NULL)
+         >>>
+         LOV_TITLE = Select Procedure
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = TRIG_NAME
+         DATATYPE = CHAR
+         LENGTH = 100
+         DISPLAY_LENGTH = 28
+         QUERY_LENGTH = 0
+         PAGE = 2
+         LINE = 7
+         COLUMN = 15
+         HELP = % Enter name of trigger. Press [List] to select from triggers in database.
+         LOV_TEXT = <<<
+         SELECT UPPER(trgtype), UPPER(trgblk), UPPER(trgfld)
+           INTO :select.trig_name, :select.block_name, :select.field_name
+           FROM form_trg
+          WHERE (trgapowner = :select.owner_name OR
+                 :select.owner_name IS NULL)
+            AND (trgapname = :select.form_name OR
+                 :select.form_name IS NULL)
+          MINUS
+         SELECT UPPER(reftrgtyp), UPPER(refblk), UPPER(reffld)
+           FROM form_reference
+          WHERE (refapowner = :select.owner_name OR
+                 :select.owner_name IS NULL)
+            AND (refapname = :select.form_name OR
+                 :select.form_name IS NULL)
+         >>>
+         LOV_TITLE = Select Trigger
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = BLOCK_NAME
+         DATATYPE = CHAR
+         LENGTH = 100
+         DISPLAY_LENGTH = 28
+         QUERY_LENGTH = 0
+         PAGE = 2
+         LINE = 8
+         COLUMN = 15
+         HELP = % Enter name of block. Press [List] to select from blocks in database.
+         LOV_TEXT = <<<
+         SELECT UPPER(blkname), blkapname, UPPER(blkapowner)
+           INTO :select.block_name, :select.form_name, :select.owner_name
+           FROM form_blk
+          WHERE (blkapowner = :select.owner_name OR
+                 :select.owner_name IS NULL)
+            AND (blkapname = :select.form_name OR
+                 :select.form_name IS NULL)
+         ORDER BY blkname, blkapname, blkapowner
+         >>>
+         LOV_TITLE = Select Block
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = FIELD_NAME
+         DATATYPE = CHAR
+         LENGTH = 100
+         DISPLAY_LENGTH = 28
+         QUERY_LENGTH = 0
+         PAGE = 2
+         LINE = 9
+         COLUMN = 15
+         HELP = % Enter name of field. Press [List] to select from fields in database.
+         LOV_TEXT = <<<
+         SELECT UPPER(fldname), UPPER(fldblk)
+           INTO :select.field_name, :select.block_name
+           FROM form_fld
+          WHERE fldapowner = :select.owner_name
+            AND fldapname = :select.form_name
+            AND (UPPER(fldblk) = :select.block_name OR
+                :select.block_name IS NULL)
+         ORDER BY fldname, fldblk
+         >>>
+         LOV_TITLE = Select Field
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = OWNER_NAME
+         DATATYPE = CHAR
+         LENGTH = 100
+         DISPLAY_LENGTH = 28
+         QUERY_LENGTH = 0
+         PAGE = 2
+         LINE = 4
+         COLUMN = 15
+         LOV_TEXT = <<<
+         SELECT DISTINCT appowner INTO :select.owner_name
+           FROM form_app
+         >>>
+         LOV_TITLE = Select Owner of Form
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+      ENDDEFINE FIELD
+
+   ENDDEFINE BLOCK
+
+   DEFINE BLOCK
+
+      NAME = search
+      ROWS_DISPLAYED = 1
+      BASE_LINE = 1
+      LINES_PER_ROW = 0
+      ARRAY_SIZE = 0
+
+      DEFINE TRIGGER
+
+         NAME = KEY-COMMIT
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Find Phrase
+         TEXT = <<<
+         IF :search.match_type = 'Filter'
+         THEN  goto_phrase ('FILTER', :search.phrase);
+         ELSIF :search.down = 'X' THEN goto_phrase ('NEXT', :search.phrase);
+         ELSIF :search.up = 'X' THEN goto_phrase ('PREVIOUS', :search.phrase);
+         END IF;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-DOWN
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Next Field
+         TEXT = <<<
+         NEXT_FIELD;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-NXTFLD
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Next Field
+         TEXT = <<<
+         NEXT_FIELD;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-OTHERS
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         NULL;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-PRVFLD
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Previous Field
+         TEXT = <<<
+         PREVIOUS_FIELD;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-UP
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Previous Field
+         TEXT = <<<
+         PREVIOUS_FIELD;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE FIELD
+
+         NAME = match_type
+         DATATYPE = CHAR
+         LENGTH = 20
+         DISPLAY_LENGTH = 1
+         QUERY_LENGTH = 0
+         DISPLAYED = OFF
+         PAGE = 0
+         LINE = 1
+         COLUMN = 1
+         EDIT_WORD_WRAP = OFF
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = header
+         DATATYPE = CHAR
+         LENGTH = 37
+         DISPLAY_LENGTH = 37
+         QUERY_LENGTH = 0
+         PAGE = 4
+         LINE = 2
+         COLUMN = 4
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = phrase
+         DATATYPE = CHAR
+         LENGTH = 100
+         DISPLAY_LENGTH = 27
+         QUERY_LENGTH = 0
+         PAGE = 4
+         LINE = 4
+         COLUMN = 9
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = match_case
+         DATATYPE = CHAR
+         LENGTH = 1
+         DISPLAY_LENGTH = 1
+         QUERY_LENGTH = 1
+         PAGE = 4
+         LINE = 6
+         COLUMN = 5
+         HELP = % Mark to match case; leave blank to match regardless of case.
+         AUTOSKIP = ON
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+         DEFINE TRIGGER
+
+            NAME = POST-FIELD
+            TRIGGER_TYPE = V3
+            TEXT = <<<
+            IF :SYSTEM.CURSOR_VALUE IS NOT NULL
+               THEN COPY ('X', :SYSTEM.CURSOR_FIELD); END IF;
+            >>>
+
+         ENDDEFINE TRIGGER
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = up
+         DATATYPE = CHAR
+         LENGTH = 1
+         DISPLAY_LENGTH = 1
+         QUERY_LENGTH = 1
+         PAGE = 4
+         LINE = 6
+         COLUMN = 27
+         HELP = % Mark to search backwards.
+         AUTOSKIP = ON
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+         DEFINE TRIGGER
+
+            NAME = POST-FIELD
+            TRIGGER_TYPE = V3
+            TEXT = <<<
+            IF :SYSTEM.CURSOR_VALUE IS NOT NULL
+               THEN search_direction ('U'); END IF;
+            >>>
+
+         ENDDEFINE TRIGGER
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = down
+         DATATYPE = CHAR
+         LENGTH = 1
+         DISPLAY_LENGTH = 1
+         QUERY_LENGTH = 1
+         PAGE = 4
+         LINE = 6
+         COLUMN = 32
+         HELP = % Mark to search forwards.
+         AUTOSKIP = ON
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+         DEFINE TRIGGER
+
+            NAME = POST-FIELD
+            TRIGGER_TYPE = V3
+            TEXT = <<<
+            IF :SYSTEM.CURSOR_VALUE IS NOT NULL
+               THEN search_direction ('D'); END IF;
+            >>>
+
+         ENDDEFINE TRIGGER
+
+      ENDDEFINE FIELD
+
+   ENDDEFINE BLOCK
+
+
+   DEFINE SCREEN
+
+      DEFINE PAGE
+
+         PAGE = 1
+         PAGE_XS = 0
+         PAGE_YS = 0
+         PAGE_PX0 = 0
+         PAGE_PY0 = 0
+         PAGE_PXS = 0
+         PAGE_PYS = 0
+         PAGE_SX0 = 0
+         PAGE_SY0 = 0
+         MODE = TEXT
+         LINE = 2
+         BOILER = <<<
+                                     XRay Vision Form Editor
+         >>>
+         LINE = 21
+         BOILER = <<<
+           Refresh EXEQRY   Search-Fwd NXTBLK   Next-Zap NXTSET   Filter-By  BLKMNU
+            Object ENTQRY   Search-Bwd PRVBLK   Prev-Zap NXTKEY   Clr-Filter CLRFRM
+         >>>
+         MODE = BOX
+         BOILER = <<<
+         p------------------------------------------------------------------------------q
+         |                                                                              |
+         |                                                                              |
+         (------------------------------------------------------------------------------)
+         |                                                                              |
+         |                                                                              |
+         |                                                                              |
+         |                                                                              |
+         |                                                                              |
+         |                                                                              |
+         |                                                                              |
+         |                                                                              |
+         |                                                                              |
+         |                                                                              |
+         |                                                                              |
+         |                                                                              |
+         |                                                                              |
+         |                                                                              |
+         |                                                                              |
+         (----------------n-------------------n-----------------n-------------------n---)
+         |                |                   |                 |                   |   |
+         |                |                   |                 |                   |   |
+         b----------------u-------------------u-----------------u-------------------u---d
+         >>>
+
+      ENDDEFINE PAGE
+
+      DEFINE PAGE
+
+         PAGE = 2
+         POPUP = ON
+         PAGE_XS = 0
+         PAGE_YS = 0
+         PAGE_PX0 = 0
+         PAGE_PY0 = 0
+         PAGE_PXS = 51
+         PAGE_PYS = 12
+         PAGE_SX0 = 15
+         PAGE_SY0 = 7
+         MODE = TEXT
+         LINE = 2
+         BOILER = <<<
+              Select Object To Review/Modify Code
+         >>>
+         LINE = 4
+         BOILER = <<<
+                Owner
+                 Form
+             Procedure
+               Trigger
+                 Block
+                 Field
+         >>>
+         LINE = 11
+         BOILER = <<<
+              [Accept] = Select          [Exit] = Cancel
+         >>>
+         MODE = BOX
+         BOILER = <<<
+         p-------------------------------------------------q
+         |                                                 |
+         (-------------------------------------------------)
+         |                                                 |
+         |                                                 |
+         |                                                 |
+         |                                                 |
+         |                                                 |
+         |                                                 |
+         (-------------------------------------------------)
+         |                                                 |
+         b-------------------------------------------------d
+         >>>
+
+      ENDDEFINE PAGE
+
+      DEFINE PAGE
+
+         PAGE = 3
+         POPUP = ON
+         PAGE_XS = 0
+         PAGE_YS = 0
+         PAGE_PX0 = 0
+         PAGE_PY0 = 0
+         PAGE_PXS = 37
+         PAGE_PYS = 13
+         PAGE_SX0 = 22
+         PAGE_SY0 = 7
+
+      ENDDEFINE PAGE
+
+      DEFINE PAGE
+
+         PAGE = 4
+         POPUP = ON
+         PAGE_XS = 0
+         PAGE_YS = 0
+         PAGE_PX0 = 0
+         PAGE_PY0 = 0
+         PAGE_PXS = 43
+         PAGE_PYS = 9
+         PAGE_SX0 = 19
+         PAGE_SY0 = 7
+         MODE = TEXT
+         LINE = 6
+         BOILER = <<<
+               Match Case  Search:   Up   Down
+         >>>
+         LINE = 8
+         BOILER = <<<
+            ACCEPT = Search         EXIT = Cancel
+         >>>
+         MODE = BOX
+         BOILER = <<<
+         p-----------------------------------------q
+         |                                         |
+         |                                         |
+         |                                         |
+         |                                         |
+         |                                         |
+         (-----------------------------------------)
+         |                                         |
+         b-----------------------------------------d
+         >>>
+
+      ENDDEFINE PAGE
+
+   ENDDEFINE SCREEN
+
+ENDDEFINE FORM

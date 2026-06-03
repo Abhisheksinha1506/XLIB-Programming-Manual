@@ -1,0 +1,18 @@
+<%
+
+' Dimension local variables. 
+Dim fsoObject		' FileSystemObject
+Dim drvObject		' Drive Object
+Dim lngAvailBytes	' Number of bytes available.
+
+' Instantiate the FileSystemObject variable.
+Set fsoObject = Server.CreateObject("Scripting.FileSystemObject")
+' Using the GetDrive method of fsoObject, initialize a Drive object.
+Set drvObject = fsoObject.GetDrive("\\PublicDocs")
+' Retrieve the amount of space (in bytes) available on the drive.
+lngAvailBytes = drvObject.AvailableSpace
+.
+.
+.
+
+%>

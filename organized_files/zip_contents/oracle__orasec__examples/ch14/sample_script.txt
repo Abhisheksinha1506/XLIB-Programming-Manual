@@ -1,0 +1,75 @@
+
+A Sample Script -- CRUSRGRT.SQL:
+
+doc
+
+  crusrgrt.sql
+
+  Arguments:  None
+
+  Combination SQL and PL/SQL script.  Creates SQL script
+  to grant roles to users and define user default roles.
+
+  Output file is mkrolgrt.sql
+
+#
+SET TERMOUT OFF ECHO OFF FEEDBACK OFF PAGESIZE 0 VERIFY OFF
+SPOOL mkrolgrt.sql
+
+-- Get the granted roles and output a grant ... to ... string.
+
+SELECT 'grant '||granted_role||' to '||grantee||
+        DECODE(UPPER(admin_option), 'YES',
+        ' with grant option', null)||';'
+  FROM dba_role_privs
+ WHERE grantee NOT IN ('SYS','SYSTEM','SCOTT','DBA','DBSNMP')
+ ORDER BY grantee;
+
+-- Default roles are tricky.  They must all be declared at once, so use a
+-- PL/SQL loop to find all of them before writing out the string.
+
+SET SERVEROUTPUT ON
+DECLARE
+   usrname     varchar2(35);
+   lastusr     varchar2(35)  := 'START VALUE';
+   cmd         varchar2(400) :=  null;
+   CURSOR udr
+   IS
+    SELECT grantee, granted_role FROM dba_role_privs
+     WHERE grantee NOT IN ('SYS','SYSTEM','SCOTT','DBA','DBSNMP')
+       AND UPPER(default_role) = 'YES'
+     ORDER BY grantee;
+  rrec   udr%ROWTYPE
+BEGIN
+OPEN udr;
+LOOP
+  FETCH udr 
+  INTO rrec;
+  IF rrec.grantee != lastusr  -- Has username changed?
+     OR udr%NOTFOUND
+  THEN     -- process last record
+     IF cmd IS NOT NULL 
+     THEN
+        cmd  := 'Alter user '||lastusr||' default role '||cmd||';';
+        DBMS_OUTPUT.PUT_LINE(cmd);
+        cmd  := null;           -- Clear the command string
+     END IF;
+     lastusr := rrec.grantee;  -- Save the current username
+  END IF;
+  -- Assemble the default roles into a comma separated string
+  IF cmd IS NOT NULL
+  THEN
+     cmd := cmd||', ';
+  END IF;
+  cmd := cmd||rrec.granted_role;
+  IF udr%NOTFOUND
+  THEN        -- Loop exit test
+    EXIT;
+  END IF;
+END LOOP;
+END;
+/
+SPOOL OFF
+SET TERMOUT ON ECHO ON FEEDBACK ON PAGESIZE 24 VERIFY ON
+
+

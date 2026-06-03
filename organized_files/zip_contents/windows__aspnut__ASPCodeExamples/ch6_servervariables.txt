@@ -1,0 +1,10 @@
+<% 
+
+' The following code determines the value of the LOGON_USER
+' item of the ServerVariables collection. This code can be
+' used to determine the identity of the client. 
+Dim strUserName
+
+strUserName = Request.ServerVariables("LOGON_USER")
+
+%>

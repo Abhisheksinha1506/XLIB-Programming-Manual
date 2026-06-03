@@ -1,0 +1,36 @@
+/*
+ * Copyright Gradient Technologies, Inc. (1991, 1992, 1993, 1994)
+ */
+/*
+ */
+/*
+ * 
+ * 
+ */
+/* FILE NAME: gpa.idl 
+ * 
+ * Example G-2: The IDL File of the Grade Server Application
+ *
+ * Copyright (c) 1993, Wei Hu
+ */
+
+/* We use explicit handles so that we can do authenticated RPC. */
+
+[uuid(f657c75c-277f-11cc-88c5-08002b1d3118),
+    version(1.0)]
+interface gpa
+{
+        typedef float           gpa_t;
+
+        /*
+         * If student_name is NULL, get caller's GPA.
+         */
+        [idempotent]
+        void get_GPA(
+                [in]    handle_t        handle,
+                [in, string] char       *student_name,
+                [out]   gpa_t           *gpa
+        );
+}
+
+

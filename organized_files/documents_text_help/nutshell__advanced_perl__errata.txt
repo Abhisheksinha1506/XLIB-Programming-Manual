@@ -1,0 +1,5 @@
+Errata is now being maintained on our website.  You 
+can find the latest information at: 
+
+  http://www.oreilly.com/catalog/advperl/
+

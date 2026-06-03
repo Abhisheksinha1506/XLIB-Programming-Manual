@@ -1,0 +1,42 @@
+<!doctype html public "-//IETF//DTD HTML//EN">
+<HTML>
+<HEAD>
+<TITLE>Unauthorized Windows 95: WIN32PSP</TITLE>
+</HEAD>
+<BODY>
+<IMG SRC="unautiny.gif">
+<H2><I>Unauthorized Windows 95</I> Update -- WIN32PSP</H2>
+<HR>
+
+<P>
+<A HREF="win32psp.c">WIN32PSP.C</A> and 
+<A HREF="win32psp.exe">WIN32PSP.EXE</A> -- 
+
+A Win32 program that accesses its own real-mode DOS PSP. Yes, you
+read right: (yes, all Win32 processes in Win95 must have a DOS
+Program Segment Prefix, located down in conventional memory!. (This
+is why running the <A HREF="dosmem.html">DOSMEM</A> program can prevent 
+you from running any other Windows programs, until you free up some 
+DOS memory.)<BR>
+
+WIN32PSP uses the versatile undocumented <I>VxDCall</I> Win32 API to
+make DPMI INT 31h calls and DOS INT 21h calls, which normally are not
+allowed in a Win32 program. The program also shows that PSPs are
+slightly larger in Win95 than in previous versions of DOS/Windows.
+Sample output (notice that PSPs in Win95 are 120h (288) bytes, 
+not 100h (256) bytes): 
+
+<PRE>
+Win32 app's PSP (prot mode): 0C67h
+PSP base address: 0003A080h
+PSP length: 0120h bytes
+JFT @ 3A080018h (20 files)
+</PRE>
+
+<HR>
+<P>
+<A HREF="http://www.ora.com/windows/">The O'Reilly Windows Center</A> 
+<P>
+<A href="schulman.html"><I>Unauthorized Windows 95</I> Update</A> 
+</BODY>
+</HTML>

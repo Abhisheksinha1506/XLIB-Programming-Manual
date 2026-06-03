@@ -1,0 +1,521 @@
+
+/* Copyright (c) 1988 by the Oracle Corporation */
+
+
+SQL*FORMS_VERSION = 03.00.16.12.03
+TERSE = ON
+
+DEFINE FORM
+
+   NAME = xvmntbrk
+   TITLE = xvbrkmnt
+
+   DEFINE PROCEDURE
+
+      NAME = range_split
+      DEFINITION = <<<
+      PROCEDURE range_split(range_in IN VARCHAR2,
+                            start_out IN OUT VARCHAR2,
+                            end_out IN OUT VARCHAR2,
+                            delim_in IN VARCHAR2 := '-')
+      IS
+              loc1 NUMBER := INSTR (range_in,delim_in);
+              num1 NUMBER := LENGTH (range_in);
+      /*
+      || Simplify matters: format MUST be N-M.
+      */
+      BEGIN
+      IF range_in IS NOT NULL
+      THEN
+         IF loc1 = 0
+         THEN
+            start_out := range_in;
+            end_out   := range_in;
+         --
+         ELSIF loc1 = 1 OR loc1 = num1
+         THEN
+            MESSAGE (' Please enter fully defined range in form N-M.');
+            RAISE FORM_TRIGGER_FAILURE;
+         --
+         ELSE
+            start_out := SUBSTR(range_in,1,loc1-1);
+            end_out   := SUBSTR(range_in,loc1+1);
+         END IF;
+         BEGIN
+            loc1 := TO_NUMBER (start_out);
+            num1 := TO_NUMBER (end_out);
+         EXCEPTION WHEN OTHERS THEN
+            MESSAGE (' Please enter numeric values for range.');
+            RAISE FORM_TRIGGER_FAILURE;
+         END;
+         IF loc1 < TO_NUMBER (:GLOBAL.xray_bp_min) OR
+            num1 > TO_NUMBER (:GLOBAL.xray_bp_max)
+         THEN
+            MESSAGE (' Please enter range between 1 and 99999.');
+            RAISE FORM_TRIGGER_FAILURE;
+         --
+         ELSIF loc1 > num1
+         THEN
+            MESSAGE (' Start of range must be less than end of range.');
+            RAISE FORM_TRIGGER_FAILURE;
+         ELSE
+            start_out := TO_CHAR(loc1);
+            end_out   := TO_CHAR(num1);
+         END IF;
+      END IF;
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE TRIGGER
+
+      NAME = KEY-STARTUP
+      TRIGGER_TYPE = V3
+      TEXT = <<<
+      :ws.turn_off_ovf := 'NO';
+      EXECUTE_QUERY;
+      >>>
+
+   ENDDEFINE TRIGGER
+
+   DEFINE BLOCK
+
+      NAME = admin_bps
+      DESCRIPTION = admin_bps
+      TABLE = xv_breakpoints
+      ROWS_DISPLAYED = 13
+      ROWS_BUFFERED = 999
+      BASE_LINE = 5
+      LINES_PER_ROW = 1
+      ARRAY_SIZE = 0
+      ORDERING = <<<
+      bp_abbrev
+      >>>
+
+      DEFINE TRIGGER
+
+         NAME = POST-QUERY
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         DECLARE
+               CURSOR bp_cur IS
+               SELECT bp_range
+                 FROM xv_breakpoints
+                WHERE bp_abbrev = :admin_bps.bp_parent;
+               bp_rec bp_cur%ROWTYPE;
+               lo VARCHAR2(10); hi VARCHAR2(10);
+         BEGIN
+         --   :ws.turn_off_ovf := 'YES';
+            IF :admin_bps.bp_parent IS NOT NULL
+            THEN
+               OPEN bp_cur; FETCH bp_cur INTO bp_rec;
+               IF bp_cur%FOUND
+               THEN
+                  IF bp_rec.bp_range IS NOT NULL THEN
+                     range_split (bp_rec.bp_range, lo, hi);
+                     :admin_bps.parent_lo := TO_NUMBER (lo);
+                     :admin_bps.parent_hi := TO_NUMBER (hi);
+                  END IF;
+                  CLOSE bp_cur;
+               ELSE
+                  CLOSE bp_cur;
+                  MESSAGE (' Invalid parent break level abbreviation:' ||
+                           :admin_bps.bp_parent);
+                  RAISE FORM_TRIGGER_FAILURE;
+               END IF;
+            END IF;
+         END;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = ON-VALIDATE-RECORD
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         :ws.turn_off_ovf := 'NO';
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE FIELD
+
+         NAME = parent_lo
+         DATATYPE = INT
+         LENGTH = 5
+         DISPLAY_LENGTH = 1
+         QUERY_LENGTH = 0
+         BASE_TABLE = OFF
+         DISPLAYED = OFF
+         PAGE = 0
+         LINE = 5
+         COLUMN = 1
+         EDIT_WORD_WRAP = OFF
+         ECHO = OFF
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = parent_hi
+         DATATYPE = INT
+         LENGTH = 5
+         DISPLAY_LENGTH = 1
+         QUERY_LENGTH = 0
+         BASE_TABLE = OFF
+         DISPLAYED = OFF
+         PAGE = 0
+         LINE = 5
+         COLUMN = 1
+         EDIT_WORD_WRAP = OFF
+         ECHO = OFF
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = RANGE_START
+         DATATYPE = CHAR
+         LENGTH = 5
+         DISPLAY_LENGTH = 5
+         QUERY_LENGTH = 5
+         BASE_TABLE = OFF
+         DISPLAYED = OFF
+         PAGE = 0
+         LINE = 1
+         COLUMN = 51
+         HELP = % Enter start of range for break level.
+         EDIT_WORD_WRAP = OFF
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = RANGE_END
+         DATATYPE = CHAR
+         LENGTH = 5
+         DISPLAY_LENGTH = 5
+         QUERY_LENGTH = 5
+         BASE_TABLE = OFF
+         DISPLAYED = OFF
+         PAGE = 0
+         LINE = 1
+         COLUMN = 57
+         HELP = % Enter end of range of numeric values for break level.
+         EDIT_WORD_WRAP = OFF
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = BP_ABBREV
+         DATATYPE = CHAR
+         LENGTH = 10
+         DISPLAY_LENGTH = 10
+         QUERY_LENGTH = 10
+         MANDATORY = ON
+         PAGE = 1
+         LINE = 1
+         COLUMN = 3
+         HELP = % Enter name of break level
+         UPPERCASE = ON
+
+         DEFINE TRIGGER
+
+            NAME = ON-VALIDATE-FIELD
+            TRIGGER_TYPE = V3
+            TEXT = <<<
+            DECLARE
+               CURSOR bp_cur IS
+               SELECT bp_abbrev
+                 FROM xv_breakpoints
+                WHERE bp_abbrev = :admin_bps.bp_abbrev;
+               bp_rec bp_cur%ROWTYPE;
+            BEGIN
+               OPEN bp_cur; FETCH bp_cur INTO bp_rec;
+               IF bp_cur%FOUND
+               THEN
+                  CLOSE bp_cur;
+                  MESSAGE (' This abbreviation is already in use.' ||
+                           ' Please try another abbreviation.');
+                  RAISE FORM_TRIGGER_FAILURE;
+               ELSE
+                  CLOSE bp_cur;
+               END IF;
+            END;
+            >>>
+
+         ENDDEFINE TRIGGER
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = BP_NAME
+         DATATYPE = CHAR
+         LENGTH = 100
+         DISPLAY_LENGTH = 14
+         QUERY_LENGTH = 100
+         MANDATORY = ON
+         PAGE = 1
+         LINE = 1
+         COLUMN = 14
+         HELP = % Enter name of SQL*Forms object associated with the breakpoint.
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+         DEFINE TRIGGER
+
+            NAME = ON-VALIDATE-FIELD
+            TRIGGER_TYPE = V3
+            TEXT = <<<
+            DECLARE
+               CURSOR bp_cur IS
+               SELECT bp_name
+                 FROM xv_breakpoints
+                WHERE bp_name = :admin_bps.bp_name;
+               bp_rec bp_cur%ROWTYPE;
+            BEGIN
+               OPEN bp_cur; FETCH bp_cur INTO bp_rec;
+               IF bp_cur%FOUND
+               THEN
+                  CLOSE bp_cur;
+                  MESSAGE (' This name is already in use.' ||
+                           ' Please try another name for the break level.');
+                  RAISE FORM_TRIGGER_FAILURE;
+               ELSE
+                  CLOSE bp_cur;
+               END IF;
+            END;
+            >>>
+
+         ENDDEFINE TRIGGER
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = BP_PARENT
+         DATATYPE = CHAR
+         LENGTH = 10
+         DISPLAY_LENGTH = 10
+         QUERY_LENGTH = 10
+         PAGE = 1
+         LINE = 1
+         COLUMN = 29
+         HELP = % Enter name of parent break level if any.
+         LOV_TEXT = <<<
+         select bp_abbrev, bp_name, bp_range || ' ' || SUBSTR(bp_desc,1,20)
+           into :admin_bps.bp_parent
+           from xv_breakpoints
+         where bp_parent IS NULL
+           AND bp_abbrev != :admin_bps.bp_abbrev
+         order by bp_abbrev
+         >>>
+         LOV_TITLE = Functional Area Break Levels
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+         DEFINE TRIGGER
+
+            NAME = ON-VALIDATE-FIELD
+            TRIGGER_TYPE = V3
+            TEXT = <<<
+            DECLARE
+               CURSOR bp_cur IS
+               SELECT bp_abbrev, bp_range
+                 FROM xv_breakpoints
+                WHERE bp_parent IS NULL
+                  AND bp_abbrev != :admin_bps.bp_abbrev
+                  AND bp_abbrev LIKE :admin_bps.bp_parent||'%';
+               bp_rec bp_cur%ROWTYPE;
+               lo VARCHAR2(10); hi VARCHAR2(10);
+            BEGIN
+            IF :admin_bps.bp_parent IS NOT NULL
+            THEN
+               OPEN bp_cur; FETCH bp_cur INTO bp_rec;
+               IF bp_cur%FOUND
+               THEN
+                  :admin_bps.bp_parent := bp_rec.bp_abbrev;
+                  IF bp_rec.bp_range IS NOT NULL THEN
+                     range_split (bp_rec.bp_range, lo, hi);
+                     :admin_bps.parent_lo := TO_NUMBER (lo);
+                     :admin_bps.parent_hi := TO_NUMBER (hi);
+                  END IF;
+                  CLOSE bp_cur;
+               ELSE
+                  CLOSE bp_cur;
+                  MESSAGE (' No matching breakpoint found or it is not'||
+                           ' eligible as a parent breakpoint.');
+                  RAISE FORM_TRIGGER_FAILURE;
+               END IF;
+            END IF;
+            END;
+            >>>
+
+         ENDDEFINE TRIGGER
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = BP_DESC
+         DATATYPE = CHAR
+         LENGTH = 100
+         DISPLAY_LENGTH = 25
+         QUERY_LENGTH = 100
+         PAGE = 1
+         LINE = 1
+         COLUMN = 40
+         HELP = % Enter description of break level
+         AUTOHELP = ON
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = bp_range
+         DATATYPE = CHAR
+         LENGTH = 11
+         DISPLAY_LENGTH = 11
+         QUERY_LENGTH = 11
+         PAGE = 1
+         LINE = 1
+         COLUMN = 66
+         HELP = % Enter numeric range associated with break level. Format N-M.
+         EDIT_WORD_WRAP = OFF
+         AUTOHELP = ON
+
+         DEFINE TRIGGER
+
+            NAME = ON-VALIDATE-FIELD
+            TRIGGER_TYPE = V3
+            TEXT = <<<
+            DECLARE
+               lo VARCHAR2(10); hi VARCHAR2(10);
+            BEGIN
+            IF :ws.turn_off_ovf = 'NO'
+            THEN
+               range_split (:admin_bps.bp_range, lo, hi);
+               IF lo = hi THEN
+                  :admin_bps.bp_range := lo || '-' || hi;
+               END IF;
+               IF :admin_bps.parent_lo IS NOT NULL
+               THEN
+                  IF TO_NUMBER (lo) < :admin_bps.parent_lo OR
+                     TO_NUMBER (hi) > :admin_bps.parent_hi
+                  THEN
+                     MESSAGE
+                       (' Object range must fall within range of parent.');
+                     RAISE FORM_TRIGGER_FAILURE;
+                  END IF;
+               END IF;
+            END IF;
+            END;
+            >>>
+
+         ENDDEFINE TRIGGER
+
+      ENDDEFINE FIELD
+
+   ENDDEFINE BLOCK
+
+   DEFINE BLOCK
+
+      NAME = ws
+      ROWS_DISPLAYED = 1
+      BASE_LINE = 1
+      LINES_PER_ROW = 0
+      ARRAY_SIZE = 0
+
+      DEFINE FIELD
+
+         NAME = turn_off_ovf
+         DATATYPE = CHAR
+         LENGTH = 5
+         DISPLAY_LENGTH = 1
+         QUERY_LENGTH = 0
+         DISPLAYED = OFF
+         PAGE = 0
+         LINE = 1
+         COLUMN = 1
+         EDIT_WORD_WRAP = OFF
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+   ENDDEFINE BLOCK
+
+
+   DEFINE SCREEN
+
+      DEFINE PAGE
+
+         PAGE = 1
+         POPUP = ON
+         PAGE_XS = 0
+         PAGE_YS = 0
+         PAGE_PX0 = 0
+         PAGE_PY0 = 0
+         PAGE_PXS = 78
+         PAGE_PYS = 20
+         PAGE_SX0 = 2
+         PAGE_SY0 = 2
+         MODE = TEXT
+         LINE = 2
+         BOILER = <<<
+                                Maintain User-Named Break Levels
+         >>>
+         LINE = 4
+         BOILER = <<<
+           Abbrev     Name           Parent     Description               Range
+         >>>
+         LINE = 19
+         BOILER = <<<
+           ACCEPT = Save/Close                                    EXIT = Cancel/Close
+         >>>
+         MODE = BOX
+         BOILER = <<<
+         p----------------------------------------------------------------------------q
+         |                                                                            |
+         (----------------------------------------------------------------------------)
+         |                                                                            |
+         |                                                                            |
+         |                                                                            |
+         |                                                                            |
+         |                                                                            |
+         |                                                                            |
+         |                                                                            |
+         |                                                                            |
+         |                                                                            |
+         |                                                                            |
+         |                                                                            |
+         |                                                                            |
+         |                                                                            |
+         |                                                                            |
+         (----------------------------------------------------------------------------)
+         |                                                                            |
+         b----------------------------------------------------------------------------d
+         >>>
+
+      ENDDEFINE PAGE
+
+   ENDDEFINE SCREEN
+
+ENDDEFINE FORM

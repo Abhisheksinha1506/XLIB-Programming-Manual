@@ -1,0 +1,33 @@
+HKCR
+{
+	ATLCyberServer.ATLCyberOcr.1 = s 'ATLCyberOcr Class'
+	{
+		CLSID = s '{926AC9E6-6C4A-11D2-87D1-006008CDD9AE}'
+	}
+	ATLCyberServer.ATLCyberOcr = s 'ATLCyberOcr Class'
+	{
+		CLSID = s '{926AC9E6-6C4A-11D2-87D1-006008CDD9AE}'
+		CurVer = s 'ATLCyberServer.ATLCyberOcr.1'
+	}
+	NoRemove CLSID
+	{
+		ForceRemove {926AC9E6-6C4A-11D2-87D1-006008CDD9AE} = s 'ATLCyberOcr Class'
+		{
+			ProgID = s 'ATLCyberServer.ATLCyberOcr.1'
+			VersionIndependentProgID = s 'ATLCyberServer.ATLCyberOcr'
+			ForceRemove 'Programmable'
+			InprocServer32 = s '%MODULE%'
+			{
+				val ThreadingModel = s 'Apartment'
+			}
+			ForceRemove 'Control'
+			ForceRemove 'ToolboxBitmap32' = s '%MODULE%, 101'
+			'MiscStatus' = s '0'
+			{
+			    '1' = s '131473'
+			}
+			'TypeLib' = s '{926AC9D6-6C4A-11D2-87D1-006008CDD9AE}'
+			'Version' = s '1.0'
+		}
+	}
+}

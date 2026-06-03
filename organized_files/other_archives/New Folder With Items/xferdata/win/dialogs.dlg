@@ -1,0 +1,57 @@
+/*
+ * Copyright Gradient Technologies, Inc. (1991, 1992, 1993, 1994)
+ */
+DLGINCLUDE RCDATA DISCARDABLE
+BEGIN
+    "DIALOGS.H\0"
+END
+
+ID_XFER_SERVER DIALOG 12, 48, 211, 69
+STYLE DS_MODALFRAME | WS_MINIMIZEBOX | WS_POPUP | WS_VISIBLE | WS_CAPTION | 
+    WS_SYSMENU
+CAPTION "PC-DCE Transfer Data Server Program"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "START", IDOK, 155, 24, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 155, 53, 50, 14
+    LISTBOX         ID_STATUS, 3, 17, 122, 50, WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Server message log:", 104, 3, 5, 77, 8
+    LTEXT           "Only the RPCD is needed", 105, 127, 11, 84, 8
+    LTEXT           "NOTE:", TARGET_NODE, 134, 2, 24, 8
+END
+
+ID_XFER_RX_CLIENT DIALOG 64, 34, 188, 161
+STYLE DS_MODALFRAME | WS_MINIMIZEBOX | WS_POPUP | WS_VISIBLE | WS_CAPTION | 
+    WS_SYSMENU
+CAPTION "PC-DCE Xfer Data RX Client Program"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "START", IDOK, 132, 52, 50, 15
+    PUSHBUTTON      "Cancel", IDCANCEL, 132, 75, 50, 14
+    LISTBOX         ID_STATUS, 5, 99, 177, 56, WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Server message log:", 104, 6, 86, 77, 8
+    EDITTEXT        TARGET_NODE, 107, 21, 75, 14, ES_AUTOHSCROLL
+    EDITTEXT        LOCAL_FILE_NAME, 7, 21, 77, 15, ES_AUTOHSCROLL
+    EDITTEXT        SOURCE_FILE_NAME, 7, 61, 77, 15, ES_AUTOHSCROLL
+    LTEXT           "Node name", 203, 108, 10, 63, 8
+    LTEXT           "Target File (local)", 205, 9, 8, 66, 8
+    LTEXT           "Source File Name (remote)", 206, 8, 48, 72, 8
+END
+
+ID_XFER_SEND_CLIENT DIALOG 64, 34, 188, 161
+STYLE DS_MODALFRAME | WS_MINIMIZEBOX | WS_POPUP | WS_VISIBLE | WS_CAPTION | 
+    WS_SYSMENU
+CAPTION "PC-DCE Xfer Data Send Client Program"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "START", IDOK, 132, 52, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 132, 75, 50, 14
+    LISTBOX         ID_STATUS, 5, 99, 177, 56, WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Server message log:", 104, 6, 86, 77, 8
+    EDITTEXT        TARGET_NODE, 107, 21, 75, 14, ES_AUTOHSCROLL
+    EDITTEXT        DATA_FILE_NAME, 7, 21, 77, 15, ES_AUTOHSCROLL
+    EDITTEXT        TARGET_FILE_NAME, 7, 60, 77, 15, ES_AUTOHSCROLL
+    LTEXT           "Target node name", 203, 108, 9, 63, 8
+    LTEXT           "Data File on Client", 205, 9, 8, 66, 8
+    LTEXT           "Target File Name", 206, 8, 48, 72, 8
+END

@@ -1,0 +1,98 @@
+[Root]
+Most Recent Package=Y2K_Install
+
+
+[Package|Y2K_Install|Root]
+SubWizProgID=PDWizard.SetupPkgSubWiz
+BuildFolder=E:\Programs\Y2K_for_VB6\Package
+
+[Package|Y2K_Install|Configure DAO ISAMs]
+Applicable=No
+
+[Package|Y2K_Install|Configure DAO ODBC]
+JetWorkspace=
+ODBCDirect=
+
+[Package|Y2K_Install|Files Found]
+
+[Package|Y2K_Install|Files Released]
+
+[Package|Y2K_Install|Missing Dependency Information]
+
+[Package|Y2K_Install|Out-of-Date Dependency Information]
+
+[Package|Y2K_Install|Files Added]
+
+[Package|Y2K_Install|Files Removed]
+d:\program files\microsoft visual studio\vb98\wizards\pdwizard\redist\mdac_typ.exe=
+c:\windows\system\msrdo20.dll=
+c:\windows\system\rdocurs.dll=
+
+[Package|Y2K_Install|Files In Project]
+E:\Programs\Y2K_for_VB6\Year2000.exe=Yes
+C:\WINDOWS\SYSTEM\MSVBVM60.DLL=Yes
+C:\WINDOWS\SYSTEM\OLEAUT32.DLL=Yes
+C:\WINDOWS\SYSTEM\OLEPRO32.DLL=Yes
+C:\WINDOWS\SYSTEM\ASYCFILT.DLL=Yes
+C:\WINDOWS\SYSTEM\STDOLE2.TLB=Yes
+D:\program files\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\COMCAT.DLL=Yes
+C:\WINDOWS\SYSTEM\MSRDO20.DLL=No
+C:\WINDOWS\SYSTEM\RDOCURS.DLL=No
+C:\WINDOWS\SYSTEM\COMDLG32.OCX=Yes
+C:\WINDOWS\SYSTEM\MSCOMCTL.OCX=Yes
+D:\program files\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\MDAC_TYP.EXE=No
+D:\program files\Microsoft Visual Studio\VB98\Wizards\PDWizard\SETUP.EXE=Yes
+D:\program files\Microsoft Visual Studio\VB98\Wizards\PDWizard\SETUP1.EXE=Yes
+C:\WINDOWS\SYSTEM\VB6STKIT.DLL=Yes
+D:\program files\Microsoft Visual Studio\VB98\Wizards\PDWizard\ST6UNST.EXE=Yes
+
+[Package|Y2K_Install|Configure Registry Files]
+Applicable=No
+
+[Package|Y2K_Install|Configure Remote Servers]
+Applicable=No
+
+[Package|Y2K_Install|Install Locations]
+E:\Programs\Y2K_for_VB6\Year2000.exe=$(AppPath)
+C:\WINDOWS\SYSTEM\MSVBVM60.DLL=$(WinSysPathSysFile)
+C:\WINDOWS\SYSTEM\OLEAUT32.DLL=$(WinSysPathSysFile)
+C:\WINDOWS\SYSTEM\OLEPRO32.DLL=$(WinSysPathSysFile)
+C:\WINDOWS\SYSTEM\ASYCFILT.DLL=$(WinSysPathSysFile)
+C:\WINDOWS\SYSTEM\STDOLE2.TLB=$(WinSysPathSysFile)
+D:\program files\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\COMCAT.DLL=$(WinSysPathSysFile)
+C:\WINDOWS\SYSTEM\COMDLG32.OCX=$(WinSysPath)
+C:\WINDOWS\SYSTEM\MSCOMCTL.OCX=$(WinSysPath)
+D:\program files\Microsoft Visual Studio\VB98\Wizards\PDWizard\SETUP.EXE=$(AppPath)
+D:\program files\Microsoft Visual Studio\VB98\Wizards\PDWizard\SETUP1.EXE=$(WinPath)
+C:\WINDOWS\SYSTEM\VB6STKIT.DLL=$(WinSysPathSysFile)
+D:\program files\Microsoft Visual Studio\VB98\Wizards\PDWizard\ST6UNST.EXE=$(WinPath)
+
+[Package|Y2K_Install|Configure Shared Files]
+Applicable=Yes
+E:\Programs\Y2K_for_VB6\Year2000.exe=No
+
+[Package|Y2K_Install|Distribution]
+Type=single
+Size=
+Title=Year 2000 Scanner Prototype
+
+[Package|Y2K_Install|IconGroups]
+Group0=Year 2000 Scanner Prototype
+PrivateGroup0=True
+Parent0=$(Programs)
+
+[Package|Y2K_Install|Year 2000 Scanner Prototype]
+Icon1=Year2000.exe
+Title1=Year 2000 Scanner Prototype
+StartIn1=$(AppPath)
+Key1=Icon1
+
+[Package|Y2K_Install|Package]
+PackageFolder=E:\Programs\Y2K_for_VB6\Package
+ProjectFolder=E:\Programs\Y2K_for_VB6
+ServerSideCab=
+File1=E:\Programs\Y2K_for_VB6\Package\setup.exe
+File2=E:\Programs\Y2K_for_VB6\Package\Setup.Lst
+File3=E:\Programs\Y2K_for_VB6\Package\Year2000.CAB
+Handler1=PDWizard.FolderDplySubWiz
+Handler2=PDWizard.WebPostDplySubWiz

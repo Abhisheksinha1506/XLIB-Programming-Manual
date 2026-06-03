@@ -1,0 +1,16 @@
+<% 
+
+' The following code procedure is processed when the code in 
+' the SetAbort method example above is processed.
+Sub OnTransactionAbort ()
+%>
+	Your book sales transaction could not be completed.
+	Either there was not sufficient inventory for your
+	Sale to be processed, or your credit card did not 
+	go through.
+<%
+	' Clean up any non-transactional actions here…
+
+End Sub
+
+%>

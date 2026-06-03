@@ -1,0 +1,37 @@
+% order2
+
+0 (111, 2, 'ISpam')
+errors:   none
+warnings: none
+{222: 5, 121: 1, 131: 100, 111: 8} ['ISpam', 'USpam', 'ATest']
+
+1 (222, 5, 'ATest')
+errors:   none
+warnings: reorder-soon:222
+{222: 0, 121: 1, 131: 100, 111: 8} ['ISpam', 'USpam', 'ATest']
+
+2 (141, 3, 'USpam')
+errors:   bad-product
+warnings: none
+{222: 0, 121: 1, 131: 100, 111: 8} ['ISpam', 'USpam', 'ATest']
+
+3 (222, 1, '4More')
+errors:   buyer-name:4 check-quantity
+warnings: new-buyer-added
+{222: 0, 121: 1, 131: 100, 111: 8} ['ISpam', 'USpam', 'ATest', '4More']
+
+4 (222, 0, 'Stuff')
+Python error during validation.
+Traceback (innermost last):
+  File "./order2.py", line 14, in validate
+    validate_order(product, quantity, errs, msgs)     # mutable list args 
+  File "./order2.py", line 24, in validate_order
+    if inventory.stock(product) / quantity < 2:
+ZeroDivisionError: integer division or modulo
+
+5 (131, 9, 'NMore')
+errors:   none
+warnings: new-buyer-added
+{222: 0, 121: 1, 131: 91, 111: 8} ['ISpam', 'USpam', 'ATest', '4More', 'Stuff', 
+'NMore']
+

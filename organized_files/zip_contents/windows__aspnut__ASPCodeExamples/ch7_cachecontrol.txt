@@ -1,0 +1,13 @@
+<% 
+
+' The following code sets the HTTP cache control header so that
+' this page can be cached by the proxy servers being used to access
+' the page.
+Response.CacheControl = "Public"
+%>
+<HTML>
+<%
+' Note that the CacheControl property was set BEFORE the <HTML>
+' tag was constructed.
+
+%>

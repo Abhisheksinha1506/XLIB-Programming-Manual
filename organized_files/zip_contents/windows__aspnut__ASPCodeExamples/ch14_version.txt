@@ -1,0 +1,15 @@
+<%
+
+' Dimension local variables.
+Dim objNewMail
+Dim strCDOVersion
+
+' Instantiate a NewMail object.
+Set objNewMail = Server.CreateObject("CDONTS.NewMail")
+
+' The Version property for this version of CDONTS will
+' always return the string "1.2"
+strCDOVersion = objNewMail.Version
+
+%>
+'

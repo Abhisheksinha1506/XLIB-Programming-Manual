@@ -1,0 +1,106 @@
+<%
+' +------------------------------------+
+' | SAMPLEHOME.ASP			   |
+' +------------------------------------+
+%>
+<HTML>
+<HEAD><TITLE>Ad Rotator Sample</TITLE></HEAD>
+<BODY BGCOLOR = #ffffcc>
+<%
+' Dimension local variables.
+Dim adrotSample
+Dim strAdRotSchedFile
+Dim strAdString
+
+Set adrotSample = Server.CreateObject("MSWC.AdRotator")
+' Set the ad to have no border.
+adrotSample.Border = 0
+
+' Set the ad so that its corresponding URL is loaded into a second,
+' blank browser window.
+adrotSample.TargetFrame = "_blank"
+
+' No need to set the Clickable property to True. It is the default.
+' If we wanted to temporarily change this page's ad so that it was 
+' informational only we could uncomment the next line.
+'adrotSample.Clickable = False
+
+' Retrieve the ad graphic html code (in this case it will
+' be "/ads/graphics/FootTown.gif" with an URL of
+' "http://www.foottownusa.com/info/introshoes.html."(See the sample rotator 
+' schedule file for more details on this ad.)
+strAdRotSchedFile = "/ads/rotshed.txt"
+strAdString = adrotSample.GetAdvertisement(strAdRotSchedFile)
+%>
+<HR>
+<%= strAdString%>
+<HR>
+Welcome to the shoes outlet page. Please visit our sponsors above!
+</BODY>
+</HTML>
+
+REDIRECT /Ads/AdRecord.asp
+WIDTH 300
+HEIGHT 40
+BORDER 1
+*
+/ads/graphics/FootTown.gif
+http://www.foottownusa.com/info/introshoes.html
+Visit Shoe Town, your one stop shop for all your footwear needs!
+90
+/ads/graphics/RunShoe.gif
+http://www.runshoerun.com/running.html
+Click here to see the best running shoe company around!
+5
+/ads/graphics/WalkingShoe.gif
+http://www.walkingshoesUSA.com
+The Walking Shoes company provides for your every walking need.
+5
+
+<HTML>
+<HEAD><TITLE>Ad Rotator Sample</TITLE></HEAD>
+<BODY BGCOLOR = #ffffcc>
+<HR>
+<A HREF = "/Ads/AdRecord.asp?url=http://www.foottownusa.com/info/introshoes.html&image=/ads/graphics/FootTown.gif" TARGET = "_blank">
+<IMG SRC = "/ads/graphics/FootTown.gif" ALT = "Visit Shoe Town, your one stop shop for all your footwear needs!" WIDTH = 300 HEIGHT = 40 BORDER = 0>
+</A>
+<HR>
+Welcome to the shoes outlet page. Please visit our sponsors above!
+</BODY>
+</HTML>
+
+
+
+<%
+' +------------------------------------+
+' | ADRECORD.ASP				   |
+' +------------------------------------+
+
+' Dimension local variables.
+Dim strAdURL
+Dim strAdImg
+Dim strUserName
+Dim strUserIP
+
+' Initialize variables.
+strAdURL = Request.QueryString("url")
+strAdImg = Request.QueryString("image")
+strUserName = Request.ServerVariables("LOGON_USER")
+strUserIP = Request.ServerVariables("REMOTE_ADDR")
+
+' Record the user information in the web server logfile.
+Response.AppendToLog "Ad Hit URL: " & strAdURL
+Response.AppendToLog "Ad Hit Img: " & strAdImg
+Response.AppendToLog "Ad Hit Usr: " & strUserName
+Response.AppendToLog "Ad Hit IP: "  & strUserIP
+
+' Redirect to the ad URL if there is one.
+' If there is not, redirect to a general Advertisers
+' description page.
+If strAdURL <> "" Then
+	Response.Redirect strAdURL
+Else
+	Response.Redirect "/ads/AdvertDesc.asp"
+End If
+
+%>

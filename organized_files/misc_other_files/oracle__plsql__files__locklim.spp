@@ -1,0 +1,96 @@
+CREATE PACKAGE lock_limited 
+IS
+	/* The types of locks, placed in named constants */
+	nl_mode  CONSTANT INTEGER := 1;
+	ss_mode  CONSTANT INTEGER := 2;
+	sx_mode  CONSTANT INTEGER := 3;
+	s_mode   CONSTANT INTEGER := 4;
+	ssx_mode CONSTANT INTEGER := 5;
+	x_mode   CONSTANT INTEGER := 6;
+	maxwait  CONSTANT INTEGER := 32767;
+
+	/* Valid range of lock IDs */
+	min_lock_id CONSTANT INTEGER := 100;
+	max_lock_id CONSTANT INTEGER := 200;
+
+	/*
+	|| The limiting versions of the DBMS_LOCK package. Notice that the
+	|| call interface to these modules look the same as the original
+	|| DBMS_LOCK. Well, the whole point of this is to make the cover
+	|| layer as transparent as possible.
+	*/
+	FUNCTION request 
+		(id in INTEGER,
+		 lockmode IN INTEGER DEFAULT x_mode,
+		 timeout IN INTEGER DEFAULT maxwait,
+		 release_on_commit IN BOOLEAN DEFAULT FALSE)
+	RETURN INTEGER;
+
+	FUNCTION convert
+		(id in INTEGER,
+		 lockmode IN INTEGER,
+		 timeout IN INTEGER DEFAULT maxwait)
+	RETURN INTEGER;
+
+	FUNCTION release (id IN INTEGER) RETURN INTEGER;
+
+END lock_limited;
+
+CREATE PACKAGE BODY lock_limited 
+IS
+	/*------------------- Private Module ----------------------
+	||
+	|| Assertion routine that checks for valid lock ID number.
+	|| This is called by each of the functions listed in the
+	|| specification. It checks for a valid lock ID.
+	*/
+	PROCEDURE assert_valid_lock (id IN INTEGER)
+	IS
+	BEGIN
+		IF id < min_lock_id OR id > max_lock_id
+		THEN
+			RAISE_APPLICATION_ERROR 
+				(-20000,
+				 'Lock id must be between ' || 
+						TO_CHAR (min_lock_id) ||
+				 		' and ' ||
+						TO_CHAR (max_lock_id));
+		END IF;
+	END assert_valid_lock;
+
+	/*------------------- Public Modules ----------------------*/
+
+	FUNCTION request 
+			(id in INTEGER,
+			 lockmode IN INTEGER DEFAULT x_mode,
+			 timeout IN INTEGER DEFAULT maxwait,
+			 release_on_commit IN BOOLEAN DEFAULT FALSE)
+	  RETURN INTEGER
+	IS
+	BEGIN
+		/*
+		|| If lock ID is out of range, raise exception. Otherwise pass
+		|| the request through to the base package module.
+		*/
+		assert_valid_lock (id);
+		RETURN dbms_lock.request (id, lockmode, timeout, release_on_commit);
+	END;
+
+	FUNCTION convert
+			(id in INTEGER,
+			 lockmode IN INTEGER,
+			 timeout IN INTEGER DEFAULT maxwait)
+	  RETURN INTEGER
+	IS
+	BEGIN
+		assert_valid_lock (id);
+		RETURN dbms_lock.convert (id, lockmode, timeout);
+	END;
+
+	FUNCTION release (id IN INTEGER) RETURN INTEGER IS
+	BEGIN
+		assert_valid_lock (id);
+		RETURN dbms_lock.release (id);
+	END;
+
+END lock_limited;

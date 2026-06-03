@@ -1,0 +1,496 @@
+
+/* Copyright (c) 1988 by the Oracle Corporation */
+
+
+SQL*FORMS_VERSION = 03.00.16.09.05
+TERSE = ON
+
+DEFINE FORM
+
+   NAME = DOSINST
+   TITLE = XRay Vision Version 2 DOS Install
+
+   DEFINE PROCEDURE
+
+      NAME = check_user
+      DEFINITION = <<<
+      PROCEDURE check_user (fld_in IN CHAR)
+      IS
+         CURSOR user_cur IS
+           SELECT username FROM all_users
+            WHERE username = :SYSTEM.CURSOR_VALUE;
+         user_rec user_cur%ROWTYPE;
+         usernm CHAR(80) := :SYSTEM.CURSOR_VALUE;
+      BEGIN
+      IF usernm IS NULL AND
+         (:synonyms_for IS NOT NULL AND fld_in = 'INSTALL.SYN_USERNAME')
+      THEN
+         MESSAGE
+      (' You must specify a user name if you request creation of synonyms.');
+         RAISE FORM_TRIGGER_FAILURE;
+      --
+      ELSIF usernm IS NOT NULL
+      THEN
+         OPEN user_cur; FETCH user_cur INTO user_rec;
+         IF user_cur%NOTFOUND THEN
+            MESSAGE
+      (' User '||usernm||' does not exist. Re-enter or create account.');
+            RAISE FORM_TRIGGER_FAILURE;
+         END IF;
+      END IF;
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = set_banners
+      DEFINITION = <<<
+      PROCEDURE set_banners (header_field IN CHAR, header_value IN CHAR,
+                             footer_field IN CHAR := NULL,
+                             footer_value IN CHAR := NULL,
+                             header_display IN CHAR := NULL,
+                             footer_display IN CHAR := NULL) is
+         anum NUMBER;
+         pad_to NUMBER;
+      begin
+      --
+      IF header_field IS NOT NULL then
+         anum := LENGTH (header_value);
+         pad_to := FIELD_CHARACTERISTIC(header_field,display_length);
+         copy(SUBSTR(lpad(header_value,round((anum+pad_to)/2),' '),1,pad_to),
+              header_field);
+         IF header_display IS NOT NULL
+         THEN
+            DISPLAY_FIELD (header_field, header_display);
+         END IF;
+      END IF;
+      --
+      IF footer_field IS NOT NULL then
+         anum := LENGTH (footer_value);
+         pad_to := FIELD_CHARACTERISTIC(footer_field,display_length);
+         copy(SUBSTR(lpad(footer_value,round((anum+pad_to)/2),' '),1,pad_to),
+              footer_field);
+         IF footer_display IS NOT NULL
+         THEN
+            DISPLAY_FIELD (footer_field, footer_display);
+         END IF;
+      END IF;
+      end;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE TRIGGER
+
+      NAME = KEY-STARTUP
+      TRIGGER_TYPE = V3
+      TEXT = <<<
+      set_banners ('install.header',
+                   ' XRay Vision Version 2 DOS Install');
+      >>>
+
+   ENDDEFINE TRIGGER
+
+   DEFINE BLOCK
+
+      NAME = install
+      ROWS_DISPLAYED = 1
+      BASE_LINE = 1
+      LINES_PER_ROW = 0
+      ARRAY_SIZE = 0
+
+      DEFINE TRIGGER
+
+         NAME = ON-VALIDATE-FIELD
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         DECLARE Fname CHAR(80) := :SYSTEM.CURSOR_FIELD;
+         BEGIN
+         IF fname LIKE '%USERNAME'
+         THEN
+            check_user (fname);
+         --
+         ELSIF fname = 'INSTALL.SYNONYMS_FOR'
+         THEN
+            IF NAME_IN (fname) != 'PUBLIC'
+            THEN
+               :install.syn_username := :synonyms_for;
+            END IF;
+         END IF;
+         END;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-COMMIT
+         TRIGGER_TYPE = V3
+         DESCRIPTION = INSTALL
+         TEXT = <<<
+         IF :from_drive IS NULL OR :xv_location IS NULL OR
+            :xv_username IS NULL OR :xv_password IS NULL
+         THEN
+            MESSAGE (' Please enter all required information first!');
+         ELSE
+         OHOST ('DOSINST '||:from_drive||' '||
+                SUBSTR(:xv_location,1,2)||' '||:xv_location
+                ||' '||:xv_username||' '||:xv_password);
+         IF :grant_to IS NOT NULL
+         THEN
+            OHOST ('SQLPLUS '||:xv_username||'/'||:xv_password
+                   ||' @XVGRNT '||:grant_to);
+         END IF;
+         IF :synonyms_for IS NOT NULL
+         THEN
+         OHOST ('SQLPLUS '||:syn_username||'/'||:syn_password
+                ||' @XVSYN '||:xv_username||'. '||:synonyms_for);
+         END IF;
+         /*
+         IF :demo_username IS NOT NULL
+         THEN
+            OHOST ('GENERATE -T XVDEMO '||
+                   :demo_username||'/'||:demo_password);
+         END IF;
+         */
+         EXIT_FORM;
+         END IF;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE FIELD
+
+         NAME = header
+         DATATYPE = CHAR
+         LENGTH = 78
+         DISPLAY_LENGTH = 55
+         QUERY_LENGTH = 78
+         BASE_TABLE = OFF
+         PAGE = 1
+         LINE = 2
+         COLUMN = 2
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = status1
+         DATATYPE = CHAR
+         LENGTH = 53
+         DISPLAY_LENGTH = 53
+         QUERY_LENGTH = 0
+         BASE_TABLE = OFF
+         PAGE = 2
+         LINE = 2
+         COLUMN = 3
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = status2
+         DATATYPE = CHAR
+         LENGTH = 53
+         DISPLAY_LENGTH = 53
+         QUERY_LENGTH = 0
+         BASE_TABLE = OFF
+         PAGE = 2
+         LINE = 3
+         COLUMN = 3
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = status3
+         DATATYPE = CHAR
+         LENGTH = 53
+         DISPLAY_LENGTH = 53
+         QUERY_LENGTH = 0
+         BASE_TABLE = OFF
+         PAGE = 2
+         LINE = 4
+         COLUMN = 3
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = from_drive
+         DATATYPE = CHAR
+         LENGTH = 1
+         DISPLAY_LENGTH = 1
+         QUERY_LENGTH = 1
+         MANDATORY = ON
+         PAGE = 1
+         LINE = 4
+         COLUMN = 21
+         HELP = % Drive from which you wish to copy XRay Vision source code.
+         DEFAULT = A
+         AUTOHELP = ON
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = xv_location
+         DATATYPE = CHAR
+         LENGTH = 60
+         DISPLAY_LENGTH = 34
+         QUERY_LENGTH = 0
+         MANDATORY = ON
+         PAGE = 1
+         LINE = 5
+         COLUMN = 21
+         HELP = % Location of XRay Vision source code and generated forms.
+         DEFAULT = C:\XV_V2
+         AUTOHELP = ON
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = xv_username
+         DATATYPE = CHAR
+         LENGTH = 24
+         DISPLAY_LENGTH = 24
+         QUERY_LENGTH = 24
+         MANDATORY = ON
+         PAGE = 1
+         LINE = 7
+         COLUMN = 31
+         HELP = % User Name of account which will own XRay Vision tables.
+         DEFAULT = XV
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = xv_password
+         DATATYPE = CHAR
+         LENGTH = 24
+         DISPLAY_LENGTH = 24
+         QUERY_LENGTH = 24
+         MANDATORY = ON
+         PAGE = 1
+         LINE = 8
+         COLUMN = 31
+         HELP = % Password of account which will own XRay Vision tables.
+         ECHO = OFF
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = grant_to
+         DATATYPE = CHAR
+         LENGTH = 100
+         DISPLAY_LENGTH = 24
+         QUERY_LENGTH = 0
+         PAGE = 1
+         LINE = 10
+         COLUMN = 31
+         HELP = % User name or PUBLIC if granting access to XV tables; leave blank if not.
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = synonyms_For
+         DATATYPE = CHAR
+         LENGTH = 100
+         DISPLAY_LENGTH = 24
+         QUERY_LENGTH = 0
+         PAGE = 1
+         LINE = 12
+         COLUMN = 31
+         HELP = % User name or PUBLIC if creating synonyms for XRay Vision tables; blank if not.
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = syn_username
+         DATATYPE = CHAR
+         LENGTH = 100
+         DISPLAY_LENGTH = 24
+         QUERY_LENGTH = 0
+         PAGE = 1
+         LINE = 13
+         COLUMN = 31
+         HELP = % Synonym account (DBA if PUBLIC). Leave blank if no synonyms.
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = syn_password
+         DATATYPE = CHAR
+         LENGTH = 24
+         DISPLAY_LENGTH = 24
+         QUERY_LENGTH = 24
+         PAGE = 1
+         LINE = 14
+         COLUMN = 31
+         HELP = % Enter password for synonyms or DBA account; leave blank if no synonyms.
+         ECHO = OFF
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = demo_username
+         DATATYPE = CHAR
+         LENGTH = 100
+         DISPLAY_LENGTH = 24
+         QUERY_LENGTH = 0
+         DISPLAYED = OFF
+         PAGE = 0
+         LINE = 16
+         COLUMN = 31
+         HELP = % EMP/DEPT account to generate demo form; leave blank to not generate form.
+         EDIT_WORD_WRAP = OFF
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = demo_password
+         DATATYPE = CHAR
+         LENGTH = 24
+         DISPLAY_LENGTH = 24
+         QUERY_LENGTH = 24
+         DISPLAYED = OFF
+         PAGE = 0
+         LINE = 17
+         COLUMN = 31
+         HELP = % Password for demonstration account; leave blank if not generating form.
+         EDIT_WORD_WRAP = OFF
+         DEFAULT = :xv_password
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+   ENDDEFINE BLOCK
+
+
+   DEFINE SCREEN
+
+      DEFINE PAGE
+
+         PAGE = 1
+         POPUP = ON
+         PAGE_XS = 0
+         PAGE_YS = 0
+         PAGE_PX0 = 0
+         PAGE_PY0 = 0
+         PAGE_PXS = 57
+         PAGE_PYS = 18
+         PAGE_SX0 = 12
+         PAGE_SY0 = 4
+         MODE = TEXT
+         LINE = 3
+         BOILER = <<<
+                                       Mandatory Steps
+                  From Drive
+                     Copy To
+         >>>
+         LINE = 7
+         BOILER = <<<
+                             User Name
+                              Password
+                                       Optional Steps
+                       Grant Access To
+         >>>
+         LINE = 12
+         BOILER = <<<
+                   Create Synonyms For
+                     Synonym User Name
+                              Password
+         >>>
+         LINE = 17
+         BOILER = <<<
+          Instructions: Enter all the information and then press
+             KEY-COMMIT to start the installation process.
+         >>>
+         MODE = BOX
+         BOILER = <<<
+         p-------------------------------------------------------q
+         |                                                       |
+         (-----------------------------               -----------)
+         |                                                       |
+         |                                                       |
+         |                                                       |
+         |                                                       |
+         |                                                       |
+         (-----------------------------              ------------)
+         |                                                       |
+         |                                                       |
+         |                                                       |
+         |                                                       |
+         |                                                       |
+         |                                                       |
+         b-------------------------------------------------------d
+         >>>
+
+      ENDDEFINE PAGE
+
+      DEFINE PAGE
+
+         PAGE = 2
+         POPUP = ON
+         PAGE_XS = 0
+         PAGE_YS = 0
+         PAGE_PX0 = 0
+         PAGE_PY0 = 0
+         PAGE_PXS = 57
+         PAGE_PYS = 5
+         PAGE_SX0 = 12
+         PAGE_SY0 = 10
+         MODE = BOX
+         BOILER = <<<
+         p-------------------------------------------------------q
+         |                                                       |
+         |                                                       |
+         |                                                       |
+         b-------------------------------------------------------d
+         >>>
+
+      ENDDEFINE PAGE
+
+   ENDDEFINE SCREEN
+
+ENDDEFINE FORM
+

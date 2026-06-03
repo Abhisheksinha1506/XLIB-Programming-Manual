@@ -1,0 +1,26 @@
+<%
+' Assume you have constructed one string containing all that you'd
+' like logged to the web's server. This string is declared as
+' strOrigLogContent. The following Do...While loop code will loop
+' through your content and log it to the web server 79 characters at
+' a time.
+
+Do While Len(strOrigLogContent) > 0 
+	If Len(strOrigLogContent) >= 79 Then
+		strLogString = Left(strOrigLogContent, 79)
+	Else
+		strLogString = strOrigLogContent
+	End If
+	
+	' Log the content.
+	Response.AppendToLog strLogString 
+
+	If Len(strOrigLogContent) > Len(strLogString) Then
+		strOrigLogContent = _
+			Right(strOrigLogContent, _
+			Len(strOrigLogContent) - Len(strLogString))
+	Else
+		strOrigLogContent = ""
+	End If
+Loop
+%>

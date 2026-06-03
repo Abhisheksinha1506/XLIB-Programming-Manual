@@ -1,0 +1,33 @@
+<HTML>
+ <HEAD>
+  <SCRIPT LANGUAGE="vbscript">
+  <!--
+   Sub cmdMakeADecision_OnClick()
+    Dim strSelected, intIndex
+
+    intIndex = selUserSelection.SelectedIndex
+    strSelected =  selUserSelection.Options(intIndex).Text
+
+     Select Case strSelected
+     Case "This"
+       Alert "You have chosen this"
+     Case "That"
+       Alert "I see you want that, huh?" 
+     Case "The Other"
+       Alert "Do you really want the other?"	
+     End Select
+
+   End Sub
+  -->
+  </SCRIPT>
+ </HEAD>
+
+ <BODY BGCOLOR="white">
+   <SELECT NAME="selUserSelection">
+    <OPTION>This
+    <OPTION>That
+    <OPTION>The Other
+   </SELECT>
+   <INPUT TYPE="button" NAME="cmdMakeADecision" VALUE="Click Me">  
+ </BODY>
+</HTML>

@@ -1,0 +1,34 @@
+// This example is from the book Developing Java Beans by Robert Englander. 
+// Copyright (c) 1997 O'Reilly & Associates.
+// You may study, use, modify, and distribute this example for any purpose.
+// This example is provided WITHOUT WARRANTY either expressed or implied.
+
+// Chapter 10 -- The second version of the Running class
+
+package BeansBook.Simulator;
+
+public class Running
+{
+   static
+   {
+      // register a property editor for the Running object
+      java.beans.PropertyEditorManager.registerEditor(
+                     Running.class, RunningEditor.class);
+   }
+
+   // the value of the running object
+   protected boolean bRunning;
+   
+   // constructor
+   public Running(boolean b)
+   {
+      // save the state
+      bRunning = b;
+   }
+   
+   // return the value of the object
+   public boolean value()
+   {
+      return bRunning;
+   }
+}

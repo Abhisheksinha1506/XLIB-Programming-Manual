@@ -1,0 +1,30 @@
+;
+; Copyright Gradient Technologies, Inc. (1991, 1992, 1993, 1994)
+;
+
+; 
+; 
+; 
+; 
+;
+; Module definition file for the arithmetic server program
+;
+
+NAME         ArithServer
+
+DESCRIPTION  'PC-DCE Arithmetic Server Application'
+
+EXETYPE      WINDOWS
+
+STUB         'WINSTUB.EXE'
+
+CODE         PRELOAD MOVEABLE DISCARDABLE
+DATA         PRELOAD MOVEABLE
+
+HEAPSIZE     1024
+STACKSIZE    4096
+
+EXPORTS
+             MainWndProc     @1
+             ArithDlgProc    @2
+

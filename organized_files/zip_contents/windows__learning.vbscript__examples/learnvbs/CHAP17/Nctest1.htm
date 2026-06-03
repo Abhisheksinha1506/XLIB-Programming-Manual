@@ -1,0 +1,54 @@
+<HTML>
+<HEAD>
+<TITLE>ScriptActive Test Page</TITLE>
+</HEAD>
+<BODY BGCOLOR="white">
+<FONT FACE="arial"><B>
+<CENTER>
+<H3>This is a test of the ScriptActive Plug-In</H3>
+Enter a phrase and click "Show Me!"
+<BR><BR>
+    <OBJECT ID="Label1" WIDTH=124 HEIGHT=24
+ CLASSID="CLSID:978C9E23-D4B0-11CE-BF2D-00AA003F40D0">
+    <PARAM NAME="ForeColor" VALUE="16711680">
+    <PARAM NAME="BackColor" VALUE="16777215">
+    <PARAM NAME="Caption" VALUE="Your Phrase...">
+    <PARAM NAME="Size" VALUE="3281;635">
+    <PARAM NAME="FontEffects" VALUE="1073741825">
+    <PARAM NAME="FontHeight" VALUE="240">
+    <PARAM NAME="FontCharSet" VALUE="0">
+    <PARAM NAME="FontPitchAndFamily" VALUE="2">
+    <PARAM NAME="FontWeight" VALUE="700">
+</OBJECT>
+    <OBJECT ID="TextBox1" WIDTH=195 HEIGHT=24
+     CLASSID="CLSID:8BD21D10-EC42-11CE-9E0D-00AA006002F3">
+        <PARAM NAME="VariousPropertyBits" VALUE="746604571">
+        <PARAM NAME="Size" VALUE="5128;635">
+        <PARAM NAME="FontCharSet" VALUE="0">
+        <PARAM NAME="FontPitchAndFamily" VALUE="2">
+        <PARAM NAME="FontWeight" VALUE="0">
+    </OBJECT>
+<BR><BR>
+    <SCRIPT LANGUAGE="VBScript">
+<!--
+Sub CommandButton1_Click()
+ MsgBox TextBox1.Text, 0, "ScriptActive Test"
+end sub
+-->
+    </SCRIPT>
+    <OBJECT ID="CommandButton1" WIDTH=96 HEIGHT=32
+     CLASSID="CLSID:D7053240-CE69-11CD-A777-00DD01143C57">
+        <PARAM NAME="ForeColor" VALUE="255">
+        <PARAM NAME="Caption" VALUE="Show Me!">
+        <PARAM NAME="Size" VALUE="2540;846">
+        <PARAM NAME="FontName" VALUE="Comic Sans MS">
+        <PARAM NAME="FontEffects" VALUE="1073741827">
+        <PARAM NAME="FontHeight" VALUE="240">
+        <PARAM NAME="FontCharSet" VALUE="0">
+        <PARAM NAME="FontPitchAndFamily" VALUE="2">
+        <PARAM NAME="ParagraphAlign" VALUE="3">
+        <PARAM NAME="FontWeight" VALUE="700">
+    </OBJECT>
+</CENTER>
+</BODY>
+</HTML>

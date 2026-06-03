@@ -1,0 +1,307 @@
+<HTML><HEAD><TITLE>Inside the Windows 95 and NT Registry</TITLE></HEAD>
+<BODY BACKGROUND="back.gif">
+<H1>Inside the Windows 95 and NT Registry</H1>
+<I>Last updated August 20, 1996</I>
+<P><HR>
+
+O'Reilly & Associates has just released its first book for Windows 
+programmers, <I>Inside the Windows 95 Registry</I> by <A
+HREF="mailto:ron@ora.com">Ron Petrusha</A> (edited by <A
+HREF="mailto:andrew@ora.com">Andrew Schulman</A>). The book also has
+extensive overage of the registry in Windows NT. This book should be
+available in bookstores by early September 1996. Right now, you can
+<A HREF="#order">order the book online</A>.<P>
+
+This web page will be used for updates to the book and as a
+collection of information on the registry in Windows 95 and Windows
+NT. Of course, we'll also be advertising the book here. :-)<P>
+
+<UL>
+
+<P><LI><A HREF="#promo">Brief description of <I>Inside the Windows 95
+Registry</I>
+
+<P><LI><A HREF="#order">Order <I>Inside the Windows 95 Registry</I></A>
+online (550 pages; ISBN 1-56592-170-4; $32.95 US)
+
+<P><LI><A HREF="reg4exc.html">An excerpt</A> from <I>Inside the Windows 95
+Registry</I></A>, on Registry Locking and the internal use of mutexes in the Windows 95 implementation of the Win32 registry API.
+
+<P><LI><A HREF="#regmon">Cool new <B>RegMon</B> utility by Mark
+Russinovich and Bryce Cogswell</A>. <I>Inside the Windows 95
+Registry</I> will come with a disk of registry utilities, including
+not only REGMON, but also an even more informative (though admittedly
+harder to use!) utility than REGMON, called <A
+HREF="#regspy"><B>RegSpy95</B></A>, which was written by Alex Shmidt.
+
+<P><LI><A HREF="#ntregmon"><B>NTRegMon</B> utility by Mark Russinovich
+and Bryce Cogswell</A>. The authors say they have developed a new
+system-monitoring technique for NT that allows an NT program to hook
+"many more system events than previously thought possible."
+
+<P><LI><A HREF="http://dev1.ora.com/andcgi/wregcgi.exe">WREGCGI</A>
+is a registry browser based on Win-CGI. In case browsing someone
+else's registry sounds like an odd thing to do, remember that
+Microsoft's own Registry Editor supports remote registry access.  But
+WREGCGI uses <A
+HREF="http://dev1.ora.com/andrew/wincgi/">Win-CGI</A>, rather than
+the RegConnectRegistry API, to provide remote registry access.<BR>
+
+You can even link to specific locations within the registry, such as
+<A
+HREF="http://dev1.ora.com/andcgi/wregcgi.exe?3/SOFTWARE/Microsoft/Windows@NT/CurrentVersion">HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows
+NT\CurrentVersion</A>. Of course, it only provides read-only
+access.<BR>
+
+The <A HREF="http://dev1.ora.com/andrew/wincgi/wregcgi.c">WREGCGI
+source code</A> still shows how simple all this is: WREGCGI really
+does little more than enumerate the registry into HTML tables. HTML
+tables are nice because the web browser has to do all the work of
+figuring out column widths based on the text within each column. The
+web browser also has to wrap lines within columns. In other words,
+WREGCGI doesn't have to worry about this. It just outputs HTML with
+rows of data, which look like this:
+"&lt;TR&gt;&lt;TD&gt;foo&lt;TD&gt;bar&lt;/TR&gt;".
+
+<P><LI><A HREF="http://www.zdnet.com/~pcmag/issues/1418/pcm00083.htm">The
+Windows 95 Registry, Part 1</A> by Barry Simon (<I>PC Magazine</I>,
+October 24, 1995)<BR> 
+<A HREF="http://www.zdnet.com/~pcmag/issues/1419/pcm00116.htm">Part 2</A> 
+(<I>PC Magazine</I>, November 7, 1995)<BR>
+<A HREF="http://www.zdnet.com/~pcmag/issues/1501/pcm00121.htm">Part 3</A> 
+(<I>PC Magazine</I>, January 9, 1996)
+
+<P><LI><A
+HREF="http://www.p3p.com/computerist/utilities/regeditmacros.html">
+Customizing Windows 95 with REGEDIT Macros</A> by Matt Walkington. 
+
+<P><LI><A HREF="http://theclassifieds.com/kdWare/faqs/index.html">
+Windows 95 Registry FAQ</A> by Kent Bentkowski.
+
+</UL><HR>
+
+<A NAME="order" HREF="http://www.ora.com/cgi-bin/shopcart?book=winreg">
+<IMG WIDTH=190 HEIGHT=250 SRC="w95reg.gif"></A>
+<A HREF="http://www.ora.com/cgi-bin/shopcart?book=winreg">
+Click here to order</A> ($32.95 US)<P>
+
+<A NAME="promo">
+<H3>The Complete Guide for Creating Registry-Enabled Applications</H3></A>
+
+The registry is a centralized database for Windows system and
+application configuration information; its settings control the
+behavior that appears to be "built in" to Windows and Windows NT.
+For example, when the user clicks on an executable file, the
+operating system "knows" to run it based exclusively on data from the
+registry.<P>
+
+But since its appearance in Windows NT 3.1 and now in Windows 95, the
+registry was and is a sparsely documented structure that has invited
+fear, uncertainty, and dread. As a result, many developers have
+avoided the registry, while others have failed to fully exploit the
+power of the registry as a database for their applications'
+configuration information.<P>
+
+<I>Inside the Windows 95 Registry</I> addresses the needs of both
+groups of developers by demystifying the registry, showing how the
+Win32 registry API can be used to get information into and out of the
+registry, and examining the kinds of system, application, and user
+information that applications can store in the registry. The book
+features:
+
+<UL>
+<LI>Coverage of the registry in both <B>Windows 95 and Windows NT 3.x and
+4.0</B> that allows developers to create 32-bit applications that run on
+both platforms.
+
+<LI>Numerous coding examples in both <B>C and Visual Basic</B>.
+
+<LI>Numerous <B>undocumented</B> topics, like the registry locking scheme,
+accessing the Windows 95 registry from Win16 and DOS programs, how
+the Win32 registry API is implemented in Windows 95, and bugs in the
+registry API when used for remote registry access under Windows 95.
+
+<LI>Documentation of numerous registry settings. This, along with the
+book's thorough discussion of RegEdit and its presentation of
+graduated techniques for backing up the registry and restoring a
+damaged registry, makes the book important for <B>system administrators
+and "power users"</B> as well as developers.
+
+<LI>Thorough coverage of <B>Remote Registry Access</B>.
+</UL>
+    
+The diskette accompanying Inside the Windows 95 Registry features a
+diverse collection of registry tools and utilities, including:
+
+<UL>
+<LI><A NAME="regspy"></A><B>RegSpy95</B>, a configurable spying
+utility by Alex Shmidt that intercepts all calls to the registry from
+the Windows Virtual Machine Manager. Using RegSpy95, you can see what
+data Windows 95 and individual applications write to and read from
+the registry; and you can even see what data Windows and applications
+look for, but fail to find, in the registry.
+
+<LI>A design-time version of the <B>Desaware Registry Control</B>, a custom
+control for Visual Basic programmers who don't want to directly call
+the registry API.
+
+<LI><B>OREGLIB.DLL</B>, a collection of "convenience functions" that C and
+Visual Basic programmers can use to make registry access less
+painful.
+</UL>
+
+<HR>
+
+<A NAME="regmon"></A><H2>RegMon: Windows 95 Registry Monitor</H2>
+<H3>Copyright (c) 1996 Mark Russinovich and Bryce Cogswell</H3>
+
+<A HREF="regmon.zip"><IMG WIDTH=639 HEIGHT=291 
+SRC="regmon.gif" ALT="RegMon screen shot"></A><P>
+<A HREF="regmon.zip">Click here</A> to download REGMON.ZIP.<P>
+
+Regmon is a GUI/VxD combination that monitors and displays
+information about all registry accesses. Since it includes a Virtual
+Device Driver (VxD) that watches registry activity at the Virtual
+Machine Manager (VMM) level, it will catch accesses made by all
+applications, including Windows itself. RegMon will be described in
+more detail in an article on "Examining the Windows 95 Registry,"
+coming up in the October 1996 issue of <I>Windows Developers
+Journal</I>.<P>
+
+The tool is useful for a variety of purposes:
+
+<UL>
+<LI>Watching key creation as applications install
+<LI>Learning about undocumented application settings
+<LI>Determining where Windows 95 stores critical information
+</UL>
+
+<P>
+Regmon is started by running Regmon.exe from the same directory
+that regvxd.vxd resides in. Regmon will know the full registry
+path for any keys that are opened after it has started. The root
+keys are abbreviated to save screen-space:
+
+<TABLE>
+<TR><TD>ROOT<TD>HEY_CLASSES_ROOT</TR>
+<TR><TD>CURRENT<TD>HKEY_CURRENT_USER</TR>
+<TR><TD>LOCAL<TD>HKEY_LOCAL_MACHINE</TR>
+<TR><TD>USERS<TD>HKEY_USERS</TR>
+<TR><TD>CONFIG<TD>HKEY_CURRENT_CONFIG</TR>
+<TR><TD>DYNDATA<TD>HKEY_DYN_DATA</TR>
+</TABLE>
+
+<P>
+When a registry key is referenced that was opened or created before
+Regmon was started, Regmon will not be able determine the full
+registry pathname of the key, and will simply display the hex
+value of the key.
+<H2>Implementation </H2>
+
+<P>
+Regmon hooks all VMM registry services so that it can watch requests
+and their results. Periodically the GUI requests a batch of buffered
+request information from the VxD for display in the list window.<P>
+
+Because it uses a VxD, RegMon works only in Windows 95. To watch
+registry activity under NT, see <A HREF="#ntregmon">NTRegMon</A>.<p>
+
+<H2>Reaching Us </H2>
+
+<P>
+We would appreciate any feedback you have concerning this utility
+including suggestions and bug reports. Mark can be reached at
+<A HREF="mailto:markr@numega.com">markr@numega.com</A>, and Bryce
+can be reached at <A HREF="mailto:cogswell@cs.uoregon.edu">cogswell@cs.uoregon.edu</A>.
+
+<P>
+<I>NOTE: </I>this tool is in no way connected with, or endorsed
+by, Nu-Mega Technologies or the University of Oregon.<P>
+
+<HR><P>
+
+<A NAME="ntregmon"></A><H2>NTRegMon: Windows NT Registry Monitor</H2>
+<H3>Copyright (c) 1996 Mark Russinovich and Bryce Cogswell</H3>
+
+<A HREF="ntregmon.zip"><IMG WIDTH=959 HEIGHT=401
+SRC="ntregmon.gif" ALT="NTRegMon screen shot"></A><P>
+<A HREF="ntregmon.zip">Click here</A> to download NTREGMON.ZIP.<P>
+
+NTRegMon is a Windows NT GUI/device driver combination that
+intercepts and displays information about all registry activity on a
+Windows NT system. All access types are listed along with the full
+registry pathname being accessed and any values that are read or
+written. Return values, such as key names returned by EnumerateKey,
+and registry key object addresses that are returned by CreateKey, are
+also displayed.
+
+<H2>Installation and Usage</H2>
+
+Running NTRegMon is as easy as typing "ntregmon" in the install
+directory. The NTRegMon device driver, REGSYS.SYS, is automatically
+loaded and then unloaded when NTRegMon exits.<P>
+
+To run NTRegMon, your account must have device-driver loading
+privileges (which are usually only applied to administrator
+accounts).<P>
+
+Root key names are abreviated to preserve screenspace with the
+following translations:
+
+<TABLE>
+<TR><TD>ROOT<TD>HEY_CLASSES_ROOT</TR>
+<TR><TD>MACHINE<TD>HKEY_LOCAL_MACHINE</TR>
+<TR><TD>USERS<TD>HKEY_USERS</TR>
+<TR><TD>CONFIG<TD>HKEY_CURRENT_CONFIG</TR>
+</TABLE>
+
+<P>
+
+<H2>Implementation</H2>
+
+NTRegmon watches registry activity using a new system monitoring
+technique that we have developed. The details of this technique,
+which allow monitoring of many more system events than previously
+though possible, are forthcoming in our book, <I>Windows NT
+Internals</I>, which will be published next Spring by IDG Books.
+
+<H2>Reaching Us</H2>
+
+Mark can be reached at <A HREF="mailto:markr@numega.com">markr@numega.com</A>
+and Bryce can be reached at <A HREF="mailto:cogswell@cs.uoregon.edu">
+cogswell@cs.uoregon.edu</A>.
+
+<HR><P>
+
+<form method="GET" action="http://www.netmind.com/cgi-bin/uncgi/url-mind">
+<B>Enter your email address to receive email when this page is updated</B>
+(on approximately a weekly basis). This uses the free 
+<A HREF="http://www.netmind.com/URL-minder/URL-minder.html">
+URL-minder service</A> ("Your own personal web robot!") from NetMind.<BR>
+Your Internet email address: 
+<input type=text size=40 name="required-email"> 
+<input type=hidden value="ftp://ftp.ora.com/pub/examples/windows/win95.update/registry.html" name=url>
+<input type=submit value=" Register "> 
+</form><p>
+
+<HR>
+
+<P><B>Visit these O'Reilly online areas:</B>
+<P>
+<A HREF="http://www.ora.com/"><IMG ALT="ORA Home" WIDTH=48 HEIGHT=66
+ SRC="http://www.ora.com/graphics/ora-nav.gif"></A>
+<A HREF="http://www.ora.com/"><B>Our homepage</B></A>, with product
+information, feature articles, and more.
+<P>
+<A HREF="http://software.ora.com"><IMG ALT="WebSite Home" 
+WIDTH=66 HEIGHT=66  
+ SRC="http://website.ora.com/images/homeicon.gif"></A>
+<A HREF="http://software.ora.com"><B>WebSite Central</B></A>, home
+of O'Reilly's hot, new, Windows Web server.
+<P>
+<A HREF="ftp://ftp.ora.com/pub/examples/windows/win95.update/schulman.html"><IMG WIDTH=48 HEIGHT=66
+ALT="ORA Windows" SRC="http://www.ora.com/win/graphics/win-nav.gif"></A>
+<A HREF="ftp://ftp.ora.com/pub/examples/windows/win95.update/schulman.html"><B>The O'Reilly Windows   
+Center</B></A>
+has Win 95 programming information, articles, and links. 
+</BODY></HTML>

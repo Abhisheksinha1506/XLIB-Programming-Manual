@@ -1,0 +1,6 @@
+#
+# Oracle Performance Tuning Chapter 14 p.356
+# Running the UTLBSTAT.sql and UTLESTAT.sql Scripts (Version 7)
+#
+SELECT * FROM STATS$DC
+    WHERE GET_REQS != 0 or SCAN_REQS != 0 OR MOD_REQS != 0;

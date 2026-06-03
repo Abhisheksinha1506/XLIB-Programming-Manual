@@ -1,0 +1,59 @@
+<%@ LANGUAGE="VBSCRIPT" %>
+<% Response.Buffer = True %>
+<HTML>
+<HEAD>
+<TITLE>ADO Examples</TITLE>
+</HEAD>
+<BODY>
+<%
+' Include the ADOVBS.INC so we can use the ADO constants.
+%>
+<!-- #include virtual = "/MySSIncludes/adovbs.inc" -->
+<%
+Dim astrFieldNames()
+Dim astrFieldValues()
+
+' Instantiate an ADO Connection object.
+Set objDBConn = Server.CreateObject("ADODB.Connection") 
+
+' Construct the connection string for the Connection object.
+strConn = "driver={SQL Server};;uid=sa;pwd=;database=SalesDB"
+
+' Using the connection string, open the connection.
+objDBConn.Open strConn
+
+' Instantiate two ADO Recordset object.
+Set rsSales 		= Server.CreateObject("ADODB.Recordset")
+Set rsSalesClone 	= Server.CreateObject("ADODB.Recordset")
+
+' Open the Sales table.
+rsSales.Open "Sales", objDBConn, , , adCmdTable
+
+' Create a bookmark in the orginal.
+rsSales.MoveNext
+
+' Current record now points to the second
+' record in the Sales table.
+lngOrigBookmark = rsSales.Bookmark
+
+' Clone the orginal.
+Set rsSalesClone = rsSales.Clone()
+
+' Current record pointer in rsSalesClone now points to the first
+' record in the Sales table.
+
+' Set the Bookmark property of the clone.
+rsSalesClone.Bookmark = lngBookmark
+
+' Current record pointer in rsSalesClone now points to the second
+' record in the Sales table.
+.
+.
+.
+
+' Release the memory consumed by objects.
+Set rsSales = Nothing
+Set objDBConn = Nothing
+%>
+</BODY>
+</HTML>

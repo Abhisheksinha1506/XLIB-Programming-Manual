@@ -1,0 +1,30 @@
+<HTML>
+<HEAD>
+<TITLE>DateValue()</TITLE>
+<SCRIPT LANGUAGE="vbscript">
+<!--
+Sub cmdButton1_OnClick
+Dim dv
+
+ If Not IsDate(Document.frmForm1.inputdate.Value) Then
+     Alert "Not A Valid Date"
+     Exit Sub
+ End If
+
+ dv = DateValue(Document.frmForm1.inputdate.Value)
+
+ Alert dv
+
+End Sub
+-->
+</SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white">
+<FORM NAME="frmForm1">
+<CENTER>
+Enter a Date <INPUT TYPE="text" NAME="inputdate"><BR>
+<INPUT TYPE="button" NAME="cmdButton1" VALUE="Date Value">
+</FORM>
+</CENTER>
+</BODY>
+</HTML>

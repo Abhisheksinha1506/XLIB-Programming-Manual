@@ -1,0 +1,11 @@
+% regtest.py shrubbery test1
+RegTest start.
+user: mark
+path: /home/mark/stuff/python/testing
+time: Mon Feb 26 21:13:20 1996
+
+FAILED: test1/t1.in (see test1/t1.in.diffs)
+PASSED: test1/t2.in
+FAILED: test1/t3.in (see test1/t3.in.diffs)
+RegTest done: Mon Feb 26 21:13:27 1996
+

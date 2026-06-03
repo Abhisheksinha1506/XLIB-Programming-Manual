@@ -1,0 +1,593 @@
+<HTML>
+<HEAD>
+<SCRIPT LANGUAGE="vbscript">
+'
+'Declare Arrays to hold details of products
+'
+Dim Products(5)
+Dim CatNos(5)
+Dim Description(5)
+Dim Price(5)
+Dim Per(5)
+Dim OptionHeading(5)
+Dim NoOfOptions(5)
+Dim Options(5,3)
+Dim Graphic(5)
+
+'
+'Declare the arrays and global variables for the current order
+'
+Dim ordProdNo()
+Dim ordQty()
+Dim ordOption()
+Dim CurrentOrderLine
+Dim CurrentOption
+
+'
+'Declare global constants
+'
+Dim DQ
+Dim TD1
+Dim TD1B
+Dim TD2
+'
+'Initialize current order global variables
+'
+CurrentOption = ""
+CurrentOrderLine=0
+
+'
+'Assign values to global constants
+'
+DQ = Chr(34) 
+TD1 = "<TD><FONT SIZE=1>"
+TD1B = "<TD><FONT SIZE=1><B>"
+TD2 = "<TD><FONT SIZE=2>"
+'
+'Assign values to the product details arrays 
+'
+Products(1) = "Azalea"
+CatNos(1) = "A-ZH3-007"
+Description(1) = "A year-round favorite, direct from our greenhouses to your door."
+Price(1) = 5.64
+Per(1) = "Plant"
+OptionHeading(1) = "Bloom Color"
+NoOfOptions(1) = 2
+Options(1,1) = "Yellow"
+Options(1,2) = "White"
+Graphic(1) = "azalea.gif"
+
+Products(2) = "Chrysanthemum"
+CatNos(2) = "A-CF5-198"
+Description(2) = "A year-round favorite, direct from our greenhouses to your door."
+Price(2) = 2.59
+Per(2) = "Stem"
+OptionHeading(2) = "Stem Size"
+NoOfOptions(2) = 3
+Options(2,1) = "10in"
+Options(2,2) = "14in"
+Options(2,3) = "18in"
+Graphic(2) = "chrys.gif"
+
+Products(3) = "Iris"
+CatNos(3) = "G-JK6-127"
+Description(3) = "A year-round favorite, direct from our greenhouses to your door."
+Price(3) = 9.99
+Per(3) = "Box of 10"
+OptionHeading(3) = "Bloom Color"
+NoOfOptions(3) = 2
+Options(3,1) = "Blue"
+Options(3,2) = "Red"
+Graphic(3) = "iris.gif"
+
+Products(4) = "Daisy"
+CatNos(4) = "D-ZH5-087"
+Description(4) = "A year-round favorite, direct from our greenhouses to your door."
+Price(4) = 2.20
+Per(4) = "Bunch"
+OptionHeading(4) = "Variety"
+NoOfOptions(4) = 3
+Options(4,1) = "Giant"
+Options(4,2) = "Normal"
+Options(4,3) = "Dwarf"
+Graphic(4) = "daisy.gif"
+
+Products(5) = "Poinsettia"
+CatNos(5) = "L-LP3-123"
+Description(5) = "A year-round favorite, direct from our greenhouses to your door."
+Price(5) = 15.99
+Per(5) = "Plant"
+OptionHeading(5) = "Bloom Color"
+NoOfOptions(5) = 2
+Options(5,1) = "Red"
+Options(5,2) = "White"
+Graphic(5) = "poin.gif"
+
+'========================================================================
+'
+'This is the event handler for the Show Catalog button.
+'It creates the catalog index into the top left frame
+'
+Sub DoIndex_Click
+'declare local variables
+Dim i
+Dim cartndx
+    
+    'assign a reference to the document in the top left frame 
+    'to a local variable
+    Set cartndx = Parent.Cart.Document
+
+    'create the document
+    cartndx.Open
+        cartndx.Write "<HTML><BODY BACKGROUND=" & DQ & "cartbak.gif" & DQ 
+        cartndx.Write "><FONT FACE=" & DQ & "arial" & DQ & "SIZE=2" & ">"
+        cartndx.Write "<CENTER><H3>Catalog Index</H3><P><B>"
+        cartndx.Write "<TABLE>" 
+            For i = 1 to UBound(Products)
+                 cartndx.Write "<TD ALIGN=LEFT><FONT SIZE=2><B>"
+                 cartndx.Write Products(i) & "</TD><TD ALIGN=RIGHT>"
+                 cartndx.Write "<INPUT TYPE=button LANGUAGE="
+                 cartndx.Write DQ & "vbscript"  & DQ 
+                 cartndx.Write " ONCLICK=" & DQ & "Parent.Cart2.ShowPage("
+                 cartndx.Write i
+                 cartndx.Write ")" & DQ & " VALUE=" & DQ & "View Details" 
+                 cartndx.Write DQ & "><BR>"
+                 cartndx.Write "</TD></TR>"
+            Next
+        cartndx.Write "</TABLE></CENTER></BODY></HTML>"
+    cartndx.Close
+End Sub
+
+'========================================================================
+'
+'This sub-routine assigns the number of the option that has 
+'just been clicked, to the CurrentOption global variable
+'
+Sub DoOption(TheOption)
+    CurrentOption = TheOption
+End Sub
+
+'========================================================================
+'
+'This sub-routine is called by the Add To Order button on the
+'product details page.  It adds a new line to the current
+'order
+'
+Sub DoOrder(ProductNo)
+'declare local variables
+Dim msg, stat
+Dim response, t
+Dim OrderForm
+
+    'assign the form object in the right frame to a variable
+    Set OrderForm = Parent.goods.Document.addtoOrder
+
+    'check that a number has been entered
+    If Not IsNumeric(OrderForm.qty.value) Then
+        Alert "Quantity must be a number"
+        Exit Sub
+    End If 
+
+    'check that the number is positive
+    If CDbl(OrderForm.qty.value) <= 0 Then
+        msg = "Quantity cannot be 0 or less" & vbCrLf
+	msg = msg & "To remove a line item go to View Order" 
+        Alert msg
+        Exit Sub
+    End If 
+
+    'only one line item for the same product and option combination
+    'can be accepted, if the combination already exists in the order
+    'check that the user wants to replace the current qty
+    If CurrentOrderLine > 0 Then
+        For i = 1 to CurrentOrderLine 
+            If ordProdNo(i) = ProductNo And ordOption(i) = CurrentOption Then
+                msg = "You already have "
+                msg = msg & ordQty(i)
+                msg = msg & " of this item on order " & vbCrLf
+                msg = msg & "Do you want to replace the current order"
+                msg = msg & " qty of " & ordQty(i) & vbCrLf
+                msg = msg & "with this new qty of "
+                msg = msg & OrderForm.qty.value & "?"
+                response = MsgBox(msg,vbQuestion + vbYesNoCancel,"Shopping Cart")
+                    If response = vbYes Then
+                        ordQty(i) = OrderForm.qty.value
+                    End If
+                    Exit Sub 			
+            End If
+        Next
+    End If
+
+
+    'increase the order arrays by 1
+    CurrentOrderLine = CurrentOrderLine + 1
+    ReDim Preserve ordProdNo(CurrentOrderLine)
+    ReDim Preserve ordQty(CurrentOrderLine)
+    ReDim Preserve ordOption(CurrentOrderLine)
+
+    'assign the order values to the array
+    ordProdNo(CurrentOrderLine) = ProductNo
+    ordQty(CurrentOrderLine) = OrderForm.qty.value
+    ordOption(CurrentOrderLine) = CurrentOption
+
+    'show a message in the status bar
+    stat = OrderForm.qty.value & " " & CurrentOption & " " 
+    stat = stat & Products(ProductNo) & " added to current order"
+    Parent.Status = stat
+    t = Parent.SetTimeout("Parent.Status=''",3000)
+End Sub
+
+'========================================================================
+'
+'This subroutine is called by the View Details button next to
+'the product name in the Catalog Index. It creates a page for
+'the product in the right-hand frame
+'
+Sub ShowPage(ProductNumber)
+'declare local variables
+Dim TheGoods
+
+    'assign the document in the right frame to a local variable
+    Set TheGoods = Parent.goods.Document
+
+    TheGoods.Open
+        TheGoods.Write "<HTML><BODY BGCOLOR=" & DQ & "#FFCCCC" & DQ & ">"
+        TheGoods.Write "<FONT FACE=arial SIZE=2><CENTER>"
+
+        TheGoods.Write "<TABLE WIDTH=90%>"
+        TheGoods.Write "<TR><TD><IMG SRC=" & Graphic(ProductNumber) & "></TD>"
+        TheGoods.Write "<TD VALIGN=TOP ALIGN=LEFT><FONT SIZE=2>"
+        TheGoods.Write "<H3>" & Products(ProductNumber) & "</H3>"
+        TheGoods.Write "<B>Description:</B><BR>"
+        TheGoods.Write Description(ProductNumber)
+        TheGoods.Write "</TD></TR></TABLE>"
+
+        TheGoods.Write "<BLOCKQUOTE></CENTER>"
+        TheGoods.Write "<B>Catalog No.:</B> " & CatNos(ProductNumber) & "<P>"
+        TheGoods.Write "<FORM NAME=addtoOrder>"
+        TheGoods.Write "<B>" & OptionHeading(ProductNumber) & ": </B>"
+
+            For opt = 1 to NoOfOptions(ProductNumber)
+                TheGoods.Write "<INPUT TYPE=radio LANGUAGE=" 
+                TheGoods.Write DQ & "vbscript" & DQ
+                TheGoods.Write " OnClick=" & DQ & "Parent.Cart2.DoOption("
+                TheGoods.Write "&quot;" & Options(ProductNumber,opt) 
+                TheGoods.Write "&quot;" & ")" & DQ
+                    If opt = 1 Then
+                        TheGoods.Write " CHECKED>"
+                    Else
+                        TheGoods.Write ">"
+                    End If
+                TheGoods.Write Options(ProductNumber,opt)
+                TheGoods.Write "&nbsp;"
+            Next
+
+        TheGoods.Write "<P><B>ONLY $" & FormatNumber(Price(ProductNumber), 2)
+        TheGoods.Write "</B> per " & Per(ProductNumber) & "<P>"
+        TheGoods.Write "<CENTER>Quantity to order &nbsp;<INPUT TYPE=text"
+        TheGoods.Write " NAME=qty SIZE=6>"
+        TheGoods.Write "<INPUT TYPE=BUTTON LANGUAGE=" & DQ & "vbscript" & DQ
+        TheGoods.Write " ONCLICK=" & DQ & "Parent.Cart2.DoOrder("
+        TheGoods.Write ProductNumber
+        TheGoods.Write ")" & DQ & " VALUE=" & DQ & "Add To Order" & DQ & ">"
+        TheGoods.Write "</FORM>"
+        TheGoods.Write "</CENTER></BODY></HTML>"
+    TheGoods.Close
+    CurrentOption = Options(ProductNumber,1)
+End Sub
+
+'=================================================
+'
+'The following event handler is attached to the View Current
+'Order button. It creates a detailed list of the current order
+'in the right-hand frame
+' 
+Sub ShowOrder_Click
+Dim OrderTotal
+Dim TheGoods
+
+    If CurrentOrderLine = 0 Then
+        Alert "No Goods On Order"
+        Parent.goods.Location.hRef = "cartgoods.html"
+        Exit Sub
+    End If
+
+    Set TheGoods = Parent.goods.Document
+    OrderTotal = 0
+
+    TheGoods.Open
+        TheGoods.Write "<HTML><BODY BGCOLOR=" & DQ & "#FFCCCC" & DQ & ">"
+        TheGoods.Write "<FONT FACE=arial><CENTER>"
+        TheGoods.Write "<H3>Your current order</H3>"
+        TheGoods.Write "<TABLE WIDTH=90% BORDER=1><TR>"
+        TheGoods.Write TD1B & "Cat No.</TD>"
+        TheGoods.Write TD1B & "Desc.</TD>"
+        TheGoods.Write TD1B & "Option</TD>"
+        TheGoods.Write TD1B & "Qty</TD>"
+        TheGoods.Write TD1B & "@</TD>"
+        TheGoods.Write "<TD ALIGN=CENTER><FONT SIZE=1><B>"
+        TheGoods.Write "$</TD></TR>"
+
+            For i = 1 to CurrentOrderLine
+                TheGoods.Write "<TR>" & TD1 & CatNos(ordProdNo(i)) & "</TD>"
+                TheGoods.Write TD1 & Products(ordProdNo(i)) & "</TD>"
+                TheGoods.Write TD1 & OrdOption(i) & "</TD>"
+                TheGoods.Write TD1 & ordQty(i) & "</TD>"
+                TheGoods.Write TD1 & FormatNumber(Price(ordProdNo(i)),2)
+                TheGoods.Write "</TD><TD ALIGN=RIGHT><FONT SIZE=1>"
+                    LineTotal = ordQty(i) * Price(ordProdNo(i))
+                    OrderTotal = OrderTotal + LineTotal
+                TheGoods.Write FormatNumber(LineTotal, 2) & "</TD>"
+                TheGoods.Write "<TD><INPUT TYPE=button VALUE=Remove"
+                TheGoods.Write " LANGUAGE=" & DQ & "vbscript" & DQ
+                TheGoods.Write " ONCLICK=" & DQ & "Parent.Cart2.RemoveOrderLine("
+                TheGoods.Write i
+                TheGoods.Write ")" & DQ & "></TD></TR>"
+            Next 
+
+        TheGoods.Write "<TR><TD COLSPAN=5 ALIGN=RIGHT><FONT SIZE=2>"
+        TheGoods.Write "Total</TD><TD ALIGN=RIGHT><FONT SIZE=2><B>"  
+        TheGoods.Write "$" & FormatNumber(OrderTotal, 2)
+        TheGoods.Write "</TD><TR>"
+        TheGoods.Write "</TABLE></CENTER></BODY></HTML>"
+    TheGoods.Close
+End Sub
+
+'==================================================================
+'
+'This event handler is attached to the Finish Order button.
+'It builds an input form in the right-hand frame for the user
+'to enter their personal details
+'
+Sub CompleteOrder_Click
+
+    If CurrentOrderLine = 0 Then
+        Alert "No Goods On Order"
+        Exit Sub
+    End If
+
+    Set TheGoods = Parent.goods.Document
+
+    TheGoods.Open
+        TheGoods.Write "<HTML><BODY BGCOLOR=" & DQ & "#FFCCCC" & DQ & ">"
+        TheGoods.Write "<FONT FACE=arial SIZE=2><CENTER>"
+        TheGoods.Write "<H3>Order Form</H3>"
+        TheGoods.Write "Please complete all fields then press Submit"
+        TheGoods.Write "<CENTER><P><FORM NAME=orderdetails><TABLE>"
+        TheGoods.Write "<TR>" & TD2 & "Name</TD>"
+        TheGoods.Write "<TD><INPUT TYPE=text NAME=name SIZE=40></TD></TR>"
+        TheGoods.Write "<TR>" & TD2 & "Street</TD>"
+        TheGoods.Write "<TD><INPUT TYPE=text NAME=street SIZE=30></TD></TR>"
+        TheGoods.Write "<TR>" & TD2 & "City</TD>"
+        TheGoods.Write "<TD><INPUT TYPE=text NAME=city></TD></TR>"
+        TheGoods.Write "<TR>" & TD2 & "State</TD>"
+        TheGoods.Write "<TD><INPUT TYPE=text NAME=state></TD></TR>"
+        TheGoods.Write "<TR>" & TD2 & "Zip</TD>"
+        TheGoods.Write "<TD><INPUT TYPE=text NAME=zip></TD></TR>"
+        TheGoods.Write "<TR>" & TD2 & "Telephone</TD>"
+        TheGoods.Write "<TD><INPUT TYPE=text NAME=telephone></TD></TR>"
+        TheGoods.Write "<TR>" & TD2 & "Credit Card Type</TD>"
+        TheGoods.Write "<TD><SELECT NAME=crcard>"
+        TheGoods.Write "<OPTION>American Express"
+        TheGoods.Write "<OPTION>MasterCard"
+        TheGoods.Write "<OPTION>Visa</SELECT></TD></TR>"
+        TheGoods.Write "<TR>" & TD2 & "Card Number</TD>"
+        TheGoods.Write "<TD><INPUT TYPE=text NAME=cardnumber SIZE=30></TD></TR>"
+        TheGoods.Write "<TR>" & TD2 & "Expiration Date</TD>"
+        TheGoods.Write "<TD><INPUT TYPE=text NAME=expirydate SIZE=10></TD></TR>"
+        TheGoods.Write "</TABLE></FORM>"
+        TheGoods.Write "<INPUT LANGUAGE=" & DQ & "vbscript" & DQ
+        TheGoods.Write " TYPE=button ONCLICK=" & DQ & "Parent.Cart2.SubmitOrder()"
+        TheGoods.Write DQ & " VALUE=Submit>"
+        TheGoods.Write "</BODY></HTML>"
+    TheGoods.Close
+End Sub
+
+'========================================================================
+'
+'This sub-routine is used by the validation routine in the
+'input form, to display an error message to the user.
+'
+Sub Reject(ByVal FieldName)
+Dim msg
+    msg = "Sorry, we cannot accept this order " & vbCrLf
+    msg = msg & "without details entered in the " & vbCrLf
+    msg = msg & UCase(FieldName) & " field" & vbCrLf & vbCrLf
+    msg = msg & "Please rectify and resubmit"
+    MsgBox msg, 48, "Error"
+End Sub
+
+'==========================================================
+'
+'This sub-routine is called by the Remove button on the
+'order summary.  It removes the particular line from the
+'current order.
+'
+Sub RemoveOrderLine(ByVal LineNumber)
+Dim i
+
+    If LineNumber < CurrentOrderLine Then
+        For i = LineNumber + 1 To CurrentOrderLine
+            ordProdNo(i-1) = ordProdNo(i)
+            ordQty(i-1) = ordQty(i)
+            ordOption(i-1) = ordOption(i)
+        Next
+    End If
+
+    CurrentOrderLine = CurrentOrderLine - 1
+    ReDim Preserve ordProdNo(CurrentOrderLine)
+    ReDim Preserve ordQty(CurrentOrderLine)
+    ReDim Preserve ordOption(CurrentOrderLine) 
+    Call ShowOrder_Click()
+End Sub
+
+'===================================================================
+'
+'This sub-routine is called by the Submit button on the user details
+'input form.  It checks that the user has entered all the fields and
+'then submits the data to the server.
+'
+Sub SubmitOrder()
+On Error Resume Next
+
+    If CurrentOrderLine = 0 Then
+        Alert "No Goods On Order"
+        Exit Sub
+    End If
+
+    Set TheDetails = Parent.goods.Document.orderdetails
+    Set TheOrder = Document.finalorder
+
+    selndx = TheDetails.crcard.selectedindex
+
+    For i = 0 to TheDetails.Elements.length - 1
+        If TheDetails.Elements(i).Name <> "crcard" Then
+            If TheDetails.Elements(i).Value  = "" Then
+                Reject(TheDetails.Elements(i).Name)
+                Exit Sub
+            End If
+        End if
+    Next 
+
+    msg = "Ready to Submit the Following Order" & vbCrLf
+        For i = 0 to TheDetails.Elements.length - 1
+            If TheDetails.Elements(i).Name <> "crcard" Then
+                msg = msg & UCase(TheDetails.Elements(i).Name) & ": "
+                msg = msg & TheDetails.Elements(i).Value & vbCrLf
+            End If
+        Next
+    msg = msg & "Credit Card Type: " 
+    msg = msg & TheDetails.crcard.options(selndx).text
+    msg = msg & vbCrLf & String(20,"=") & vbCrLf & vbCrLf
+        For i = 1 to CurrentOrderLine
+            msg = msg & Products(ordProdNo(i)) & " "
+            msg = msg & OrdOption(i) & " x "
+            msg = msg & ordQty(i) & vbCrLf
+        Next 
+    msg = msg & vbCrLf & "Do you wish to continue?" 
+
+    response = MsgBox(msg, 67, "Confirm Submission of Order")
+        If response = vbNo Or response = vbCancel Then
+            Alert "Submission Canceled"
+            Exit Sub 
+        End If
+
+    TheOrder.name.Value = TheDetails.name.Value
+    TheOrder.street.Value = TheDetails.street.Value
+    TheOrder.city.Value = TheDetails.city.Value
+    TheOrder.state.Value = TheDetails.state.Value
+    TheOrder.zip.Value = TheDetails.zip.Value
+    TheOrder.telno.Value = TheDetails.telephone.Value
+    TheOrder.cctype.Value = TheDetails.crcard.options(selndx).text
+    TheOrder.ccno.Value = TheDetails.cardnumber.value
+    TheOrder.ccexp.Value = TheDetails.expirydate.value
+    TheOrder.ProdData.Value = Join(ordProdNo, "¦")
+    TheOrder.QtyData.Value = Join(ordQty, "¦")
+    TheOrder.OptionData.Value = Join(ordOption, "¦")
+    'TheOrder.Submit
+End Sub
+
+'====================================================================
+'
+'The following event handler is attached to the Help button
+'and displays a page in the right-hand frame
+'
+Sub DoHelp_Click
+    Parent.goods.Location.hRef = "help.html"
+End Sub
+
+</SCRIPT>
+</HEAD>
+<BODY BACKGROUND="cartbak.gif">
+
+<TABLE>
+<TR><TD>
+<!--
+<INPUT TYPE="button" NAME="DoIndex" VALUE="Show Catalog" SIZE=25>
+-->
+<OBJECT ID="DoIndex" WIDTH=100 HEIGHT=35
+ CLASSID="CLSID:D7053240-CE69-11CD-A777-00DD01143C57">
+    <PARAM NAME="ForeColor" VALUE="8388736">
+    <PARAM NAME="Caption" VALUE="View Catalog">
+    <PARAM NAME="Size" VALUE="3034;894">
+    <PARAM NAME="FontName" VALUE="Comic Sans MS">
+    <PARAM NAME="FontEffects" VALUE="1073741825">
+    <PARAM NAME="FontHeight" VALUE="200">
+    <PARAM NAME="FontCharSet" VALUE="0">
+    <PARAM NAME="FontPitchAndFamily" VALUE="2">
+    <PARAM NAME="ParagraphAlign" VALUE="3">
+    <PARAM NAME="FontWeight" VALUE="700">
+</OBJECT>
+</TD><TD>
+<OBJECT ID="ShowOrder" WIDTH=100 HEIGHT=35
+ CLASSID="CLSID:D7053240-CE69-11CD-A777-00DD01143C57">
+    <PARAM NAME="ForeColor" VALUE="8388736">
+    <PARAM NAME="Caption" VALUE="View Order">
+    <PARAM NAME="Size" VALUE="3034;894">
+    <PARAM NAME="FontName" VALUE="Comic Sans MS">
+    <PARAM NAME="FontEffects" VALUE="1073741825">
+    <PARAM NAME="FontHeight" VALUE="200">
+    <PARAM NAME="FontCharSet" VALUE="0">
+    <PARAM NAME="FontPitchAndFamily" VALUE="2">
+    <PARAM NAME="ParagraphAlign" VALUE="3">
+    <PARAM NAME="FontWeight" VALUE="700">
+</OBJECT>
+</TD></TR>
+<TR><TD>
+<OBJECT ID="DoHelp" WIDTH=100 HEIGHT=35
+ CLASSID="CLSID:D7053240-CE69-11CD-A777-00DD01143C57">
+    <PARAM NAME="ForeColor" VALUE="8388736">
+    <PARAM NAME="Caption" VALUE="Help!">
+    <PARAM NAME="Size" VALUE="3034;894">
+    <PARAM NAME="FontName" VALUE="Comic Sans MS">
+    <PARAM NAME="FontEffects" VALUE="1073741825">
+    <PARAM NAME="FontHeight" VALUE="200">
+    <PARAM NAME="FontCharSet" VALUE="0">
+    <PARAM NAME="FontPitchAndFamily" VALUE="2">
+    <PARAM NAME="ParagraphAlign" VALUE="3">
+    <PARAM NAME="FontWeight" VALUE="700">
+</OBJECT>
+</TD><TD>
+<OBJECT ID="CompleteOrder" WIDTH=100 HEIGHT=35
+ CLASSID="CLSID:D7053240-CE69-11CD-A777-00DD01143C57">
+    <PARAM NAME="ForeColor" VALUE="8388736">
+    <PARAM NAME="Caption" VALUE="Finish Order">
+    <PARAM NAME="Size" VALUE="3034;894">
+    <PARAM NAME="FontName" VALUE="Comic Sans MS">
+    <PARAM NAME="FontEffects" VALUE="1073741825">
+    <PARAM NAME="FontHeight" VALUE="200">
+    <PARAM NAME="FontCharSet" VALUE="0">
+    <PARAM NAME="FontPitchAndFamily" VALUE="2">
+    <PARAM NAME="ParagraphAlign" VALUE="3">
+    <PARAM NAME="FontWeight" VALUE="700">
+</OBJECT>
+</TD></TR>
+</TABLE>
+<!--
+</TD><TD ALIGN=CENTER>
+<INPUT TYPE="button" NAME="ShowOrder" VALUE="View Order" SIZE=25>
+</TD></TR>
+<TR><TD ALIGN=CENTER><INPUT TYPE="button" NAME="ShowHelp" VALUE="Help" SIZE=45>
+</TD><TD ALIGN=CENTER>
+<INPUT TYPE="button" NAME="CompleteOrder" VALUE="Complete Order" SIZE=25>
+</TD></TR>
+</TABLE>
+-->
+<FORM NAME="finalorder">
+<INPUT TYPE="hidden" NAME="name">
+<INPUT TYPE="hidden" NAME="street">
+<INPUT TYPE="hidden" NAME="city">
+<INPUT TYPE="hidden" NAME="state">
+<INPUT TYPE="hidden" NAME="zip">
+<INPUT TYPE="hidden" NAME="telno">
+<INPUT TYPE="hidden" NAME="cctype">
+<INPUT TYPE="hidden" NAME="ccno">
+<INPUT TYPE="hidden" NAME="ccexp">
+<INPUT TYPE="hidden" NAME="ProdData">
+<INPUT TYPE="hidden" NAME="QtyData">
+<INPUT TYPE="hidden" NAME="OptionData">
+</FORM>
+</CENTER>
+</BODY>
+</HTML>
+

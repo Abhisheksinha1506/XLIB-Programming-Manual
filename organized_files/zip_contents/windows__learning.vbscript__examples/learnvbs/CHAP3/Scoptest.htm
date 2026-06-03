@@ -1,0 +1,57 @@
+<HTML>
+ <HEAD>
+  <SCRIPT LANGUAGE="vbscript">
+  OPTION EXPLICIT
+   'any variable or constant declared here will be available to the
+   'all scripts in the document
+   Dim lngMyVar
+   Dim MY_CONST
+   MY_CONST=5
+
+    Sub MyButton_OnClick()
+     'lngMyVar does not need to be declared here - its global
+     lngMyVar = Document.frmForm1.txtText1.Value
+     'lngMyVar is now set to the value of txtText1
+     'lets use it in an unrelated procedure just to check that it is global
+     Call MySecondProcedure()
+    End Sub
+
+    Sub MySecondProcedure()
+      'display the value of lngMyVar
+      Document.frmForm1.txtText2.Value = lngMyVar
+    End Sub
+
+    Sub MyButton2_OnClick
+      'lets add the value of global constant to the value you entered
+     lngMyVar = CLng(Document.frmForm1.txtText1.Value) + MY_CONST
+     Document.frmForm1.txtText2.Value = lngMyVar 
+    End Sub
+
+  </SCRIPT>
+
+ </HEAD>
+
+ <BODY BGCOLOR="white">
+  <CENTER>
+   <FORM NAME="frmForm1">
+    Enter a number here <INPUT TYPE="text" NAME="txtText1"><P>
+    <INPUT TYPE="button" NAME="MyButton" VALUE="Click Me"><P>
+    <INPUT TYPE="button" NAME="MyButton2" VALUE="Now Click Me"><P>
+    <INPUT TYPE="button" NAME="MyButton3" VALUE="... and Me"><P>
+    <INPUT TYPE="text" NAME="txtText2">
+   </FORM>
+  </CENTER>
+
+  <SCRIPT LANGUAGE="vbscript">
+
+   Sub MyButton3_OnClick
+   'this procedure is even within a different SCRIPT tag but the script
+   'level or global variables and constants still work
+     lngMyVar = CLng(Document.frmForm1.txtText1.Value) + (MY_CONST * 2)
+     Document.frmForm1.txtText2.Value = lngMyVar 
+   End Sub
+
+  </SCRIPT>
+
+ </BODY>
+</HTML> 

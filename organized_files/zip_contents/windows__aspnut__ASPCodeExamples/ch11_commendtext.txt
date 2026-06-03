@@ -1,0 +1,58 @@
+ <%@ LANGUAGE="VBSCRIPT" %>
+ <% Response.Buffer = True %>
+ <HTML>
+ <HEAD>
+ <TITLE>ADO Examples</TITLE>
+ </HEAD>
+ <BODY>
+ <%
+ ' Include the ADOVBS.INC so we can use the ADO constants.
+ %>
+ <!-- #include virtual = "/bc_SSIncludes/adovbs.inc" -->
+ <%
+ ' Instantiate an ADO Connection object.
+ Set objDBConn = Server.CreateObject("ADODB.Connection") 
+ 
+ ' Construct the connection string for the Connection object.
+ strConn = "driver={MyDBType};;uid=sa;pwd=;database=SalesDB"
+ 
+ ' Using the connection string, open the connection.
+ objDBConn.Open strConn
+ 
+ ' Create stored procedure command object.
+ Set objSPCmd = Server.CreateObject("ADODB.Command")
+ 
+ ' Set active connection equal to current
+ ' connection object.
+ Set objSPCmd.ActiveConnection = objDBConn
+ 
+ ' Set command object type to stored procedure.
+ objSPCmd.CommandType = adCmdStoredProc
+ 
+ ' Set the parameter values.
+ lngHighPrice = 70000
+ datFirstDate = '03/02/98'
+ 
+ ' Set stored procedure command text. The parameters indicate
+ ' the minimum price that must be paid to qualify a sale
+ ' as a "high sale" and the date after which we want to collect
+ ' sales into our recordset.
+ strCommandString = "GetHighSales (" & lngHighPrice & _
+ 	"," & datFirstDate & ")"
+ objSPCmd.CommandText = strCommandString
+ 
+ ' Open the recordset using the results from the Command object.rsHighSales = objDBCmd.Execute
+ 
+ %>
+ 
+ First Buyer: <%=rsHighSales("Buyer")%><BR>
+ First Price: <%=rsHighSales("Price")%><BR>
+ 
+ <%
+ ' Release the memory consumed by objects.
+ Set rsHighSales = Nothing
+ Set objDBCmd	= Nothing
+ Set objDBConn	= Nothing
+ %>
+ </BODY>
+ </HTML>

@@ -1,0 +1,19 @@
+<HTML>
+<BODY BGCOLOR="white">
+
+<SCRIPT LANGUAGE="vbscript">
+  Sub DoAScript
+      Dim myValue
+      myValue = document.myForm.myTextA.value
+      document.myForm.myTextB.value = myValue
+  End Sub
+</SCRIPT>
+
+
+ <FORM NAME=myForm>
+  <INPUT TYPE=text NAME=myTextA><BR>
+  <INPUT TYPE=text NAME=myTextB><BR>
+  <INPUT TYPE=button NAME=myButton Value="Click Me" OnClick=DoAScript()>
+ </FORM>
+</BODY>
+</HTML>

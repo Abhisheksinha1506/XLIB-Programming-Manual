@@ -1,0 +1,6 @@
+CREATE OR REPLACE FUNCTION fname () RETURN datatype
+IS
+	return_value datatype;
+BEGIN
+	RETURN return_value;
+END fname;

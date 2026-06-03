@@ -1,0 +1,11 @@
+% python
+>>> def triple(x, y):
+... 	z = eval(raw_input("Third value? "))
+... 	print "%d + %d + %d = %d" % (x, y, z, x+y+z)
+... 
+>>> triple(2, 4)   
+Third value? 5
+2 + 4 + 5 = 11
+>>> import redirect
+>>> redirect.redirect("30", triple, (2, 5))
+'Third value? 2 + 5 + 30 = 37\012'

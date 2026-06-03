@@ -1,0 +1,60 @@
+
+     Kihon -  a Japanese Dictionary for Windows 
+
+			by KiCompWare
+
+			  Oct 1994
+
+
+1. Introduction
+
+Kihon is a Japanese dictionary reader program for MS-Windows 3.1 or 
+higher. You must have Jim Breen's JDIC and Kanji Info disks to make
+use of this program 
+
+2. Installation
+	
+  The Kihon archive must be unarchived to use.
+ 
+	1. Select Run from the Program Manager, or File Manager
+
+	2. Type:
+
+			b:setup
+
+	where b: is the floppy disk drive or hard disk drive where the
+	installation files are located. 
+
+	The program will install to the directory you specify and make
+	a new Program Manager group file with the Kihon Icon in it.
+
+3. Configuration
+
+   There are two path parameters that may need attention:
+
+    Dictionary Path
+	Font Path
+
+   After you start Kihon, select the Path Setup dialog box. Enter the path
+   to your dictionary, and/or where you would like to get the JIS fonts from.
+
+4. Files
+
+	readme
+	kihon.exe
+	kihon.hlp
+	kijis16.fnt
+	radical.ind
+
+
+
+5. Questions, Comments, Bug Reports, etc.
+
+	KiCompWare
+	P.O. Box 240418
+	Apple Valley, MN 55124  USA
+	Phone:  612-
+
+	compuserve: 101015,206
+	Internet: edwards@winternet.com
+

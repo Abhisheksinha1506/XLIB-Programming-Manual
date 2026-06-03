@@ -1,0 +1,18 @@
+The files in this directory are covered by the book "Managing Internet
+Information Services," published by O'Reilly & Associates, Inc.
+See http://www.ora.com/ for information about the book.
+
+
+FILE                     DESCRIPTION
+
+errata                   Corrections to the book
+
+ftpmail-1.25.tar.gz      ftpmail server discussed in the book.
+                         This is a mirrored copy; the main distribution
+                         site is ftp://src.doc.ic.ac.uk/packages/ftpmail/ .
+
+miis.9412.tar.Z          Archive file of examples and programs from the
+                         book's first edition
+
+xinetd-2.1.2.tar.gz      xinetd, version 2.1.2
+

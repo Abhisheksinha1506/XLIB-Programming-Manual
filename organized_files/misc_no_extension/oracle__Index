@@ -1,0 +1,9 @@
+The subdirectories in this directories contain examples for the Oracle books:
+
+tuning/			"Oracle Performance Tuning"
+tuning_2/	        "Oracle Performance Tuning 2nd Edition"
+powerobj/		"Mastering Oracle Power Objects"
+powerobj/files/		"Mastering Oracle Power Objects" examples as
+			separate files
+plsql/			"Oracle PL/SQL Programming"
+plsql/files/		"Oracle PL/SQL Programming" examples as separate files

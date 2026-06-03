@@ -1,0 +1,3006 @@
+%%BoundingBox: (atend)
+%%Pages: (atend)
+%%DocumentFonts: (atend)
+%%EndComments
+%
+%
+/FMversion (3.0) def 
+	/FMPrintInColor systemdict /colorimage known
+		systemdict /currentcolortransfer known or def
+/FrameDict 195 dict def 
+systemdict /errordict known not {/errordict 10 dict def
+		errordict /rangecheck {stop} put} if
+FrameDict /tmprangecheck errordict /rangecheck get put 
+errordict /rangecheck {FrameDict /bug true put} put 
+FrameDict /bug false put 
+mark 
+currentfile 5 string readline
+00
+0000000000
+cleartomark 
+errordict /rangecheck FrameDict /tmprangecheck get put 
+FrameDict /bug get { 
+	/readline {
+		/gstring exch def
+		/gfile exch def
+		/gindex 0 def
+		{
+			gfile read pop 
+			dup 10 eq {exit} if 
+			dup 13 eq {exit} if 
+			gstring exch gindex exch put 
+			/gindex gindex 1 add def 
+		} loop
+		pop 
+		gstring 0 gindex getinterval true 
+		} def
+	} if
+/FMVERSION {
+	FMversion ne {
+		/Times-Roman findfont 18 scalefont setfont
+		100 100 moveto
+		(FrameMaker version does not match postscript_prolog!)
+		dup =
+		show showpage
+		} if
+	} def 
+/FMLOCAL {
+	FrameDict begin
+	0 def 
+	end 
+	} def 
+	/gstring FMLOCAL
+	/gfile FMLOCAL
+	/gindex FMLOCAL
+	/orgxfer FMLOCAL
+	/orgproc FMLOCAL
+	/organgle FMLOCAL
+	/orgfreq FMLOCAL
+	/yscale FMLOCAL
+	/xscale FMLOCAL
+	/manualfeed FMLOCAL
+	/paperheight FMLOCAL
+	/paperwidth FMLOCAL
+/FMDOCUMENT { 
+	array /FMfonts exch def 
+	/#copies exch def
+	FrameDict begin
+	0 ne dup {setmanualfeed} if
+	/manualfeed exch def
+	/paperheight exch def
+	/paperwidth exch def
+	/yscale exch def
+	/xscale exch def
+	currenttransfer cvlit /orgxfer exch def
+	currentscreen cvlit /orgproc exch def
+	/organgle exch def /orgfreq exch def
+	setpapername 
+	manualfeed {true} {papersize} ifelse 
+	{manualpapersize} {false} ifelse 
+	{desperatepapersize} if
+	end 
+	} def 
+	/pagesave FMLOCAL
+	/orgmatrix FMLOCAL
+	/landscape FMLOCAL
+/FMBEGINPAGE { 
+	FrameDict begin 
+	/pagesave save def
+	3.86 setmiterlimit
+	/landscape exch 0 ne def
+	landscape { 
+		90 rotate 0 exch neg translate pop 
+		}
+		{pop pop}
+		ifelse
+	xscale yscale scale
+	/orgmatrix matrix def
+	gsave 
+	} def 
+/FMENDPAGE {
+	grestore 
+	pagesave restore
+	end 
+	showpage
+	} def 
+/FMFONTDEFINE { 
+	FrameDict begin
+	findfont 
+	ReEncode 
+	1 index exch 
+	definefont 
+	FMfonts 3 1 roll 
+	put
+	end 
+	} def 
+/FMFILLS {
+	FrameDict begin
+	array /fillvals exch def
+	end 
+	} def 
+/FMFILL {
+	FrameDict begin
+	 fillvals 3 1 roll put
+	end 
+	} def 
+/FMNORMALIZEGRAPHICS { 
+	newpath
+	0.0 0.0 moveto
+	1 setlinewidth
+	0 setlinecap
+	0 0 0 sethsbcolor
+	0 setgray 
+	} bind def
+	/fx FMLOCAL
+	/fy FMLOCAL
+	/fh FMLOCAL
+	/fw FMLOCAL
+	/llx FMLOCAL
+	/lly FMLOCAL
+	/urx FMLOCAL
+	/ury FMLOCAL
+/FMBEGINEPSF { 
+	end 
+	/FMEPSF save def 
+	/showpage {} def 
+	FMNORMALIZEGRAPHICS 
+	[/fy /fx /fh /fw /ury /urx /lly /llx] {exch def} forall 
+	fx fy translate 
+	rotate
+	fw urx llx sub div fh ury lly sub div scale 
+	llx neg lly neg translate 
+	} bind def
+/FMENDEPSF {
+	FMEPSF restore
+	FrameDict begin 
+	} bind def
+FrameDict begin 
+/setmanualfeed {
+%%BeginFeature *ManualFeed True
+	 statusdict /manualfeed true put
+%%EndFeature
+	} def
+/max {2 copy lt {exch} if pop} bind def
+/min {2 copy gt {exch} if pop} bind def
+/inch {72 mul} def
+/pagedimen { 
+	paperheight sub abs 16 lt exch 
+	paperwidth sub abs 16 lt and
+	{/papername exch def} {pop} ifelse
+	} def
+	/papersizedict FMLOCAL
+/setpapername { 
+	/papersizedict 14 dict def 
+	papersizedict begin
+	/papername /unknown def 
+		/Letter 8.5 inch 11.0 inch pagedimen
+		/LetterSmall 7.68 inch 10.16 inch pagedimen
+		/Tabloid 11.0 inch 17.0 inch pagedimen
+		/Ledger 17.0 inch 11.0 inch pagedimen
+		/Legal 8.5 inch 14.0 inch pagedimen
+		/Statement 5.5 inch 8.5 inch pagedimen
+		/Executive 7.5 inch 10.0 inch pagedimen
+		/A3 11.69 inch 16.5 inch pagedimen
+		/A4 8.26 inch 11.69 inch pagedimen
+		/A4Small 7.47 inch 10.85 inch pagedimen
+		/B4 10.125 inch 14.33 inch pagedimen
+		/B5 7.16 inch 10.125 inch pagedimen
+	end
+	} def
+/papersize {
+	papersizedict begin
+		/Letter {lettertray letter} def
+		/LetterSmall {lettertray lettersmall} def
+		/Tabloid {11x17tray 11x17} def
+		/Ledger {ledgertray ledger} def
+		/Legal {legaltray legal} def
+		/Statement {statementtray statement} def
+		/Executive {executivetray executive} def
+		/A3 {a3tray a3} def
+		/A4 {a4tray a4} def
+		/A4Small {a4tray a4small} def
+		/B4 {b4tray b4} def
+		/B5 {b5tray b5} def
+		/unknown {unknown} def
+	papersizedict dup papername known {papername} {/unknown} ifelse get
+	end
+	/FMdicttop countdictstack 1 add def 
+	statusdict begin stopped end 
+	countdictstack -1 FMdicttop {pop end} for 
+	} def
+/manualpapersize {
+	papersizedict begin
+		/Letter {letter} def
+		/LetterSmall {lettersmall} def
+		/Tabloid {11x17} def
+		/Ledger {ledger} def
+		/Legal {legal} def
+		/Statement {statement} def
+		/Executive {executive} def
+		/A3 {a3} def
+		/A4 {a4} def
+		/A4Small {a4small} def
+		/B4 {b4} def
+		/B5 {b5} def
+		/unknown {unknown} def
+	papersizedict dup papername known {papername} {/unknown} ifelse get
+	end
+	stopped 
+	} def
+/desperatepapersize {
+	statusdict /setpageparams known
+		{
+		paperwidth paperheight 0 1 
+		statusdict begin
+		{setpageparams} stopped pop 
+		end
+		} if
+	} def
+/savematrix {
+	orgmatrix currentmatrix pop
+	} bind def
+/restorematrix {
+	orgmatrix setmatrix
+	} bind def
+/dmatrix matrix def
+/dpi    72 0 dmatrix defaultmatrix dtransform
+    dup mul exch   dup mul add   sqrt def
+/freq dpi 18.75 div 8 div round dup 0 eq {pop 1} if 8 mul dpi exch div def
+/sangle 1 0 dmatrix defaultmatrix dtransform exch atan def
+/DiacriticEncoding [
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /space /exclam /quotedbl
+/numbersign /dollar /percent /ampersand /quotesingle /parenleft
+/parenright /asterisk /plus /comma /hyphen /period /slash /zero /one
+/two /three /four /five /six /seven /eight /nine /colon /semicolon
+/less /equal /greater /question /at /A /B /C /D /E /F /G /H /I /J /K
+/L /M /N /O /P /Q /R /S /T /U /V /W /X /Y /Z /bracketleft /backslash
+/bracketright /asciicircum /underscore /grave /a /b /c /d /e /f /g /h
+/i /j /k /l /m /n /o /p /q /r /s /t /u /v /w /x /y /z /braceleft /bar
+/braceright /asciitilde /.notdef /Adieresis /Aring /Ccedilla /Eacute
+/Ntilde /Odieresis /Udieresis /aacute /agrave /acircumflex /adieresis
+/atilde /aring /ccedilla /eacute /egrave /ecircumflex /edieresis
+/iacute /igrave /icircumflex /idieresis /ntilde /oacute /ograve
+/ocircumflex /odieresis /otilde /uacute /ugrave /ucircumflex
+/udieresis /dagger /.notdef /cent /sterling /section /bullet
+/paragraph /germandbls /registered /copyright /trademark /acute
+/dieresis /.notdef /AE /Oslash /.notdef /.notdef /.notdef /.notdef
+/yen /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/ordfeminine /ordmasculine /.notdef /ae /oslash /questiondown
+/exclamdown /logicalnot /.notdef /florin /.notdef /.notdef
+/guillemotleft /guillemotright /ellipsis /.notdef /Agrave /Atilde
+/Otilde /OE /oe /endash /emdash /quotedblleft /quotedblright
+/quoteleft /quoteright /.notdef /.notdef /ydieresis /Ydieresis
+/fraction /currency /guilsinglleft /guilsinglright /fi /fl /daggerdbl
+/periodcentered /quotesinglbase /quotedblbase /perthousand
+/Acircumflex /Ecircumflex /Aacute /Edieresis /Egrave /Iacute
+/Icircumflex /Idieresis /Igrave /Oacute /Ocircumflex /.notdef /Ograve
+/Uacute /Ucircumflex /Ugrave /dotlessi /circumflex /tilde /macron
+/breve /dotaccent /ring /cedilla /hungarumlaut /ogonek /caron
+] def
+/ReEncode { 
+	dup 
+	length 
+	dict begin 
+	{
+	1 index /FID ne 
+		{def} 
+		{pop pop} ifelse 
+	} forall 
+	0 eq {/Encoding DiacriticEncoding def} if 
+	currentdict 
+	end 
+	} bind def
+/graymode true def
+	/bwidth FMLOCAL
+	/bpside FMLOCAL
+	/bstring FMLOCAL
+	/onbits FMLOCAL
+	/offbits FMLOCAL
+	/xindex FMLOCAL
+	/yindex FMLOCAL
+	/x FMLOCAL
+	/y FMLOCAL
+/setpattern {
+	 /bwidth  exch def
+	 /bpside  exch def
+	 /bstring exch def
+	 /onbits 0 def  /offbits 0 def
+	 freq sangle landscape {90 add} if 
+		{/y exch def
+		 /x exch def
+		 /xindex x 1 add 2 div bpside mul cvi def
+		 /yindex y 1 add 2 div bpside mul cvi def
+		 bstring yindex bwidth mul xindex 8 idiv add get
+		 1 7 xindex 8 mod sub bitshift and 0 ne
+		 {/onbits  onbits  1 add def 1}
+		 {/offbits offbits 1 add def 0}
+		 ifelse
+		}
+		setscreen
+	 {} settransfer
+	 offbits offbits onbits add div FMsetgray
+	/graymode false def
+	} bind def
+/grayness {
+	FMsetgray
+	graymode not {
+		/graymode true def
+		orgxfer cvx settransfer
+		orgfreq organgle orgproc cvx setscreen
+		} if
+	} bind def
+	/HUE FMLOCAL
+	/SAT FMLOCAL
+	/BRIGHT FMLOCAL
+	/Colors FMLOCAL
+FMPrintInColor 
+	
+	{
+	/HUE 0 def
+	/SAT 0 def
+	/BRIGHT 0 def
+	% array of arrays Hue and Sat values for the separations [HUE BRIGHT]
+	/Colors   
+	[[0    0  ]    % black
+	 [0    0  ]    % white
+	 [0.00 1.0]    % red
+	 [0.37 1.0]    % green
+	 [0.60 1.0]    % blue
+	 [0.50 1.0]    % cyan
+	 [0.83 1.0]    % magenta
+	 [0.16 1.0]    % comment / yellow
+	 ] def
+      
+	/BEGINBITMAPCOLOR { 
+		BITMAPCOLOR} def
+	/BEGINBITMAPCOLORc { 
+		BITMAPCOLORc} def
+	/BEGINBITMAPTRUECOLOR { 
+		BITMAPTRUECOLOR } def
+	/BEGINBITMAPCOLORc { 
+		BITMAPTRUECOLORc } def
+	/K { 
+		Colors exch get dup
+		0 get /HUE exch store 
+		1 get /BRIGHT exch store
+		  HUE 0 eq BRIGHT 0 eq and
+			{1.0 SAT sub setgray}
+			{HUE SAT BRIGHT sethsbcolor} 
+		  ifelse
+		} def
+	/FMsetgray { 
+		/SAT exch 1.0 exch sub store 
+		  HUE 0 eq BRIGHT 0 eq and
+			{1.0 SAT sub setgray}
+			{HUE SAT BRIGHT sethsbcolor} 
+		  ifelse
+		} bind def
+	}
+	
+	{
+	/BEGINBITMAPCOLOR { 
+		BITMAPGRAY} def
+	/BEGINBITMAPCOLORc { 
+		BITMAPGRAYc} def
+	/BEGINBITMAPTRUECOLOR { 
+		BITMAPTRUEGRAY } def
+	/BEGINBITMAPTRUECOLORc { 
+		BITMAPTRUEGRAYc } def
+	/FMsetgray {setgray} bind def
+	/K { 
+		pop
+		} def
+	}
+ifelse
+/normalize {
+	transform round exch round exch itransform
+	} bind def
+/dnormalize {
+	dtransform round exch round exch idtransform
+	} bind def
+/lnormalize { 
+	0 dtransform exch cvi 2 idiv 2 mul 1 add exch idtransform pop
+	} bind def
+/H { 
+	lnormalize setlinewidth
+	} bind def
+/Z {
+	setlinecap
+	} bind def
+	/fillvals FMLOCAL
+/X { 
+	fillvals exch get
+	dup type /stringtype eq
+	{8 1 setpattern} 
+	{grayness}
+	ifelse
+	} bind def
+/V { 
+	gsave eofill grestore
+	} bind def
+/N { 
+	stroke
+	} bind def
+/M {newpath moveto} bind def
+/E {lineto} bind def
+/D {curveto} bind def
+/O {closepath} bind def
+	/n FMLOCAL
+/L { 
+ 	/n exch def
+	newpath
+	normalize
+	moveto 
+	2 1 n {pop normalize lineto} for
+	} bind def
+/Y { 
+	L 
+	closepath
+	} bind def
+	/x1 FMLOCAL
+	/x2 FMLOCAL
+	/y1 FMLOCAL
+	/y2 FMLOCAL
+	/rad FMLOCAL
+/R { 
+	/y2 exch def
+	/x2 exch def
+	/y1 exch def
+	/x1 exch def
+	x1 y1
+	x2 y1
+	x2 y2
+	x1 y2
+	4 Y 
+	} bind def
+/RR { 
+	/rad exch def
+	normalize
+	/y2 exch def
+	/x2 exch def
+	normalize
+	/y1 exch def
+	/x1 exch def
+	newpath
+	x1 y1 rad add moveto
+	x1 y2 x2 y2 rad arcto
+	x2 y2 x2 y1 rad arcto
+	x2 y1 x1 y1 rad arcto
+	x1 y1 x1 y2 rad arcto
+	closepath
+	16 {pop} repeat
+	} bind def
+/C { 
+	grestore
+	gsave
+	R 
+	clip
+	} bind def
+	/FMpointsize FMLOCAL
+/F { 
+	FMfonts exch get
+	FMpointsize scalefont
+	setfont
+	} bind def
+/Q { 
+	/FMpointsize exch def
+	F 
+	} bind def
+/T { 
+	moveto show
+	} bind def
+/RF { 
+	rotate
+	0 ne {-1 1 scale} if
+	} bind def
+/TF { 
+	gsave
+	moveto 
+	RF
+	show
+	grestore
+	} bind def
+/P { 
+	moveto
+	0 32 3 2 roll widthshow
+	} bind def
+/PF { 
+	gsave
+	moveto 
+	RF
+	0 32 3 2 roll widthshow
+	grestore
+	} bind def
+/S { 
+	moveto
+	0 exch ashow
+	} bind def
+/SF { 
+	gsave
+	moveto
+	RF
+	0 exch ashow
+	grestore
+	} bind def
+/B { 
+	moveto
+	0 32 4 2 roll 0 exch awidthshow
+	} bind def
+/BF { 
+	gsave
+	moveto
+	RF
+	0 32 4 2 roll 0 exch awidthshow
+	grestore
+	} bind def
+/G { 
+	gsave
+	newpath
+	normalize translate 0.0 0.0 moveto 
+	dnormalize scale 
+	0.0 0.0 1.0 5 3 roll arc 
+	closepath fill
+	grestore
+	} bind def
+/A { 
+	gsave
+	savematrix
+	newpath
+	2 index 2 div add exch 3 index 2 div sub exch 
+	normalize 2 index 2 div sub exch 3 index 2 div add exch 
+	translate 
+	scale 
+	0.0 0.0 1.0 5 3 roll arc 
+	restorematrix
+	stroke
+	grestore
+	} bind def
+	/x FMLOCAL
+	/y FMLOCAL
+	/w FMLOCAL
+	/h FMLOCAL
+	/xx FMLOCAL
+	/yy FMLOCAL
+	/ww FMLOCAL
+	/hh FMLOCAL
+	/FMsaveobject FMLOCAL
+	/FMoptop FMLOCAL
+	/FMdicttop FMLOCAL
+/BEGINPRINTCODE { 
+	/FMdicttop countdictstack 1 add def 
+	/FMoptop count 4 sub def 
+	/FMsaveobject save def
+	userdict begin 
+	/showpage {} def 
+	FMNORMALIZEGRAPHICS 
+	3 index neg 3 index neg translate
+	} bind def
+/ENDPRINTCODE {
+	count -1 FMoptop {pop pop} for 
+	countdictstack -1 FMdicttop {pop end} for 
+	FMsaveobject restore 
+	} bind def
+/gn { 
+	0 
+	{	46 mul 
+		cf read pop 
+		32 sub 
+		dup 46 lt {exit} if 
+		46 sub add 
+		} loop
+	add 
+	} bind def
+	/str FMLOCAL
+/cfs { 
+	/str sl string def 
+	0 1 sl 1 sub {str exch val put} for 
+	str def 
+	} bind def
+/ic [ 
+	0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0223
+	0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0223
+	0
+	{0 hx} {1 hx} {2 hx} {3 hx} {4 hx} {5 hx} {6 hx} {7 hx} {8 hx} {9 hx}
+	{10 hx} {11 hx} {12 hx} {13 hx} {14 hx} {15 hx} {16 hx} {17 hx} {18 hx}
+	{19 hx} {gn hx} {0} {1} {2} {3} {4} {5} {6} {7} {8} {9} {10} {11} {12}
+	{13} {14} {15} {16} {17} {18} {19} {gn} {0 wh} {1 wh} {2 wh} {3 wh}
+	{4 wh} {5 wh} {6 wh} {7 wh} {8 wh} {9 wh} {10 wh} {11 wh} {12 wh}
+	{13 wh} {14 wh} {gn wh} {0 bl} {1 bl} {2 bl} {3 bl} {4 bl} {5 bl} {6 bl}
+	{7 bl} {8 bl} {9 bl} {10 bl} {11 bl} {12 bl} {13 bl} {14 bl} {gn bl}
+	{0 fl} {1 fl} {2 fl} {3 fl} {4 fl} {5 fl} {6 fl} {7 fl} {8 fl} {9 fl}
+	{10 fl} {11 fl} {12 fl} {13 fl} {14 fl} {gn fl}
+	] def
+	/sl FMLOCAL
+	/val FMLOCAL
+	/ws FMLOCAL
+	/im FMLOCAL
+	/bs FMLOCAL
+	/cs FMLOCAL
+	/len FMLOCAL
+	/pos FMLOCAL
+/ms { 
+	/sl exch def 
+	/val 255 def 
+	/ws cfs 
+	/im cfs 
+	/val 0 def 
+	/bs cfs 
+	/cs cfs 
+	} bind def
+400 ms 
+/ip { 
+	is 
+	0 
+	cf cs readline pop 
+	{	ic exch get exec 
+		add 
+		} forall 
+	pop 
+	
+	} bind def
+/wh { 
+	/len exch def 
+	/pos exch def 
+	ws 0 len getinterval im pos len getinterval copy pop
+	pos len 
+	} bind def
+/bl { 
+	/len exch def 
+	/pos exch def 
+	bs 0 len getinterval im pos len getinterval copy pop
+	pos len 
+	} bind def
+/s1 1 string def
+/fl { 
+	/len exch def 
+	/pos exch def 
+	/val cf s1 readhexstring pop 0 get def
+	pos 1 pos len add 1 sub {im exch val put} for
+	pos len 
+	} bind def
+/hx { 
+	3 copy getinterval 
+	cf exch readhexstring pop pop 
+	} bind def
+	/h FMLOCAL
+	/w FMLOCAL
+	/d FMLOCAL
+	/lb FMLOCAL
+	/bitmapsave FMLOCAL
+	/is FMLOCAL
+	/cf FMLOCAL
+/wbytes { 
+	dup 
+	8 eq {pop} {1 eq {7 add 8 idiv} {3 add 4 idiv} ifelse} ifelse
+	} bind def
+/BEGINBITMAPBWc { 
+	1 {} COMMONBITMAPc
+	} bind def
+/BEGINBITMAPGRAYc { 
+	8 {} COMMONBITMAPc
+	} bind def
+/BEGINBITMAP2BITc { 
+	2 {} COMMONBITMAPc
+	} bind def
+/COMMONBITMAPc { 
+	/r exch def
+	/d exch def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/lb w d wbytes def 
+	sl lb lt {lb ms} if 
+	/bitmapsave save def 
+	r                    
+	/is im 0 lb getinterval def 
+	ws 0 lb getinterval is copy pop 
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{ip} image 
+	bitmapsave restore 
+	grestore
+	} bind def
+/BEGINBITMAPBW { 
+	1 {} COMMONBITMAP
+	} bind def
+/BEGINBITMAPGRAY { 
+	8 {} COMMONBITMAP
+	} bind def
+/BEGINBITMAP2BIT { 
+	2 {} COMMONBITMAP
+	} bind def
+/COMMONBITMAP { 
+	/r exch def
+	/d exch def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/bitmapsave save def 
+	r                    
+	/is w d wbytes string def
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{cf is readhexstring pop} image
+	bitmapsave restore 
+	grestore
+	} bind def
+	/proc1 FMLOCAL
+	/proc2 FMLOCAL
+	/newproc FMLOCAL
+/Fmcc {
+    /proc2 exch cvlit def
+    /proc1 exch cvlit def
+    /newproc proc1 length proc2 length add array def
+    newproc 0 proc1 putinterval
+    newproc proc1 length proc2 putinterval
+    newproc cvx
+} bind def
+/ngrayt 256 array def
+/nredt 256 array def
+/nbluet 256 array def
+/ngreent 256 array def
+	/gryt FMLOCAL
+	/blut FMLOCAL
+	/grnt FMLOCAL
+	/redt FMLOCAL
+	/indx FMLOCAL
+	/cynu FMLOCAL
+	/magu FMLOCAL
+	/yelu FMLOCAL
+	/k FMLOCAL
+	/u FMLOCAL
+/colorsetup {
+	currentcolortransfer
+	/gryt exch def
+	/blut exch def
+	/grnt exch def
+	/redt exch def
+	0 1 255 {
+		/indx exch def
+		/cynu 1 red indx get 255 div sub def
+		/magu 1 green indx get 255 div sub def
+		/yelu 1 blue indx get 255 div sub def
+		/k cynu magu min yelu min def
+		/u k currentundercolorremoval exec def
+		nredt indx 1 0 cynu u sub max sub redt exec put
+		ngreent indx 1 0 magu u sub max sub grnt exec put
+		nbluet indx 1 0 yelu u sub max sub blut exec put
+		ngrayt indx 1 k currentblackgeneration exec sub gryt exec put
+	} for
+	{255 mul cvi nredt exch get}
+	{255 mul cvi ngreent exch get}
+	{255 mul cvi nbluet exch get}
+	{255 mul cvi ngrayt exch get}
+	setcolortransfer
+	{pop 0} setundercolorremoval
+	{} setblackgeneration
+	} bind def
+	/tran FMLOCAL
+/fakecolorsetup {
+	/tran 256 string def
+	0 1 255 {/indx exch def 
+		tran indx
+		red indx get 77 mul
+		green indx get 151 mul
+		blue indx get 28 mul
+		add add 256 idiv put} for
+	currenttransfer
+	{255 mul cvi tran exch get 255.0 div}
+	exch Fmcc settransfer
+} bind def
+/BITMAPCOLOR { 
+	/d 8 def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/bitmapsave save def 
+	colorsetup
+	/is w d wbytes string def
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{cf is readhexstring pop} {is} {is} true 3 colorimage 
+	bitmapsave restore 
+	grestore
+	} bind def
+/BITMAPCOLORc { 
+	/d 8 def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/lb w d wbytes def 
+	sl lb lt {lb ms} if 
+	/bitmapsave save def 
+	colorsetup
+	/is im 0 lb getinterval def 
+	ws 0 lb getinterval is copy pop 
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{ip} {is} {is} true 3 colorimage
+	bitmapsave restore 
+	grestore
+	} bind def
+/BITMAPTRUECOLORc { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        
+        /is w string def
+        
+        ws 0 w getinterval is copy pop 
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        {ip} {gip} {bip} true 3 colorimage
+        bitmapsave restore 
+        grestore
+        } bind def
+/BITMAPTRUECOLOR { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        /is w string def
+        /gis w string def
+        /bis w string def
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        { cf is readhexstring pop } 
+        { cf gis readhexstring pop } 
+        { cf bis readhexstring pop } 
+        true 3 colorimage 
+        bitmapsave restore 
+        grestore
+        } bind def
+/BITMAPTRUEGRAYc { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        
+        /is w string def
+        
+        ws 0 w getinterval is copy pop 
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        {ip gip bip w gray} image
+        bitmapsave restore 
+        grestore
+        } bind def
+/ww FMLOCAL
+/r FMLOCAL
+/g FMLOCAL
+/b FMLOCAL
+/i FMLOCAL
+/gray { 
+        /ww exch def
+        /b exch def
+        /g exch def
+        /r exch def
+        0 1 ww 1 sub { /i exch def r i get .299 mul g i get .587 mul
+			b i get .114 mul add add r i 3 -1 roll floor cvi put } for
+        r
+        } bind def
+/BITMAPTRUEGRAY { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        /is w string def
+        /gis w string def
+        /bis w string def
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        { cf is readhexstring pop 
+          cf gis readhexstring pop 
+          cf bis readhexstring pop w gray}  image
+        bitmapsave restore 
+        grestore
+        } bind def
+/BITMAPGRAY { 
+	8 {fakecolorsetup} COMMONBITMAP
+	} bind def
+/BITMAPGRAYc { 
+	8 {fakecolorsetup} COMMONBITMAPc
+	} bind def
+/ENDBITMAP {
+	} bind def
+end 
+	/ALDsave FMLOCAL
+	/ALDmatrix matrix def ALDmatrix currentmatrix pop
+/StartALD {
+	/ALDsave save def
+	 savematrix
+	 ALDmatrix setmatrix
+	} bind def
+/InALD {
+	 restorematrix
+	} bind def
+/DoneALD {
+	 ALDsave restore
+	} bind def
+%%EndProlog
+%%BeginSetup
+(3.0) FMVERSION
+1 1 612 792 0 1 15 FMDOCUMENT
+0 0 /Times-Bold FMFONTDEFINE
+1 0 /Times-Roman FMFONTDEFINE
+2 0 /Courier FMFONTDEFINE
+3 0 /Times-Italic FMFONTDEFINE
+4 0 /Times-BoldItalic FMFONTDEFINE
+5 0 /Courier-Oblique FMFONTDEFINE
+32 FMFILLS
+0 0 FMFILL
+1 0.1 FMFILL
+2 0.3 FMFILL
+3 0.5 FMFILL
+4 0.7 FMFILL
+5 0.9 FMFILL
+6 0.97 FMFILL
+7 1 FMFILL
+8 <0f1e3c78f0e1c387> FMFILL
+9 <0f87c3e1f0783c1e> FMFILL
+10 <cccccccccccccccc> FMFILL
+11 <ffff0000ffff0000> FMFILL
+12 <8142241818244281> FMFILL
+13 <03060c183060c081> FMFILL
+14 <c06030180c060381> FMFILL
+16 1 FMFILL
+17 0.9 FMFILL
+18 0.7 FMFILL
+19 0.5 FMFILL
+20 0.3 FMFILL
+21 0.1 FMFILL
+22 0.03 FMFILL
+23 0 FMFILL
+24 <f0e1c3870f1e3c78> FMFILL
+25 <f0783c1e0f87c3e1> FMFILL
+26 <3333333333333333> FMFILL
+27 <0000ffff0000ffff> FMFILL
+28 <7ebddbe7e7dbbd7e> FMFILL
+29 <fcf9f3e7cf9f3f7e> FMFILL
+30 <3f9fcfe7f3f9fc7e> FMFILL
+%%EndSetup
+%%Page: "578" 1
+%%BeginPaperSize: Letter
+%%EndPaperSize
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(578) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+1 96 Q
+(Supplement) 171.67 620 T
+(From C to) 203.64 512 T
+(C++) 314.85 416 T
+FMENDPAGE
+%%EndPage: "578" 2
+%%Page: "579" 2
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(579) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Quality) 337.99 660 T
+1 18 Q
+(Quality is designed in, not tested in.) 108 624 T
+(\321 Dave Packard) 108 552 T
+FMENDPAGE
+%%EndPage: "579" 3
+%%Page: "580" 3
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(580) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Maintaining Maintenance) 196.51 660 T
+1 18 Q
+1.95 (The average number of lines of code in a typical application has skyrocketed) 108 624 P
+-0.38 (from 23,000 in 1980 to 1.2 million in 1990, according to a recent survey of man-) 108 600 P
+-0.37 (agers attending the 1990 Annual Meeting and Conference of the Software Main-) 108 576 P
+1.07 (tenance Association. At the same time, system age has risen from 4.75 to 9.40) 108 552 P
+0.19 (years. Fortunately) 108 528 P
+0.19 (, the number of people devoted to maintaining them has made) 236.93 528 P
+(a comparable jump from 0.41 to 19.4.) 108 504 T
+0.83 (What\325) 108 456 P
+0.83 (s worse, 74% of the managers surveyed at the 1990 Annual Meeting and) 151.97 456 P
+1.44 (Conference of the Software Maintenance Association reported that they \322have) 108 432 P
+1.53 (systems in their department that have to be maintained by speci\336c individuals) 108 408 P
+(because no one else understands them.\323) 108 384 T
+(\321 Software Maintenance News, February 1991) 108 336 T
+FMENDPAGE
+%%EndPage: "580" 4
+%%Page: "581" 4
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(581) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Hello W) 301.49 660 T
+(orld) 426.51 660 T
+2 14 Q
+(#include <iostream.h>) 108 626.67 T
+(main\050\051) 108 606.67 T
+({) 108 586.67 T
+(cout << \322Hello World\134n\323;) 141.58 566.67 T
+(return \0500\051;) 141.58 546.67 T
+(}) 108 526.67 T
+FMENDPAGE
+%%EndPage: "581" 5
+%%Page: "582" 5
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(582) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Hello Again) 304.5 660 T
+2 14 Q
+(/********************************************************) 108 626.67 T
+( * hello -- program to print out \322Hello World\323.) 108 606.67 T
+(*) 578.14 606.67 T
+(*) 116.39 586.67 T
+(Not an especially earth-shattering program.) 208.74 586.67 T
+(*) 578.14 586.67 T
+( *) 108 566.67 T
+(*) 578.14 566.67 T
+( * Author: Steve Oualline) 108 546.67 T
+(*) 578.14 546.67 T
+( *) 108 526.67 T
+(*) 578.14 526.67 T
+( * Purpose: Demonstration of a simple program) 108 506.67 T
+(*) 578.14 506.67 T
+( *) 108 486.67 T
+(*) 578.14 486.67 T
+( * Usage:) 108 466.67 T
+(*) 578.14 466.67 T
+( *) 108 446.67 T
+(Run the program and the message appears) 200.35 446.67 T
+(*) 578.14 446.67 T
+( ********************************************************/) 108 426.67 T
+(#include <iostream.h>) 108 406.67 T
+(main\050\051{) 108 386.67 T
+(// Tell the world hello) 141.58 366.67 T
+(cout << \322Hello World\134n\323;) 141.58 346.67 T
+(return \0500\051;) 141.58 326.67 T
+(}) 108 306.67 T
+FMENDPAGE
+%%EndPage: "582" 6
+%%Page: "583" 6
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(583) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Beginning Comments) 230.51 660 T
+1 18 Q
+(\245) 108 624 T
+(Heading) 144 624 T
+(\245) 108 600 T
+(Author) 144 600 T
+(\245) 108 576 T
+(Purpose) 144 576 T
+(\245) 108 552 T
+(Usage) 144 552 T
+(\245) 108 528 T
+(References) 144 528 T
+(\245) 108 504 T
+(File Formats) 144 504 T
+(\245) 108 480 T
+(Restrictions) 144 480 T
+(\245) 108 456 T
+(Revision History) 144 456 T
+(\245) 108 432 T
+(Error Handling) 144 432 T
+(\245) 108 408 T
+(Notes) 144 408 T
+(\245) 108 384 T
+(Anything else that\325) 144 384 T
+(s useful) 280.92 384 T
+FMENDPAGE
+%%EndPage: "583" 7
+%%Page: "584" 7
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(584) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Oualline\325) 132.19 660 T
+(s Law Of Documentation) 274.88 660 T
+1 18 Q
+1.53 (Oualline\325) 108 624 P
+1.53 (s law of documentation states: 90% of the time the documentation is) 174.96 624 P
+0.95 (lost. Out of the remaining 10%, 9% of the time the revision of the documenta-) 108 600 P
+0.56 (tion is dif) 108 576 P
+0.56 (ferent from the revision of the program and therefore completely use-) 177.78 576 P
+3.91 (less. The 1% of the time you actually have documentation and the correct) 108 552 P
+(revision of the documentation, it will be written in Japanese.) 108 528 T
+FMENDPAGE
+%%EndPage: "584" 8
+%%Page: "585" 8
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(585) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Boxing with vi) 284.99 660 T
+1 18 Q
+(Edit the \336le) 108 624 T
+3 F
+(.exr) 196.46 624 T
+(c) 223.26 624 T
+1 F
+( and add:) 231.25 624 T
+2 14 Q
+(:abbr #b /************************************************) 108 582.67 T
+(:abbr #e ************************************************/) 108 562.67 T
+1 18 Q
+(T) 108 516 T
+(o create a top box, type) 117.73 516 T
+2 14 Q
+(#b<return>) 108 494.67 T
+1 18 Q
+(T) 108 472 T
+(o create a box bottom) 117.73 472 T
+2 14 Q
+(#e<return>) 108 450.67 T
+FMENDPAGE
+%%EndPage: "585" 9
+%%Page: "586" 9
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(586) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(T) 302.68 660 T
+(ext-Setting) 323.38 660 T
+2 12 Q
+(/********************************************************) 108 628 T
+( ********************************************************) 108 614 T
+( ******** WARNING: This is an example of a) 108 600 T
+(*******) 467.8 600 T
+( ******** warning message that grabs the) 108 586 T
+(*******) 467.8 586 T
+( ******** attention of the program.) 108 572 T
+(*******) 467.8 572 T
+( ********************************************************) 108 558 T
+( ********************************************************/) 108 544 T
+(/*------------> Another, less important warning<--------*/) 108 516 T
+(/*>>>>>>>>>>>> Major section header <<<<<<<<<<<<<<<< */) 108 488 T
+(/********************************************************) 108 460 T
+( * We use boxed comments in this book to denote the) 108 446 T
+(*) 510.98 446 T
+( * beginning of a section or program) 108 432 T
+(*) 510.98 432 T
+( ********************************************************/) 108 418 T
+(/*------------------------------------------------------*\134) 108 390 T
+( * This is another way of drawing boxes) 108 376 T
+(*) 510.98 376 T
+(\134*------------------------------------------------------*/) 108 362 T
+FMENDPAGE
+%%EndPage: "586" 10
+%%Page: "587" 10
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(587) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Mor) 258.03 660 T
+(e T) 325.34 660 T
+(ext Setting) 371.02 660 T
+2 12 Q
+(/*) 108 628 T
+( * This is the beginning of a section) 108 614 T
+( * ^^^^ ^^ ^^^ ^^^^^^^^^ ^^ ^ ^^^^^^^) 108 600 T
+( *) 108 586 T
+( * In the paragraph that follows we explain what) 108 572 T
+( * the section does and how it works.) 108 558 T
+( */) 108 544 T
+(/*) 108 516 T
+( * A medium level comment explaining the next) 108 502 T
+( * dozen or so lines of code. Even though we don\325t have) 108 488 T
+( * the bold typeface we can **emphasize** words.) 108 474 T
+( */) 108 460 T
+(/* A simple comment explaining the next line */) 108 432 T
+FMENDPAGE
+%%EndPage: "587" 11
+%%Page: "588" 11
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(588) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(V) 323.67 660 T
+(ariables) 346.34 660 T
+1 18 Q
+(Use long names \050but not too long\051.) 108 624 T
+(Always comment your variable declarations) 108 600 T
+2 14 Q
+(int) 108 558.67 T
+(name_count;) 166.77 558.67 T
+(// The number of names in the list) 301.09 558.67 T
+1 18 Q
+(Units are important.) 108 516 T
+FMENDPAGE
+%%EndPage: "588" 12
+%%Page: "589" 12
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(589) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Units) 355 660 T
+2 14 Q
+(/********************************************************) 108 626.67 T
+( * Note: I have no idea what the input units are, nor) 108 606.67 T
+(*) 578.14 606.67 T
+( * do I have any idea what the output units are,) 108 586.67 T
+(*) 578.14 586.67 T
+( * but I have discovered that if I divide by 3) 108 566.67 T
+(*) 578.14 566.67 T
+( * the plots look about the right size.) 108 546.67 T
+(*) 578.14 546.67 T
+( ********************************************************/) 108 526.67 T
+FMENDPAGE
+%%EndPage: "589" 13
+%%Page: "590" 13
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(590) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(KISS \050Keep it Simple, Stupid\051) 165.49 660 T
+1 18 Q
+(Which is more valuable?) 108 624 T
+(1\051 A clear) 108 600 T
+(, well written, easy to read, but broken program) 179.21 600 T
+(2\051 A clever complex working program.) 108 576 T
+FMENDPAGE
+%%EndPage: "590" 14
+%%Page: "591" 14
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(591) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Pr) 261.88 660 T
+(ecedence Rules) 299.21 660 T
+1 18 Q
+(ANSI Standard Rules) 108 624 T
+1 14 Q
+(1.) 108 602.67 T
+(\050\051) 132.49 602.67 T
+([]) 155.8 602.67 T
+(->) 179.11 602.67 T
+(.) 205.65 602.67 T
+(2.) 108 584.67 T
+(!) 132.49 584.67 T
+(~) 151.14 584.67 T
+(++) 172.7 584.67 T
+(--) 202.48 584.67 T
+(\050type\051) 222.29 584.67 T
+(- \050unary\051) 266.2 584.67 T
+(* \050dereference\051) 326.03 584.67 T
+(& \050address of\051) 425.08 584.67 T
+(sizeof) 519.89 584.67 T
+(3.) 108 566.67 T
+(* \050multiply\051) 132.49 566.67 T
+(/) 213.73 566.67 T
+(%) 231.61 566.67 T
+(4.) 108 548.67 T
+(+) 132.49 548.67 T
+(-) 154.37 548.67 T
+(5.) 108 530.67 T
+(<<) 132.49 530.67 T
+(>>) 162.26 530.67 T
+(6.) 108 512.67 T
+(<) 132.49 512.67 T
+(<=) 154.37 512.67 T
+(>) 184.15 512.67 T
+(>=) 206.03 512.67 T
+(7.) 108 494.67 T
+(==) 135.99 494.67 T
+(!=) 165.76 494.67 T
+(8.) 108 476.67 T
+(& \050bitwise and\051) 132.49 476.67 T
+(9.) 108 458.67 T
+(^) 132.49 458.67 T
+(10.) 108 440.67 T
+(|) 139.48 440.67 T
+(1) 108 422.67 T
+(1.) 114.48 422.67 T
+(&&) 138.96 422.67 T
+(12.) 108 404.67 T
+(||) 139.48 404.67 T
+(13.) 108 386.67 T
+(?:) 139.48 386.67 T
+(14.) 108 368.67 T
+(=) 139.48 368.67 T
+(+=) 161.37 368.67 T
+(-=) 191.14 368.67 T
+(etc.) 217.69 368.67 T
+(15.) 108 350.67 T
+(,) 139.48 350.67 T
+FMENDPAGE
+%%EndPage: "591" 15
+%%Page: "592" 15
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(592) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Practical Pr) 188.41 660 T
+(ecedence Rules) 372.67 660 T
+1 18 Q
+(1.) 108 624 T
+(* \050multiply\051) 139.48 624 T
+(/) 243.93 624 T
+(%) 266.92 624 T
+(2.) 108 600 T
+(+) 139.48 600 T
+(-) 167.62 600 T
+(Put parentheses around everything else.) 108 528 T
+FMENDPAGE
+%%EndPage: "592" 16
+%%Page: "593" 16
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(593) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+4 36 Q
+(if) 231.5 660 T
+0 F
+(/) 253.49 660 T
+4 F
+(then) 263.5 660 T
+0 F
+(/) 329.52 660 T
+4 F
+(else) 339.52 660 T
+0 F
+( ambiguity) 395.5 660 T
+2 14 Q
+(if \050a == 1\051) 108 626.67 T
+(if \050b == 2\051) 141.58 606.67 T
+(cout << \322Condition Yellow\134n\323;) 175.16 586.67 T
+(else) 124.79 566.67 T
+(cout << \322Condition Blue\134n\323;) 141.58 546.67 T
+1 18 Q
+(Which \322if\323 does the \322else\323 go with?) 108 504 T
+(a\051 W) 108 480 T
+(ith the \336rst one \322\050a == 1\051\323) 142.74 480 T
+(b\051 W) 108 456 T
+(ith the second one \322\050b == 2\051\323) 143.75 456 T
+(c\051 If we don\325) 108 432 T
+(t write code like this we don\325) 201.08 432 T
+(t have to worry about silly questions.) 410.61 432 T
+FMENDPAGE
+%%EndPage: "593" 17
+%%Page: "594" 17
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(594) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Side Effects) 305.52 660 T
+1 18 Q
+(A single statement should perform a single function.) 108 624 T
+(\245) 108 576 T
+(Don\325) 144 576 T
+(t put assignment statements inside other statements) 180.65 576 T
+(\245) 108 552 T
+(Don\325) 144 552 T
+(t use ++ or -- inside other statements) 180.65 552 T
+(What does the following code fragment print?) 108 504 T
+2 14 Q
+(i = 2;) 108 482.67 T
+(j = square\050++i\051;) 108 462.67 T
+(cout << \322i is \322 << i << \324\134n\325;) 108 442.67 T
+FMENDPAGE
+%%EndPage: "594" 18
+%%Page: "595" 18
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(595) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Answer) 337.02 660 T
+1 18 Q
+(The answer depends on how) 108 624 T
+2 F
+(square) 317.33 624 T
+1 F
+( is de\336ned.) 382.1 624 T
+2 14 Q
+(int square\050int arg\051) 108 602.67 T
+({) 108 582.67 T
+(return \050arg * arg\051;) 141.58 562.67 T
+(}) 108 542.67 T
+1 18 Q
+(W) 108 500 T
+(e get a 3.) 123.54 500 T
+2 14 Q
+(#def) 108 438.67 T
+(ine square\050x\051 \050\050x\051 * \050x\051\051) 141.58 438.67 T
+1 18 Q
+(W) 108 392 T
+(e get a 4 \050and j contains the wrong answer\051.) 123.54 392 T
+FMENDPAGE
+%%EndPage: "595" 19
+%%Page: "596" 19
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(596) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Switch Statements) 254.54 660 T
+1 18 Q
+(\245) 108 624 T
+(End every case with either \322break\323 or \322/* fall through */\323) 144 624 T
+(\245) 108 600 T
+(Every switch needs a default, even if it is \322/* Do nothing */\323) 144 600 T
+FMENDPAGE
+%%EndPage: "596" 20
+%%Page: "597" 20
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(597) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Switch Example) 271.51 660 T
+2 12 Q
+(switch \050command\051 {) 108 628 T
+(case \324r\325:) 136.78 614 T
+(// Reset command) 295.1 614 T
+(do_reset\050\051;) 165.57 600 T
+(// Fall Through) 165.57 586 T
+(case \324x\325:) 136.78 572 T
+(do_exit\050\051;) 165.57 558 T
+(break;) 165.57 544 T
+(default:) 136.78 530 T
+(// Do Nothing) 165.57 516 T
+(break;) 165.57 502 T
+(}) 108 488 T
+FMENDPAGE
+%%EndPage: "597" 21
+%%Page: "598" 21
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(598) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Rules of Thumb) 272 660 T
+1 18 Q
+(\245) 108 624 T
+(Functions should be about 2 or 3 pages long) 144 624 T
+(\245) 108 600 T
+(About the time you start running into the right mar) 144 600 T
+(gin consider breaking) 508.96 600 T
+(your function into several smaller) 108 576 T
+(, simpler functions.) 350.11 576 T
+(\245) 108 552 T
+(C++ statements are like a sentence. They should be single subject and not) 144 552 T
+(go on forever) 108 528 T
+(.) 203.92 528 T
+(Most important) 108 480 T
+(\245) 108 456 T
+(Program in the clearest and simplest manner possible.) 144 456 T
+FMENDPAGE
+%%EndPage: "598" 22
+%%Page: "599" 22
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(599) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Electr) 225.2 660 T
+(onic Ar) 318.5 660 T
+(cheology) 432.82 660 T
+1 18 Q
+(The art of going through someone else\325) 108 624 T
+(s code to discover amazing things) 390.8 624 T
+(\050like how and why the code works\051.) 108 600 T
+0.13 (Contrary to popular belief, most C++ programs are not written by dyslexic Hin-) 108 528 P
+3.76 (dus using Zen programming techniques, and poorly commented in Swahili.) 108 504 P
+(They just look that way) 108 480 T
+(.) 276.73 480 T
+FMENDPAGE
+%%EndPage: "599" 23
+%%Page: "600" 23
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(600) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Ode to a maintenance pr) 125.4 660 T
+(ogrammer) 504.69 660 T
+1 18 Q
+(Once more I travel that lone dark road) 108 624 T
+(into someone else\325) 108 600 T
+(s impossible code) 241.92 600 T
+(Through \322if\323 and \322switch\323 and \322do\323 and \322while\323) 108 576 T
+(that twist and turn for mile and mile) 108 552 T
+(Clever code full of traps and tricks) 108 528 T
+(and you must discover how it ticks) 108 504 T
+(And then I emer) 108 480 T
+(ge to ask a new) 225.08 480 T
+(,) 334.82 480 T
+(\322What the heck does this program do?\323) 108 456 T
+FMENDPAGE
+%%EndPage: "600" 24
+%%Page: "601" 24
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(601) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Ar) 245.5 660 T
+(cheological T) 286.83 660 T
+(ools) 486.49 660 T
+1 18 Q
+(\245) 108 624 T
+(Editor \050browser\051) 144 624 T
+(\245) 108 600 T
+(Cross referencer) 144 600 T
+(\245) 108 576 T
+(grep) 144 576 T
+(\245) 108 552 T
+(indention tools) 144 552 T
+(\245) 108 528 T
+(pretty printers) 144 528 T
+(\245) 108 504 T
+(call graphs) 144 504 T
+(\245) 108 480 T
+(debuggers) 144 480 T
+FMENDPAGE
+%%EndPage: "601" 25
+%%Page: "602" 25
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(602) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(T) 309.65 660 T
+(echniques) 330.34 660 T
+1 18 Q
+(\245) 108 624 T
+(Mark up the program \050several colored pens are useful\051) 144 624 T
+(\245) 108 600 T
+(Go through and comment the code) 144 600 T
+(\245) 108 576 T
+(Change the short variables to long ones) 144 576 T
+(\245) 108 552 T
+(Add comments) 144 552 T
+2 12 Q
+(int state;) 108 532 T
+(// Controls some sort of state machine) 223.14 532 T
+(int rmxy;) 108 518 T
+(// Something to do with color correction?) 223.14 518 T
+(int idn;) 108 504 T
+(// ???) 223.14 504 T
+FMENDPAGE
+%%EndPage: "602" 26
+%%Page: "603" 26
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(603) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(What\325) 242.68 660 T
+(s New In C++) 339.33 660 T
+1 18 Q
+(\245) 108 624 T
+(New I/O System) 144 624 T
+(\245) 108 600 T
+(New variable types \050const, reference, etc.\051) 144 600 T
+(\245) 108 576 T
+(Overloaded procedures) 144 576 T
+(\245) 108 552 T
+2 F
+(inline) 144 552 T
+1 F
+( procedures) 208.76 552 T
+(\245) 108 528 T
+(Overloaded operators) 144 528 T
+(\245) 108 504 T
+(Classes) 144 504 T
+(\245) 108 480 T
+(Exceptions) 144 480 T
+(\245) 108 456 T
+(T) 144 456 T
+(emplates) 153.73 456 T
+FMENDPAGE
+%%EndPage: "603" 27
+%%Page: "604" 27
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(604) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(New I/O System) 272.03 660 T
+1 18 Q
+-0.14 (C++ uses a new I/O system called streamed based I/O. W) 108 624 P
+-0.14 (e\325ll study the details of) 519.66 624 P
+(this I/O system later) 108 600 T
+(, but for now we\325ll learn the basics.) 252.69 600 T
+0.52 (C++ uses) 108 552 P
+2 F
+1.25 (cin) 181.31 552 P
+1 F
+0.52 (,) 213.69 552 P
+2 F
+1.25 (cout) 223.21 552 P
+1 F
+0.52 (, and) 266.38 552 P
+2 F
+1.25 (cerr) 306.89 552 P
+1 F
+0.52 ( for input, output and error output. The opera-) 350.07 552 P
+(tors) 108 528 T
+2 F
+(<<) 139.48 528 T
+1 F
+( and) 161.07 528 T
+2 F
+(>>) 196.04 528 T
+1 F
+( are used for input and output.) 217.63 528 T
+(The stream) 108 504 T
+2 F
+(clog) 192.93 504 T
+1 F
+( is used for log information.) 236.11 504 T
+FMENDPAGE
+%%EndPage: "604" 28
+%%Page: "605" 28
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(605) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Using) 304.3 660 T
+2 F
+(cout) 401.31 660 T
+1 18 Q
+(Simple output) 108 624 T
+2 12 Q
+(cout << \322This is a test\134n\323;) 144 604 T
+1 18 Q
+(Outputting Numbers) 108 576 T
+2 12 Q
+(f) 144 556 T
+(loat f = 1.2;) 151.2 556 T
+(int i = 34;) 144 532 T
+(cout << \322This is an integer \322 << i << \322 and this is a f) 144 508 T
+(loat \322 << f << \324\134n\325;) 539.78 508 T
+1 18 Q
+2.05 (Notice that C++ automatically knows what variable types are being used and) 108 480 P
+(formats the data accordingly) 108 456 T
+(. \050Unlike the C) 312.17 456 T
+2 F
+(printf) 423.6 456 T
+1 F
+( statement.\051) 488.36 456 T
+(\050For example, what happens if we do the following in C:) 108 432 T
+2 12 Q
+(printf\050\322%d\323, 3.5\051;) 144 412 T
+1 18 Q
+(\051) 108 384 T
+FMENDPAGE
+%%EndPage: "605" 29
+%%Page: "606" 29
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(606) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Using) 315.1 660 T
+2 F
+(cin) 412.11 660 T
+1 18 Q
+(Examples:) 108 624 T
+2 12 Q
+(int i;) 144 604 T
+(f) 144 580 T
+(loat f;) 151.2 580 T
+(char str[100];) 144 556 T
+(cin >> i;) 144 532 T
+(cin >> i >> f;) 144 508 T
+(cin >> str;) 144 484 T
+(// Note: Space or newline ends the string) 287.92 484 T
+FMENDPAGE
+%%EndPage: "606" 30
+%%Page: "607" 30
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(607) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(New V) 243.02 660 T
+(ariable T) 342.65 660 T
+(ypes) 480.98 660 T
+1 18 Q
+(Constant declarations) 108 624 T
+2 12 Q
+(const int MAX_USERS = 100;) 144 604 T
+(// The most users we\325ll see at one time) 359.88 604 T
+1 18 Q
+(Since) 108 576 T
+2 F
+(MAX_USERS) 152.47 576 T
+1 F
+( is a constant:) 249.62 576 T
+2 12 Q
+(MAX_USERS = 101;) 144 556 T
+1 18 Q
+(is illegal.) 108 528 T
+0.09 (Constant declarations replace the old C style) 108 456 P
+0 F
+0.09 (#de\336ne) 433.9 456 P
+1 F
+0.09 ( declarations. The previous) 488.88 456 P
+(declaration could have been written in C as:) 108 432 T
+2 12 Q
+(#def) 144 412 T
+(ine MAX_USERS 100 /* The most users we\325ll see at one time */) 172.78 412 T
+1 18 Q
+(Constant declaration must be initialized.) 108 384 T
+FMENDPAGE
+%%EndPage: "607" 31
+%%Page: "608" 31
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(608) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Constant Pointers) 257.52 660 T
+1 18 Q
+(The declaration:) 108 624 T
+2 12 Q
+(const char *answer_ptr = \322Forty-Two\323;) 144 604 T
+1 18 Q
+0.68 (does) 108 576 P
+3 F
+0.68 (not) 146.15 576 P
+1 F
+0.68 ( tell C++ that the data \050\322Forty-T) 169.14 576 P
+0.68 (wo\323\051 is a constant. Instead it tells C++) 403.11 576 P
+(that) 108 552 T
+2 F
+(answer_ptr) 139.48 552 T
+1 F
+( is a constant.) 247.42 552 T
+(What\325) 108 504 T
+(s) 151.97 504 T
+2 F
+(answer_ptr) 163.46 504 T
+1 F
+(? A constant pointer) 271.4 504 T
+(.) 415.81 504 T
+(Can it be changed? No it is a constant.) 108 480 T
+(What does it point to? A \322c) 108 456 T
+2 F
+(har) 304.87 456 T
+1 F
+(\323 array) 337.25 456 T
+(.) 385.52 456 T
+(Can the data pointed to by) 108 432 T
+2 F
+(answer_ptr) 301.88 432 T
+1 F
+( be changed? Y) 409.82 432 T
+(es, it\325) 519.42 432 T
+(s not constant.) 558.4 432 T
+(In C++ this is:) 108 408 T
+2 12 Q
+(answer_ptr = \322Fifty-One\323;) 144 388 T
+(// Illegal \050answer_ptr is a constant\051) 359.88 388 T
+(*answer_ptr = \324X\325;) 144 364 T
+(// Legal \050*answer_ptr is a char\051) 359.88 364 T
+FMENDPAGE
+%%EndPage: "608" 32
+%%Page: "609" 32
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(609) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Constant Pointers \050continued\051) 165.04 660 T
+1 18 Q
+0.12 (If we put the) 108 624 P
+2 F
+0.3 (const) 204.42 624 P
+1 F
+0.12 ( after the * we tell C++ that the data is constant. For exam-) 258.39 624 P
+(ple:) 108 600 T
+2 12 Q
+(char *const name_ptr = \322Test\323;) 144 580 T
+1 18 Q
+(What\325) 108 552 T
+(s) 151.97 552 T
+2 F
+(name_ptr) 163.46 552 T
+1 F
+(? A pointer) 249.82 552 T
+(.) 329.76 552 T
+(Can it be changed? Y) 108 528 T
+(es.) 261.08 528 T
+(What does it point to? A constant character) 108 504 T
+(.) 418.27 504 T
+(Can the data we pointed to by) 108 480 T
+2 F
+(name_ptr) 327.35 480 T
+1 F
+( be change? No.) 413.71 480 T
+2 12 Q
+(name_ptr = \322New\323;) 144 460 T
+(// Legal \050name_ptr is not constant\051) 345.49 460 T
+(*name_ptr = \324B\325;) 144 436 T
+(// Illegal \050*name_ptr is a const char\051) 345.49 436 T
+FMENDPAGE
+%%EndPage: "609" 33
+%%Page: "610" 33
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(610) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Nobody change nothing) 213.99 660 T
+1 18 Q
+1.37 (T) 108 624 P
+1.37 (o declare a pointer where neither the data or the pointer can be changed, use) 117.73 624 P
+(two const\325) 108 600 T
+(s in the declaration:) 182.46 600 T
+2 12 Q
+(const char *const title_ptr = \322Data Entry Menu\323;) 144 580 T
+(// Can\325t change anything) 511 580 T
+(title_ptr = new_title;) 144 532 T
+(// Illegal) 316.7 532 T
+(*title_ptr = \324X\325;) 144 508 T
+(// Still illegal) 316.7 508 T
+FMENDPAGE
+%%EndPage: "610" 34
+%%Page: "611" 34
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(611) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Refer) 225.94 660 T
+(ence Parameters) 311.21 660 T
+1 18 Q
+0.54 (Reference parameters allow the programmer to de\336ne a new name for an exist-) 108 624 P
+(ing variable. For example:) 108 600 T
+2 12 Q
+(int an_integer; // A random integer) 144 580 T
+(int &ref_integer = an_integer;) 144 556 T
+(// A reference to an_integer) 388.67 556 T
+1 18 Q
+1.62 (Any changes made to) 108 528 P
+2 F
+3.88 (ref_integer) 274.35 528 P
+1 F
+1.62 ( will change) 393.09 528 P
+2 F
+3.88 (an_integer) 490.37 528 P
+1 F
+1.62 (. These two) 597.33 528 P
+(variables are the same thing.) 108 504 T
+(For example:) 108 480 T
+2 12 Q
+(an_integer = 5; // Is the same as) 144 460 T
+(ref_integer = 5;) 144 436 T
+FMENDPAGE
+%%EndPage: "611" 35
+%%Page: "612" 35
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(612) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Refer) 312.38 660 T
+(ences) 397.66 660 T
+1 18 Q
+(Another reference example:) 108 624 T
+2 12 Q
+(int total[100];) 144 604 T
+(int &f) 144 580 T
+(irst_total = total[0];) 187.18 580 T
+FMENDPAGE
+%%EndPage: "612" 36
+%%Page: "613" 36
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(613) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Constants and Functions) 204.99 660 T
+1 18 Q
+(Constants can be used in declaring function parameters:) 108 624 T
+2 12 Q
+(int add_two\050const int f) 144 604 T
+(irst, const int second\051 {) 309.51 604 T
+(return \050f) 172.78 580 T
+(irst + second\051;) 237.55 580 T
+(}) 144 556 T
+1 18 Q
+(The value of these parameters can not be changed inside this function.) 108 528 T
+FMENDPAGE
+%%EndPage: "613" 37
+%%Page: "614" 37
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(614) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Refer) 225.94 660 T
+(ence Parameters) 311.21 660 T
+1 18 Q
+(Reference may be used in parameter declarations) 108 624 T
+2 12 Q
+(void) 144 604 T
+(inc_counter\050int) 179.98 604 T
+(&counter\051{) 295.12 604 T
+(++counter;) 172.78 580 T
+(}) 144 556 T
+1 18 Q
+(For example:) 108 528 T
+2 12 Q
+(main\050\051) 144 508 T
+({) 144 484 T
+(int) 165.59 460 T
+(a_count) 194.37 460 T
+(=) 251.94 460 T
+(0;) 266.33 460 T
+(//) 316.7 460 T
+(Random) 338.29 460 T
+(counter) 388.67 460 T
+(inc_counter\050a_count\051;) 165.59 436 T
+(cout) 165.59 412 T
+(<<) 201.57 412 T
+(a_count) 223.16 412 T
+(<<) 280.73 412 T
+('\134n';) 302.31 412 T
+(return) 165.59 388 T
+(\0500\051;) 215.96 388 T
+(}) 144 364 T
+FMENDPAGE
+%%EndPage: "614" 38
+%%Page: "615" 38
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(615) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Mor) 179.79 660 T
+(e Refer) 247.1 660 T
+(ence Parameters) 357.36 660 T
+1 18 Q
+(What\325) 108 624 T
+(s going on:) 151.97 624 T
+(When C++ sees the statement:) 108 576 T
+2 12 Q
+(inc_counter\050a_count\051;) 165.59 556 T
+1 18 Q
+(internally it generates the code:) 108 528 T
+2 12 Q
+(int &counter = a_counter;) 144 508 T
+1 18 Q
+1.14 (Now any changes made to) 108 480 P
+2 F
+2.74 (counter) 308.06 480 P
+1 F
+1.14 ( result in changes to) 383.62 480 P
+2 F
+2.74 (a_counter) 537.73 480 P
+1 F
+1.14 (. Since) 633.89 480 P
+2 F
+(counter) 108 456 T
+1 F
+( is a reference to) 183.56 456 T
+2 F
+(a_counter) 306.93 456 T
+1 F
+( these variables are the same thing.) 404.08 456 T
+FMENDPAGE
+%%EndPage: "615" 39
+%%Page: "616" 39
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(616) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Refer) 171.55 660 T
+(ence and Return V) 256.82 660 T
+(alues) 542.45 660 T
+1 18 Q
+(Let\325) 108 624 T
+(s de\336ne a procedure to \336nd the biggest element in an array:) 136.98 624 T
+2 12 Q
+(int &biggest\050int array[], const unsigned int array_size\051 {) 144 604 T
+(int big_index;) 172.78 580 T
+(// Index of the biggest element) 316.7 580 T
+(int index;) 172.78 556 T
+(// Index of the current element) 316.7 556 T
+(big_index = 0;) 172.78 508 T
+(for \050index = 1; index < array_size; index++\051 {) 172.78 484 T
+(if \050array[big_index] < array[index]\051) 201.57 460 T
+(big_index = index;) 230.35 436 T
+(}) 172.78 412 T
+(return \050array[big_index]\051;) 172.78 388 T
+(}) 144 364 T
+FMENDPAGE
+%%EndPage: "616" 40
+%%Page: "617" 40
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(617) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Refer) 222.41 660 T
+(ence Returns \050II\051) 307.68 660 T
+1 18 Q
+1.38 (The function) 108 624 P
+2 F
+3.31 (biggest) 207.68 624 P
+1 F
+1.38 ( returns a reference to the biggest element of an array) 283.24 624 P
+1.38 (.) 679.5 624 P
+(W) 108 600 T
+(e can use this to print the biggest element of an array:) 123.54 600 T
+2 12 Q
+(int array[] = {1, 99, 2, 3};) 144 580 T
+(cout << \322Biggest element is \322 << biggest\050array, 4\051 << \324\134n\325;) 144 532 T
+1 18 Q
+0.59 (In this case) 108 504 P
+2 F
+1.41 (biggest\050array, 4\051) 195.19 504 P
+1 F
+0.59 ( is a reference to) 380.1 504 P
+2 F
+1.41 (array[1]) 506.4 504 P
+1 F
+0.59 (. W) 592.76 504 P
+0.59 (e can put) 617.88 504 P
+(it anywhere we can put) 108 480 T
+2 F
+(array[1]) 279.36 480 T
+3 F
+(including the left side of an assignment) 370.21 480 T
+1 F
+(.) 652.06 480 T
+(For example, to zero the biggest element we can write:) 108 432 T
+2 12 Q
+(biggest\050array, 4\051 = 0;) 144 412 T
+FMENDPAGE
+%%EndPage: "617" 41
+%%Page: "618" 41
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(618) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Constant Refer) 178.41 660 T
+(ence Returns) 412.67 660 T
+1 18 Q
+2.99 (Suppose we want to return the biggest element, but prohibit the caller from) 108 624 P
+(changing it. Then we use a constant reference return:) 108 600 T
+2 12 Q
+(const int &biggest\050int array[], const unsigned int array_size\051 {) 144 580 T
+(// Usual junk) 172.78 556 T
+(}) 144 532 T
+FMENDPAGE
+%%EndPage: "618" 42
+%%Page: "619" 42
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(619) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Dangling Refer) 237.87 660 T
+(ences) 472.17 660 T
+1 18 Q
+(The following program illustrates a \322dangling reference.\323) 108 624 T
+2 12 Q
+(#include) 144 604 T
+(<iostream.h>) 208.76 604 T
+(const) 144 580 T
+(int) 187.18 580 T
+(&min\050const) 215.96 580 T
+(int) 295.12 580 T
+(&i1,) 323.9 580 T
+(const) 359.88 580 T
+(int) 403.06 580 T
+(&i2\051{) 431.84 580 T
+(if) 172.78 556 T
+(\050i1) 194.37 556 T
+(<) 223.16 556 T
+(i2\051) 237.55 556 T
+(return) 201.57 532 T
+(\050i1\051;) 251.94 532 T
+(return) 172.78 508 T
+(\050i2\051;) 223.16 508 T
+(}) 144 484 T
+(main\050\051{) 144 436 T
+(int) 165.59 412 T
+(&i) 194.37 412 T
+(=) 215.96 412 T
+(min\0501+2,) 230.35 412 T
+(3+4\051;) 295.12 412 T
+(return) 165.59 364 T
+(\0500\051;) 215.96 364 T
+(}) 144 340 T
+FMENDPAGE
+%%EndPage: "619" 43
+%%Page: "620" 43
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(620) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(What\325) 255.15 660 T
+(s happening) 351.8 660 T
+2 12 Q
+(create integer tmp1, assign it the value 1+2) 144 628 T
+(create integer tmp2, assign it the value 3+4) 144 604 T
+(bind parameter i1 so it refers to tmp1) 144 580 T
+(bind parameter i2 so it refers to tmp2) 144 556 T
+(call the function \322min\323) 144 532 T
+(bind main\325s variable i so it refers to) 144 508 T
+(the return value \050i1 - a reference to tmp1\051) 201.57 484 T
+(// At this point i is a reference to tmp1) 144 460 T
+(destroy tmp1) 144 436 T
+(destroy tmp2) 144 412 T
+(// At this point i still refers to tmp1) 144 364 T
+(//) 144 340 T
+(It doesn\325t exist, but i refers to it.) 187.18 340 T
+FMENDPAGE
+%%EndPage: "620" 44
+%%Page: "621" 44
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(621) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Overloaded Pr) 215.2 660 T
+(ocedur) 441.5 660 T
+(es) 546.82 660 T
+1 18 Q
+1.54 (In C no two procedures could have the same name. C++ allows you to de\336ne) 108 624 P
+(\322overload\323 procedures as long as their parameter list is dif) 108 600 T
+(ferent.) 526.85 600 T
+(For example:) 108 576 T
+2 12 Q
+(int max\050int i1, int i2\051 { return \050i1 < i2\051 ? i2 : i1; }) 144 556 T
+(f) 144 532 T
+(loat max\050f) 151.2 532 T
+(loat f1, f) 223.16 532 T
+(loat f2\051 { return \050f1 < f2\051 ? f2 : f1; }) 295.12 532 T
+1 18 Q
+(In C you frequently see things like:) 108 504 T
+2 12 Q
+(int max_int\050\051;) 144 484 T
+(f) 144 460 T
+(loat max_f) 151.2 460 T
+(loat\050\051;) 223.16 460 T
+1 18 Q
+(In C++ these can be replaced by one function) 108 432 T
+2 F
+(max) 439.54 432 T
+1 F
+(.) 471.92 432 T
+FMENDPAGE
+%%EndPage: "621" 45
+%%Page: "622" 45
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(622) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+4 36 Q
+(inline) 262.17 660 T
+0 F
+( Pr) 348.2 660 T
+(ocedur) 394.52 660 T
+(es) 499.85 660 T
+1 18 Q
+1.69 (The) 108 624 P
+2 F
+4.06 (max) 142.16 624 P
+1 F
+1.69 ( function we\325ve just de\336ned is very short. The overhead to setup the) 174.55 624 P
+2.3 (parameters, make the call, and return from the call takes more code than the) 108 600 P
+(function itself.) 108 576 T
+(The) 108 552 T
+2 F
+(inline) 140.47 552 T
+1 F
+( keyword tells C++ that the functions are to be expanded inline.) 205.24 552 T
+2 12 Q
+(inline int max\050int i1, int i2\051 { return \050i1 < i2\051 ? i2 : i1; }) 144 532 T
+1 18 Q
+(So) 108 504 T
+2 12 Q
+(result = max\050large, big\051;) 144 484 T
+1 18 Q
+(does not generate any function call overhead.) 108 456 T
+FMENDPAGE
+%%EndPage: "622" 46
+%%Page: "623" 46
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(623) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Default Parameters) 245.57 660 T
+1 18 Q
+(Default parameter speci\336cation:) 108 624 T
+2 12 Q
+(void draw_it\050const rectangle &data, const f) 144 604 T
+(loat scale = 1.0\051) 453.43 604 T
+1 18 Q
+(The function) 108 576 T
+2 F
+(draw_it) 204.93 576 T
+1 F
+( can be called as:) 280.49 576 T
+2 12 Q
+(draw_it\050a_rectangle, 2.0\051;) 144 556 T
+(// Draw a double sized rectangle) 388.67 556 T
+1 18 Q
+(or) 108 528 T
+2 12 Q
+(draw_it\050a_rectangle\051;) 144 508 T
+(// Draw a normal sized rectangle) 388.67 508 T
+1 18 Q
+(The second case is the same as:) 108 480 T
+2 12 Q
+(draw_it\050a_rectangle, 1.0\051;) 144 460 T
+(// Draw a normal sized rectangle) 388.67 460 T
+FMENDPAGE
+%%EndPage: "623" 47
+%%Page: "624" 47
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(624) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Unused Parameter) 251.55 660 T
+1 18 Q
+(Suppose we have a function that takes a single parameter and never uses it:) 108 624 T
+2 12 Q
+(void do_it\050int it\051) 144 604 T
+({) 144 580 T
+(// Do nothing) 172.78 556 T
+(}) 144 532 T
+1 18 Q
+-0.01 (C++ will issue a warning about the unused parameter) 108 504 P
+-0.01 (. T) 490.94 504 P
+-0.01 (o avoid this warning, do) 509.66 504 P
+(not put in the name of the parameter:) 108 480 T
+2 12 Q
+(void do_it\050int\051) 144 460 T
+1 18 Q
+(Note: T) 108 432 T
+(o program more clearly the parameter is often \322put in\323 as a comment:) 162.2 432 T
+2 12 Q
+(void do_it\050int /* it */\051) 144 412 T
+FMENDPAGE
+%%EndPage: "624" 48
+%%Page: "625" 48
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(625) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Call by V) 199.21 660 T
+(alue Parameters) 341.9 660 T
+1 18 Q
+(Declaration:) 108 624 T
+2 F
+(function\050int var\051) 360 624 T
+1 F
+(Can change inside function:) 108 600 T
+(Y) 360 600 T
+(es) 371.19 600 T
+(Changes made inside function) 108 576 T
+(re\337ected in caller:) 108 552 T
+(No) 360 552 T
+(Notes:) 108 504 T
+(Not ef) 360 504 T
+(\336cient for passing structures or) 405.14 504 T
+(classes.) 360 480 T
+FMENDPAGE
+%%EndPage: "625" 49
+%%Page: "626" 49
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(626) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Constant Call by V) 124.72 660 T
+(alue Parameters) 416.39 660 T
+1 18 Q
+(Declaration:) 108 624 T
+2 F
+(function\050const int var\051) 360 624 T
+1 F
+(Can change inside function:) 108 600 T
+(No) 360 600 T
+(Changes made inside function) 108 576 T
+(re\337ected in caller:) 108 552 T
+(N.A.) 360 552 T
+(Notes:) 108 504 T
+(Not ef) 360 504 T
+(\336cient for passing structures or) 405.14 504 T
+(classes.) 360 480 T
+FMENDPAGE
+%%EndPage: "626" 50
+%%Page: "627" 50
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(627) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Refer) 225.94 660 T
+(ence Parameters) 311.21 660 T
+1 18 Q
+(Declaration:) 108 624 T
+2 F
+(function\050int &var\051) 360 624 T
+1 F
+(Can change inside function:) 108 600 T
+(Y) 360 600 T
+(es) 371.19 600 T
+(Changes made inside function) 108 576 T
+(re\337ected in caller:) 108 552 T
+(Y) 360 552 T
+(es) 371.19 552 T
+(Notes:) 108 504 T
+(Ef) 360 504 T
+(\336cient way of passing structures) 376.66 504 T
+FMENDPAGE
+%%EndPage: "627" 51
+%%Page: "628" 51
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(628) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Constant Refer) 151.45 660 T
+(ence Parameters) 385.7 660 T
+1 18 Q
+(Declaration:) 108 624 T
+2 F
+(function\050const int &var\051) 360 624 T
+1 F
+(Can change inside function:) 108 600 T
+(No) 360 600 T
+(Changes made inside function) 108 576 T
+(re\337ected in caller:) 108 552 T
+(N.A.) 360 552 T
+(Notes:) 108 504 T
+(Ef) 360 504 T
+(\336cient way of passing structures) 376.66 504 T
+FMENDPAGE
+%%EndPage: "628" 52
+%%Page: "629" 52
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(629) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Array Parameters) 255.58 660 T
+1 18 Q
+(Declaration:) 108 624 T
+2 F
+(function\050int var[]\051) 360 624 T
+1 F
+(Can change inside function:) 108 600 T
+(Y) 360 600 T
+(es) 371.19 600 T
+(Changes made inside function) 108 576 T
+(re\337ected in caller:) 108 552 T
+(Y) 360 552 T
+(es) 371.19 552 T
+(Note:) 108 504 T
+(Array parameters are always passed by) 360 504 T
+(reference) 360 480 T
+FMENDPAGE
+%%EndPage: "629" 53
+%%Page: "630" 53
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(630) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Addr) 239.89 660 T
+(ess Parameters) 321.24 660 T
+1 18 Q
+(Declaration:) 108 624 T
+2 F
+(function\050int *var\051) 360 624 T
+1 F
+(Can change inside function:) 108 600 T
+(Y) 360 600 T
+(es) 371.19 600 T
+(Changes made inside function) 108 576 T
+(re\337ected in caller:) 108 552 T
+(See notes.) 360 552 T
+(Note:) 108 504 T
+-0.47 (Changes to the pointer itself are not re\337ected) 360 504 P
+(in the caller) 360 480 T
+(. Changes to the data pointed to) 443.94 480 T
+(can be made.) 360 456 T
+2 F
+(var = new_value; // Illegal) 360 432 T
+(*var = 1; // Legal) 360 408 T
+FMENDPAGE
+%%EndPage: "630" 54
+%%Page: "631" 54
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(c_to_cpp.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(631) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+4 36 Q
+(new) 206.54 660 T
+0 F
+( and) 266.54 660 T
+4 F
+(delete) 342.57 660 T
+0 F
+( operators) 428.52 660 T
+1 18 Q
+-0.39 (The) 108 624 P
+0 F
+-0.39 (new) 140.08 624 P
+1 F
+-0.39 ( operator creates a new variable from space in an area of memory called) 171.06 624 P
+(the heap.) 108 600 T
+2 12 Q
+(item) 172.78 580 T
+(*item_ptr;) 208.76 580 T
+(item_ptr = new item;) 172.78 556 T
+1 18 Q
+(It can allocate an array of items:) 108 528 T
+2 12 Q
+(item_array_ptr = new item[10];) 172.78 508 T
+1 18 Q
+2.07 (The) 108 480 P
+0 F
+2.07 (delete) 142.54 480 P
+1 F
+2.07 ( operator returns an area of memory to the heap. \050It should not be) 187.5 480 P
+(used after the) 108 456 T
+0 F
+(delete) 209.41 456 T
+1 F
+(.\051) 254.37 456 T
+2 12 Q
+(delete) 144 436 T
+5 F
+(pointer) 194.37 436 T
+1 F
+(;) 244.74 436 T
+(// Where) 269.07 436 T
+5 F
+(pointer) 313.7 436 T
+2 F
+( is a pointer to a simple object) 364.07 436 T
+5 F
+(pointer) 144 412 T
+2 F
+(=) 201.57 412 T
+(NULL;) 215.96 412 T
+1 18 Q
+(The) 108 384 T
+0 F
+( delete) 135.98 384 T
+1 F
+( operator also works for arrays as well:) 185.43 384 T
+2 12 Q
+(delete) 144 364 T
+5 F
+([]array_pointer) 194.37 364 T
+1 F
+(;) 302.31 364 T
+(// Where) 326.64 364 T
+5 F
+(pointer) 371.26 364 T
+2 F
+( is a pointer to a simple object) 421.64 364 T
+5 F
+(array_pointer) 144 340 T
+2 F
+(=) 244.74 340 T
+(NULL;) 259.14 340 T
+FMENDPAGE
+%%EndPage: "631" 55
+%%Trailer
+%%BoundingBox: 0 0 612 792
+%%Pages: 54 1
+%%DocumentFonts: Times-Bold
+%%+ Times-Roman
+%%+ Courier
+%%+ Times-Italic
+%%+ Times-BoldItalic
+%%+ Courier-Oblique

@@ -1,0 +1,519 @@
+# $TOOLS/menu - Common menu for all system users (using /bin/sh or /bin/ksh)
+#
+# -----------------------------------------------------------------------------
+# <<<<<<<<<< Modification History >>>>>>>>>>
+#   Date	Programmer	Description
+# 04/18/97	Brian Lomasky	Use svrmgrl instead of sqldba
+# 06/17/96	Brian Lomasky	Use logname instead of whoami for SunOS
+#				  compatibility
+# 11/17/95	Brian Lomasky	Display any notices for a database
+# 08/10/95	Brian Lomasky	Init ORACLEBS, ORACLEHS variables
+# 04/12/95	Brian Lomasky	Call replpath to modify PATH
+# 03/30/95	Brian Lomasky	Skip ENVNAME file if no file
+# 03/29/95	Brian Lomasky	Allow multiple APPL_TOP, ORACLE_BASE, and
+#				  ORACLE_HOME defintions for databases, Skip
+#				  database offline if oracle
+# 03/22/95	Brian Lomasky	Process for restricted bourne shell (/bin/rsh)
+# 03/10/95	Brian Lomasky	Add missing quotes around $action
+# 02/09/95	Brian Lomasky	Check for offline database status
+# 02/07/95	Brian Lomasky	Skip empty menu selections
+# 02/02/95	Brian Lomasky	Rewrite to use $TOOLS/database data file
+# 01/11/95	Brian Lomasky	Add TRAIN database
+# 12/23/94	Brian Lomasky	Original
+# -----------------------------------------------------------------------------
+
+# Define common TOOLS and DBA directories
+	TOOLS=/users/oracle/tools;export TOOLS
+	DBA=/users/oracle/dba;export DBA
+	exit=0
+
+# Exit if no menu data file exists
+	if [ ! -r $TOOLS/menu.dat ]
+	then
+		echo "Error:  No TOOLS/menu.dat file exists...\007"
+		exit=1
+	fi
+
+# See if menu system should run for this user
+	USERNAME=`whoami`
+	DBS=`awk -F: '{if ($1 == "'"$USERNAME"'") print $2}' $TOOLS/menu.dat`
+
+# Exit if user has no access to any databases
+	if [ "$DBS" = "" ]
+	then
+		echo "You have no access to any database\c"
+		echo " - Consult your system administrator\007"
+		exit=1
+	fi
+
+# Parse list of valid databases for each possible database - Define variables
+# indicating the status of each of the databases
+
+numdb=0
+DBSIDS=""
+ENVNAMES=""
+USRNAMES=""
+APPLTOPS=""
+ORACLEBS=""
+ORACLEHS=""
+DBSDESCS=""
+# Assume no access to database, SQL, or SQLDBA/SVRMGRL
+ACCESSDB=""
+ACCESSSQL=""
+ACCESSDBA=""
+ACCESSDESCS=""
+# (Lines are delimited by a ~ at the beginning of each line, a colon between
+#  each field, and a colon at the end of the line)
+ORIGIFS="$IFS"
+IFS="~"
+for LINE in `cat $TOOLS/database`
+do
+#	echo "DEBUG>LINE is now $LINE *"
+	# Extract the first parameter as the database SID
+	DBSID=`echo $LINE | awk -F: '{print $1}' -`
+	DBSIDS="$DBSIDS:$DBSID"
+	# Extract the second parameter as the environment file name
+	ENVNAME=`echo $LINE | awk -F: '{print $2}' -`
+	ENVNAMES="$ENVNAMES:$ENVNAME"
+	# Extract the third parameter as the AOL user name
+	USRNAME=`echo $LINE | awk -F: '{print $3}' -`
+	USRNAMES="$USRNAMES:$USRNAME"
+	# Extract the fourth parameter as the APPL_TOP definition
+	APPLTOP=`echo $LINE | awk -F: '{print $4}' -`
+	APPLTOPS="$APPLTOPS:$APPLTOP"
+	# Extract the fifth parameter as the ORACLE_BASE definition
+	ORACLEB=`echo $LINE | awk -F: '{print $5}' -`
+	ORACLEBS="$ORACLEBS:$ORACLEB"
+	# Extract the sixth parameter as the ORACLE_HOME definition
+	ORACLEH=`echo $LINE | awk -F: '{print $6}' -`
+	ORACLEHS="$ORACLEHS:$ORACLEH"
+	# Extract the seventh parameter as the Database menu Description
+	DBSDESC=`echo $LINE | awk -F: '{print $7}' -`
+	DBSDESCS="$DBSDESCS:$DBSDESC"
+	numdb=`expr $numdb + 1`
+	# Build string array of allowed access
+	OLDIFS="$IFS"
+	IFS=","
+	for i in $DBS
+	do
+		case $i in
+			$DBSID) ACCESSDB="$ACCESSDB:$DBSID"
+				ACCESSDESCS="$ACCESSDESCS:$DBSDESC";;
+			${DBSID}SQL) ACCESSSQL="$ACCESSSQL:$DBSID";;
+			${DBSID}DBA) ACCESSDBA="$ACCESSDBA:$DBSID";;
+		esac	
+	done
+	IFS="$OLDIFS"
+done
+IFS="$ORIGIFS"
+ACCESSDB="$ACCESSDB:"
+ACCESSDESCS="$ACCESSDESCS:"
+ACCESSSQL="$ACCESSSQL:"
+ACCESSDBA="$ACCESSDBA:"
+if [ $numdb -eq 0 ]; then
+    echo "Error:  No databases are defined on this computer\007"
+    exit 2
+fi
+#echo "Debug>numdb = $numdb"
+#echo "Debug>DBSIDS = $DBSIDS"
+#echo "Debug>ENVNAMES = $ENVNAMES"
+#echo "Debug>USRNAMES = $USRNAMES"
+#echo "Debug>APPLTOPS = $APPLTOPS"
+#echo "Debug>DBSDESCS = $DBSDESCS"
+#echo "Debug>ACCESSDB = $ACCESSDB"
+#echo "Debug>ACCESSDESCS = $ACCESSDESCS"
+#echo "Debug>ACCESSSQL = $ACCESSSQL"
+#echo "Debug>ACCESSDBA = $ACCESSDBA"
+
+# Set up the terminal:
+	if [ "$TERM" = "" ]
+	then
+		eval ` tset -s -Q -m ':?hp' `
+	else
+		eval ` tset -s -Q `
+	fi
+	stty erase "^H" kill "^U" intr "^C" eof "^D"
+	stty erase '^?'
+	stty hupcl ixon ixoff
+	tabs
+
+# Set up the shell environment:
+	set -u
+	#trap "echo 'logout'" 0
+
+# Set up the shell variables:
+	EDITOR=vi;export EDITOR
+	TERM=vt220;export TERM
+	if [ "$USERNAME" = "oracle" ]
+	then
+		ORACLE_TERM=vt220;export ORACLE_TERM
+		umask 177
+		HOME=/users/oracle;export HOME
+	fi
+	PATH=$PATH:.:$TOOLS;export PATH
+	b=`tput smso`
+	n=`tput rmso`
+	err="                ${b}----- Invalid selection"
+	err="$err - Please Try again -----${n}"
+	prmpt="                       Oracle Applications Menu System"
+	while [ $exit = 0 ]
+	do
+		clear
+		echo ""
+		echo "${b} $prmpt                       ${n}"
+		echo
+		echo "  Choose one of the following options:" 
+		echo ""
+		opt=0
+		# Display menu of allowed databases
+		ORIGIFS="$IFS"
+		IFS=":"
+		printed_line=0
+		for i in $ACCESSDESCS
+		do
+			if [ "$i" != "" ]
+			then
+				printed_line=1
+				opt=`expr $opt + 1`
+				# Fetch the corresponding database number
+				z=0
+				match=0
+				for j in $ACCESSDB
+				do
+					if [ "$j" != "" ]
+					then
+						z=`expr $z + 1`
+						if [ "$z" = "$opt" -a \
+							$match -eq 0 ]
+						then
+							match=1
+							access="$j"
+						fi
+					fi
+				done
+				if [ $match -eq 0 ]
+				then
+					echo " ${opt}.    $i"
+				else
+					# See if this database marked as offline
+					if [ -r $TOOLS/offline.$access -a \
+						"$USERNAME" != "oracle" ]
+					then
+						echo " ${opt}.    $i - ${b}CURRENTLY UNAVAILABLE${n}"
+					else
+						echo " ${opt}.    $i"
+					fi
+					# Display any special notice for this db
+					if [ -r $TOOLS/notice.$access ]
+					then
+						cat $TOOLS/notice.$access
+					fi
+				fi
+			fi
+		done
+		if [ $printed_line -eq 1 ]
+		then
+			echo ""
+			printed_line=0
+		fi
+		for i in $ACCESSSQL
+		do
+			if [ "$i" != "" ]
+			then
+				printed_line=1
+				opt=`expr $opt + 1`
+				# See if this database is marked as offline
+				if [ -r $TOOLS/offline.$i -a \
+					"$USERNAME" != "oracle" ]
+				then
+					echo " ${opt}.    ${b}SQL${n} for $i database - ${b}CURRENTLY UNAVAILABLE${n}"
+				else
+					echo " ${opt}.    ${b}SQL${n} for $i database"
+				fi
+			fi
+		done
+		if [ $printed_line -eq 1 ]
+		then
+			echo ""
+			printed_line=0
+		fi
+		for i in $ACCESSDBA
+		do
+			if [ "$i" != "" ]
+			then
+				printed_line=1
+				opt=`expr $opt + 1`
+				echo " ${opt}.    ${b}SQLDBA${n} for $i database"
+			fi
+		done
+		if [ $printed_line -eq 1 ]
+		then
+			echo ""
+			printed_line=0
+		fi
+		IFS="$ORIGIFS"
+		echo " P.    Change your password"
+		echo ""
+		echo " E.    Exit"
+		echo ""
+		prmp="  Enter the number corresponding to your choice."
+		deflt="The default is ${b}E${n} :"
+		echo "  $prmp $deflt \c"
+		read reply
+		if test "$reply" = ""; then reply=E
+		fi
+		reply=`echo $reply | tr '[a-z]' '[A-Z]'`
+		case $reply in
+		xxx)	echo ""
+			echo "$err"
+			echo ""
+			sleep 1
+			continue
+			;;
+		P)	passwd
+			;;
+		E)	exit=1
+			;;
+		*)	opt=0
+			indx=1
+			# See if reply matches any of the database numbers
+			match=0
+			action=""
+			access=""
+			ORIGIFS="$IFS"
+			IFS=":"
+			for i in $ACCESSDB
+			do
+				if [ "$i" != "" ]
+				then
+					opt=`expr $opt + 1`
+					if [ "$opt" = "$reply" -a $match -eq 0 ]
+					then
+						match=1
+						action="DB"
+						access="$i"
+						IFS="$ORIGIFS"
+						# Extract index of matching SID
+						indx=`echo "$DBSIDS" | awk -F: \
+							"{for (x=1; x<=NF; x++)
+							if (\\$x == \\"$i\\")
+							print x}" -`
+						# Extract environment file name
+						ENVNAME=`echo $ENVNAMES | awk \
+							-F: \
+							"{print \\$\$indx}" -`
+						# Extract APPL_TOP definition
+						APPLTOP=`echo $APPLTOPS | awk \
+							-F: \
+							"{print \\$\$indx}" -`
+						# Extract ORACLE_BASE definition
+						ORACLEB=`echo $ORACLEBS | awk \
+							-F: \
+							"{print \\$\$indx}" -`
+						# Extract ORACLE_HOME definition
+						ORACLEH=`echo $ORACLEHS | awk \
+							-F: \
+							"{print \\$\$indx}" -`
+						IFS=":"
+					fi
+				fi
+			done
+			if [ $match -eq 0 ]
+			then
+				indx=1
+				for i in $ACCESSSQL
+				do
+					if [ "$i" != "" ]
+					then
+						opt=`expr $opt + 1`
+						if [ "$opt" = "$reply" -a \
+							$match -eq 0 ]
+						then
+							match=1
+							action="SQL"
+							access="$i"
+							IFS="$ORIGIFS"
+							# Extract index of
+							# matching SID
+							indx=`echo "$DBSIDS" |
+								awk -F: \
+								"{for (x=1; \
+								x<=NF; x++)
+								if (\\$x == \
+								\\"$i\\")
+								print x}" -`
+							# Extract environment
+							# file name
+							ENVNAME=`echo $ENVNAMES | awk -F: "{print \\$\$indx}" -`
+							# Extract APPL_TOP
+							# definition
+							APPLTOP=`echo $APPLTOPS | awk -F: "{print \\$\$indx}" -`
+							# Extract ORACLE_BASE
+							# definition
+							ORACLEB=`echo $ORACLEBS | awk -F: "{print \\$\$indx}" -`
+							# Extract ORACLE_HOME
+							# definition
+							ORACLEH=`echo $ORACLEHS | awk -F: "{print \\$\$indx}" -`
+							IFS=":"
+						fi
+					fi
+				done
+			fi
+			if [ $match -eq 0 ]
+			then
+				indx=1
+				for i in $ACCESSDBA
+				do
+					if [ "$i" != "" ]
+					then
+						opt=`expr $opt + 1`
+						if [ "$opt" = "$reply" -a \
+							$match -eq 0 ]
+						then
+							match=1
+							action="DBA"
+							access="$i"
+							IFS="$ORIGIFS"
+							# Extract index of
+							# matching SID
+							indx=`echo "$DBSIDS" |
+								awk -F: \
+								"{for (x=1; \
+								x<=NF; x++)
+								if (\\$x == \
+								\\"$i\\")
+								print x}" -`
+							# Extract environment
+							# file name
+							ENVNAME=`echo $ENVNAMES | awk -F: "{print \\$\$indx}" -`
+							# Extract APPL_TOP
+							# definition
+							APPLTOP=`echo $APPLTOPS | awk -F: "{print \\$\$indx}" -`
+							# Extract ORACLE_BASE
+							# definition
+							ORACLEB=`echo $ORACLEBS | awk -F: "{print \\$\$indx}" -`
+							# Extract ORACLE_HOME
+							# definition
+							ORACLEH=`echo $ORACLEHS | awk -F: "{print \\$\$indx}" -`
+							IFS=":"
+						fi
+					fi
+				done
+			fi
+			IFS=""
+			# See if this database is marked as being offline
+			if [ "$action" = "DB" -a $match -eq 1 -a \
+				-r $TOOLS/offline.$access -a \
+				"$USERNAME" != "oracle" ]
+			then
+				err="Error:  Database $access is currently unavailable, Please try again"
+				match=0
+			fi
+			if [ "$action" = "SQL" -a $match -eq 1 -a \
+				-r $TOOLS/offline.$access -a \
+				"$USERNAME" != "oracle" ]
+			then
+				err="Error:  Database $access is currently unavailable, Please try again"
+				match=0
+			fi
+			if [ $match -eq 0 ]
+			then
+				echo ""
+				echo "$err\007"
+				echo ""
+				sleep 1
+			else
+				ORACLE_BASE=$ORACLEB;export ORACLE_BASE
+				ORACLE_HOME=$ORACLEH;export ORACLE_HOME
+				# Set the values for $1, $2, and $3 to pass
+				# to replpath
+				set ORACLE_HOME $ORACLE_HOME /bin
+				. $TOOLS/replpath
+				#PATH=$PATH:$ORACLE_HOME/bin;export PATH
+				APPL_TOP=$APPLTOP;export APPL_TOP
+				if [ "$USERNAME" != "oracle" ]
+				then
+					HOME=$APPL_TOP;export HOME
+				fi
+				pref=$HOME/.preferences
+				if test ! -f ${pref}; then
+					clear
+					echo "Preferences file was not found" \
+						"- assuming first login..."
+					echo ""
+					echo "  Setting up your preferences..."
+					echo ""
+					echo "  What kind of terminal are" \
+						"you on?"
+					trm=$TERM
+					echo "    (It is currently set to $trm)"
+					echo "  Enter one of the following:"
+					echo "    vt220"
+					echo "    vt100"
+					echo "    xterm"
+					read newtrm
+					if test "$newtrm" = ""; 
+						then newtrm=$trm
+					fi
+					echo "TERM=$newtrm;export TERM" >> $pref
+					case $newtrm in
+						xterm) fnd_crt=VT100XGL;;
+						vt220) fnd_crt=VT220GL;;
+						vt100) fnd_crt=VT100GL;;
+					esac 
+					echo "  Your Applications terminal" \
+						"map is $fnd_crt"
+					echo "FND_CRT=$fnd_crt;export FND_CRT" \
+						>> $pref
+					FND_CRT=$fnd_crt;export FND_CRT
+				fi
+				case "$action" in
+				DB)	if [ "$ENVNAME" != "" ]; then
+						. $APPL_TOP/$ENVNAME.env
+					fi
+					ORACLE_SID=$access;export ORACLE_SID 
+					ORAENV_ASK=NO
+					. oraenv
+					ORAENV_ASK=
+					. $HOME/.preferences 
+					found $FND_CRT
+					;;
+				SQL)	if [ "$ENVNAME" != "" ]; then
+						. $APPL_TOP/$ENVNAME.env
+					fi
+					ORACLE_SID=$access;export ORACLE_SID 
+					ORAENV_ASK=NO
+					. oraenv
+					ORAENV_ASK=
+					. $HOME/.preferences 
+					sqlplus
+					;;
+				DBA)	if [ "$ENVNAME" != "" ]; then
+						. $APPL_TOP/$ENVNAME.env
+					fi
+					ORACLE_SID=$access;export ORACLE_SID 
+					ORAENV_ASK=NO
+					. oraenv
+					ORAENV_ASK=
+					. $HOME/.preferences 
+					if [ -r $ORACLE_HOME/bin/sqldba ]
+					then
+						prg='sqldba lmode=y'
+					else
+						prg=svrmgrl
+					fi
+					$prg
+					;;
+				*)	echo ""
+					echo "Invalid action of $action"
+					echo ""
+					sleep 2
+				esac
+			fi
+			;;
+		esac
+	done
+	if [ "$SHELL" = "/bin/rsh" ]
+	then
+		exit
+	fi

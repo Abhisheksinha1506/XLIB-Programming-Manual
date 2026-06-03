@@ -1,0 +1,19 @@
+<HTML>
+<HEAD>
+<TITLE>Favorite Games</TITLE>
+<BODY>
+<%
+
+' The following line of code increments the FavGameCounter_Doom
+' counter in the gobjOptionCounter object and returns the new value
+' of the counter. Note, that if FavGameCounter_Doom does not yet
+' exist in the gobjOptionCounter object, the returned value below
+' is 1.
+%>
+You are user number 
+<%= gobjOptionCounter.Increment("FavGameCounter_Doom") %>
+to vote for Doom as your favorite game.<BR>
+
+%>
+.
+.

@@ -1,0 +1,174 @@
+＊＊＊　ＫＤ　（漢字ドライバー）　ＪＩＳフォントのテストファイル　＊＊＊
+This is a test file for JIS-encoded Kanji font.
+
+Let's first see English alphabets in Kanji font:
+You should see ABCD ...abcd..
+
+ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ
+ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ
+
+Roman numerals in Kanji font:
+Are 01234..9 displayed?
+
+０１２３４５６７８９
+
+Punctuations, special symbols:
+
+This is equivalent to a "period" of English. ------ 。
+Question mark ------------------------------------- ？
+Quotation marks ----------------------------------- 「」
+Double quotation marks ---------------------------- 『』
+Yen symbol ---------------------------------------- ￥
+Centigrade symbol --------------------------------- ℃
+Male/female symbol -------------------------------- ♂♀
+Open/filled stars --------------------------------- ☆★
+Open/filled/double circles ------------------------ ○●◎
+Open/filled diamonds ------------------------------ ◇◆
+Open/filled squares ------------------------------- □■
+Open/filled triangles ----------------------------- △▲
+Open/filled inverted triangles -------------------- ▽▼
+some sort of a symbol ----------------------------- ※
+Japanese Post Office symbol ----------------------- 〒
+
+Greek alphabets:
+
+ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ
+ρστυφχψωαβγδεζηθικλμνξοπ
+
+Russian alphabets:
+
+АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ
+абвгдеёжзийклмнопрстуфхцчшщъыьэюя
+
+First 40 characters of JIS level-1 Kanjis:
+
+亜唖娃阿哀愛挨姶逢葵茜穐悪握渥旭葦芦鯵梓
+圧斡扱宛姐虻飴絢綾鮎或粟袷安庵按暗案闇鞍
+
+First 40 characters of JIS level-2 Kanjis:
+
+弌丐丕个丱丶丼丿乂乖乘亂亅豫亊舒弍于亞亟
+亠亢亰亳亶从仍仄仆仂仗仞仭仟价伉佚估佛佝
+
+＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊
+JIS level-2 font cache test -- Following chars are among the last
+16 level-2 characters loaded.  There should not be disk access to read font.
+Of course, if you are using "dmore" on your PC, this text file itself
+is being read from disk, so disk reads will happen for that.  If you
+really want to test it, upload this file to your host computer, and
+do "cat" on this file.  Careful for not doing Control-C at a bad time.
+
+佛剋剌      These are 7 JIS level-2 characters
+仟价伉佚    which don't have to be reread from disk.
+
+亜唖娃阿哀愛挨姶逢葵茜穐悪握渥旭葦芦鯵梓  These are 40 JIS level-1 chars.
+圧斡扱宛姐虻飴絢綾鮎或粟袷安庵按暗案闇鞍  Just inserted here for fun.
+
+佛剋剌      These are 7 JIS level-2 characters
+仟价伉佚    which don't have to be reread from disk.
+
+亜唖娃阿哀愛挨姶逢葵茜穐悪握渥旭葦芦鯵梓  These are 40 JIS level-1 chars.
+圧斡扱宛姐虻飴絢綾鮎或粟袷安庵按暗案闇鞍  Just inserted here for fun.
+
+佛剋剌      These are 7 JIS level-2 characters
+仟价伉佚    which don't have to be reread from disk.
+
+亜唖娃阿哀愛挨姶逢葵茜穐悪握渥旭葦芦鯵梓  These are 40 JIS level-1 chars.
+圧斡扱宛姐虻飴絢綾鮎或粟袷安庵按暗案闇鞍  Just inserted here for fun.
+
+佛剋剌      These are 7 JIS level-2 characters
+仟价伉佚    which don't have to be reread from disk.
+
+亜唖娃阿哀愛挨姶逢葵茜穐悪握渥旭葦芦鯵梓  These are 40 JIS level-1 chars.
+圧斡扱宛姐虻飴絢綾鮎或粟袷安庵按暗案闇鞍  Just inserted here for fun.
+
+佛剋剌      These are 7 JIS level-2 characters
+仟价伉佚    which don't have to be reread from disk.
+
+亜唖娃阿哀愛挨姶逢葵茜穐悪握渥旭葦芦鯵梓  These are 40 JIS level-1 chars.
+圧斡扱宛姐虻飴絢綾鮎或粟袷安庵按暗案闇鞍  Just inserted here for fun.
+
+佛剋剌      These are 7 JIS level-2 characters
+仟价伉佚    which don't have to be reread from disk.
+
+亜唖娃阿哀愛挨姶逢葵茜穐悪握渥旭葦芦鯵梓  These are 40 JIS level-1 chars.
+圧斡扱宛姐虻飴絢綾鮎或粟袷安庵按暗案闇鞍  Just inserted here for fun.
+
+佛剋剌      These are 7 JIS level-2 characters
+仟价伉佚    which don't have to be reread from disk.
+
+亜唖娃阿哀愛挨姶逢葵茜穐悪握渥旭葦芦鯵梓  These are 40 JIS level-1 chars.
+圧斡扱宛姐虻飴絢綾鮎或粟袷安庵按暗案闇鞍  Just inserted here for fun.
+
+佛剋剌      These are 7 JIS level-2 characters
+仟价伉佚    which don't have to be reread from disk.
+
+亜唖娃阿哀愛挨姶逢葵茜穐悪握渥旭葦芦鯵梓  These are 40 JIS level-1 chars.
+圧斡扱宛姐虻飴絢綾鮎或粟袷安庵按暗案闇鞍  Just inserted here for fun.
+
+
+Now, let's see the last 40 chars of level-2 font:
+
+黐黔黜點黝黠黥黨黯黴黶黷黹黻黼黽鼇鼈皷鼕
+鼡鼬鼾齊齒齔齣齟齠齡齦齧齬齪齷齲齶龕龜龠
+
+Geez, who uses these characters, I don't know even hot to read these
+characters.  But, it's good to know that they are there in case we need
+them someday.
+
+＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊
+Let's do that level-2 cache test again.
+
+佛剋剌      These are 7 JIS level-2 characters
+仟价伉佚    which don't have to be reread from disk.
+
+亜唖娃阿哀愛挨姶逢葵茜穐悪握渥旭葦芦鯵梓  These are 40 JIS level-1 chars.
+圧斡扱宛姐虻飴絢綾鮎或粟袷安庵按暗案闇鞍  Just inserted here for fun.
+
+佛剋剌      These are 7 JIS level-2 characters
+仟价伉佚    which don't have to be reread from disk.
+
+亜唖娃阿哀愛挨姶逢葵茜穐悪握渥旭葦芦鯵梓  These are 40 JIS level-1 chars.
+圧斡扱宛姐虻飴絢綾鮎或粟袷安庵按暗案闇鞍  Just inserted here for fun.
+
+佛剋剌      These are 7 JIS level-2 characters
+仟价伉佚    which don't have to be reread from disk.
+
+亜唖娃阿哀愛挨姶逢葵茜穐悪握渥旭葦芦鯵梓  These are 40 JIS level-1 chars.
+圧斡扱宛姐虻飴絢綾鮎或粟袷安庵按暗案闇鞍  Just inserted here for fun.
+
+佛剋剌      These are 7 JIS level-2 characters
+仟价伉佚    which don't have to be reread from disk.
+
+亜唖娃阿哀愛挨姶逢葵茜穐悪握渥旭葦芦鯵梓  These are 40 JIS level-1 chars.
+圧斡扱宛姐虻飴絢綾鮎或粟袷安庵按暗案闇鞍  Just inserted here for fun.
+
+佛剋剌      These are 7 JIS level-2 characters
+仟价伉佚    which don't have to be reread from disk.
+
+亜唖娃阿哀愛挨姶逢葵茜穐悪握渥旭葦芦鯵梓  These are 40 JIS level-1 chars.
+圧斡扱宛姐虻飴絢綾鮎或粟袷安庵按暗案闇鞍  Just inserted here for fun.
+
+佛剋剌      These are 7 JIS level-2 characters
+仟价伉佚    which don't have to be reread from disk.
+
+亜唖娃阿哀愛挨姶逢葵茜穐悪握渥旭葦芦鯵梓  These are 40 JIS level-1 chars.
+圧斡扱宛姐虻飴絢綾鮎或粟袷安庵按暗案闇鞍  Just inserted here for fun.
+
+★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★
+Spot check for other JIS level-2 characters:
+
+わたしの名前は　大沢五住　とかきます。　しかし、戸籍上の正式な書き方は
+　　　　　　　　大澤五住　です。　これは”澤”がＪＩＳの第二水準にはい
+っており、ちょっと画数が多くて覚えにくいためです。
+
+I have noticed that somebody from Keio University wrote "慶応" as "慶應".
+
+これでＪＩＳ　ｌｅｖｅｌ−１，２フォントのテストを終わります。
+ＫＤについてコメントなどありましたら、下記のアドレスにおくって
+ください。
+
+大澤五住
+ｉｚｕｍｉ＠ｖｉｏｌｅｔ．ｂｅｒｋｅｌｅｙ．ｅｄｕ
+★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★
+

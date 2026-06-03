@@ -1,0 +1,9 @@
+<%
+For Each strKey in Application.Contents
+%>
+   The next item in Application's Contents collection<BR>
+   has <%= strKey %> as its key and
+   <%= Application.Contents(strKey) %>
+   as its value.<P>
+<%
+Next

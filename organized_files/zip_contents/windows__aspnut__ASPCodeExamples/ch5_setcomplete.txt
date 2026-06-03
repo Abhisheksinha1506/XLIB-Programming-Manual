@@ -1,0 +1,33 @@
+<%
+
+' The following code tests the result from a method call
+' to a custom server component that attempts to remove
+' a book from the an inventory table and then tests the
+' results from a credit card check.
+
+' Based on this code and the segment that follows it, the script
+' will call either the SetAbort or the SetComplete method of 
+' the ObjectContext object.
+
+' Attempt to sell 2 copies of the book Animal Farm.
+intBooks = MyInventory.SellBook("Animal Farm", 2)
+
+' Check the credit card given by the client.
+intCheckCC = MyCreditChecker.ChkCard("0001231234")
+
+If intBooks = 2 And intCheckCC = 0 Then
+
+	' Complete the transaction. Two copies of the book 
+	' are in the inventory and the credit card checks out.
+	ObjectContext.SetComplete
+
+Else
+
+	' Abort the transaction. Either there are not two 
+	' copies of the book in the inventory or the credit 
+	' card did not check out.
+	ObjectContext.SetAbort
+
+End If
+
+%>

@@ -1,0 +1,138 @@
+<HTML>
+<HEAD>
+<TITLE>Errata for Software Portability with imake</TITLE>
+</HEAD>
+<BODY>
+<H2>Errata for "Software Portability with imake"</H2>
+<HR>
+
+<P>This is the errata sheet for the
+<A HREF="http://www.ora.com">O'Reilly & Associates</A>
+handbook
+<A HREF="http://www.ora.com/catalog/imake2/">
+<I>Software Portability with imake</I></A>, 2nd edition.
+(For the 1st edition errata, see the
+<A HREF=1stEdition/index.html>1st edition archive</A>.)
+
+<P>
+Errata list:
+<UL>
+<LI>
+<A HREF=#backquote>Backquote problems</A>
+<LI>
+<A HREF=#imakesubcmdhelper>ImakeSubCmdHelper problem</A>
+</UL>
+
+<HR>
+
+<A NAME=backquote></A>
+<P>
+Backquote characters look like regular single quote characters.
+(They're not quite the same, but they're difficult to distinguish
+from single quotes.)
+There are five instances where these occur:
+<P>
+Chapter 6, page 114.
+The command that looks like this:
+<PRE>
+    % touch 'find . -type d -print | sed 's:$:/Imakefile:''
+</PRE>
+should look like this:
+<PRE>
+    % touch `find . -type d -print | sed 's:$:/Imakefile:'`
+</PRE>
+<P>
+Chapter 11, page 187.
+The command that looks like this:
+<PRE>
+    % vi 'grep -l "include.*Lib\.rules" *.cf'
+</PRE>
+should look like this:
+<PRE>
+    % vi `grep -l "include.*Lib\.rules" *.cf`
+</PRE>
+<P>
+Chapter 16, page 286.
+The command that looks like this:
+<PRE>
+    % touch 'ls *.cf|sed 's/\.cf$/.p-cf/''
+</PRE>
+should look like this:
+<PRE>
+    % touch `ls *.cf|sed 's/\.cf$/.p-cf/'`
+</PRE>
+<P>
+Appendix B, page 326.
+The command that looks like this:
+<PRE>
+    cc -c -O -I../../include './ccimake' imake.c
+</PRE>
+should look like this:
+<PRE>
+    cc -c -O -I../../include `./ccimake` imake.c
+</PRE>
+<P>
+Appendix B, page 329.
+The command that looks like this:
+<PRE>
+    cc -c -Dbrandxyz -O -I../../include './ccimake' imake.c
+</PRE>
+should look like this:
+<PRE>
+    cc -c -Dbrandxyz -O -I../../include `./ccimake` imake.c
+</PRE>
+
+<HR>
+
+<A NAME=imakesubcmdhelper></A>
+<P>
+Chapter 15, page 280 and Chapter 16, page 287.
+The modification to ImakeSubCmdHelper (in Imake.rules) is incorrect.
+Initially, ImakeSubCmdHelper looks like this:
+
+<PRE>
+    #ifdef UseInstalled
+    #define ImakeSubCmdHelper $(IMAKE_CMD)
+    #else
+    #define ImakeSubCmdHelper $(IMAKE) -I$(IMAKEPREFIX)$(IRULESRC) $(IMAKE_DEFINES)
+    #endif
+</PRE>
+
+<P>
+Pages 280 and 287 say ImakeSubCmdHelper should be modified to look like this:
+
+<PRE>
+    #ifdef UseInstalled
+    #define ImakeSubCmdHelper $(IMAKE_CMD)
+    #else
+    #define ImakeSubCmdHelper $(IMAKE) \
+            -I$(IMAKEPREFIX)$(PRIVCONFIGDIR) -I$(PUBCONFIGDIR) \
+            $(IMAKE_DEFINES)
+    #endif
+</PRE>
+
+<P>
+The correct modification to ImakeSubCmdHelper is as follows (essentially,
+remove lines 1, 2, 3, and 7 from the incorrect modification):
+
+<PRE>
+    #define ImakeSubCmdHelper $(IMAKE) \
+            -I$(IMAKEPREFIX)$(PRIVCONFIGDIR) -I$(PUBCONFIGDIR) \
+            $(IMAKE_DEFINES)
+</PRE>
+
+<P>
+<HR>
+Go to <A HREF=index.html>main imake-book</A> page
+<!-- websig begin -->
+<HR>
+Document written by:
+<A HREF="http://www.primate.wisc.edu/people/dubois">Paul DuBois</A>,
+<A HREF="mailto:dubois@primate.wisc.edu">dubois@primate.wisc.edu</A>
+<BR>
+Last updated:
+Friday, 18 October 1996 10:27
+<BR>
+<!-- websig end -->
+</BODY>
+</HTML>

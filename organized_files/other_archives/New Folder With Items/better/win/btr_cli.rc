@@ -1,0 +1,15 @@
+/*
+ * Copyright Gradient Technologies, Inc. (1991, 1992, 1993, 1994)
+ */
+/*
+ */
+/*
+ * 
+ * 
+ */
+; Simple resource file to offer icons for the "QuickWin"
+; generated programs.
+
+FRAMEICON ICON better.ico
+CHILDICON ICON better.ico
+

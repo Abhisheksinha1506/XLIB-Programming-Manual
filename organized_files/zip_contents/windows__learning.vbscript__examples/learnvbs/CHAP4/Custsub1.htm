@@ -1,0 +1,39 @@
+<HTML>
+ <HEAD>
+  <SCRIPT LANGUAGE="vbscript">
+   Dim CRLF
+   CRLF = Chr(13) & Chr(10)
+
+   Sub cmdButton1_OnClick
+    Call showAlertBox(Top.cmdButton1.Value)
+   End Sub
+
+   Sub cmdButton2_OnClick
+    showAlertBox Top.cmdButton2.Value 
+   End Sub
+
+   Sub cmdButton3_OnClick
+    showAlertBox Top.cmdButton3.Value 
+   End Sub
+
+   Sub showAlertBox(strButtonValue)
+    dim strMessage
+    strMessage = "This is to let you know " & CRLF
+    strMessage = strMessage & "you just pressed the button" & CRLF
+    strMessage = strMessage & "marked " & strButtonValue
+    Alert strMessage
+   End Sub
+
+
+  </SCRIPT>
+ </HEAD>
+
+
+ <BODY BGCOLOR="white">
+  <CENTER>
+   <INPUT TYPE="button" NAME="cmdButton1" VALUE="First Button"><P>
+   <INPUT TYPE="button" NAME="cmdButton2" VALUE="Second Button"><P>
+   <INPUT TYPE="button" NAME="cmdButton3" VALUE="Third Button"><P>
+  </CENTER>
+ </BODY>
+</HTML>

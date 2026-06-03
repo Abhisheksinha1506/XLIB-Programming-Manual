@@ -1,0 +1,5 @@
+This is a test 
+of the double double word checker
+it even checks for doubled
+doubled words across lines
+and so on and so on.

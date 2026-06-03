@@ -1,0 +1,21 @@
+/*
+ * Copyright Gradient Technologies, Inc. (1991, 1992, 1993, 1994)
+ */
+DLGINCLUDE RCDATA DISCARDABLE
+BEGIN
+    "DIALOGS.H\0"
+END
+
+ID_OK_SERVER DIALOG 12, 48, 265, 108
+STYLE DS_MODALFRAME | WS_MINIMIZEBOX | WS_POPUP | WS_VISIBLE | WS_CAPTION | 
+    WS_SYSMENU
+CAPTION "PC-DCE OK Banking Server Program"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "START", IDOK, 143, 8, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 202, 8, 50, 14
+    LISTBOX         ID_STATUS, 9, 39, 245, 61, WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Server name for CDS export is:", 103, 14, 2, 118, 8
+    LTEXT           "Server message log:", 104, 10, 26, 77, 8
+    LTEXT           "/.:/banking_gnomad", 107, 42, 13, 85, 8
+END

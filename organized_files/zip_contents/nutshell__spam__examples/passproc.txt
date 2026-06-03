@@ -1,0 +1,39 @@
+# Original filename: password.procmailrc
+#
+# Define important variables:
+SHELL=/bin/sh
+MYNAME=alansz			# My login name
+FRIEND_LIST=$HOME/.myfriends	# My file of friendly addresses
+FILTER_PASSWD=oodles		# My filter password
+
+:0
+* !^FROM_DAEMON			# Don't reply to daemons or myself
+* !^From +$MYNAME
+{
+  FROM=`formail -rx "To:"`	# Get the sender's address
+
+  :0				# If it's a friend, keep the message
+  * ? egrep $FROM $FRIEND_LIST
+  $DEFAULT
+
+  :0				# If it has the password,
+  * $ Subject:.*$FILTER_PASSWD
+  {
+    :0c				# keep it and...
+    $DEFAULT
+    :0				# make this person a friend
+    |echo $FROM >> $FRIEND_LIST
+  }
+
+  :0				# Otherwise bounce it.
+  | (formail -rkA"Precedence: junk"; \
+     echo "Your message is being returned. Due to the large amount of spam"; \
+     echo "I've had to deal with, I now only accept email from people"; \
+     echo "that I've ok'd. How do you become a person I've ok'd? Easy."; \
+     echo "Just send your mail back to me with $FILTER_PASSWD in"; \
+     echo "the Subject header. Once you do that once, my filter will"; \
+     echo "recognize you, and you won't have to do it again unless you"; \
+     echo "change email addresses. Sorry for the trouble."; \
+    ) | $SENDMAIL -t
+}
+

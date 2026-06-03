@@ -1,0 +1,35 @@
+<HTML>
+ <HEAD>
+  <SCRIPT LANGUAGE="vbscript">
+   Sub DoRightFrame()
+    Top.RightFrame.Document.Open
+    Top.RightFrame.Document.Write "<BODY BGCOLOR='white'>"
+    Top.RightFrame.Document.Write "<H2>Right Frame</H2></BODY></HTML>"
+    Top.RightFrame.Document.Close
+   End Sub
+
+   Sub cmdWriteItNow_OnClick
+   dim strToWrite
+   strToWrite = Document.frmStuffToWrite.txtWriteString.Value
+
+    Top.RightFrame.Document.Open
+     Top.RightFrame.Document.Write "<BODY BGCOLOR='white'>"
+     Top.RightFrame.Document.Write "<H2>Right Frame</H2>"
+     Top.RightFrame.Document.Write "<CENTER><H3>" & strToWrite
+     Top.RightFrame.Document.Write "</H3></CENTER></BODY></HTML>"
+    Top.RightFrame.Document.Close
+   End Sub
+
+
+  </SCRIPT>
+ </HEAD>
+
+
+ <BODY BGCOLOR="white" OnLoad="DoRightFrame" LANGUAGE="vbscript">
+  <H2>Left Frame</H2>
+  <FORM NAME="frmStuffToWrite">
+   <INPUT TYPE="text" NAME="txtWriteString">
+   <INPUT TYPE="button" NAME="cmdWriteItNow" VALUE="Show Right Frame">
+  </FORM>
+ </BODY>
+</HTML>

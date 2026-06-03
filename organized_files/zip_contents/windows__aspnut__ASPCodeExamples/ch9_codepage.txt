@@ -1,0 +1,27 @@
+<%
+
+' In the following code, assume that the original code page setting
+' is 1252 for American English. The example demonstrates the use of
+' the CodePage property of the Session object to temporarily set the
+' character set to Chinese so the text sent to the browser uses the
+' Chinese character set:
+Dim uintOrigCodePage
+Dim uintChineseCodePage
+
+uintChineseCodePage = 950
+uintOrigCodePage = Session.CodePage
+
+Session.CodePage = uintChineseCodePage
+%>
+' +------------------------------------------------------------+
+' | This text is sent to the client browser using chinese 	|
+' | character set.							|
+' +------------------------------------------------------------+
+<%
+
+' Remember to reset your CodePage property if you don't want the
+' rest of of the text created and placed into the HTML stream to be
+' displayed using the new character set.
+Session.CodePage = uintOrigCodePage
+
+%>

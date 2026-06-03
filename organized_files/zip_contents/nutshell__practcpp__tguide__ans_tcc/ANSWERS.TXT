@@ -1,0 +1,187 @@
+Files
+
+Chapter 4
+
+    1	ssn
+    2	bige
+    3	rect
+    4	hello
+
+Chapter 5
+
+    1	faren
+    2	sphere
+    3	rect
+    4	mile
+    5	minutes
+    6 	hours
+
+Chapter 6
+    
+    1	dist
+    2	grades
+    3	grades2
+    4	change
+    5	leap
+    6	hours
+
+Chapter 7
+
+    1	units
+    2	date
+    3	serial
+    4	sales
+    5	prime
+    6	count
+
+Chapter 8
+
+    1	check
+    2	resist
+    3	ave
+    4	table
+    5	vowel
+    6	words
+    7	words2
+
+Chapter 9
+    
+    1	words
+    2	begins
+    3	count
+    4	hash
+    5	max
+    6	dash
+
+Chapter 10
+
+    1	bool
+    2	ten
+    3	digit
+    4	swap
+
+Chapter 11
+
+    1	graph
+    2	graph
+    3	graph
+    4	count
+    5	split
+    6	pack
+
+Chapter 12
+
+    1	names
+    2	time
+    3	air
+
+Chapter 13
+
+    1	parity
+    2	check
+    3	queue
+    4	set
+    5	flash
+
+Chapter 14
+
+    1	two
+    2	phd
+    3	pstack
+    4	line
+
+Chapter 15
+	
+    1	zero
+    2	first
+
+Chapter 16
+
+    1	lines
+    2	expand
+    3	three
+    4	conv
+    5	strip
+    6	See Problem 26-3, mail
+
+Chapter 17
+
+    1	---- not done ----
+    2	---- not done ----
+    3	sum
+    4	bit
+    5	memcpy
+
+Chapter 18
+
+    1	fract
+    2	-- Solved by Problem 19-2 fixed
+    3	sparse
+    4	time
+    5	date
+    6	---- not done ----
+
+Chapter 19
+
+    1	float	(done for add/subtract only)
+    2	fixed
+
+Chapter 20
+
+    1	xref
+    2	single
+    3	double
+    4	tree
+
+Chapter 21
+
+    1	last
+    2	string
+    3	shape
+    4	---- not done ----
+    5	numb
+
+Chapter 22
+
+    1	queue
+    2	fract
+    3	check
+    4	letter
+
+Chapter 23
+    1	print
+    2	search
+    3	Solved by Program 20-4 tree
+    4	Solved by Program 20-1 xref
+
+Chapter 24
+
+    1	min
+    2	array
+    3	set
+
+Chapter 25
+
+    No programming problems
+
+Chapter 26
+
+    1	double
+    2	bad
+    3   mail
+    4   ---- no answer -- 
+	(See Chapter 20-1:xref for a cross reference program)
+    5   split
+
+ChapTer 27
+    
+    1	---- no answer ---
+
+Chapter 28
+
+    No programming problems
+
+Chapter 29
+
+    No programming problems
+

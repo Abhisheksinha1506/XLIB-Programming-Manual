@@ -1,0 +1,31 @@
+<%
+
+' Dimension local variables. 
+Dim fsoObject		' FileSystemObject
+Dim filObject		' File Object
+Dim fdrObject		' Folder Object
+Dim strFileParent	' Parent folder of file object.
+Dim strFolderParent	' Parent folder of folder object.
+
+' Instantiate the FileSystemObject variable.
+Set fsoObject = Server.CreateObject("Scripting.FileSystemObject")
+' Using the GetFile method of fsoObject, initialize the File object.
+Set filObject = _
+fsoObject.GetFile("d:\docs\test.txt")
+
+' Retrieve the name of the folder which contains the file Test.TXT.
+' In this example, the value of strFileParent is "docs."
+strFileParent = filObject.ParentFolder
+' Using the GetFolder method of fsoObject, initialize the Folder
+' object.
+Set fdrObject = _
+fsoObject.GetFolder("d:\mystuff\docs")
+
+' Retrieve the name of the folder which contains the folder "docs."
+' In this example, the value of strFileParent is "mystuff."
+strFolderParent = fdrObject.ParentFolder
+.
+.
+.
+
+%>

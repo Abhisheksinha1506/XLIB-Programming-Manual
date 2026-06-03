@@ -1,0 +1,196 @@
+
+<SCRIPT LANGUAGE="VBScript">
+<!--
+dim ListData(4)
+dim ComboData(5)
+ListData(0) = "The First List Item"
+ListData(1) = "The Second List Item"
+ListData(2) = "The Third List Item"
+ListData(3) = "The Fourth List Item"
+ListData(4) = "The Fifth List Item"
+
+ComboData(0) = "The First Combo Item"
+ComboData(1) = "The Second Combo Item"
+ComboData(2) = "The Third Combo Item"
+ComboData(3) = "The Fourth Combo Item"
+ComboData(4) = "The Fifth Combo Item"
+ComboData(5) = "The Sixth Combo Item"
+
+-->
+</SCRIPT>
+<SCRIPT LANGUAGE="VBScript">
+<!--
+Sub Layout2_OnLoad()
+For x = 0 to 4 
+ call ListBox1.AddItem(ListData(x),x)
+Next
+
+For x = 0 to 5
+ call ComboBox1.AddItem(ComboData(x),x)
+Next 
+end sub
+-->
+</SCRIPT>
+<SCRIPT LANGUAGE="VBScript">
+<!--
+Sub IEPOP1_Click(item)
+call IEPOP1.AboutBox()
+end sub
+-->
+</SCRIPT>
+<DIV BACKGROUND="#ffffff" ID="Layout2" STYLE="LAYOUT:FIXED;WIDTH:287pt;HEIGHT:244pt;">
+    <OBJECT ID="CheckBox1"
+     CLASSID="CLSID:8BD21D40-EC42-11CE-9E0D-00AA006002F3" STYLE="TOP:17pt;LEFT:8pt;WIDTH:104pt;HEIGHT:17pt;TABINDEX:0;ZINDEX:0;">
+        <PARAM NAME="BackColor" VALUE="16777215">
+        <PARAM NAME="ForeColor" VALUE="33023">
+        <PARAM NAME="DisplayStyle" VALUE="4">
+        <PARAM NAME="Size" VALUE="3651;600">
+        <PARAM NAME="Value" VALUE="2">
+        <PARAM NAME="Caption" VALUE="First Choice">
+        <PARAM NAME="FontEffects" VALUE="1073741825">
+        <PARAM NAME="FontHeight" VALUE="200">
+        <PARAM NAME="FontCharSet" VALUE="0">
+        <PARAM NAME="FontPitchAndFamily" VALUE="2">
+        <PARAM NAME="FontWeight" VALUE="700">
+    </OBJECT>
+    <OBJECT ID="CheckBox2"
+     CLASSID="CLSID:8BD21D40-EC42-11CE-9E0D-00AA006002F3" STYLE="TOP:32pt;LEFT:8pt;WIDTH:106pt;HEIGHT:17pt;TABINDEX:1;ZINDEX:1;">
+        <PARAM NAME="BackColor" VALUE="16777215">
+        <PARAM NAME="ForeColor" VALUE="33023">
+        <PARAM NAME="DisplayStyle" VALUE="4">
+        <PARAM NAME="Size" VALUE="3731;600">
+        <PARAM NAME="Value" VALUE="2">
+        <PARAM NAME="Caption" VALUE="Second Choice">
+        <PARAM NAME="FontEffects" VALUE="1073741825">
+        <PARAM NAME="FontHeight" VALUE="200">
+        <PARAM NAME="FontCharSet" VALUE="0">
+        <PARAM NAME="FontPitchAndFamily" VALUE="2">
+        <PARAM NAME="FontWeight" VALUE="700">
+    </OBJECT>
+    <OBJECT ID="CheckBox3"
+     CLASSID="CLSID:8BD21D40-EC42-11CE-9E0D-00AA006002F3" STYLE="TOP:50pt;LEFT:8pt;WIDTH:101pt;HEIGHT:17pt;TABINDEX:2;ZINDEX:2;">
+        <PARAM NAME="BackColor" VALUE="16777215">
+        <PARAM NAME="ForeColor" VALUE="33023">
+        <PARAM NAME="DisplayStyle" VALUE="4">
+        <PARAM NAME="Size" VALUE="3572;600">
+        <PARAM NAME="Value" VALUE="2">
+        <PARAM NAME="Caption" VALUE="Third Choice">
+        <PARAM NAME="FontEffects" VALUE="1073741825">
+        <PARAM NAME="FontHeight" VALUE="200">
+        <PARAM NAME="FontCharSet" VALUE="0">
+        <PARAM NAME="FontPitchAndFamily" VALUE="2">
+        <PARAM NAME="FontWeight" VALUE="700">
+    </OBJECT>
+    <OBJECT ID="OptionButton1"
+     CLASSID="CLSID:8BD21D50-EC42-11CE-9E0D-00AA006002F3" STYLE="TOP:74pt;LEFT:8pt;WIDTH:104pt;HEIGHT:17pt;TABINDEX:3;ZINDEX:3;">
+        <PARAM NAME="BackColor" VALUE="16777215">
+        <PARAM NAME="ForeColor" VALUE="33023">
+        <PARAM NAME="DisplayStyle" VALUE="5">
+        <PARAM NAME="Size" VALUE="3651;600">
+        <PARAM NAME="Value" VALUE="2">
+        <PARAM NAME="Caption" VALUE="First Option">
+        <PARAM NAME="FontEffects" VALUE="1073741825">
+        <PARAM NAME="FontHeight" VALUE="200">
+        <PARAM NAME="FontCharSet" VALUE="0">
+        <PARAM NAME="FontPitchAndFamily" VALUE="2">
+        <PARAM NAME="FontWeight" VALUE="700">
+    </OBJECT>
+    <OBJECT ID="OptionButton2"
+     CLASSID="CLSID:8BD21D50-EC42-11CE-9E0D-00AA006002F3" STYLE="TOP:91pt;LEFT:8pt;WIDTH:103pt;HEIGHT:17pt;TABINDEX:4;ZINDEX:4;">
+        <PARAM NAME="BackColor" VALUE="16777215">
+        <PARAM NAME="ForeColor" VALUE="33023">
+        <PARAM NAME="DisplayStyle" VALUE="5">
+        <PARAM NAME="Size" VALUE="3625;600">
+        <PARAM NAME="Value" VALUE="0">
+        <PARAM NAME="Caption" VALUE="Second Option">
+        <PARAM NAME="FontEffects" VALUE="1073741825">
+        <PARAM NAME="FontHeight" VALUE="200">
+        <PARAM NAME="FontCharSet" VALUE="0">
+        <PARAM NAME="FontPitchAndFamily" VALUE="2">
+        <PARAM NAME="FontWeight" VALUE="700">
+    </OBJECT>
+    <OBJECT ID="ComboBox1"
+     CLASSID="CLSID:8BD21D30-EC42-11CE-9E0D-00AA006002F3" STYLE="TOP:19pt;LEFT:131pt;WIDTH:146pt;HEIGHT:17pt;TABINDEX:5;ZINDEX:5;">
+        <PARAM NAME="VariousPropertyBits" VALUE="746604571">
+        <PARAM NAME="DisplayStyle" VALUE="3">
+        <PARAM NAME="Size" VALUE="5151;600">
+        <PARAM NAME="MatchEntry" VALUE="1">
+        <PARAM NAME="ShowDropButtonWhen" VALUE="2">
+        <PARAM NAME="FontCharSet" VALUE="0">
+        <PARAM NAME="FontPitchAndFamily" VALUE="2">
+        <PARAM NAME="FontWeight" VALUE="0">
+    </OBJECT>
+    <OBJECT ID="CommandButton1"
+     CLASSID="CLSID:D7053240-CE69-11CD-A777-00DD01143C57" STYLE="TOP:215pt;LEFT:99pt;WIDTH:58pt;HEIGHT:25pt;TABINDEX:7;ZINDEX:6;">
+        <PARAM NAME="Caption" VALUE="Submit">
+        <PARAM NAME="Size" VALUE="2046;882">
+        <PARAM NAME="FontEffects" VALUE="1073741825">
+        <PARAM NAME="FontHeight" VALUE="240">
+        <PARAM NAME="FontCharSet" VALUE="0">
+        <PARAM NAME="FontPitchAndFamily" VALUE="2">
+        <PARAM NAME="ParagraphAlign" VALUE="3">
+        <PARAM NAME="FontWeight" VALUE="700">
+    </OBJECT>
+    <OBJECT ID="TextBox1"
+     CLASSID="CLSID:8BD21D10-EC42-11CE-9E0D-00AA006002F3" STYLE="TOP:116pt;LEFT:47pt;WIDTH:192pt;HEIGHT:17pt;TABINDEX:8;ZINDEX:7;">
+        <PARAM NAME="VariousPropertyBits" VALUE="746604571">
+        <PARAM NAME="Size" VALUE="6773;600">
+        <PARAM NAME="FontCharSet" VALUE="0">
+        <PARAM NAME="FontPitchAndFamily" VALUE="2">
+        <PARAM NAME="FontWeight" VALUE="0">
+    </OBJECT>
+    <OBJECT ID="TextBox2"
+     CLASSID="CLSID:8BD21D10-EC42-11CE-9E0D-00AA006002F3" STYLE="TOP:140pt;LEFT:47pt;WIDTH:185pt;HEIGHT:17pt;TABINDEX:9;ZINDEX:8;">
+        <PARAM NAME="VariousPropertyBits" VALUE="746604571">
+        <PARAM NAME="Size" VALUE="6544;600">
+        <PARAM NAME="FontCharSet" VALUE="0">
+        <PARAM NAME="FontPitchAndFamily" VALUE="2">
+        <PARAM NAME="FontWeight" VALUE="0">
+    </OBJECT>
+    <OBJECT ID="TextBox3"
+     CLASSID="CLSID:8BD21D10-EC42-11CE-9E0D-00AA006002F3" STYLE="TOP:164pt;LEFT:47pt;WIDTH:178pt;HEIGHT:17pt;TABINDEX:10;ZINDEX:9;">
+        <PARAM NAME="VariousPropertyBits" VALUE="746604571">
+        <PARAM NAME="Size" VALUE="6280;600">
+        <PARAM NAME="FontCharSet" VALUE="0">
+        <PARAM NAME="FontPitchAndFamily" VALUE="2">
+        <PARAM NAME="FontWeight" VALUE="0">
+    </OBJECT>
+    <OBJECT ID="TextBox4"
+     CLASSID="CLSID:8BD21D10-EC42-11CE-9E0D-00AA006002F3" STYLE="TOP:190pt;LEFT:47pt;WIDTH:170pt;HEIGHT:17pt;TABINDEX:11;ZINDEX:10;">
+        <PARAM NAME="VariousPropertyBits" VALUE="746604571">
+        <PARAM NAME="Size" VALUE="6015;600">
+        <PARAM NAME="FontCharSet" VALUE="0">
+        <PARAM NAME="FontPitchAndFamily" VALUE="2">
+        <PARAM NAME="FontWeight" VALUE="0">
+    </OBJECT>
+    <OBJECT ID="Label1"
+     CLASSID="CLSID:978C9E23-D4B0-11CE-BF2D-00AA003F40D0" STYLE="TOP:119pt;LEFT:17pt;WIDTH:25pt;HEIGHT:12pt;ZINDEX:11;">
+        <PARAM NAME="ForeColor" VALUE="33023">
+        <PARAM NAME="BackColor" VALUE="16777215">
+        <PARAM NAME="Caption" VALUE="Name">
+        <PARAM NAME="Size" VALUE="882;423">
+        <PARAM NAME="FontCharSet" VALUE="0">
+        <PARAM NAME="FontPitchAndFamily" VALUE="2">
+        <PARAM NAME="FontWeight" VALUE="0">
+    </OBJECT>
+    <OBJECT ID="Label2"
+     CLASSID="CLSID:978C9E23-D4B0-11CE-BF2D-00AA003F40D0" STYLE="TOP:143pt;LEFT:8pt;WIDTH:33pt;HEIGHT:12pt;ZINDEX:12;">
+        <PARAM NAME="ForeColor" VALUE="33023">
+        <PARAM NAME="BackColor" VALUE="16777215">
+        <PARAM NAME="Caption" VALUE="Zip Code">
+        <PARAM NAME="Size" VALUE="1164;423">
+        <PARAM NAME="FontCharSet" VALUE="0">
+        <PARAM NAME="FontPitchAndFamily" VALUE="2">
+        <PARAM NAME="FontWeight" VALUE="0">
+    </OBJECT>
+    <OBJECT ID="ListBox1"
+     CLASSID="CLSID:8BD21D20-EC42-11CE-9E0D-00AA006002F3" STYLE="TOP:53pt;LEFT:131pt;WIDTH:146pt;HEIGHT:58pt;TABINDEX:6;ZINDEX:13;">
+        <PARAM NAME="ScrollBars" VALUE="3">
+        <PARAM NAME="DisplayStyle" VALUE="2">
+        <PARAM NAME="Size" VALUE="5151;2046">
+        <PARAM NAME="MatchEntry" VALUE="0">
+        <PARAM NAME="FontCharSet" VALUE="0">
+        <PARAM NAME="FontPitchAndFamily" VALUE="2">
+        <PARAM NAME="FontWeight" VALUE="0">
+    </OBJECT>
+</DIV>

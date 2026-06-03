@@ -1,0 +1,65 @@
+<HTML>
+ <HEAD>
+  <TITLE>Product Shipping Data</TITLE>
+   <SCRIPT LANGUAGE="vbscript">
+
+    OPTION EXPLICIT				'instruct vbscript to check all variable names
+     Dim strShippingData(3,2)			'declare a multidimension array
+     Dim COUNTRY, WEIGHT, HAZARDS, CRTN	'declare the constants
+     'assign values to the constants     
+     COUNTRY =0
+     WEIGHT=1
+     HAZARDS=2
+     CRTN=Chr(10) & Chr(13)
+     'assign values to the array
+     strShippingData(0, COUNTRY)="Finland"
+     strShippingData(1, COUNTRY)="Malawi"
+     strShippingData(2, COUNTRY)="USA"
+     strShippingData(3, COUNTRY)="Outer Mongolia"
+     strShippingData(0,WEIGHT)="Weight = 34 Kilos"
+     strShippingData(1,WEIGHT)="Weight = 17 Kilos"
+     strShippingData(2,WEIGHT)="Weight = 10 Kilos"
+     strShippingData(3,WEIGHT)="Weight = 15 Kilos"
+     strShippingData(0,HAZARDS)="No Hazard"
+     strShippingData(1,HAZARDS)="Highly Inflammable"
+     strShippingData(2,HAZARDS)="No Hazard"
+     strShippingData(3,HAZARDS)="Highly Inflammable"
+     
+     'declare a sub routine that can be used by all the buttons
+     Sub Shipping(Index)
+        'declare variables to be used in this sub
+        Dim x, y, strMessage, strCaption
+        'we want a line for each data item - use the constants
+        For x = COUNTRY TO HAZARDS
+           strMessage = strMessage & strShippingData(Index,x)
+           strMessage = strMessage & CRTN
+        Next
+        'construct a caption from the index number
+        strCaption = "Shipping Data for Product No." & CStr(Index + 1) 
+        'finally, show a message box to the user
+        y = MsgBox(strMessage,0,strCaption)
+     End Sub
+   </SCRIPT>
+ </HEAD>
+
+ <BODY BGCOLOR="white">
+  <FONT FACE="ARIAL" SIZE=3>
+    <B>Product No.1</B><BR>
+    Details of the first product go here
+    <INPUT TYPE="BUTTON" NAME="cmdShipping" OnClick="Shipping(0)" 
+					VALUE="Click for Shipping Data"><P> 
+    <B>Product No.2</B><BR>    
+    Details of the second product go here
+    <INPUT TYPE="BUTTON" NAME="cmdShipping" OnClick="Shipping(1)" 
+					VALUE="Click for Shipping Data"><P> 
+    <B>Product No.3</B><BR>
+    Details of the third product go here
+    <INPUT TYPE="BUTTON" NAME="cmdShipping" OnClick="Shipping(2)" 
+					VALUE="Click for Shipping Data"><P> 
+    <B>Product No.4</B><BR>
+    Details of the fourth product go here
+    <INPUT TYPE="BUTTON" NAME="cmdShipping" OnClick="Shipping(3)" 
+					VALUE="Click for Shipping Data"><P> 
+  </FONT> 
+ </BODY>
+</HTML>

@@ -1,0 +1,28 @@
+<%
+
+' The following code encodes the following string:
+' http://www.myserver.com/apps/search.asp
+Dim strOldURL
+Dim strNewURL
+
+strOldURL = "http://www.myserver.com/apps/search.asp"
+strNewURL = Server.URLEncode(strOldURL)
+
+' This encoding results in the following string value being
+' placed in the strNewURL variable:
+' http%3A%2A%2Awww%3Amyserver%3Aapps%3Asearch.asp
+
+' This new string value could be used in a query string to 
+' represent a "next script"as demonstrated below:
+
+%>
+<HTML>
+<HEAD><TITLE>URLEncode Example</TITLE></HEAD>
+<BODY>
+<FORM ACTION="/apps/CalcAndRedirect.asp?newURL=<%=strNewURL%>" METHOD = POST>
+<INPUT TYPE = TEXT NAME = "First Value">
+<INPUT TYPE = TEXT NAME = "Second Value">
+<INPUT TYPE = SUBMIT NAME = "Calculate Results">
+</FORM>
+</BODY>
+</HTML>

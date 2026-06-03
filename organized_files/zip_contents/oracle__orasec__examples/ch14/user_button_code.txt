@@ -1,0 +1,63 @@
+The user button code:
+
+REM Here is the code for the WHEN-BUTTON-PRESSED trigger
+
+DECLARE
+   stat   NUMBER  := 1;
+   pwd    VARCHAR2(35);
+BEGIN
+   IF :global.usr_exists = 'F'            -- User  does not exist.
+   THEN
+      IF :ctl_usr_block.ndi_password IS NULL -- No password provided
+      THEN 
+         pwd := :ctl_usr_block.ndi_username;  -- Use username
+         :ctl_usr_block.ndi_password := pwd;
+      ELSE
+         pwd := :ctl_usr_block.ndi_password;  -- Password provided, use 
+it.
+      END IF;
+      stat := mg_usr.cr_usr(:ctl_usr_block.ndi_username, pwd); -- 
+Create user 
+      IF stat!= 0                             -- Failure.  STOP 
+PROCESSING!
+      THEN 
+         MESSAGE('Error creating user.  Notify DBA.');
+         RAISE FORM_TRIGGER_FAILURE;
+      END IF;
+  
+     -- Alter the new user and assign the DEFAULT tablespace.
+ 
+      stat := mg_usr.cg_usr(:ctl_usr_block.ndi_username, 'DEFTS',
+         :ctl_usr_block.ndi_def_ts);
+      IF stat!= 0 
+      THEN
+         MESSAGE('Error assigning default tablespace.  Notify DBA.');
+         stat := mg_usr.cg_usr(:ctl_usr_block.ndi_username, 'DROP', 
+'dummy');
+        RAISE FORM_TRIGGER_FAILURE;
+      END IF;
+
+      -- Alter the new user and assign the TEMPORARY tablespace.
+
+      stat := mg_usr.cg_usr(:ctl_usr_block.ndi_username, 'TMPTS',
+         :ctl_usr_block.ndi_temp_ts);
+      IF stat!= 0
+      THEN
+         MESSAGE('Error assigning temporary tablespace.  Notify DBA.');
+         stat := mg_usr.cg_usr(:ctl_usr_block.ndi_username, 'DROP', 
+'dummy');
+         RAISE FORM_TRIGGER_FAILURE;
+      END IF;
+      pop_user_status(TRUE);  -- Do some screen maintenance.
+  
+      -- Advise operator that user must be assigned a role to be able 
+to login.
+
+      MESSAGE('User created.  You must assign a role.');
+   ELSIF :global.usr_exists = 'T' THEN  -- User exists, change the 
+password.
+   stat := mg_usr.cg_usr(:ctl_usr_block.ndi_username, 'PWD',
+      :ctl_usr_block.ndi_password);
+   END IF;
+END;
+

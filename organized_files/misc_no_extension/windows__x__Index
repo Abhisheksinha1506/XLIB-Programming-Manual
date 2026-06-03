@@ -1,0 +1,14 @@
+In these directories reside examples from the Definitive Guides to the
+X Window System:
+
+Xmt/              Xmt distribution (Version 1.1), aka the "Motif Tools library"
+Xuser/            Volume 3, "X Window System User's Guide"
+errata/           Errata for X Window System books
+motif/            Volume 6, "Motif Programming Manual"
+pexlib/           "PEXlib Programming Manual"
+phigs/            "PHIGS Programming Manual"
+xlib/             Volume 1, "Xlib Programming Manual" and
+                  "Programmer's Supplement for Release 5"
+xt/               Volume 4, "X Toolkit Intrinsics Programming Manual" and
+                  Volume 4M, "X Toolkit Intrinsics Progr. Manual" OSF/Motif
+xview/            Volume 7, "XView Programming Manual"

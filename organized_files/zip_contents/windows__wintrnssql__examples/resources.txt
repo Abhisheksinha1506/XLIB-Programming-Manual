@@ -1,0 +1,40 @@
+ADDITIONAL SITES OF INTEREST TO READERS OF TRANSACT-SQL PROGRAMMING:
+
+
+WEB SITES
+
+Where you can get the latest versions of the software included
+on the CD-ROM, and additional information about Transact-SQL.
+ 
+http://www.microsoft.com/sql     (The official SQL Server site)
+
+http://www.sybase.com            (The official Sybase site)
+
+http://www.embarcadero.com/      (For the latest on Rapid SQL)
+
+http://www.sfi-software.com/     (For the latest on SQL-Programmer)
+
+http://www.swynk.com     (A great independent SQL Server site)
+
+http://www.zdu.com       (An online instructional service with 70,000 students)
+
+http://www.sqlmag.com    (A new magazine by 29th Street Press)
+
+http://www.pinpub.com/sqlpro/home.htm
+                                (A long-standing SQL Server magazine)
+        
+NEWSGROUPS
+
+Where you can join discussions, ask questions, and meet 
+other SQL Server users via your newsreader.
+     
+news://msnews.microsoft.com/ in  microsoft.public.sqlserver
+			(the official Microsoft newsgroups)
+
+news://comp.databases.sqlserver 
+			(independent SQL Server newsgroup)
+
+news://comp.databases.sybase.
+			(independent Sybase newsgroup)
+
+

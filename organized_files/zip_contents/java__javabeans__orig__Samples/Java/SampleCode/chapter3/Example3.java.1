@@ -1,0 +1,149 @@
+// This example is from the book Developing Java Beans by Robert Englander. 
+// Copyright (c) 1997 O'Reilly & Associates.
+// You may study, use, modify, and distribute this example for any purpose.
+// This example is provided WITHOUT WARRANTY either expressed or implied.
+
+// Chapter 3 -- The first version of class Example3 without the asynchronous
+//              adapter.
+
+import java.util.*;
+
+class PollEvent extends EventObject
+{
+   // the event value
+   protected int value;
+
+   // constructor takes source and value
+   PollEvent(Object source, int value)
+   {
+      // pass the source to the superclass
+      super(source);
+
+      // save the value
+      this.value = value;
+   }
+
+   // return the event value
+   public int getValue()
+   {
+      return value;
+   }
+}
+
+interface PollerListener
+{
+   public abstract void pollSent(PollEvent e);
+}
+
+class Poller extends Thread
+{
+   // a counter
+   protected int cnt = 0;
+
+   // the listener
+   protected PollerListener listener = null;
+
+   // the constructor
+   public Poller()
+   {
+      // start my thread
+      start();
+   }
+
+   // add the listener
+   public void addPollerListener(PollerListener l)
+                  throws TooManyListenersException
+   {
+      if (listener != null)
+      {
+         throw new TooManyListenersException();
+      }
+      
+      listener = l;
+   }
+
+   // remove the listener
+   public void removePollerListener(PollerListener l)
+   {
+      if (listener == l)
+      {
+         listener = null;
+      }
+   }
+
+   // the run loop for this thread
+   public synchronized void run()
+   {
+      // loop forever
+      for (;;)
+      {
+         try
+         {
+            // we sleep for 200 milliseconds at a time
+            this.sleep(200);
+
+            // bump the counter
+            cnt++;
+
+            // every 3rd time, fire the event
+            if ((cnt % 3) == 0)
+            {
+               // print out which event we're firing
+               System.out.println("Value: " + cnt);
+
+               // fire the event
+               if (listener != null)
+               {
+                  listener.pollSent(new PollEvent(this, cnt));
+               }
+            }
+         }
+         catch (InterruptedException e)
+         {
+         }
+      }
+   }
+}
+
+class Watcher implements PollerListener
+{
+   // the poller object
+   protected Poller poller = new Poller();
+
+   // the constructor
+   public Watcher()
+   {
+      // register as the event listener
+      try
+      {
+         poller.addPollerListener(this);
+      }
+      catch (TooManyListenersException e)
+      {
+      }
+   }
+
+   // the event handler simulates work by sleeping for
+   // 2 seconds before returning
+   public void pollSent(PollEvent evt)
+   {
+      try
+      {
+         System.out.println("Received Event Number: " + evt.getValue());
+         Thread.sleep(2000);
+      }
+      catch (InterruptedException e)
+      {
+      }
+   }
+}
+
+public class Example3
+{
+   // the application entry point
+   public static void main(String[] args)
+   {
+      // create the watcher object
+      Watcher h = new Watcher();
+   }
+}

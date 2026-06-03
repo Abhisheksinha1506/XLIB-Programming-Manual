@@ -1,0 +1,54 @@
+// ChatBroker.idl : IDL source for ChatBroker.dll
+//
+
+// This file will be processed by the MIDL tool to
+// produce the type library (ChatBroker.tlb) and marshalling code.
+
+import "oaidl.idl";
+import "ocidl.idl";
+	[
+		object,
+		uuid(3284B5FE-6893-11D2-87CE-006008CDD9AE),
+	
+		helpstring("IRegisterChatServer Interface"),
+		pointer_default(unique)
+	]
+	interface IRegisterChatServer : IUnknown
+	{
+		[helpstring("method Register")] HRESULT Register([in] IUnknown *pChatServer, [in, string] wchar_t *pwszDiscussion);
+		[helpstring("method Unregister")] HRESULT Unregister([in, string] wchar_t *pwszDiscussion);
+	};
+
+	[	
+		object,
+		uuid(573F3BE4-A81A-11d1-87A6-006008CDD9AE),	
+		helpstring("IDiscussions Interface"),
+		pointer_default(unique)
+	]
+	interface IDiscussions : IUnknown
+	{
+		HRESULT GetDiscussionList([out, string] wchar_t **ppwszDiscussionList);
+		HRESULT GetChatServer([in, string] wchar_t *pwszDiscussion, [out] IUnknown **ppUnk);
+	};
+
+
+[
+	uuid(3284B5F2-6893-11D2-87CE-006008CDD9AE),
+	version(1.0),
+	helpstring("ChatBroker 1.0 Type Library")
+]
+library CHATBROKERLib
+{
+	importlib("stdole32.tlb");
+	importlib("stdole2.tlb");
+
+	[
+		uuid(3284B5FF-6893-11D2-87CE-006008CDD9AE),
+		helpstring("ChatBrokerObj Class")
+	]
+	coclass ChatBrokerObj
+	{
+		[default] interface IRegisterChatServer;
+		interface IDiscussions;
+	};
+};

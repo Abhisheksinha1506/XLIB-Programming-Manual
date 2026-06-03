@@ -1,0 +1,42 @@
+<%
+' Dimension local variables.
+Dim objNextLink
+Dim intTotalCount
+Dim intCounter
+
+' Instantiate a NextLink object for this script.
+Set objNextLink = Server.CreateObject("MSWC.NextLink")
+
+' Retrieve a total count of items in the Content Linking file.
+intTotalCount = _
+	objNextLink.GetListCount("/MyContentList.TXT")
+
+' Iterate through all the items in the Content Linking list and
+' generate an entry in an ordered list.
+%>
+<OL>
+<UL>
+<%
+For intCounter = 1 to intTotalCount
+%>
+	<LI> 
+	<!-- Create a hyperlink to the URL for the current item -->
+	<!-- in the list. -->
+	<a href "<%= 
+	objNextLink.GetNthURL("/MyContentList.TXT", intCounter)%>">
+
+	<!-- Retrieve the text description for that URL. -->
+	objNextLink.GetNthDescription("/MyContentList.TXT", ¿
+		intCounter)
+	</LI>
+<%
+Next
+%>
+</UL>
+</OL>
+<%
+
+' Release the memory held for the NextLink object.
+Set objNextLink = Nothing
+%>
+

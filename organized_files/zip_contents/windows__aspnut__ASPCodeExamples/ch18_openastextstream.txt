@@ -1,0 +1,24 @@
+<%
+
+' Dimension local variables. 
+Dim fsoObject	' FileSystemObject
+Dim filObject	' File Object
+
+' Declare file access constants.
+Const ForAppending = 8
+Const TristateTrue = -1
+
+' Instantiate the FileSystemObject variable.
+Set fsoObject = Server.CreateObject("Scripting.FileSystemObject")
+' Using the GetFile method of fsoObject, initialize the File object.
+Set filObject = _
+fsoObject.GetFile("d:\docs\test.txt")
+
+' Use the OpenAsTextStream method to open the file for appending and
+' in Unicode format.
+filObject.OpenAsTextStream(ForAppending, TristateTrue)
+.
+.
+.
+
+%>

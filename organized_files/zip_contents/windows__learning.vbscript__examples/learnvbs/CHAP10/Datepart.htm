@@ -1,0 +1,144 @@
+<HTML>
+<HEAD>
+    <SCRIPT LANGUAGE="vbscript">
+OPTION EXPLICIT
+
+   dim vDateOption
+   Dim vDOWOption 'First Day of Week
+   Dim vWOYOption 'First Week of Year
+   vDOWOption = vbSunday
+   vWOYOption = vbFirstJan1
+
+   Sub cmdButton1_onClick
+
+	If Not isDate(frmForm1.txtStartDate.Value) Then
+	   Alert "Start date is Invalid"
+	   Exit Sub
+        End If
+
+	frmForm1.txtText1.Value = DatePart(vDateOption, _
+					   frmForm1.txtStartDate.Value, _
+					   vDOWOption, _
+					   vWOYOption)
+   End Sub
+    </SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white">
+
+<FONT FACE="arial" SIZE=2>
+
+<CENTER> <H3>DatePart</H3>
+
+<FORM NAME="frmForm1">
+
+<TABLE>
+
+  <TR>
+    <TD><FONT SIZE=2>Start Date </TD>
+    <TD><INPUT TYPE="text" NAME="txtStartDate"></TD>
+  </TR>
+  
+  <TR>
+    <TD><INPUT LANGUAGE="vbscript" TYPE=radio VALUE="yyyy" ONCLICK="vDateOption = &quot;yyyy&quot;" NAME="rdoOption"></TD>
+    <TD><FONT SIZE=2>Year</TD>
+    <TD><INPUT LANGUAGE="vbscript" TYPE=radio VALUE="q" ONCLICK="vDateOption = &quot;q&quot;" NAME="rdoOption"></TD>
+    <TD><FONT SIZE=2>Quarter</TD>
+  </TR>
+
+  <TR>
+    <TD><INPUT LANGUAGE="vbscript" TYPE=radio VALUE="m" ONCLICK="vDateOption = &quot;m&quot;" NAME="rdoOption"></TD>
+    <TD><FONT SIZE=2>Month</TD>
+    <TD><INPUT LANGUAGE="vbscript" TYPE=radio VALUE="y" ONCLICK="vDateOption = &quot;y&quot;" NAME="rdoOption"></TD>
+    <TD><FONT SIZE=2>Day of year</TD>
+  </TR>
+
+  <TR>
+    <TD><INPUT LANGUAGE="vbscript" TYPE=radio VALUE="d" ONCLICK="vDateOption = &quot;d&quot;" NAME="rdoOption"></TD>
+    <TD><FONT SIZE=2>Day</TD>
+    <TD><INPUT LANGUAGE="vbscript" TYPE=radio VALUE="w" ONCLICK="vDateOption = &quot;w&quot;" NAME="rdoOption"></TD> 
+    <TD><FONT SIZE=2>Weekday</TD>
+  </TR>
+
+  <TR>
+    <TD><INPUT LANGUAGE="vbscript" TYPE=radio VALUE="ww" ONCLICK="vDateOption = &quot;ww&quot;" NAME="rdoOption"></TD>
+    <TD><FONT SIZE=2>Week of year</TD>
+    <TD><INPUT LANGUAGE="vbscript" TYPE=radio VALUE="h" ONCLICK="vDateOption = &quot;h&quot;" NAME="rdoOption"></TD>
+    <TD><FONT SIZE=2>Hour</TD>
+  </TR>
+
+  <TR>
+    <TD><INPUT LANGUAGE="vbscript" TYPE=radio VALUE="n" ONCLICK="vDateOption = &quot;n&quot;" NAME="rdoOption"></TD>
+    <TD><FONT SIZE=2>Minute</TD>
+    <TD><INPUT LANGUAGE="vbscript" TYPE=radio VALUE="s" ONCLICK="vDateOption = &quot;s&quot;" NAME="rdoOption"></TD>
+    <TD><FONT SIZE=2>Second</TD>
+  </TR>
+
+</TABLE>
+
+<BR><BR>
+
+<TABLE>
+<TH>First Day of the Week</TH>
+  <TR>
+    <TD><INPUT LANGUAGE="vbscript" TYPE=radio ONCLICK="vDOWOption = vbUseSystem" NAME="rdoDOWOption"></TD>
+    <TD><FONT SIZE=2>Use National Language Support (NLS) API setting</TD>
+  </TR> 
+  <TR>
+    <TD><INPUT LANGUAGE="vbscript" TYPE=radio ONCLICK="vDOWOption = vbSunday" NAME="rdoDOWOption"></TD>
+    <TD><FONT SIZE=2>Sunday</TD>
+  </TR>
+  <TR>
+    <TD><INPUT LANGUAGE="vbscript" TYPE=radio ONCLICK="vDOWOption = vbMonday" NAME="rdoDOWOption"></TD>
+    <TD><FONT SIZE=2>Monday</TD>
+  </TR> 
+  <TR>
+    <TD><INPUT LANGUAGE="vbscript" TYPE=radio ONCLICK="vDOWOption = vbTuesday" NAME="rdoDOWOption"></TD>
+    <TD><FONT SIZE=2>Tuesday</TD>
+  </TR>
+  <TR>
+    <TD><INPUT LANGUAGE="vbscript" TYPE=radio ONCLICK="vDOWOption = vbWednesday" NAME="rdoDOWOption"></TD>
+    <TD><FONT SIZE=2>Wednesday</TD>
+  </TR> 
+  <TR>
+    <TD><INPUT LANGUAGE="vbscript" TYPE=radio ONCLICK="vDOWOption = vbThursday" NAME="rdoDOWOption"></TD>
+    <TD><FONT SIZE=2>Thursday</TD>
+  </TR>
+  <TR>
+    <TD><INPUT LANGUAGE="vbscript" TYPE=radio ONCLICK="vDOWOption = vbFriday" NAME="rdoDOWOption"></TD>
+    <TD><FONT SIZE=2>Friday</TD>
+  </TR>
+  <TR>
+    <TD><INPUT LANGUAGE="vbscript" TYPE=radio ONCLICK="vDOWOption = vbSaturday" NAME="rdoDOWOption"></TD>
+    <TD><FONT SIZE=2>Saturday</TD>
+  </TR>
+</TABLE>
+
+<BR><BR>
+  
+<TABLE>
+<TH>First Week of the Year</TH>
+  <TR>
+    <TD><INPUT LANGUAGE="vbscript" TYPE=radio ONCLICK="vWOYOption = vbUseSystem" NAME="rdoWOYOption"></TD>
+    <TD><FONT SIZE=2>Use National Language Support (NLS) API setting</TD>
+  </TR> 
+  <TR>
+    <TD><INPUT LANGUAGE="vbscript" TYPE=radio ONCLICK="vWOYOption = vbFirstJan1" NAME="rdoWOYOption"></TD>
+    <TD><FONT SIZE=2>Week containing Jan 1st (default)</TD>
+  </TR>
+  <TR>
+  <TR>
+    <TD><INPUT LANGUAGE="vbscript" TYPE=radio ONCLICK="vWOYOption = vbFirstFourDays" NAME="rdoWOYOption"></TD>
+    <TD><FONT SIZE=2>Week with min. four days in new year</TD>
+  </TR> 
+  <TR>
+    <TD><INPUT LANGUAGE="vbscript" TYPE=radio ONCLICK="vWOYOption = vbFirstFullWeek" NAME="rdoWOYOption"></TD>
+    <TD><FONT SIZE=2>First full week of the new year</TD>
+  </TR>
+</TABLE>
+<BR>
+        <INPUT TYPE=button VALUE="Click me" NAME="cmdButton1">
+&nbsp;&nbsp;
+        <INPUT TYPE=text NAME="txtText1">
+    </FORM>
+</BODY>
+</HTML>

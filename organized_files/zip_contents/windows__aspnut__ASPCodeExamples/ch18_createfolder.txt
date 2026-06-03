@@ -1,0 +1,13 @@
+<%
+
+' Dimension local variables. 
+Dim fsoObject	' FileSystemObject
+' Instantiate the FileSystemObject variable.
+Set fsoObject = Server.CreateObject("Scripting.FileSystemObject")
+' Create a new directory.
+fsoObject.CreateFolder ("e:\storage\newdir")
+.
+.
+.
+
+%>

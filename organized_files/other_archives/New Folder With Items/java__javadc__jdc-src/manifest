@@ -1,0 +1,136 @@
+Manifest for source code from "Java Distributed Computing", by Jim Farley.
+
+The following table contains a listing of the source code included in
+this distribution, the corresponding text figure (if any), and notes containing
+relevant details about the source file.  There are several files included which
+are not complete Java classes, but were used as demonstrative examples in the
+text.  These files are indicated as such in the following notes, as well as in the
+source files themselves.
+
+The file MANIFEST.xls includes an Excel spreadsheet version of the following table,
+useful for sorting in various ways.
+
+Note that some older source files were included in the first printing of the book.
+The source files included here contain some corrections not included in the first
+printing of the book.  A future printing of the book may incorporate these updates.
+
+
+Directory        File                      Figure  Notes
+
+Introduction     DoneCmd.java              1.1
+                 GenServer.java            -       Example of a threaded SimpleServer. Not referenced in text.  Incomplete code, some support classes not implemented.
+                 GetCmd.java               1.1
+                 HeadCmd.java              1.1
+                 PostCmd.java              1.1
+                 SimpleClient.java         1.3
+                 SimpleCmdInputStream.java 1.2
+                 SimpleCmd.java            1.1
+                 SimpleServer.java         1.4
+                 UDPClient.java            -       Example client for UDP socket connection. Not referenced in text.
+                 UDPServer.java            -       Receiving end of a UDP connection.  Not referenced in text.
+Networking       CFDContentHandler.java    2.7     Incomplete code, some support classes not implemented.
+                 CFDContentHandlerFactory.j2.8     Incomplete code, some support classes not implemented.
+                 PipedClient.java          2.4
+                 PipedServer.java          2.5
+                 PipedStreamExample.java   2.6
+                 StreamClassLoader.java    2.9     See source file.
+                 URLClassLoader.java       2.10
+                 URLLoaderTest.java        -       Example user of the URLClassLoader.  Not referenced in the text.
+                 XDRInputExample.java      2.3     Incomplete code, some support classes not fully implemented.
+                 XDRInputStream.java       2.2     Incomplete code, class not fully implemented.
+Distributed ObjecBankServer.idl            3.3     IDL code
+                 CORBASolverClient.java    3.9
+                 CORBASolverImpl.java      3.7
+                 ProblemSet.java           3.2
+                 ProblemSetImpl.java       3.8     CORBA implementation
+                 RMIProblemSet.java        3.11
+                 RMIProblemSetImpl.java    3.13
+                 RMISolver.java            3.10
+                 RMISolverClient.java      3.14
+                 RMISolverImpl.java        3.12
+                 solver.idl                3.4     IDL code
+                 Solver.java               3.1
+Threads          DistThreadGroup.java      4.4
+                 RmtThreadGroup.java       4.5
+                 RunnableSolver.java       4.1
+                 RunnableSolverClient.java 4.3
+                 RunnableSolverServer.java 4.2
+Security         AuthAgent.java            5.3
+                 AuthCreditAgent.java      5.4     Incomplete code, some support classes not implemented.
+                 CertAgent.java            -       Example of a certifying agent.  Not referenced in the text.  Incomplete code, some support classes not implemented.
+                 CreditAgent.java          5.2
+                 SecureAgent.java          5.5     Requires JCE.
+                 SimpleAgent.java          5.1
+Message Passing  BasicMessage.java         6.1
+                 BasicMsgHandler.java      6.2
+                 BestChessMessages.java    6.12
+                 BetterChessMessages.java  6.7
+                 BetterMessage.java        6.6
+                 BetterMsgHandler.java     -       Code snippet included in text.
+                 ChessConcedeEvent.java    6.16
+                 ChessEventServer.java     6.15
+                 ChessGame.java            -       Example program that initiates a chess game with both players running locally.  Used for debugging purposes.  Not referenced in the text.
+                 ChessMessages.java        6.4
+                 ChessMove.java            6.8
+                 ChessMoveEvent.java       6.16
+                 ChessPlayer.java          6.3     Partial implementation only.  No game logic included.
+                 ChessServer.java          6.5
+                 EventHandler.java         6.14
+                 EventTransceiver.java     6.13
+                 Message.java              6.11
+                 MessageHandler.java       6.10
+                 MoveMessage.java          6.9
+                 RMIChessMove.java         6.18
+                 RMIChessMoveImpl.java     6.19
+                 RMIChessPlayer.java       6.20
+                 RMIChessPlayerImpl.java   6.21
+Databases        DatabaseItem.java         7.2
+                 JDBCExample.java          7.1     Some example JDBC code.  Modified version of code shown in Fig. 7-1
+                 ResAssignment.java        7.6
+                 RMISchedDbase.java        7.9
+                 RMISchedDbaseImpl.java    7.11
+                 RMISchedImpls.java        -       Additional implementations of RMI data objects.  Only SchedResourceImpl is referenced in text, and is included separately below.
+                 RMISchedInterfaces.java   7.8
+                 RMIScheduler.java         7.12
+                 SchedClasses-mp.java      7.7
+                 SchedResource.java        7.3
+                 SchedResourceImpl.java    7.10    RMI implementation.
+                 SchedTask.java            7.4
+                 TimeConstraint.java       7.5
+Bandwidth LimitedAudioProducer.java        8.6     Incomplete code, not fully implemented.
+                 ContentConsumer.java      8.4
+                 ContentFilter.java        -       Initial attempt at producer/consumer pipelines.  Not referenced in text.
+                 ContentProducer.java      8.5
+                 DataCounter.java          -       Modified DataMonitor, attempt to support unspecified start/end times better.  Not referenced in text.
+                 DataMonitor.java          8.1
+                 HTMLPageLoader.java       8.7     Incomplete code, not fully implemented.
+                 NullConsumer.java         -       Degenerate consumer that consumes data but does nothing with it.  Used for debugging only, not referenced in the text.
+                 NullProducer.java         -       Degenerate producer that just passes data through from previous producer in pipeline.  Used for debugging only, not referenced in text.
+                 RTInputStream.java        8.2
+                 RTOutputStream.java       8.3
+Collaborative    Collaborator.java         9.3
+                 CollaboratorMessage.java  9.8
+                 CollaboratorTest.java     -       Test program for message-based collaborator.  Not referenced in text.
+                 Identity.java             9.2
+                 Mediator.java             9.4
+                 MediatorMessage.java      9.6
+                 MediatorTest.java         -       Utility program used to start a mediator. Not referenced in the text.
+                 Message.java              -       Slightly modified version of Message class from ch. 6.  No significant improvements.  Not referenced in text.
+                 MessageCollaborator.java  9.7
+                 MessageHandler.java       9.1     Multi-threaded handler.
+                 MessageMediator.java      9.5
+                 MsgWhiteboardTest.java    -       Utility for starting a message-based whiteboard user.  Not referenced in text.
+                 MsgWhiteboardUser.java    A.1     Message-passing version.
+                 RMIChatClient.java        10.1
+                 RMIChatTest.java          -       Utility that starts a local chat client.  Not referenced in the text.
+                 RMICollaborator.java      9.9
+                 RMICollaboratorImpl.java  9.11
+                 RMICollaboratorTest.java  -       Utility that starts a local RMI collaborator.  Not referenced in the text.
+                 RMIMediator.java          9.10
+                 RMIMediatorTest.java      -       Utility that starts a local RMI mediator.  Not referenced in the text.
+                 SearchCollector.java      -       Beginnings of a mediator that would collect search results from remote robots (along the lines of Harvest).  Incomplete code.
+                 ThreadWhiteboardUser.java 10.3, 10.4
+                 WhiteboardUser.java       10.2
+                 WhiteboardTest.java       -       Utility that starts a local whiteboard client.  Not referenced in the text.
+Appendices       AppWhiteboardUser.java    A.1
+                 WhiteboardApplet.java     -       Utility applet used to test message-passing version of whiteboard client.  Not referenced in the text.

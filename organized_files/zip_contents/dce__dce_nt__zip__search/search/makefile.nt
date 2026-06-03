@@ -1,0 +1,88 @@
+#
+#
+# Build SEARCH client and server for Windows NT
+#
+#
+!INCLUDE <ntwin32.mak>
+
+includes =  -I.
+
+all : searchit.exe searchd.exe
+
+#
+# Link client
+#
+searchit.exe: client.obj search_c.obj search_x.obj
+    $(link) $(linkdebug) $(conflags) -out:searchit.exe \
+      client.obj search_c.obj search_x.obj \
+      rpcrt4.lib rpcns4.lib rpcndr.lib $(conlibs)
+
+#
+# Link server
+#
+searchd.exe: server.obj manager.obj search_s.obj search_y.obj
+    $(link) $(linkdebug) $(conflags) -out:searchd.exe \
+      server.obj manager.obj search_s.obj search_y.obj \
+      rpcrt4.lib rpcns4.lib rpcndr.lib $(conlibs)
+
+#
+# Compile client source code
+#
+client.obj: client.c search.h
+   $(cc) $(cflags) $(cvars) $(scall) $(includes) client.c
+
+#
+# Compile server source code
+#
+server.obj: server.c search.h
+   $(cc) $(cflags) $(cvars) $(scall) $(includes) server.c
+
+manager.obj: manager.c search.h
+   $(cc) $(cflags) $(cvars) $(scall) $(includes) manager.c
+
+
+#
+# Compile client stubs
+#
+search_c.obj : search_c.c
+    $(cc) $(cflags) $(cvars) $(scall) $(includes) search_c.c
+
+search_x.obj : search_x.c
+    $(cc) $(cflags) $(cvars) $(scall) $(includes) search_x.c
+
+#
+# Compile server stubs
+#
+search_s.obj : search_s.c
+    $(cc) $(cflags) $(cvars) $(scall) $(includes) search_s.c
+
+search_y.obj : search_y.c
+    $(cc) $(cflags) $(cvars) $(scall) $(includes) search_y.c
+
+#
+# Generate stubs and header file from interface definition
+#
+search.h : search.idl search.acf
+    midl search.idl
+
+
+#
+# Clean up for fresh build
+#
+clean :
+    del search_*.*
+    del *.obj
+    del search.h
+
+#
+# Clean up all byproducts of build
+#
+clobber : clean
+    del searchit.exe
+    del searchd.exe
+
+
+
+
+
+

@@ -1,0 +1,74 @@
+
+<SCRIPT LANGUAGE="VBScript">
+<!--
+Sub CommandButton1_Click()
+Label1.Caption = "I've been changed"
+end sub
+-->
+</SCRIPT>
+<SCRIPT LANGUAGE="VBScript">
+<!--
+Sub CommandButton2_MouseDown(Button, Shift, X, Y)
+For x = 48 to 20 step -2
+ Label1.Font.Size = x
+Next 
+end sub
+Sub CommandButton2_MouseUp(Button, Shift, X, Y)
+
+For x = 20 to 48 step 2
+ Label1.Font.Size = x
+Next 
+end sub
+
+-->
+</SCRIPT>
+<DIV BACKGROUND="#ffffff" ID="Layout1" STYLE="LAYOUT:FIXED;WIDTH:477pt;HEIGHT:293pt;">
+    <OBJECT ID="Label1"
+     CLASSID="CLSID:978C9E23-D4B0-11CE-BF2D-00AA003F40D0" STYLE="TOP:17pt;LEFT:17pt;WIDTH:446pt;HEIGHT:50pt;ZINDEX:0;">
+        <PARAM NAME="ForeColor" VALUE="4227327">
+        <PARAM NAME="VariousPropertyBits" VALUE="8388627">
+        <PARAM NAME="Caption" VALUE="This is a label">
+        <PARAM NAME="Size" VALUE="15734;1764">
+        <PARAM NAME="FontName" VALUE="Arial">
+        <PARAM NAME="FontHeight" VALUE="960">
+        <PARAM NAME="FontCharSet" VALUE="0">
+        <PARAM NAME="FontPitchAndFamily" VALUE="2">
+        <PARAM NAME="FontWeight" VALUE="0">
+    </OBJECT>
+    <OBJECT ID="Label2"
+     CLASSID="CLSID:978C9E23-D4B0-11CE-BF2D-00AA003F40D0" STYLE="TOP:38pt;LEFT:161pt;WIDTH:289pt;HEIGHT:99pt;ZINDEX:1;">
+        <PARAM NAME="ForeColor" VALUE="16711680">
+        <PARAM NAME="BackColor" VALUE="8454143">
+        <PARAM NAME="VariousPropertyBits" VALUE="8388627">
+        <PARAM NAME="Caption" VALUE="Another Label">
+        <PARAM NAME="Size" VALUE="10195;3493">
+        <PARAM NAME="FontName" VALUE="Arial">
+        <PARAM NAME="FontHeight" VALUE="960">
+        <PARAM NAME="FontCharSet" VALUE="0">
+        <PARAM NAME="FontPitchAndFamily" VALUE="2">
+        <PARAM NAME="FontWeight" VALUE="0">
+    </OBJECT>
+    <OBJECT ID="CommandButton1"
+     CLASSID="CLSID:D7053240-CE69-11CD-A777-00DD01143C57" STYLE="TOP:128pt;LEFT:75pt;WIDTH:256pt;HEIGHT:33pt;TABINDEX:1;ZINDEX:2;">
+        <PARAM NAME="BackColor" VALUE="65408">
+        <PARAM NAME="Caption" VALUE="This is a Button - Click It">
+        <PARAM NAME="Size" VALUE="9031;1164">
+        <PARAM NAME="FontHeight" VALUE="360">
+        <PARAM NAME="FontCharSet" VALUE="0">
+        <PARAM NAME="FontPitchAndFamily" VALUE="2">
+        <PARAM NAME="ParagraphAlign" VALUE="3">
+        <PARAM NAME="FontWeight" VALUE="0">
+    </OBJECT>
+    <OBJECT ID="CommandButton2"
+     CLASSID="CLSID:D7053240-CE69-11CD-A777-00DD01143C57" STYLE="TOP:169pt;LEFT:19pt;WIDTH:120pt;HEIGHT:33pt;TABINDEX:3;ZINDEX:3;">
+        <PARAM NAME="ForeColor" VALUE="16777215">
+        <PARAM NAME="BackColor" VALUE="16744576">
+        <PARAM NAME="Caption" VALUE="The next button">
+        <PARAM NAME="Size" VALUE="4234;1164">
+        <PARAM NAME="FontHeight" VALUE="280">
+        <PARAM NAME="FontCharSet" VALUE="0">
+        <PARAM NAME="FontPitchAndFamily" VALUE="2">
+        <PARAM NAME="ParagraphAlign" VALUE="3">
+        <PARAM NAME="FontWeight" VALUE="0">
+    </OBJECT>
+</DIV>

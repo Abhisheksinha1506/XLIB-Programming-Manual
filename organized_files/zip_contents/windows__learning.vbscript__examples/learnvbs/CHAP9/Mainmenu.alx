@@ -1,0 +1,63 @@
+
+<SCRIPT LANGUAGE="VBScript">
+<!--
+Sub CommandButton3_Click()
+Window.location.href = "new.htm"
+end sub
+-->
+</SCRIPT>
+<SCRIPT LANGUAGE="VBScript">
+<!--
+Sub CommandButton2_Click()
+Window.location.href = "link.htm"
+end sub
+-->
+</SCRIPT>
+<SCRIPT LANGUAGE="VBScript">
+<!--
+Sub CommandButton1_Click()
+Window.location.href = "home.htm"
+end sub
+-->
+</SCRIPT>
+<DIV BACKGROUND="#ffffff" ID="Layout1" STYLE="LAYOUT:FIXED;WIDTH:324pt;HEIGHT:41pt;">
+    <OBJECT ID="CommandButton1" 
+     CLASSID="CLSID:D7053240-CE69-11CD-A777-00DD01143C57" STYLE="TOP:8pt;LEFT:25pt;WIDTH:74pt;HEIGHT:25pt;TABINDEX:0;ZINDEX:0;">
+        <PARAM NAME="ForeColor" VALUE="8454143">
+        <PARAM NAME="BackColor" VALUE="8421440">
+        <PARAM NAME="Caption" VALUE="Home Page">
+        <PARAM NAME="Size" VALUE="2619;874">
+        <PARAM NAME="Accelerator" VALUE="111">
+        <PARAM NAME="FontHeight" VALUE="240">
+        <PARAM NAME="FontCharSet" VALUE="0">
+        <PARAM NAME="FontPitchAndFamily" VALUE="2">
+        <PARAM NAME="ParagraphAlign" VALUE="3">
+        <PARAM NAME="FontWeight" VALUE="0">
+    </OBJECT>
+    <OBJECT ID="CommandButton2"
+     CLASSID="CLSID:D7053240-CE69-11CD-A777-00DD01143C57" STYLE="TOP:8pt;LEFT:124pt;WIDTH:74pt;HEIGHT:25pt;TABINDEX:1;ZINDEX:1;">
+        <PARAM NAME="ForeColor" VALUE="8454143">
+        <PARAM NAME="BackColor" VALUE="8421440">
+        <PARAM NAME="Caption" VALUE="Links Page">
+        <PARAM NAME="Size" VALUE="2619;874">
+        <PARAM NAME="Accelerator" VALUE="107">
+        <PARAM NAME="FontHeight" VALUE="240">
+        <PARAM NAME="FontCharSet" VALUE="0">
+        <PARAM NAME="FontPitchAndFamily" VALUE="2">
+        <PARAM NAME="ParagraphAlign" VALUE="3">
+        <PARAM NAME="FontWeight" VALUE="0">
+    </OBJECT>
+    <OBJECT ID="CommandButton3"
+     CLASSID="CLSID:D7053240-CE69-11CD-A777-00DD01143C57" STYLE="TOP:8pt;LEFT:223pt;WIDTH:74pt;HEIGHT:25pt;TABINDEX:2;ZINDEX:2;">
+        <PARAM NAME="ForeColor" VALUE="8454143">
+        <PARAM NAME="BackColor" VALUE="8421440">
+        <PARAM NAME="Caption" VALUE="What's New">
+        <PARAM NAME="Size" VALUE="2619;874">
+        <PARAM NAME="Accelerator" VALUE="78">
+        <PARAM NAME="FontHeight" VALUE="240">
+        <PARAM NAME="FontCharSet" VALUE="0">
+        <PARAM NAME="FontPitchAndFamily" VALUE="2">
+        <PARAM NAME="ParagraphAlign" VALUE="3">
+        <PARAM NAME="FontWeight" VALUE="0">
+    </OBJECT>
+</DIV>

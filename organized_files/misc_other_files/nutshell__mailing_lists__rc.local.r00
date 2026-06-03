@@ -1,0 +1,16 @@
+#
+# This file contains several examples of how you can customise SmartList
+# through the RC_LOCAL_REQUEST_00 hook.
+#
+# By Stephen Van Der Berg, distributed with SmartList 3.11
+#
+
+#
+# Allowing X-Command fields to be placed at the start of the body:
+# (Glues the start of the body to the header, pull out the sed manual
+# if you want to understand this one :-).
+#
+
+	:0 Bfw
+	* $^^(^)*$X_COMMAND:
+	| sed -e '/^$/,$ !b' -e '/./,$ !d'

@@ -1,0 +1,4 @@
+interface search
+{
+searchit([comm_status,fault_status] error);
+}

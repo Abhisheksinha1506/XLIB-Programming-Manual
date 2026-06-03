@@ -1,0 +1,35 @@
+Chapter 9
+
+
+Run the sql programs in this order:
+
+Seq   Program        Run as
+===   ============   ===================================================
+1     mkaprole.sql   Schema owner to own the approles table.
+
+2     mksysadm.sql   SYS to create role and security user and grant the
+                     privileges.
+   
+3     mksecpw.pls    Security user to create the tsec package.
+
+
+mkaprole.sql
+  Creates the app_roles table. This table will be
+used with the tsec procedure to set password-protected
+roles during the execution of an application.
+
+mkpwsec.sql
+  Creates the tsec package and package body. The body
+creates one function, srole. This function is
+used as an argument to the standard database procedure,
+DBMS_SESSION.SET_ROLE.
+
+mksysadm.sql
+  Creates the privileges necessary for a system administrator's
+role.
+
+maintusr.fmb
+  Oracle Forms file
+
+secmaint.fmb
+  Oracle Forms file

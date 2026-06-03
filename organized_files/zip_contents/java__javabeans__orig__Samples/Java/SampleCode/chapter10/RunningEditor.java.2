@@ -1,0 +1,73 @@
+// This example is from the book Developing Java Beans by Robert Englander. 
+// Copyright (c) 1997 O'Reilly & Associates.
+// You may study, use, modify, and distribute this example for any purpose.
+// This example is provided WITHOUT WARRANTY either expressed or implied.
+
+// Chapter 10 -- The second version of the RuningEditor class
+
+package BeansBook.Simulator;
+
+import java.beans.*;
+
+public class RunningEditor extends PropertyEditorSupport
+{
+   // the current state of the property
+   protected boolean bRunning;
+   
+   // set the object being edited
+   public void setValue(Object o)
+   {
+      // get the primitive data value from the object version
+      bRunning = ((Boolean)o).booleanValue();
+   }
+   
+   // get the current value of the property
+   public Object getValue()
+   {
+      // return the object version of the primitive type
+      return new Boolean(bRunning);
+   }
+
+   // indicate that we support paintValue
+   public boolean isPaintable()
+   {
+      return true;
+   }
+   
+   // implement the paintValue method
+   public void paintValue(Graphics gfx, Rectangle box)
+   {
+      // the string variable that holds the string to draw
+      String s;
+
+      if (bRunning)
+      {
+         // if running we paint YES
+         s = "YES";
+      }
+      else
+      {
+         // if not running we paint NO
+         s = "NO";
+      }
+      
+      // set the background color to white
+      gfx.setColor(Color.white);
+
+      // fill the rectangle with the background color
+      gfx.fillRect(box.x, box.y, box.width, box.height);
+      
+      // set the color to black for drawing text
+      gfx.setColor(Color.black);
+      
+      // find a reasonable place to draw the string based on the font
+      FontMetrics fm = gfx.getFontMetrics();
+      int w = fm.stringWidth(s);
+      int x = box.x + (box.width - w) / 2;
+      int y = box.y + box.height / 2;
+
+      // draw the string that represents the value of the property
+      gfx.drawString(s, x, y);
+   }
+   
+}

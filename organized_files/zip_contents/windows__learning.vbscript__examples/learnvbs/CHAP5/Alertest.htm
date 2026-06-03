@@ -1,0 +1,21 @@
+<HTML>
+ <HEAD>
+  <SCRIPT LANGUAGE="vbscript">
+   Sub cmdFaultyTest_OnClick
+    Alert Document.frmMyForm.chkMyCheck.Checked '****WRONG***
+   End Sub
+
+   Sub cmdGoodTest_OnClick
+    Alert CStr(Document.frmMyForm.chkMyCheck.Checked)
+   End Sub
+  </SCRIPT>
+ </HEAD>
+
+ <BODY BGCOLOR="white">
+  <FORM NAME="frmMyForm">
+   Click Me First
+   <INPUT TYPE="checkbox" NAME="chkMyCheck"><P>
+   <INPUT TYPE="button" NAME="cmdFaultyTest" VALUE="WRONG">
+   <INPUT TYPE="button" NAME="cmdGoodTest" VALUE="RIGHT">
+ </BODY>
+</HTML>

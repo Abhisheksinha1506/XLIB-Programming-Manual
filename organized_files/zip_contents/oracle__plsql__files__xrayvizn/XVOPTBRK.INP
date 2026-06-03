@@ -1,0 +1,811 @@
+
+/* Copyright (c) 1988 by the Oracle Corporation */
+
+
+SQL*FORMS_VERSION = 03.00.16.12.02
+TERSE = ON
+
+DEFINE FORM
+
+   NAME = XVOPTBRK
+   TITLE = XRay Vision Break Options
+
+   DEFINE PROCEDURE
+
+      NAME = set_banners
+      DEFINITION = <<<
+      PROCEDURE set_banners (header_field IN CHAR, header_value IN CHAR,
+                             footer_field IN CHAR := NULL,
+                             footer_value IN CHAR := NULL,
+                             header_display IN CHAR := NULL,
+                             footer_display IN CHAR := NULL) is
+         anum NUMBER;
+         pad_to NUMBER;
+      begin
+      --
+      IF header_field IS NOT NULL then
+         anum := LENGTH (header_value);
+         pad_to := FIELD_CHARACTERISTIC(header_field,display_length);
+         copy(SUBSTR(lpad(header_value,round((anum+pad_to)/2),' '),1,pad_to),
+              header_field);
+         IF header_display IS NOT NULL
+         THEN
+            DISPLAY_FIELD (header_field, header_display);
+         END IF;
+      END IF;
+      --
+      IF footer_field IS NOT NULL then
+         anum := LENGTH (footer_value);
+         pad_to := FIELD_CHARACTERISTIC(footer_field,display_length);
+         copy(SUBSTR(lpad(footer_value,round((anum+pad_to)/2),' '),1,pad_to),
+              footer_field);
+         IF footer_display IS NOT NULL
+         THEN
+            DISPLAY_FIELD (footer_field, footer_display);
+         END IF;
+      END IF;
+      end;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = set_breakoptions
+      DEFINITION = <<<
+      PROCEDURE set_breakoptions (action_in IN VARCHAR2)
+      IS
+         ctr NUMBER := 1; loc1 NUMBER; loc2 NUMBER;
+         bp_list VARCHAR2(255);
+         starting_field VARCHAR2(80) := 'SET_OPTIONS.XRAY_BPREVIEW';
+         fname VARCHAR2(80);
+         --
+      BEGIN
+      fname := starting_field;
+      IF action_in = 'SET'
+      THEN
+         -- The quickset values.
+         WHILE fname IS NOT NULL AND fname != 'SET_OPTIONS.'
+         LOOP
+            IF fname LIKE 'SET_OPTIONS.XRAY%'
+            THEN
+               IF NAME_IN (fname) = 'X'
+               THEN COPY ('ON', 'GLOBAL.'||SUBSTR(fname, 13));
+               ELSE COPY ('OFF', 'GLOBAL.'||SUBSTR(fname, 13));
+               END IF;
+               END IF;
+            fname := 'SET_OPTIONS.' || FIELD_CHARACTERISTIC (fname, NEXTFIELD);
+         END LOOP;
+      --
+      ELSIF action_in = 'DISPLAY'
+      THEN
+         WHILE fname IS NOT NULL AND fname != 'SET_OPTIONS.'
+         LOOP
+            IF fname LIKE 'SET_OPTIONS.XRAY%'
+            THEN
+               xray_default (SUBSTR(fname,13));
+               IF NAME_IN ('GLOBAL.'||SUBSTR(fname,13)) = 'OFF'
+               THEN COPY (NULL, fname);
+               ELSE COPY ('X', fname);
+               END IF;
+            END IF;
+            fname := 'SET_OPTIONS.' || FIELD_CHARACTERISTIC (fname, NEXTFIELD);
+         END LOOP;
+      END IF;
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = switch_screen
+      DEFINITION = <<<
+      PROCEDURE switch_screen IS
+         currfld VARCHAR2(80) := :SYSTEM.TRIGGER_FIELD;
+      BEGIN
+      IF currfld LIKE '%BPREVIEW' THEN GO_FIELD ('xray_messagebox');
+      ELSIF currfld LIKE '%MESSAGEBOX' THEN GO_FIELD ('xray_bpreview');
+      END IF;
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = xray_default
+      DEFINITION = <<<
+      PROCEDURE xray_default (global_in IN VARCHAR2)
+      IS
+         defval VARCHAR2(255) := 'OFF';
+         global_int VARCHAR2(80) := UPPER (global_in);
+      BEGIN
+         IF    global_int = 'XRAY_LOCATION' THEN  defval := '';
+         --
+         ELSIF global_int = 'XRAY_BP_LO' THEN  defval := NULL;
+         --
+         ELSIF global_int = 'XRAY_BP_HI' THEN  defval := NULL;
+         --
+         ELSIF global_int = 'XRAY_BREAKSKIP' THEN  defval := '0';
+         --
+         ELSIF global_int = 'XRAY_NUMSKIPS' THEN  defval := '0';
+         --
+         ELSIF global_int = 'XRAY_BREAKCONFIRM' THEN  defval := '10';
+         --
+         ELSIF global_int = 'XRAY_NUMCONFIRMS' THEN  defval := '0';
+         --
+         ELSIF global_int = 'XRAY_BP_MIN' THEN  defval := '1';
+         --
+         ELSIF global_int = 'XRAY_BP_MAX' THEN  defval := '99999';
+         --
+         ELSIF global_int = 'XRAY_CNDTL_BOX' THEN  defval := 'ON';
+         --
+         ELSIF global_int = 'XRAY_COUNTHIDDEN' THEN  defval := 'ON';
+         --
+         ELSIF global_int = 'XRAY_MATCHACTIVE' THEN  defval := 'ON';
+         END IF;
+         DEFAULT_VALUE (defval, 'GLOBAL.'||global_in);
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = xv_list_get
+      DEFINITION = <<<
+      PROCEDURE xv_list_get (list_in IN CHAR,
+                          count_out IN OUT NUMBER,
+                          value_out IN OUT CHAR)
+      IS
+         list_int VARCHAR2(80) := 'GLOBAL.xvl_'||list_in;
+         value_int VARCHAR2(260) := UPPER (value_out);
+         list_cur VARCHAR2(80) := NULL;
+         --
+         get_count BOOLEAN := value_out IS NOT NULL;
+         get_value BOOLEAN := count_out IS NOT NULL;
+         --
+         put_value BOOLEAN := count_out < 0;
+         count_int NUMBER  := ABS (count_out);
+         lm_length NUMBER := 0;
+         num1 NUMBER := 0;
+         char1 VARCHAR2(255) := NULL;
+         still_no_match BOOLEAN := TRUE;
+         xv_defval VARCHAR2(20) := '*X*V*UNDEFINED*V*X*';
+         --
+      BEGIN
+      DEFAULT_VALUE ('255', 'GLOBAL.lm_list_length');
+      lm_length := TO_NUMBER(:GLOBAL.lm_list_length);
+      IF NOT get_count AND NOT get_value
+      THEN
+         NULL;
+      --
+      ELSIF get_value AND count_out = 0
+      THEN
+         value_out := NULL;
+      --
+      ELSIF get_value
+      THEN
+         list_cur := list_int || '_' || TO_CHAR(count_int);
+         DEFAULT_VALUE (xv_defval, list_cur);
+         IF NAME_IN (list_cur) = xv_defval
+         THEN
+            ERASE (list_cur);
+            value_out := NULL;
+         --
+         ELSIF put_value
+         THEN
+            COPY (value_out, list_cur);
+         --
+         ELSE
+            value_out := NAME_IN (list_cur);
+         END IF;
+      --
+      ELSIF get_count
+      THEN
+         /*
+         || Loop through the list and find a match.
+         */
+         WHILE still_no_match
+         LOOP
+            num1 := num1 + 1;
+            list_cur := list_int||'_'||TO_CHAR(num1);
+            DEFAULT_VALUE (xv_defval, list_cur);
+            char1 := NAME_IN (list_cur);
+            EXIT WHEN char1 = xv_defval;
+            still_no_match := char1 != value_int;
+         END LOOP;
+         IF still_no_match
+         THEN
+            ERASE (list_cur);
+            count_out := 0;
+         ELSE
+            count_out := num1;
+         END IF;
+      END IF;
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = xv_list_mgr
+      DEFINITION = <<<
+      PROCEDURE xv_list_mgr (list_in IN CHAR,
+                          cmd_in IN CHAR,
+                          value_in IN CHAR := NULL,
+                          dup_element_in IN CHAR := 'DUP')
+         IS
+         cmd_int VARCHAR2(20) := UPPER(cmd_in);
+         list_int VARCHAR2(80) := 'GLOBAL.xvl_'||list_in;
+         list_len VARCHAR2(80) := 'GLOBAL.xvll_'||list_in;
+         list_cur VARCHAR2(80) := NULL;
+         list_prev VARCHAR2(80) := NULL;
+         --
+         lm_length NUMBER;
+         num1 NUMBER(5);
+         char1 VARCHAR2(255);
+         shift_down BOOLEAN := FALSE;
+         --
+         BEGIN
+         DEFAULT_VALUE ('0', list_len);
+         num1 := TO_NUMBER (NAME_IN (list_len));
+         IF cmd_int = 'ADD'
+         THEN
+            IF num1 = 0
+            THEN
+               COPY ('1', list_len);
+               COPY (value_in, list_int||'_1');
+            ELSE
+               COPY (TO_CHAR (num1 + 1), list_len);
+               COPY (value_in, list_int || '_' || TO_CHAR (num1 + 1));
+            END IF;
+         --
+         ELSIF cmd_int IN ('REML', 'REMF', 'REMALL')
+         THEN
+            ERASE (list_len);
+            MESSAGE (' List Mgr action '||cmd_int||
+                     ' not currently supported.');
+         --
+         ELSIF cmd_int = 'REM'
+         THEN
+            IF num1 = 0
+            THEN
+               ERASE (list_len);
+            ELSE
+               /*
+               || Loop through all elements of the list. When a match
+               || is found shift down all the other elements of the list.
+               */
+               FOR i IN 1..num1
+               LOOP
+                  list_cur := list_int || '_' || TO_CHAR(i);
+                  char1 := NAME_IN (list_cur);
+                  IF shift_down
+                  THEN
+                     COPY (char1, list_prev);
+                  ELSE
+                     shift_down := char1 = value_in;
+                  END IF;
+                  list_prev := list_cur;
+               END LOOP;
+            END IF;
+         --
+         ELSIF cmd_int = 'CLR'
+         THEN
+            IF num1 > 0
+            THEN
+               FOR i IN 1..num1
+               LOOP
+                  ERASE (list_int||'_'||TO_CHAR(i));
+               END LOOP;
+            END IF;
+            ERASE (list_len);
+         --
+         ELSIF cmd_int = 'INIT'
+         THEN
+            xv_list_mgr (list_int, 'CLR');
+            xv_list_mgr (list_int, 'ADD', value_in);
+         --
+         ELSIF cmd_int = 'DEFVAL'
+         THEN
+            DEFAULT_VALUE (NULL, list_int||'_1');
+         END IF;
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = xray_break
+      DEFINITION = <<<
+      PROCEDURE xray_break (cmd_in IN VARCHAR2,
+                            bp_in IN VARCHAR2 := NULL,
+                            action_in IN VARCHAR2 := NULL)
+      IS
+           num1 NUMBER; num2 NUMBER; loc1 number;
+           bp_int VARCHAR2(60) := UPPER(bp_in);
+           char1 VARCHAR2(255);
+      BEGIN
+         IF cmd_in = 'CONFIRM'
+         THEN
+            :GLOBAL.xray_breakconfirm := NVL(bp_in,'0');
+            IF :GLOBAL.xray_breakconfirm != '0'
+            THEN
+               :GLOBAL.xray_numconfirms := 1;
+               :GLOBAL.xray_break := 'ON';
+            END IF;
+         --
+         ELSIF cmd_in = 'SKIP'
+         THEN
+            :GLOBAL.xray_breakskip := NVL(bp_in,'0');
+            :GLOBAL.xray_numskips := 0;
+            IF :GLOBAL.xray_breakskip != '0'
+            THEN
+               :GLOBAL.xray_break := 'ON';
+            END IF;
+         --
+         ELSIF cmd_in = 'CONFIRM'
+         THEN
+            :GLOBAL.xray_breakconfirm := NVL(bp_in,'0');
+            IF :GLOBAL.xray_breakconfirm != '0'
+            THEN
+               :GLOBAL.xray_numconfirms := 1;
+               :GLOBAL.xray_break := 'ON';
+            END IF;
+         --
+         ELSIF cmd_in = 'SKIP'
+         then
+            :GLOBAL.xray_breakskip := NVL (bp_in,'0');
+            :GLOBAL.xray_numskips := 0;
+            IF :GLOBAL.xray_breakskip != '0'
+            THEN
+               :GLOBAL.xray_break := 'ON';
+            END IF;
+         --
+         END IF;
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE TRIGGER
+
+      NAME = KEY-CLRFRM
+      TRIGGER_TYPE = V3
+      DESCRIPTION = Clear Review
+      TEXT = <<<
+      xv_list_mgr ('XRAY_BPREVIEW', 'CLR');
+      GO_BLOCK ('review'); CLEAR_BLOCK;
+      GO_BLOCK ('set_options');
+      >>>
+
+   ENDDEFINE TRIGGER
+
+   DEFINE TRIGGER
+
+      NAME = KEY-COMMIT
+      TRIGGER_TYPE = V3
+      DESCRIPTION = Set Options
+      TEXT = <<<
+      set_breakoptions ('SET');
+      xray_break ('CONFIRM', TO_CHAR(:set_options.breakconfirm));
+      xray_break ('SKIP', TO_CHAR(:set_options.breakskip));
+      EXIT_FORM;
+      >>>
+
+   ENDDEFINE TRIGGER
+
+   DEFINE TRIGGER
+
+      NAME = KEY-EXIT
+      TRIGGER_TYPE = V3
+      DESCRIPTION = Cancel Options
+      TEXT = <<<
+      EXIT_FORM;
+      >>>
+
+   ENDDEFINE TRIGGER
+
+   DEFINE TRIGGER
+
+      NAME = KEY-NXTBLK
+      TRIGGER_TYPE = V3
+      DESCRIPTION = Switch Screen
+      TEXT = <<<
+      switch_screen;
+      >>>
+
+   ENDDEFINE TRIGGER
+
+   DEFINE TRIGGER
+
+      NAME = KEY-PRVBLK
+      TRIGGER_TYPE = V3
+      DESCRIPTION = Switch Screen
+      TEXT = <<<
+      switch_screen;
+      >>>
+
+   ENDDEFINE TRIGGER
+
+   DEFINE TRIGGER
+
+      NAME = KEY-STARTUP
+      TRIGGER_TYPE = V3
+      TEXT = <<<
+      set_banners ('ws.header', 'XRay Vision Break Options');
+      xray_default ('xray_breakskip');
+         :set_options.breakskip := :GLOBAL.xray_breakskip;
+      xray_default ('xray_breakconfirm');
+         :set_options.breakconfirm := :GLOBAL.xray_breakconfirm;
+      set_breakoptions ('DISPLAY');
+      >>>
+
+   ENDDEFINE TRIGGER
+
+   DEFINE BLOCK
+
+      NAME = set_options
+      ROWS_DISPLAYED = 1
+      BASE_LINE = 1
+      LINES_PER_ROW = 0
+      ARRAY_SIZE = 0
+
+      DEFINE TRIGGER
+
+         NAME = POST-FIELD
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         DECLARE
+            currfld VARCHAR2(80) := :SYSTEM.CURSOR_FIELD;
+            currval VARCHAR2(10) := :SYSTEM.CURSOR_VALUE;
+         BEGIN
+         IF currval IS NOT NULL AND currfld LIKE 'SET_OPTIONS.XRAY_%'
+         THEN
+            COPY ('X', currfld);
+            IF currfld = 'SET_OPTIONS.XRAY_BPREVIEW'
+            THEN
+               :set_options.xray_breakhide := 'X';
+            END IF;
+         ELSIF currval IS NULL AND
+               currfld = 'SET_OPTIONS.XRAY_BPREVIEW' AND
+               :ws.last_value IS NOT NULL
+         THEN
+            :set_options.xray_breakhide := '';
+         END IF;
+         END;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-DOWN
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Next Field
+         TEXT = <<<
+         NEXT_FIELD;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-SCRDOWN
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Scroll Down
+         TEXT = <<<
+         SCROLL_DOWN;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-SCRUP
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Scroll Up
+         TEXT = <<<
+         SCROLL_UP;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-UP
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Previous Field
+         TEXT = <<<
+         PREVIOUS_FIELD;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE FIELD
+
+         NAME = xray_bpreview
+         DATATYPE = CHAR
+         LENGTH = 1
+         DISPLAY_LENGTH = 1
+         QUERY_LENGTH = 1
+         PAGE = 1
+         LINE = 4
+         COLUMN = 6
+         HELP = % Mark to save break messages for later review; blank to display messages now.
+         FIXED_LENGTH = ON
+         AUTOSKIP = ON
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+         DEFINE TRIGGER
+
+            NAME = ON-NEW-FIELD-INSTANCE
+            TRIGGER_TYPE = V3
+            TEXT = <<<
+            :ws.last_value := :SYSTEM.CURSOR_VALUE;
+            >>>
+
+         ENDDEFINE TRIGGER
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = xray_breakhide
+         DATATYPE = CHAR
+         LENGTH = 1
+         DISPLAY_LENGTH = 1
+         QUERY_LENGTH = 1
+         PAGE = 1
+         LINE = 5
+         COLUMN = 6
+         HELP = % Mark to turn off display of break message; blank to display messages.
+         FIXED_LENGTH = ON
+         AUTOSKIP = ON
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = breakskip
+         DATATYPE = INT
+         LENGTH = 6
+         DISPLAY_LENGTH = 3
+         QUERY_LENGTH = 6
+         PAGE = 1
+         LINE = 6
+         COLUMN = 6
+         HELP = % Enter number of active breaks to skip before firing the break.
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = breakconfirm
+         DATATYPE = INT
+         LENGTH = 6
+         DISPLAY_LENGTH = 3
+         QUERY_LENGTH = 6
+         PAGE = 1
+         LINE = 7
+         COLUMN = 6
+         HELP = % Enter number of breaks to fire before calling Analyzer to confirm continuation.
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = xray_counthidden
+         DATATYPE = CHAR
+         LENGTH = 1
+         DISPLAY_LENGTH = 1
+         QUERY_LENGTH = 1
+         PAGE = 1
+         LINE = 8
+         COLUMN = 6
+         HELP = % Mark to count towards confirmation even if messages are hidden.
+         FIXED_LENGTH = ON
+         AUTOSKIP = ON
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = xray_messagebox
+         DATATYPE = CHAR
+         LENGTH = 1
+         DISPLAY_LENGTH = 1
+         QUERY_LENGTH = 1
+         PAGE = 1
+         LINE = 12
+         COLUMN = 6
+         HELP = % Mark to use Message Box for all break messages; blank to fit to line or Box.
+         FIXED_LENGTH = ON
+         AUTOSKIP = ON
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = xray_break_on_error
+         DATATYPE = CHAR
+         LENGTH = 1
+         DISPLAY_LENGTH = 1
+         QUERY_LENGTH = 1
+         PAGE = 1
+         LINE = 13
+         COLUMN = 6
+         HELP = % Mark to use the Message Box when the ON-ERROR trigger fires.
+         FIXED_LENGTH = ON
+         AUTOSKIP = ON
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = xray_break_on_message
+         DATATYPE = CHAR
+         LENGTH = 1
+         DISPLAY_LENGTH = 1
+         QUERY_LENGTH = 1
+         PAGE = 1
+         LINE = 14
+         COLUMN = 6
+         HELP = % Mark to use the Message Box when the ON-MESSAGE trigger fires.
+         FIXED_LENGTH = ON
+         AUTOSKIP = ON
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = xray_show_message
+         DATATYPE = CHAR
+         LENGTH = 1
+         DISPLAY_LENGTH = 1
+         QUERY_LENGTH = 1
+         PAGE = 1
+         LINE = 15
+         COLUMN = 6
+         HELP = % Mark to display the MESSAGE contents even if breaks are hidden.
+         FIXED_LENGTH = ON
+         AUTOSKIP = ON
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+      ENDDEFINE FIELD
+
+   ENDDEFINE BLOCK
+
+   DEFINE BLOCK
+
+      NAME = ws
+      ROWS_DISPLAYED = 1
+      BASE_LINE = 1
+      LINES_PER_ROW = 0
+      ARRAY_SIZE = 0
+
+      DEFINE FIELD
+
+         NAME = last_value
+         DATATYPE = CHAR
+         LENGTH = 10
+         DISPLAY_LENGTH = 1
+         QUERY_LENGTH = 0
+         DISPLAYED = OFF
+         PAGE = 0
+         LINE = 1
+         COLUMN = 1
+         EDIT_WORD_WRAP = OFF
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = header
+         DATATYPE = CHAR
+         LENGTH = 41
+         DISPLAY_LENGTH = 41
+         QUERY_LENGTH = 41
+         BASE_TABLE = OFF
+         PAGE = 1
+         LINE = 2
+         COLUMN = 2
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+   ENDDEFINE BLOCK
+
+
+   DEFINE SCREEN
+
+      DEFINE PAGE
+
+         PAGE = 1
+         POPUP = ON
+         DISSOLVE = ON
+         PAGE_XS = 0
+         PAGE_YS = 0
+         PAGE_PX0 = 0
+         PAGE_PY0 = 0
+         PAGE_PXS = 43
+         PAGE_PYS = 18
+         PAGE_SX0 = 19
+         PAGE_SY0 = 4
+         MODE = TEXT
+         LINE = 4
+         BOILER = <<<
+                Save messages for Review.
+                Hide break messages.
+                  Number of breaks to skip.
+                  Number of breaks before confirm.
+                Count for confirm even if hidden.
+         >>>
+         LINE = 10
+         BOILER = <<<
+                    Use Message Box For:
+         >>>
+         LINE = 12
+         BOILER = <<<
+                All break messages.
+                ON-ERROR Triggers.
+                ON-MESSAGE Triggers.
+                Calls to MESSAGE package.
+         >>>
+         LINE = 17
+         BOILER = <<<
+           [Accept]=Save/Close      [Exit]=Cancel
+         >>>
+         MODE = BOX
+         BOILER = <<<
+         p-----------------------------------------q
+         |                                         |
+         (-----------------------------------------)
+         |                                         |
+         |                                         |
+         |                                         |
+         |                                         |
+         |                                         |
+         (-----------------------------------------)
+         |                                         |
+         (-----------------------------------------)
+         |                                         |
+         |                                         |
+         |                                         |
+         |                                         |
+         (-----------------------------------------)
+         |                                         |
+         b-----------------------------------------d
+         >>>
+
+      ENDDEFINE PAGE
+
+   ENDDEFINE SCREEN
+
+ENDDEFINE FORM
+

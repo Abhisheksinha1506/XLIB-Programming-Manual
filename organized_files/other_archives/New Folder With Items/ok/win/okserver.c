@@ -1,0 +1,226 @@
+/*
+ * Copyright Gradient Technologies, Inc. (1991, 1992, 1993, 1994)
+ */
+/*
+ */
+/*
+ * 
+ * 
+ */
+/*
+ * File name:  ok_svr_main.c
+ *
+ * Ok banking server initialization.
+ */
+#include <stdio.h>
+#include "bank.h"           /* Application specific, IDL generated */
+#include "win.h"           /* Contains macros to check status     */ 
+#include "svr_sup.h"       /* Defines obj uuid/res map data type  */
+#include <dce/pcdce.h>
+#include <dce/stubbase.h>  /* Needed for redefinition of malloc */
+
+#define bank_c_max_map_size 50
+
+res_map_list_t       *res_map_list;    /* Object UUID/resource map    */
+rpc_binding_vector_t *binding_vector;  /* Binding handle list         */
+unsigned_char_t  server_entry_name[STRINGLEN];
+unsigned_char_t  server_group_name[STRINGLEN];
+
+/*  main ()
+                            not used with windows port  */
+int ServerListen(
+    char *server_name               /*   part of windows port */
+)
+{
+    uuid_vector_t    *uuid_list;        /* Object UUID list            */
+    uuid_vector_t    resource_uuid;     /* Object UUID list            */
+    unsigned_char_t  annotation[STRINGLEN];
+    unsigned_char_t  host_name[STRINGLEN];
+    unsigned32       status;
+    int              i;
+    void             print_uuids();
+
+    /*
+     * Register the interface with the RPC runtime.
+     * Use the default manager type and manager EPV.
+     */
+    rpc_server_register_if (banking_v1_0_s_ifspec, NULL, NULL, &status);
+
+    ERROR_CHECK (status,"rpc_server_register_if failed:");
+    printf(">>> Register the interface...");
+  
+    /*
+     * Use all available protocol sequences.
+     */
+
+/*
+    rpc_server_use_all_protseqs (rpc_c_protseq_max_calls_default, &status);    
+*/
+    rpc_server_use_protseq ((unsigned_char_t *)"ncacn_ip_tcp", 
+        rpc_c_protseq_max_calls_default, &status);
+
+    ERROR_CHECK (status,"rpc_server_use_all_protseqs failed:");
+
+    /*
+     * Get the server's binding information.
+     */
+    rpc_server_inq_bindings (&binding_vector, &status);
+
+    ERROR_CHECK (status,"rpc_server_inq_bindings failed:");
+
+    /*
+     * Create the server entry name for export. 
+     * Make it: <interface-name>_<host-name>.
+     */
+    gethostname (host_name, STRINGLEN);
+    sprintf ((char *) server_entry_name, "/.:/banking_%s", host_name);
+
+    /*
+     * Create interface group name. 
+     * Using:  <interface-name>_servers.
+     */
+    strcpy ((char *) server_group_name, "/.:/banking_servers");
+
+    /*
+     * Export binding information to namespace server entry.
+     */
+    rpc_ns_binding_export (
+        rpc_c_ns_syntax_default,    /* Syntax of server entry name.  */
+        server_entry_name,          /* Namespace server entry name.  */
+        banking_v1_0_s_ifspec,      /* Exporting interface info.     */
+        binding_vector,             /* Exporting binding info.       */
+        NULL,                       /* Not exporting object UUIDs.   */
+        &status
+        );
+
+    ERROR_CHECK (status,
+        "Can't export interface.\nrpc_ns_binding_export failed:");
+
+    printf (">>> Exported interface to server entry: %s\n\n", 
+        server_entry_name);
+
+    /*
+     * Add the server entry to the interface's server group.
+     */
+    rpc_ns_group_mbr_add (
+        rpc_c_ns_syntax_default,    /* Syntax of group entry name.   */
+        server_group_name,          /* Namespace group entry name.   */
+        rpc_c_ns_syntax_default,    /* Syntax of server entry name.  */
+        server_entry_name,          /* Namespace server entry name.  */
+        &status
+        );
+
+    ERROR_CHECK (status,
+        "Can't add server to interface group.\nrpc_ns_group_mbr_add failed:");
+
+    printf (">>> Added %s to server group: %s\n\n",
+        server_entry_name, server_group_name);
+
+    /* 
+     * Register the binding information and dynamic endpoints in the 
+     * endpoint map. No objects are registered here.
+     */
+    rpc_ep_register (banking_v1_0_s_ifspec, binding_vector, NULL, 
+        (unsigned_char_t *) "banking server", &status);
+
+    ERROR_CHECK (status,"rpc_ep_register failed: ");
+
+    printf (">>> Registered interface in endpoint map\n\n");
+
+    /*
+     * Allocate an object UUID/resource map for bank_c_max_map_size 
+     * entries. 
+     */
+    res_map_list = (res_map_list_t *) malloc (sizeof(res_map_list_t) + 
+        (bank_c_max_map_size - 1) * sizeof(res_map_element_t));
+
+    /*
+     * Get the list of server-managed resources, if any.
+     */
+    read_resources_map (".\banking.dat", res_map_list);
+
+    /*
+     * Only if there are active accounts, should we export resources.
+     */
+    if (res_map_list->count > 0)
+    {
+        /*
+         * From the resource map list, gather up the resource IDs and
+         * create a uuid vector.
+         */
+        create_uuid_list (res_map_list, &uuid_list);
+        
+        /*
+         * Export the uuids to the namespace server entry.
+         */
+        rpc_ns_binding_export (
+            rpc_c_ns_syntax_default,    /* Syntax of server entry name.   */
+            server_entry_name,          /* Namespace server entry name.   */
+            NULL,                       /* Not exporting interface info.  */
+            NULL,                       /* Not exporting binding info.    */
+            uuid_list,                  /* Exporting only object UUIDs.   */
+            &status
+            );
+
+        ERROR_CHECK (status,
+            "Can't export resource.\nrpc_ns_binding_export failed:");
+
+        /*
+         * Display the exported uuids.
+         */
+        printf (">>> Exported uuids to server entry %s:\n", server_entry_name);
+
+        print_uuids (uuid_list);
+
+        /*
+         * Free the uuid vector allocated in create_uuid_list.
+         */
+        free (uuid_list);
+    }
+
+    /*
+     * For each resource in the object UUID/resource map...
+     */
+    for (i = 0; i < res_map_list->count; ++i)
+    {
+        /*
+         * Create an annotation string (that is, a documentation string) 
+         * using the interface name and the resource name.
+         */
+        sprintf ((char *) annotation, "banking object: %s",
+            res_map_list->map_element[i].resource_file);
+
+        /*
+         * Place the object UUID for the current resource into a uuid 
+         * list which is one element long.
+         */
+        resource_uuid.count = 1;
+        resource_uuid.uuid[0] = &res_map_list->map_element[i].resource_id;
+
+        /*
+         * For this managed resource, add binding information 
+         * and endpoints to the local endpoint map.
+         */
+        rpc_ep_register (banking_v1_0_s_ifspec, binding_vector, 
+            &resource_uuid, annotation, &status);
+
+        ERROR_CHECK (status,"rpc_ep_register failed:");
+     }
+
+    /*
+     * NOTE: Don't free bindings since we'll need them for ep-registering 
+     *       each newly created account.
+     */
+
+    /*
+     * Begin listening for one remote procedure call at a time.
+     */
+    rpc_server_listen (1, &status);
+
+    ERROR_CHECK (status,"rpc_server_listen failed:");
+
+    EndDialog(hwndOKDlg,0);
+    PostMessage (hwnd,WM_DESTROY,0,0);
+
+    return 0;
+}

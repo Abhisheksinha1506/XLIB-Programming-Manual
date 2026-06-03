@@ -1,0 +1,35 @@
+Imaginary Java Class Library JDBC Driver for mSQL Version 1.0 alpha 3
+		   Copyright (c) 1997 George Reese
+
+For support and discussion on this product, subscribe to the mSQL-JDBC
+mailing list by visiting:
+	 http://list.imaginary.com/mailman/listinfo/msql-jdbc
+
+Please address any questions or comments to that mailing list.
+
+NOTE:
+This driver is an alpha release.  This means that there are almost
+CERTAINLY unknown bugs that need reporting.  The most likely place you
+will find bugs will be in the form of race conditions.  Please be
+alert for anything representing a race condition, such as a system
+that hangs during a JDBC call.
+
+Read the PROGRAMMING document for some tips on programming
+effectively to the mSQL-JDBC driver.
+
+For a variety of reasons, mostly related to the fact that mSQL is not
+ANSI, a complete JDBC driver is not possible for mSQL.  Nevertheless,
+mSQL goes far enough that you can use the Java implementation to fudge
+things (like support for a wide range of data types).
+
+What is in here right now is the bare minimum to do basic database
+operations, like SELECT, UPDATE, DELETE, INSERT.  
+
+Included with this file in the top dir are Select.java, Exec.java, and
+Update.java.  They do the following:
+Select: issues a Select query against a database on my Sun box
+Exec: issues any random SQL you pass to the command line against a
+      database onb my Sun box
+Update: inserts a new row into the database on my sun box
+
+Please report bugs to the mailing list.

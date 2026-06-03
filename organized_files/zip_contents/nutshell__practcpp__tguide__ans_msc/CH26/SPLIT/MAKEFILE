@@ -1,0 +1,24 @@
+#
+# Makefile for Microsoft Visual C++
+#
+CC=cl
+#
+# Flags 
+#	AL -- Compile for large model
+#	Zi -- Enable debugging
+#	W1 -- Turn on warnings
+#
+CFLAGS=/AL /Zi /W1 /I..\double
+all: stest.exe
+
+stest.exe: stest.obj split.obj
+	$(CC) $(CFLAGS) stest.obj split.obj
+
+stest.obj: stest.cpp split.h 
+	$(CC) $(CFLAGS) -c stest.cpp
+
+split.obj: split.cpp split.h
+	$(CC) $(CFLAGS) -c split.cpp
+
+clean:
+	erase stest.exe stest.obj split.obj

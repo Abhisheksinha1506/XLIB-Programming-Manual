@@ -1,0 +1,199 @@
+This directory contains the complete code for the transfer_data
+application shown in Appendix I of "Guide to Writing DCE
+Applications," 2nd edition, by John Shirley, Wei Hu, and David Magid,
+published by O'Reilly & Associates, Inc.  This application forms the
+basis for the discussion of pipes in Chapter 11.
+
+A makefile is also included in this directory.  You will probably have to
+change the libraries listed in the makefile, because the names and contents
+can vary from one vendor to another, and from one release to the next.
+
+The purpose of this application, and the RPC programming techniques that it
+illustrates, are covered in the book.  The rest of this README file consists
+of directions for building and running the application, taken from the text of
+the appendix.
+
+The contents of this directory are:
+
+-rw-rw-r--  1        2863 Jun  3  1992 Makefile
+-rw-rw-r--  1        6377 Mar 11 10:35 README
+-rw-rw-r--  1         727 Aug 20  1992 binding.c
+-rw-rw-r--  1         627 Aug 20  1992 client_alloc.c
+-rw-rw-r--  1        1299 Aug 20  1992 client_receive.c
+-rw-rw-r--  1        1291 Aug 20  1992 client_send.c
+-rw-rw-r--  1        2215 Jun  3  1992 float_util.c
+-rw-rw-r--  1        1224 Aug 20  1992 in_pull.c
+-rw-rw-r--  1        1290 Aug 20  1992 out_push.c
+-rw-rw-r--  1         280 Aug 20  1992 pipe_state.h
+-rw-rw-r--  1        1329 Aug 20  1992 receive_floats.c
+-rw-rw-r--  1        1452 Aug 20  1992 send_floats.c
+-rw-rw-r--  1        2671 Jun  3  1992 t_server.c
+-rw-rw-r--  1         884 Aug 20  1992 transfer_data.idl
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                        I
+        _________________________________________________________________
+
+                                            The Transfer_data Application
+
+
+              There are two clients for the transfer_data application.
+              One sends a binary file of floating-point data from a
+              client to a server. The other receives a binary file
+              of floating-point data from a server. The transfer_data
+              application demonstrates the following advanced features of
+              DCE application development:
+
+              o  Using input and output pipes
+
+              o  Using the explicit binding method
+
+              o  Using a customized binding handle and the associated
+                 bind and unbind procedures
+
+
+              How to Run the Application
+
+              To create a binary file of float data for the application,
+              type the following:
+
+              C> make utility
+              C> float_util.exe write datafile
+
+              To run the local tests of the application, use the binary
+              file of float data as a source file and a new data file
+              as the target file. The host is not relevant for the local
+              test. Type the following:
+
+              C> make local
+              C> local_client_send.exe source  host  target
+              C> local_client_receive.exe target  host  source
+
+              To run the server for the clients of the distributed
+              application type the following:
+
+              S> make server
+              S> t_server.exe
+
+                                        The Transfer_data Application I-1
+
+
+
+
+
+    The Transfer_data Application
+
+
+
+          To run the clients of the distributed application, type the
+          following:
+
+          C> make client
+          C> client_send.exe source  host  target
+          C> client_receive.exe target  host  source
+
+
+
+          Application Files
+
+          Makefile contains descriptions of how the application is
+          compiled.
+
+          float_util.c contains code that generates and writes a
+          binary file of float data or reads a binary file of float
+          data.
+
+          transfer_data.idl contains the description of the
+          constants, data types, and procedures for the interface.
+
+          client_send.c demonstrates the use of a pipe that is
+          an input parameter. The customized binding handle is
+          initialized; the pipe structure is initialized for an input
+          pipe; and the remote procedure send_floats is called to
+          transfer pipe data to the server.
+
+          client_receive.c demonstrates the use of a pipe that is
+          an output parameter. The customized binding handle is
+          initialized; the pipe structure is initialized for an
+          output pipe; and the remote procedure receive_floats is
+          called to transfer pipe data from the server to the client.
+
+          binding.c contains the bind and unbind procedures that
+          the client stub calls to obtain and free a binding handle.
+          After the customized binding information is initialized in
+          the client application, the binding is handled entirely by
+          the client stub with these routines.
+
+          send_floats.c contains the implementation of the send_
+          floats remote procedure.
+
+          receive_floats.c contains the implementation of the
+          receive_floats remote procedure.
+
+    I-2 The Transfer_data Application
+
+
+
+
+
+                                            The Transfer_data Application
+
+
+
+              t_server.c initializes the server with a series of runtime
+              calls prior to servicing remote procedure calls. In
+              this application, all protocol sequences available are
+              registered. The server is not advertised in a name service
+              database. The server's dynamic endpoints are added to the
+              server's local endpoint map. A client finds this server
+              by constructing a string binding containing a protocol
+              sequence and the host name or network address.
+
+              pipe_state.h contains a structure with client file handle
+              and file name members.
+
+              client_alloc.c contains the client_alloc procedure that the
+              client stub calls to allocate a buffer for pipe data.
+
+              in_pull.c contains the in_pull procedure that the client
+              stub calls to process input pipe data.
+
+              out_push.c contains the out_push procedure that the client
+              stub calls to process output pipe data.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                        The Transfer_data Application I-3
+

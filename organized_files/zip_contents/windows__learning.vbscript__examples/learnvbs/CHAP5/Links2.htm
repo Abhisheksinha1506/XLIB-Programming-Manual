@@ -1,0 +1,84 @@
+<HTML>
+<HEAD>
+<SCRIPT LANGUAGE="vbscript">
+
+Dim CRLF
+CRLF = chr(13) & chr(10)
+
+Sub cmdNewURL_OnClick
+Top.RightFrame.Location.href = Prompt("Enter a URL","")
+End Sub
+
+Sub cmdLinkSummary_onClick
+
+Dim intNoOfLinks, x
+Dim strLinksMsg, strLinksTitle 
+intNoOfLinks = Top.RightFrame.Document.Links.Length
+strLinksMsg = "There are " & CStr(intNoOfLinks) & _
+              " links on this page:" & CRLF & CRLF
+
+For x = 0 to intNoOfLinks - 1
+   strLinksMsg = strLinksMsg & CStr(x) & "-" & _
+                 Top.RightFrame.Document.Links(x).href & CRLF
+Next
+     
+strLinksTitle = "Links for " & Top.RightFrame.Document.Title
+x = MsgBox(strLinksMsg,0,strLinksTitle)
+
+End Sub
+
+Sub cmdLinkDetails_OnClick
+
+Dim intLinkIndex
+Dim docLinkDoc
+Dim strLinksTitle,strLinksMsg 
+
+Set docLinkDoc = Top.RightFrame.Document  
+If Len(Trim(Top.LeftFrame.Document.frmLinksNo.txtLink.Value)) > 0 Then
+   intLinkIndex = CInt(Top.LeftFrame.Document.frmLinksNo.txtLink.Value)
+   if intLinkIndex > docLinkDoc.Links.Length -1 then
+      intLinkIndex = docLinkDoc.Links.Length - 1
+   End If
+else
+   intLinkIndex = 0
+End If
+If docLinkDoc.Links.Length > 0 then
+   strLinksMsg = "URL: " & docLinkDoc.Links(intLinkIndex).HRef & CRLF
+   strLinksMsg = strLinksMsg & "Protocol: " & _
+                 docLinkDoc.Links(intLinkIndex).Protocol & CRLF
+   strLinksMsg = strLinksMsg & "Host: " & _
+                 docLinkDoc.Links(intLinkIndex).Host & CRLF
+   strLinksMsg = strLinksMsg & "HostName: " & _
+                 docLinkDoc.Links(intLinkIndex).HostName & CRLF
+   strLinksMsg = strLinksMsg & "Port: " & _
+                 docLinkDoc.Links(intLinkIndex).Port & CRLF
+   strLinksMsg = strLinksMsg & "PathName: " & _
+                 docLinkDoc.Links(intLinkIndex).PathName & CRLF
+   strLinksMsg = strLinksMsg & "Search: " & _
+                 docLinkDoc.Links(intLinkIndex).Search & CRLF
+   strLinksMsg = strLinksMsg & "Hash: " & _
+                 docLinkDoc.Links(intLinkIndex).Hash & CRLF
+   strLinksMsg = strLinksMsg & "Target: " & _
+                 docLinkDoc.Links(intLinkIndex).Target
+  
+   strLinksTitle = "Links Details for " & docLinkDoc.Title & _
+                   " Link No." & CStr(intLinkIndex)
+   x = MsgBox(strLinksMsg,0,strLinksTitle)
+End If 
+
+End Sub
+</SCRIPT>
+</HEAD>
+
+<BODY BGCOLOR="white">
+   <INPUT TYPE="button" NAME="cmdNewURL" VALUE="New Page"><P>
+   <INPUT TYPE="button" NAME="cmdLinkSummary" VALUE="Link Summary"><P>
+   <INPUT TYPE="button" NAME="cmdLinkDetails" VALUE="Link Details"><P>
+   <FORM NAME="frmLinksNo">
+    <INPUT TYPE="text" NAME="txtLink" SIZE=10>
+   </FORM> 
+ </BODY>
+</HTML>
+
+
+

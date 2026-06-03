@@ -1,0 +1,348 @@
+<HTML>
+<HEAD>
+<SCRIPT LANGUAGE="vbscript">
+
+OPTION EXPLICIT
+
+    Dim dicChaps
+    Dim dicPages
+    Dim dicKeywords
+
+    Set dicChaps = CreateObject("Scripting.Dictionary")
+    Set dicKeywords = CreateObject("Scripting.Dictionary")
+    Set dicPages = CreateObject("Scripting.Dictionary")
+
+    dicKeywords.Add "ActiveX Controls","6,9,51,90,91,92,93,113,148"
+    dicKeywords.Add "Message Boxes", "4,53,54,55,56,57,78,80,148"
+    dicKeywords.Add "Object Model", "2,5,52,53,54,55,56,57,58,59,60,61,67,68,69,71,72,73,78,82,83,84,86,87,88,148"
+    dicKeywords.Add "MSIE 3.x Objects", "2,4,5,17,21,22,25,52,53,54,55,56,57,58,59,60,61,68,69,78,81,82,83,84,86,87,88,148"
+    dicKeywords.Add "Browser - Controlling", "2,4,5,7,52,53,54,55,56,57,58,59,61,67,69,70,71,72,75,76,77,78,79,80,81,111,112,113,119,148"
+    dicKeywords.Add "Browser - Creating", "58,59"
+    dicKeywords.Add "Date Examples", "1,7,73,94,95,97,98,99,100,102,103,104,105,108,109,110,119,148,160,161"
+    dicKeywords.Add "Time Examples ", "1,94,95,96,99,101,102,103,106,107,108,148"
+    dicKeywords.Add "Status Bar", "2,52,79,112,148"
+    dicKeywords.Add "HTML Intrinsic Controls","1,3,4,5,12,82,83,84,85,86,87,88,89,90,148"
+    dicKeywords.Add "HTML Forms","1,3,4,12,170,171,82,83,84,85,86,87,88,89,90,148"
+    dicKeywords.Add "Document Object","5,7,10,13,17,44,45,51,71,72,73,74,75,76,77,115,116,117,118,119,120,121,148"
+    dicKeywords.Add "Calling Scripts", "5,14,15,16,17,18,49,51,60,62,63,64,65,66,148"
+    dicKeywords.Add "Script For", "14"
+    dicKeywords.Add "Subroutines", "15,16,18,49,50,51,62,63,148" 
+    dicKeywords.Add "Event Handlers", "15,16,18,62,63,148"
+    dicKeywords.Add "Dynamic Documents", "5,7,10,17,44,45,46,51,58,59,71,72,75,76,77,115,116,117,118,119,120,121,148"
+    dicKeywords.Add "Automatic Execution", "7,17,44,45,46,60,62,63,64,65,66,172,173"
+    dicKeywords.Add "Write Method", "5,7,10,17,44,45,46,51,75,76,77,115,116,117,118,119,120,121,148"
+    dicKeywords.Add "Variables","19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,51,122,148,157"
+    dicKeywords.Add "Variant","19,20,21,22,23,24,25,27,28,29,30,31,32,33,148,157,158"
+    dicKeywords.Add "Dim","19,20,23,32,34,35,36,51,122,148,157"
+    dicKeywords.Add "ReDim","30,31,32,33,34,35,36,51,148"
+    dicKeywords.Add "Data Types","19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,51,94,133,148,157,158"
+    dicKeywords.Add "Data Conversion","21,23,24,25,26,51,148"
+    dicKeywords.Add "Public","34,36,157"
+    dicKeywords.Add "Private","35,36,157"
+    dicKeywords.Add "Working with Strings","10,37,123,124,125,126,127,128,129,130,131,132,148,163,164,165"
+    dicKeywords.Add "Arrays", "5,27,28,29,30,31,32,33,47,51,111,112,113,118,121,148,159,163,164,165"
+    dicKeywords.Add "Array Function","29,47,148"
+    dicKeywords.Add "Working with Frames","5,6,8,10,36,51,61,67,77,78,120,121,148"
+    dicKeywords.Add "VarType", "20,21,23,24"
+    dicKeywords.Add "TypeName", "24,158"  
+    dicKeywords.Add "Error Handling", "26,67,139,174,140,141,142,176,143,144,145,146,175,147"
+    dicKeywords.Add "VB Notes", "27"
+    dicKeywords.Add "Operators", "37,51"
+    dicKeywords.Add "If Then", "38,39,40,41,148"
+    dicKeywords.Add "Select Case", "42,43,51"
+    dicKeywords.Add "Decision Making Code", "38,39,40,41,42,43,148"
+    dicKeywords.Add "Repeating Code", "44,45,46,47,48,148"
+    dicKeywords.Add "For Next Loops", "44,45,46,47,148"
+    dicKeywords.Add "For Each","47"
+    dicKeywords.Add "Do..Loop","48"
+    dicKeywords.Add "Exit","48"
+    dicKeywords.Add "Functions","50"    
+    dicKeywords.Add "HTML Layout Control","51,91,92,93"
+    dicKeywords.Add "Loading Documents","58,68,70,93,114,119,120"
+    dicKeywords.Add "Colors","71,72,120"
+    dicKeywords.Add "Hyperlinks","22,78,79,80,81,111,112,113,114,148"
+    dicKeywords.Add "Cookies","109"
+    dicKeywords.Add "Image Maps","114"
+    dicKeywords.Add "Data Validation","94,133,134,135,136,137,138,148"
+    dicKeywords.Add "Other Browsers","149,150,151,152,153,154,155"
+    dicKeywords.Add "VBScript 2","29,47,102,103,148,156,157,158,159,160,161,162,163,164,165"
+    dicKeywords.Add "JavaScript","166,168,169"
+
+    dicChaps.Add 1,"1,2,3,4,5,6,7,8,9,10"
+    dicChaps.Add 2, "12,13,166,167,168,169"
+    dicChaps.Add 3, "14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37"
+    dicChaps.Add 4, "38,39,40,41,42,43,44,45,46,47,48,49,50,51"
+    dicChaps.Add 5, "52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81"
+    dicChaps.Add 6, "170,171,82,83,172,173,84,85,86,87,88,89,90"
+    dicChaps.Add 7, "X"
+    dicChaps.Add 8, "91,92"
+    dicChaps.Add 9, "93"
+    dicChaps.Add 10, "94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110"
+    dicChaps.Add 11,"111,112,113"
+    dicChaps.Add 12,"114"
+    dicChaps.Add 13,"115,116,117,118,119,120,121"
+    dicChaps.Add 14,"122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138"
+    dicChaps.Add 15,"139,140,174,141,142,176,143,144,145,146,175,147"
+    dicChaps.Add 16,"148"
+    dicChaps.Add 17,"149,150,151,152,153,154,155"
+    dicChaps.Add 18,"156,157,158,159,160,161,162,163,164,165"
+
+    dicPages.Add "1", "Chap1,Example 1-1 - Date and Time,/misc/datetime.htm"             
+    dicPages.Add "2", "Chap1,Example 1-2 - Status Bar,/misc/statsbar.htm"             
+    dicPages.Add "3", "Chap1,Example 1-3 - Manipulating Data,/misc/maniplt.htm"             
+    dicPages.Add "4", "Chap1,Acme Marketing Example,/acme/acmeform.htm"             
+    dicPages.Add "5", "Chap1,Web Wonder Spices Example,/spices/recipemn.htm"             
+    dicPages.Add "6", "Chap1,Web Widget Example,/tabobj/webwidgt.htm"             
+    dicPages.Add "7", "Chap1,Date Modified Example,/misc/quick.htm"            
+    dicPages.Add "8", "Chap1,Frames Example,/misc/framexmn.htm"             
+    dicPages.Add "9", "Chap1,XYZ Furniture Example,/xyz/furnish2.htm"             
+    dicPages.Add "10", "Chap1,Manipulating User Input,/misc/manipltm.htm"
+    dicPages.Add "11", "Chap1,Manipulating Data,/misc/maniplt.htm"
+    dicPages.Add "12", "Chap2,Example 2-1 - Using Intrinsic HTML Objects,/test1.htm"
+    dicPages.Add "13", "Chap2,Example 2-2 - Using Internet Explorer Objects,/test2.htm"
+    dicPages.Add "166", "Chap2, Example 2-3 - JavaScript Version of a Simple Script,/javascri.htm"
+    dicPages.Add "167", "Chap2, Example 2-4 - VBScript Version of a Simple Script,/vbscrpt1.htm"
+    dicPages.Add "168", "Chap2, Example 2-5 - Web Page with both JavaScript and VBScript,/jsandvb.htm"
+    dicPages.Add "169", "Chap2, Example 2-6 - A Script without a LANGUAGE= Attribute,/javascr2.htm"
+    dicPages.Add "14","Chap3,Example 3-4 - Using the &ltSCRIPT FOR&gt Tag, /scrptfor.htm"
+    dicPages.Add "15","Chap3,Example 3-5 - A Procedure That Is Called Implicitly, /implicit.htm"
+    dicPages.Add "16","Chap3,Example 3-6 - Calling a Script from More Than One Control, /twocalls.htm"
+    dicPages.Add "17","Chap3,Example 3-7 - Automatically Executing Inline Code, /autorun.htm"
+    dicPages.Add "18","Chap3,Example 3-8 - Executing One Script From Within Another, /call.htm"
+    dicPages.Add "19","Chap3,Example 3-9 - The Power of the Variant Data Type, /variable.htm"
+    dicPages.Add "20","Chap3,Example 3-10 - The VarType Function, /vartype.htm"
+    dicPages.Add "21","Chap3,Example 3-11 - Retrieving the Contents of an Intrinsic HTML Text Box Control, /gettype.htm"
+    dicPages.Add "22","Chap3,Example 3-12 - Unsuccessfully Adding the Contents of Two HTML Text Boxes, /wrongtyp.htm"
+    dicPages.Add "23","Chap3,Data Subtype Conversions, /convers.htm"
+    dicPages.Add "24","Chap3,Example 3-13 - The TypeName Function, /typename.htm"
+    dicPages.Add "25", "Chap3,Example 3-14 - Adding the Contents of Two HTML Text Boxes, /cint.htm"
+    dicPages.Add "26","Chap3,Example 3-15 - A Typo in a Variable Name, /typo.htm"
+    dicPages.Add "27","Chap3,Mixed Data Subtype Arrays, /mixarray.htm"
+    dicPages.Add "28","Chap3,Example 3-16 - Using a Fixed Array, /array1.htm"
+    dicPages.Add "29","Chap3,Example 3-17 - Using the Array Function, /array.htm"
+    dicPages.Add "30","Chap3,Example 3-18 - Using Dynamic Arrays, /dynamic1.htm"
+    dicPages.Add "31","Chap3,Example 3-19 - The UBound Function, /ubound.htm"
+    dicPages.Add "32","Chap3,Example 3-20 - Using a Multi-Dimensioned Array, /testmlta.htm"
+    dicPages.Add "33","Chap3,Example 3-21 - Redimensioning a Two-Dimensional Array, /dynmicm1.htm"
+    dicPages.Add "34","Chap3,Example 3-22 - Script Level Scope, /scoptest.htm"
+    dicPages.Add "35","Chap3,Example 3-23 - Procedure Level Scope, /scoptes2.htm"
+    dicPages.Add "36","Chap3,Example 3-24 Example 3-25 Example 3-26 - Using Private and Public Declarations, /public.htm"
+    dicPages.Add "37","Chap3,Example 3-27 - The Concatenator Operator, /conctent.htm"
+    dicPages.Add "38","Chap4,Example 4-1 - The If...Then Construct, /ifthen.htm" 
+    dicPages.Add "39","Chap4,Example 4-2 - The If...Then...Else Construct, /ifthenel.htm"
+    dicPages.Add "40","Chap4,Example 4-3 - Using Nested If Statements, /nestedif.htm"
+    dicPages.Add "41","Chap4,Example 4-4 - Using If...ElseIf, /elseif.htm"
+    dicPages.Add "42","Chap4,Example 4-5 - The Select Case Construct, /selctcas.htm"
+    dicPages.Add "43","Chap4,Example 4-6 - Using the Case Else Statement, /selctca2.htm"
+    dicPages.Add "44","Chap4,Example 4-7 - Using a For...Next Loop,/fornext.htm"
+    dicPages.Add "45","Chap4,Example 4-8 - For...Next with a Step Statement,/fornexts.htm"
+    dicPages.Add "46","Chap4,Example 4-9 - For...Next with a Negative Step Statement,/fornexsb.htm"
+    dicPages.Add "47","Chap4,Example 4-10 - Using For Each...Next,/foreachn.htm"
+    dicPages.Add "48","Chap4,Example 4-11 - Using the Do...Loop Construct,/doloop.htm"
+    dicPages.Add "49","Chap4,Example 4-12 - Using a Custom Subroutine to Share Code,/custsub1.htm"
+    dicPages.Add "50","Chap4,Example 4-13 - Calling a Function and Returning a Result,/function.htm"
+    dicPages.Add "51","Chap4,Example 4-14 - Calculator Example,/calc/calcul.htm"
+    dicPages.Add "52","Chap5,Example 5-1 - The Status Property,/status.htm"
+    dicPages.Add "53","Chap5,Example 5-2 - Using the Alert method,/alert.htm"
+    dicPages.Add "54","Chap5,Example 5-3 - Handling Non-string Values with Alert,/alertest.htm"
+    dicPages.Add "55","Chap5,Example 5-4 - Using the Confirm Method,/confirm.htm"
+    dicPages.Add "56","Chap5,Example 5-5 - Directly Handling a Method's Return Value,/confirm2.htm" 
+    dicPages.Add "57","Chap5,Example 5-6 - The Prompt Method,/prompt.htm"
+    dicPages.Add "58","Chap5,Example 5-7 - Using the Window.Open Method,/open.htm"
+    dicPages.Add "59","Chap5,Using the Window.Close Method,/close.htm"
+    dicPages.Add "60","Chap5,Example 5-8 - The SetTimeOut and ClearTimeOut Methods,/setimeot.htm"
+    dicPages.Add "61","Chap5,Example 5-9 - The Navigate Method,/navmain.htm"
+    dicPages.Add "62","Chap5,Example 5-10 - Using the OnLoad Attribute to Define an Onload Event Handler,/onload.htm" 
+    dicPages.Add "63","Chap5,Example 5-11 - Defining a Window_OnLoad Event Procedure,/windonld.htm"
+    dicPages.Add "64","Chap5,Example 5-12 - Using Script-level Code to Emulate an OnLoad Event Handler,/loading.htm"
+    dicPages.Add "65","Chap5,Example 5-13 - Using the OnUnload Attribute to Define an OnUnload Event Handler,/onunload.htm"
+    dicPages.Add "66","Chap5,Example 5-14 - Defining a Window_OnUnload Event Procedure,/unload.htm"
+    dicPages.Add "67","Chap5,Example 5-15/16/17/18 - A Simple Frames Example,/frames.htm"
+    dicPages.Add "68","Chap5,Example 5-19 - The History Object's Length Property,/histlen.htm"
+    dicPages.Add "69","Chap5,Example 5-20 - Accessing the Navigator Object's Properties,/navgator.htm"
+    dicPages.Add "70","Chap5,Example 5-21 - Examining the Location Object's Properties,/location.htm"
+    dicPages.Add "71","Chap5,Example 5-22 - Changing the LinkColor and vLinkColor Properties,/linkcolr.htm"
+    dicPages.Add "72","Chap5,Example 5-23 - Changing the Foreground and Background Colors,/colors.htm"
+    dicPages.Add "73","Chap5,Example 5-24 - Retrieving the Date the Current Document Was Last Modified,/lastmod.htm"
+    dicPages.Add "74","Chap5,Example 5-25 - Retrieving the Document's Title,/title.htm"
+    dicPages.Add "75","Chap5,Example 5-26 - Using Document.Write to Create a New Document,/write1.htm"
+    dicPages.Add "76","Chap5,Example 5-27 - Using Document.Write to Append Text to a Document,/write2.htm"
+    dicPages.Add "77","Chap5,Example 5-28 - Using the Document Object Methods,/write3.htm"
+    dicPages.Add "78","Chap5,Example 5-29 - Retrieving Information from the Link Object,/linkmain.htm"
+    dicPages.Add "79","Chap5,Example 5-30 - Displaying a Message When the Mouse is over the Link,/onmosovr.htm"
+    dicPages.Add "80","Chap5,Example 5-31 - The Link Object's OnClick Event,/lnkmosmo.htm"
+    dicPages.Add "81","Chap5,Example 5-32 - Working with the Anchor Object,/anchname.htm"
+    dicPages.Add "170","Chap6,Example 6-1 - An HTML Intrinsic Control Defined outside of a &ltFORM&gt Tag,/noform.htm"
+    dicPages.Add "171","Chap6,Example 6-2 - An HTML Intrinsic Control Defined inside a &ltFORM&gt Tag,/hasform.htm"
+    dicPages.Add "82","Chap6,Example 6-3 - Working with the Elements Object,/elements.htm"
+    dicPages.Add "83","Chap6,Example 6-4 - Accessing Elements Objects from Their Position in the Elements Array,/chkboxes.htm" 
+    dicPages.Add "172","Chap6,Example 6-5 - Accessing an Undefined HTML Intrinsic Control,/undef.htm"
+    dicPages.Add "173","Chap6,Example 6-6 - The Window_onLoad Event Procedure,/onload.htm"
+    dicPages.Add "84","Chap6,Example 6-7 - The Submit&#044 Reset&#044 and Command Button Controls,/button.htm"
+    dicPages.Add "85","Chap6,Example 6-8 - The Elements Object Name Property,/name.htm"
+    dicPages.Add "86","Chap6,Example 6-9 -The Checkbox Control,/testchkb.htm"
+    dicPages.Add "87","Chap6,Example 6-10 - The Radio Button Control,/testrad.htm"
+    dicPages.Add "88","Chap6,Example 6-12 - The HTML Text Controls,/testtext.htm"
+    dicPages.Add "89","Chap6,Example 6-13 - The Select Control,/select.htm"
+    dicPages.Add "90","Chap6,Example 6-14 - Using the Hidden Controls with ActiveX Form Controls,/hidden.htm"
+    dicPages.Add "91","Chap8,The Labels HTML Layout Control Example,/labels.htm"
+    dicPages.Add "92","Chap8,The Form Layout Control Example,/page2.htm"
+    dicPages.Add "93","Chap9,The Common Menu Layout Control Example,/home.htm"      
+    dicPages.Add "94","Chap10,Example 10-1 - The IsDate Function,/isdate.htm"
+    dicPages.Add "95","Chap10,Example 10-2 - Retrieving the Date and Time with Now,/now.htm"
+    dicPages.Add "96","Chap10,Example 10-3 - VBScript Functions to Split up the Time,/time.htm" 
+    dicPages.Add "97","Chap10,Example 10-4 - VBScript Functions to Split up the Date,/date.htm"
+    dicPages.Add "98","Chap10,Example 10-5 - The Weekday Function,/weekday.htm"
+    dicPages.Add "99","Chap10,Example 10-6 - Using the DatePart Function,/datepart.htm"
+    dicPages.Add "100","Chap10,Example 10-7 - Using the DateValue Function,/dateval.htm"
+    dicPages.Add "101","Chap10,Example 10-8 - Using the TimeValue Function,/timeval.htm"
+    dicPages.Add "102","Chap10,Example 10-9 - Using DateAdd to Perform Calculations on the Current Date and Time,/dateadd.htm"
+    dicPages.Add "103","Chap10,Example 10-10 - Using the DateDiff Function,/datediff.htm"
+    dicPages.Add "104","Chap10,Example 10-11 - Using the DateSerial Function,/dateserl.htm"
+    dicPages.Add "105","Chap10,Example 10-12 - Using DateSerial to Add Days to a Date,/adddays.htm"
+    dicPages.Add "106","Chap10,Example 10-13 - The TimeSerial Function,/timeserl.htm"
+    dicPages.Add "107","Chap10,Example 10-14 - Using Timer to Test the Speed of VBScript,/timer.htm"
+    dicPages.Add "108","Chap10,Example 10-15 - Reformatting a Local Date,/reformat.htm"
+    dicPages.Add "109","Chap10,Example 10-16 - Reading and Writing a Cookie,/cookies.htm"
+    dicPages.Add "110","Chap10,Example 10-17 - A Sample Date Program,/cntdwn.htm"
+    dicPages.Add "111","Chap11,Example 11-1 - Using an HTML Intrinsic Text Box to Describe Links,/links.htm"
+    dicPages.Add "112","Chap11,Example 11-2 - Displaying Link Information in the Status Bar,/links2.htm"
+    dicPages.Add "113","Chap11,Example 11-3 - Describing Links with the ActiveX Label Control,/links3.htm"
+    dicPages.Add "114","Chap12,Example 12-1/2 - Image Map Example,/plumber.htm"
+    dicPages.Add "115","Chap13,Example 13-1 - Overwriting an Existing Web Page,/OVRWRITE.HTM"
+    dicPages.Add "116","Chap13,Example 13-2 - Using &ltSCRIPT&gt to Insert Dynamic Content into the HTML Text Stream,/INORDER.HTM"
+    dicPages.Add "117","Chap13,Example 13-3 - Calling Procedures to Insert Dynamic Content into the HTML Text Stream,/INORDER2.HTM"
+    dicPages.Add "118","Chap13,Example 13-4 - A Dynamic Day of the Week Web Page,/VARIABLE.HTM"
+    dicPages.Add "119","Chap13,Example 13-5 - Adding a Footer to a Web Page,/FOOTER.HTM" 
+    dicPages.Add "120","Chap13,Example 13-6/7/8 - User Defined Colors Example,/userdef.htm" 
+    dicPages.Add "121","Chap13,Example 13-9/10 - Dynamic Page Example,/newdoc.htm"
+    dicPages.Add "122","Chap14,Example 14-1 - Using the Set Statement,/SET.HTM"
+    dicPages.Add "123","Chap14,Example 14-2 - The Len Function,/LEN.HTM"
+    dicPages.Add "124","Chap14,Example 14-3 - Converting a String to Lowercase,/LCASE.HTM"
+    dicPages.Add "125","Chap14,Example 14-4 - Converting a String to Uppercase,/UCASE.HTM"
+    dicPages.Add "126","Chap14,Example 14-5 - Extracting the Leading Characters of a String,/LEFT.HTM"
+    dicPages.Add "127","Chap14,Example 14-6 - Extracting the Rightmost Characters of a String,/RIGHT.HTM"
+    dicPages.Add "128","Chap14,Example 14-7 - Extracting a Substring from a String,/MID.HTM"
+    dicPages.Add "129","Chap14,Example 14-8 - Replacing a Substring within a String,/REPLACE.HTM"
+    dicPages.Add "130","Chap14,Example 14-9 - Finding the Starting Position of a Substring,/INSTR.HTM"
+    dicPages.Add "131","Chap14,Example 14-10 - Comparing InStr and InStrRev,/instrrev.htm"
+    dicPages.Add "132","Chap14,Example 14-11 - Determining the Case of a Character,/ASC.HTM"
+    dicPages.Add "133","Chap14,Example 14-12 - Determining if an Entry Is Numeric,/ISNUMER.HTM"
+    dicPages.Add "134","Chap14,Example 14-13 - Validating Multiple Fields in OnBlur Event Procedures,/VALONBLR.HTM"
+    dicPages.Add "135","Chap14,Example 14-14 - Data Validation Using OnChange,/VALONCNG.HTM"
+    dicPages.Add "136","Chap14,Example 14-15 - Validating Data in the OnSubmit Event Procedure,/ONSUBMIT.HTM"
+    dicPages.Add "137","Chap14,Example 14-16 - Data Validation Using a Custom Button,/VALONSUB.HTM"
+    dicPages.Add "138","Chap14,Example 14-17 - Combining Data Validation Methods,/VALCOMB.HTM"
+    dicPages.Add "139","Chap15,Example 15-1 - Script with a Syntax Error,/SYNTAX1.HTM"
+    dicPages.Add "140","Chap15,Example 15-2 - HTML Page that Generates a Run-time Error,/EXAMPLE2.HTM"
+    dicPages.Add "174","Chap15,A logical error,/logic.htm"
+    dicPages.Add "141","Chap15,Example 15-3 - A Logical Array Index Error,/LOGIC1.HTM"
+    dicPages.Add "142","Chap15,Example 15-4 - A Badly Behaved Web Page,/badpage.htm"
+    dicPages.Add "176","Chap15,Example 15-5 - Script with calls to the Alert method,/ALERT1.HTM"
+    dicPages.Add "143","Chap15,Example 15-6 - Failing to Reset the Err Object,/ERR1.HTM"
+    dicPages.Add "144","Chap15,Example 15-7 - Using the Description Property to Display Error Information,/ERR2.HTM"
+    dicPages.Add "145","Chap15,Example 15-8 - Using Err.Source to Provide Error Information,/ERR3.HTM"
+    dicPages.Add "146","Chap15,Example 15-9 - Calling the Err.Raise Method,/RAISE.HTM"
+    dicPages.Add "175","Chap15,VBScript Error Code Generator,/errcode1.htm"
+    dicPages.Add "147","Chap15,Example 15-10 - A Conditional Error Handler,/ERRHANDL.HTM"
+    dicPages.Add "148","Chap16,The VBScript Shopping Cart,/index.htm"
+    dicPages.Add "149","Chap17,Example 17-1 - Using JavaScript to Determine the Browser Type,/USRAGTJS.HTM"
+    dicPages.Add "150","Chap17,Example 17-2 - Blocking Non-MSIE Browsers,/blockjs.htm"
+    dicPages.Add "151","Chap17,Example 17-3/4 Using the &ltIFRAMES&gt and &ltNOFRAMES&gt Tags,/NONMSIE.HTM"
+    dicPages.Add "152","Chap17,Example 17-5 - Using the &ltIFRAME&gt and &ltSCRIPT&gt Tags to Differentiate Browsers,/NONMSIE2.HTM"
+    dicPages.Add "153","Chap17,Example 17-6/7 - A Universal HTML and ActiveX Form UNIFORM.HTML,/uniform.htm"
+    dicPages.Add "154","Chap17,Example 17-8 - A Simple Web Page Using ActiveX Controls and VBScript,/NCTEST1.HTM"
+    dicPages.Add "155","Chap17,Example 17-9 - The Converted Version of Example 17-8,/NCTEST2.HTM"
+    dicPages.Add "156","AppendB,Example B-1 - The Scripting Engine Functions,/SCRIPENG.HTM"
+    dicPages.Add "157","AppendB,Example B-2 - Using and  Misusing a Constant,/CONST.HTM"
+    dicPages.Add "158","AppendB,Example B-3 - The TypeName Function,/TYPENAME.HTM"
+    dicPages.Add "159","AppendB,Example B-4 - Properties and Methods of the Dictionary Object,/DICTION.HTM"
+    dicPages.Add "160","AppendB,Example B-5 - The WeekdayName Function,/DAYNAME.HTM"
+    dicPages.Add "161","AppendB,Example B-6 - The MonthName Function,/MONTHNAM.HTM"
+    dicPages.Add "162","AppendB,Example B-7 - The Round Function,/ROUND.HTM"
+    dicPages.Add "163","AppendB,Example B-8 - Including or Excluding Elements Based on a Filter String,/FILTER.HTM"
+    dicPages.Add "164","AppendB,Example B-9 - The Join Function,/JOIN.HTM"
+    dicPages.Add "165","AppendB,Example B-10 - The Split Function,/split.htm"
+      
+
+ Public Sub ShowChaps(iChap)
+     Dim i, j, sPageList, k, sPageDetail, sKey
+     sKey = iChap
+
+     sPageList = Split(dicChaps.Item(sKey),",")
+
+     If sPageList(0) = "X" Then
+         Alert "There are no examples for this chapter"
+    Exit Sub   
+     End If 
+     Top.Details.Document.Open
+     Top.Details.Document.Write "<HTML><HEAD>"
+     Top.Details.Document.Write "<BASE HREF=" & chr(34) & top.details.location.href & chr(34) & ">"
+     Top.Details.Document.Write "</HEAD>" 
+     Top.Details.Document.Write "<BODY BGCOLOR=white><FONT FACE=ARIAL><FONT SIZE=2>"
+     Top.Details.Document.Write "<CENTER><BR><H3>Examples from <BR>Chapter "
+     Top.Details.Document.Write iChap
+     Top.Details.Document.Write "</H3><BR><BR>" 
+     Top.Details.Document.Write "</CENTER><B>"
+     For k = 0 to UBound(sPageList)
+         sPageDetail = Split(dicPages.Item(sPageList(k)),",")
+         Top.Details.Document.Write "<A HREF='" & sPageDetail(0) & sPageDetail(2) & "' TARGET='examples'>" 
+         Top.Details.Document.Write sPageDetail(1) & "</A><BR><BR>"
+     Next
+     Top.Details.Document.Write "</BODY></HTML>"
+     Top.Details.Document.Close
+ End Sub
+
+ Public Sub ShowSearch(sItem)
+    Dim sPageList, k, sPageDetail
+    sPageList = Split(dicKeywords.Item(sItem),",")
+    Top.Details.Document.Open
+    Top.Details.Document.Write "<HTML>"
+    Top.Details.Document.Write "<HEAD>"
+    Top.Details.Document.Write "<BASE HREF=" & chr(34) & top.details.location.href & chr(34) & ">"
+    Top.Details.Document.Write "</HEAD>"    
+    Top.Details.Document.Write "<BODY BGCOLOR=white><FONT FACE=ARIAL><FONT SIZE=2>"
+    Top.Details.Document.Write "<CENTER><BR><H3>Examples showing<BR> "
+    Top.Details.Document.Write "<FONT COLOR=BLUE>"
+    Top.Details.Document.Write sItem & "</H3><BR><BR>" 
+    Top.Details.Document.Write "</FONT></CENTER><B>"
+    For k = 0 to UBound(sPageList)
+        sPageDetail = Split(dicPages.Item(sPageList(k)),",")
+   Top.Details.Document.Write sPageDetail(0) & "<BR>"
+        Top.Details.Document.Write "<A HREF='" & sPageDetail(0) & sPageDetail(2) & "' TARGET='examples'>" 
+   Top.Details.Document.Write sPageDetail(1) & "</A><BR><BR>"
+    Next
+    Top.Details.Document.Write "</BODY></HTML>"
+    Top.Details.Document.Close
+ End Sub
+
+ Public Function sKeyList()
+     Dim sRawKeys, i, j, sTempKey
+     sRawKeys = dicKeywords.Keys
+     For i = 1 to UBound(sRawKeys) -1
+    For j = i + 1 to UBound(sRawKeys)
+        If sRawKeys(j) < sRawKeys(i) Then
+            sTempKey = sRawKeys(i)
+                 sRawKeys(i) = sRawKeys(j)
+                 sRawKeys(j) = sTempKey
+        End If
+    Next 
+     Next
+     sKeyList = sRawKeys    
+
+ End Function
+
+</SCRIPT>
+<BODY BGCOLOR="white"><FONT FACE="arial"><FONT SIZE=2>
+<CENTER>
+<IMG SRC="vbscrpts.gif">
+<BR><BR>
+<B>Example Source Code
+<P>Browse by <A HREF="mainindx.htm" TARGET="search">Chapter</A>
+<P>List by <A HREF="index2.htm" TARGET="search">Topic</A>
+
+</CENTER>
+</BODY>
+</HTML>
+
+

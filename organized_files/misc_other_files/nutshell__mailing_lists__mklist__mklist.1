@@ -1,0 +1,35 @@
+.TH MKLIST 1
+.SH NAME
+mklist, rmlist \- make or remove a mailing list
+.SH SYNOPSIS
+\fBmklist\fR listname
+\fBrmlist\fR listname
+.SH DESCRIPTION
+.LP
+The \fBmklist\fR command
+makes a new mailing list, called "listname". 
+The file @@LISTDIR@@/listname is created and will be owned by the
+user. This file should be edited to contain the addresses of list
+subscribers, one per line.
+.LP
+Mailing list names must be
+between 9 and 20 characters in length, must start with a letter,
+and can contain only letters, numbers, hyphens, and underscores.
+.LP
+A periodic process incorporates new mailing lists into the system's
+sendmail aliases file, creating entries which look like this:
+
+.RS 5
+.nf
+<listname>: :include:@@LISTDIR/<listname>
+owner-<listname>: <username>
+<listname>-request: <username>
+.fi
+.RE
+.LP
+The \fBrmlist\fP command removes a mailing list created by mklist.
+.SH "SEE ALSO"
+.BR inclist (8)
+.SH AUTHOR
+Alan Schwartz
+.ex

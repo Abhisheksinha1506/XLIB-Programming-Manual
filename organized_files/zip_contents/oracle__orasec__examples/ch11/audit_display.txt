@@ -1,0 +1,74 @@
+The Audit Trail Data Display:
+
+REM This is the SQL code used in SQL*ReportWriter or Oracle Reports to make
+REM an Audit Report.
+
+REM The first query is the parent to the second and third queries.
+REM The second and third queries are joined to it by the "raid"
+REM field (raid1=raid2, raid1=raid3).
+
+REM Query1
+
+SELECT raid raid1, table_name, rid,
+       DECODE(action, 'U','UPDATE', 'D','DELETE') action, user_name,
+       TO_CHAR(timestamp, 'DD-MON-YYYY HH24:MM:SS') timestamp
+  FROM audit_row
+ WHERE user_name LIKE NVL(UPPER(:username),'%')
+   AND table_name LIKE NVL(UPPER(:tabname),'%')
+   AND action LIKE NVL(UPPER(:act),'%')
+   AND rid BETWEEN NVL(:lo_rid,1)
+   AND NVL(:hi_rid,999999999999)
+   AND timestamp BETWEEN NVL(:lowdate,'01-JAN-80')
+   AND NVL(:highdate,SYSDATE)
+ ORDER BY user_name, table_name, timestamp;
+
+REM Query 2
+
+SELECT raid raid2, column_name, old_value, new_value
+  FROM audit_column
+ ORDER BY raid, caid;
+
+REM Query 3
+
+SELECT raid raid3, row_data
+  FROM audit_delete
+ ORDER BY raid;
+
+The AUDIT_ROW Table Report:
+
+REM To view the contents of the AUDIT_ROW table, use the following script:
+
+SET LINESIZE 80;
+SET PAGESIZE 22;
+SET TRIMSPOOL ON;
+
+COLUMN table_name FORMAT a10 HEADING "Table Name";
+COLUMN rid FORMAT 9990 HEADING "RID";
+COLUMN raid FORMAT 9990 HEADING "RAID";
+COLUMN action FORMAT a3 HEADING "Act";
+COLUMN user_name FORMAT a8 HEADING "User Name";
+COLUMN timestamp FORMAT a20 HEADING "Timestamp";
+
+SELECT ar.table_name, ar.rid, ar.raid, ar.action, ar.user_name,
+       TO_CHAR(ar.timestamp,'DD-Mon-YYYY HH24:MI:SS') timestamp
+  FROM audit_row ar
+ ORDER BY ar.table_name, ar.rid, ar.raid;
+SQL Scripts to Generate Scripts
+Generating a Before-Insert Trigger Script
+REM Purpose: Audit trail before-insert trigger generator.
+REM          This script creates a BEFORE-INSERT trigger script for 
+REM          a given table for auditing.
+
+SET SPACE 0;
+SET VERIFY OFF;
+SET NUMWIDTH 4;
+SET HEADING OFF;
+SET LINESIZE 80;
+SET PAGESIZE 0;
+SET FEEDBACK OFF;
+SET RECSEP OFF;
+SET LONG 255;
+SET ECHO OFF;
+SET TRIMSPOOL ON;
+
+

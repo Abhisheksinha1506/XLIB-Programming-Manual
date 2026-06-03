@@ -1,0 +1,145 @@
+<HTML>
+<HEAD>
+ <SCRIPT LANGUAGE="vbscript">
+  Dim Prices(3)
+  Dim Shipping
+  Prices(0) = 90.00
+  Prices(1) = 15.50
+  Prices(2) = 12.00
+  Prices(3) = 6.00
+  Shipping = 10.00
+  
+  Sub placeOrder_OnClick
+  dim prod
+  dim colr
+  dim pay
+  dim subtot
+  prod = Document.order.product.SelectedIndex
+  colr = Document.order.color.SelectedIndex
+  pay = Document.order.payment.SelectedIndex
+  subtot = Prices(prod) * CInt(Document.order.qty.value)
+  
+
+   Top.ConfirmIt.Document.Open
+   Top.ConfirmIt.Document.Write "<HTML><HEAD>"
+
+   Top.ConfirmIt.Document.Write "</HEAD>"
+   Top.ConfirmIt.Document.Write "<BODY BGCOLOR=white>"
+   Top.ConfirmIt.Document.Write "<FONT FACE=arial SIZE=2><B><BR><BR>"
+   Top.ConfirmIt.Document.Write "Hi " & Document.order.fname.value & ",<BR>"
+   Top.ConfirmIt.Document.Write "Thank you for your order for "
+   Top.ConfirmIt.Document.Write Document.order.qty.value  & " " 
+   Top.ConfirmIt.Document.Write Document.order.color.options(colr).text & " "
+   Top.ConfirmIt.Document.Write Document.order.product.options(prod).text
+   If Document.order.qty.value > 1 Then
+    Top.ConfirmIt.Document.Write "s, "
+   Else
+    Top.ConfirmIt.Document.Write ", "
+   End If
+
+   Top.ConfirmIt.Document.Write "which you wish to purchase via "
+   Top.ConfirmIt.Document.Write Document.order.payment.options(pay).text & ".<BR>"
+   Top.ConfirmIt.Document.Write "<P><CENTER>Billing Summary<P>"
+   Top.ConfirmIt.Document.Write "<TABLE BORDER=1><TR><TD>Qty</TD><TD>Description</TD>"
+   Top.ConfirmIt.Document.Write "<TD>@ea</TD><TD>Line Val</TD></TR>"
+   Top.ConfirmIt.Document.Write "<TR><TD>" & Document.order.qty.value & "</TD>"
+   Top.ConfirmIt.Document.Write "<TD>" & Document.order.product.options(prod).text & "</TD>"
+   Top.ConfirmIt.Document.Write "<TD>$" & Prices(prod) & "</TD>"
+   Top.ConfirmIt.Document.Write "<TD>$" & subtot & "</TD></TR>"
+   Top.ConfirmIt.Document.Write "<TR><TD></TD><TD>Shipping & Handling</TD>"
+   Top.ConfirmIt.Document.Write "<TD></TD><TD>$" & Shipping & "</TD></TR>"
+   Top.ConfirmIt.Document.Write "<TR><TD></TD><TD>TOTAL</TD>"
+   Top.ConfirmIt.Document.Write "<TD></TD><TD><B>$" & subTot + Shipping & "</TD></TR>"
+   Top.ConfirmIt.Document.Write "</TABLE><P> To confirm your order, please click OK"
+
+   Top.ConfirmIt.Document.Write "<P><INPUT TYPE=button NAME=confirmed VALUE=OK "
+   Top.ConfirmIt.Document.Write "LANGUAGE=vbscript OnClick=" & Chr(34) & "Call Top.Order.Confirmed()" & Chr(34) & ">"
+   Top.ConfirmIt.Document.Write "</BODY></HTML>"
+   Top.ConfirmIt.Document.Close
+    
+  End Sub
+
+  Sub Confirmed()
+   Alert "Submitting Order Now"
+  End Sub
+
+ </SCRIPT>
+<BODY BGCOLOR="white">
+<FONT FACE="arial" SIZE=2>
+<CENTER>
+<H2>Web Order Form</H2>
+<FORM NAME="order">
+<TABLE>
+<TR>
+<TD>First Name</TD>
+<TD><INPUT TYPE="text" NAME="fname" SIZE=30></TD>
+</TR>
+<TR>
+<TD>Last Name</TD>
+<TD><INPUT TYPE="text" NAME="lname" SIZE=30></TD>
+</TR>
+<TR>
+<TD>Street</TD>
+<TD><INPUT TYPE="text" NAME="street" SIZE=30></TD>
+</TR>
+<TR>
+<TD>City</TD>
+<TD><INPUT TYPE="text" NAME="city" SIZE=30></TD>
+</TR>
+<TR>
+<TD>State</TD>
+<TD><INPUT TYPE="text" NAME="state" SIZE=30></TD>
+</TR>
+<TR>
+<TD>Zip Code</TD>
+<TD><INPUT TYPE="text" NAME="zip" SIZE=30></TD>
+</TR>
+<TR>
+<TD>Product Req'd</TD>
+<TD>
+ <SELECT NAME="product">
+ <OPTION>China Tea Service
+ <OPTION>14 Inch Dinner Plate 
+ <OPTION>Cup
+ <OPTION>Saucer
+ </SELECT>
+</TD>
+</TR>
+<TR>
+<TD>Qty</TD>
+<TD><INPUT TYPE="text" NAME="qty" SIZE=10></TD>
+</TR>
+<TR>
+<TD>Color</TD>
+<TD>
+ <SELECT NAME="color">
+ <OPTION>White
+ <OPTION>Blue
+ <OPTION>Green
+ <OPTION>Black
+ <OPTION>Yellow
+ <OPTION>Red
+ <OPTION>Floral
+ <OPTION>Gold Edged
+ </SELECT>
+</TD>
+</TR>
+<TR>
+<TD>Payment by</TD>
+<TD>
+ <SELECT NAME="payment">
+  <OPTION>Credit Card
+  <OPTION>Cash
+  <OPTION>Direct Bank Transfer
+ </SELECT>
+</TD>
+</TR>
+
+</TABLE>
+
+ <INPUT TYPE="button" NAME="placeOrder" VALUE="Order Now">
+</FORM> 
+</CENTER>
+</BODY>
+</HTML>
+ 

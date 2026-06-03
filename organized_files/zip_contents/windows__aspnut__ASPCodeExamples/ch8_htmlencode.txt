@@ -1,0 +1,21 @@
+<%
+
+' The following code encodes the following HTML code
+' so that it can be displayed without interpretation
+' on the client browser:
+' <TABLE><TR><TD></TD></TR></TABLE>
+Dim strOldHTML
+Dim strNeutralCode
+
+strOldHTML = "<TABLE><TR><TD>"
+strNeutralCode = Server.HTMLEncode(strOldHTML)
+
+' The variable strNeutralCode now holds the following code:
+' &lt;TABLE&gt;&lt;TR&gt;&lt;TD&gt;
+' but will be displayed on the client's machine as
+' <TABLE><TR><TD>
+' and the &lt;TABLE&gt;&lt;TR&gt;&lt;TD&gt; will be
+' seen only if you view the source code on the client.
+Response.Write strNeutralCode
+
+%>

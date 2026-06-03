@@ -1,0 +1,19 @@
+<%
+
+' Dimension local variables. 
+Dim fsoObject	' FileSystemObject.
+Dim fdrObject	' Folder object.
+Dim datCreated	' Date variable.
+
+' Instantiate the FileSystemObject variable.
+Set fsoObject = Server.CreateObject("Scripting.FileSystemObject")
+' Using the GetFolder method of fsoObject, initialize a Folder
+' object.
+Set fdrObject = fsoObject.GetFolder("c:\Docs")
+' Retrieve the date the folder was created.
+datCreated = fdrObject.DateCreated
+.
+.
+.
+
+%>

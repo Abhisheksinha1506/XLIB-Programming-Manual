@@ -1,0 +1,55 @@
+   1 (0  {0  #include <iostream.h>
+   2 (0  {0  /********************************************************
+   3 (0  {0   * calc -- a simple 4 function calculator               *
+   4 (0  {0   ********************************************************/
+   5 (0  {0  int   result;      // the result of the calculations 
+   6 (0  {0  char  oper_char;   // operator the user specified 
+   7 (0  {0  int   value;       // value specified after the operator 
+   8 (0  {0  main()
+   9 (0  {1  {
+  10 (0  {1      result = 0;                 // initialize the result 
+  11 (0  {1  
+  12 (0  {1      // loop forever (or until break reached)
+  13 (0  {2      while (1) {
+  14 (0  {2          cout << "Result: " << result << '\n';
+  15 (0  {2          cout << "Enter operator and number: ";
+  16 (0  {2  
+  17 (0  {2          cin >> oper_char >> value;
+  18 (0  {2  
+  19 (1  {2          if ((oper_char == 'q') || 
+  20 (0  {2              (oper_char == 'Q'))
+  21 (0  {2              break;
+  22 (0  {2  
+  23 (0  {3          switch (oper_char) {
+  24 (0  {3              case '+':
+  25 (0  {3                  result += value;
+  26 (0  {3                  break;
+  27 (0  {3              case '-':
+  28 (0  {3                  result -= value;
+  29 (0  {3                  break;
+  30 (0  {3              case '*':
+  31 (0  {3                  result *= value;
+  32 (0  {3                  break;
+  33 (0  {3              case '/':
+  34 (0  {4                  if (value == 0) {
+  35 (0  {4                      cout << "Error:Divide by zero\n";
+  36 (0  {4                      cout << "   operation ignored\n";
+  37 (0  {3                  } else
+  38 (0  {3                      result /= value;
+  39 (0  {3                  break;
+  40 (0  {3              default:
+  41 (0  {3                  cout << "Unknown operator " << 
+  42 (0  {3                           oper_char << '\n';
+  43 (0  {3                  break;
+  44 (0  {2          }
+  45 (0  {1      }
+  46 (0  {1      return (0);
+  47 (0  {0  }
+Total number of lines: 47
+Maximum nesting of () : 2
+Maximum nesting of {} : 4
+Number of blank lines .................4
+Number of comment only lines ..........4
+Number of code only lines .............35
+Number of lines with code and comments 4
+Comment to code ratio 20.5%

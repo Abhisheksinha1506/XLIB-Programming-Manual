@@ -1,0 +1,6 @@
+export TMAKEPATH=/usr/local/lib/tmake/lib/win32-msvc
+for i in exercise-2-5-1 helloworld plugin button exercise-2-5-2 httpserv qkbrowsebox clipboard exercise-2-5-3 label qkcoordsel clipboard2 exercise-3-1-1 layout1 qtscribble1 dialog exercise-3-1-2 layout2 qtscribble2 dirread exercise-3-1-3 layout3 qtscribble3 dragdrop exercise-3-2-1 layout4 qtscribble4 eventfilter exercise-3-3-1 layout5 qtscribble5 exercise-2-3-1 exercise-3-4-2 listview slidernumber exercise-2-3-2 exercise-3-4-3 opengl splitter exercise-2-4-1 fileinfo validator exercise-2-4-2 fileread pixview
+do
+echo Generating Win32 Visual C++ Developer Studio project file for $i
+( cd $i ; tmake -t vcapp -win32  $i.pro )
+done

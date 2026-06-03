@@ -1,0 +1,52 @@
+#
+#
+# Build PHNBK client for DOS
+#
+#
+DEV    = c:\c700
+LIBS   =   $(DEV)\lib\llibce $(DEV)\lib\rpc $(DEV)\lib\rpcndr 
+CFLAGS = -AL -c -w -nologo -Zp -Zi -Oatelr -I$(DEV)\include\dos
+
+all: phnbk.exe 
+
+#
+# Link simple client
+#
+phnbk.exe: client.obj phnbk_c.obj phnbk_x.obj
+    link /co /nologo client.obj phnbk_c.obj phnbk_x.obj,\
+    phnbk.exe,,/nod $(LIBS);
+
+#
+# Compile simple client source code
+#
+client.obj: client.c phnbk.h
+    $(CC) $(CFLAGS) $*.c
+
+# 
+# Compile client stubs
+#
+phnbk_c.obj : phnbk_c.c
+    $(CC) $(CFLAGS) $*.c
+
+phnbk_x.obj : phnbk_x.c
+    $(CC) $(CFLAGS) $*.c
+
+#
+# Generate stubs and header file from interface definition
+#
+phnbk.h : phnbk.idl phnbk.acf
+    midl phnbk.idl
+
+#
+# Clean up for fresh build
+#
+clean:
+    del phnbk_*.*
+    del *.obj
+    del phnbk.h
+
+#
+# Clean up all byproducts of build
+#
+clobber: clean
+    del phnbk.exe

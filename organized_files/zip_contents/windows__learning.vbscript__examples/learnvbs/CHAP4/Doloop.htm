@@ -1,0 +1,74 @@
+<HTML>
+ <HEAD>
+  <SCRIPT LANGUAGE="vbscript">
+  <!--
+  OPTION EXPLICIT
+   Sub cmdDoWhileLoop_OnClick()    
+     ' declare the variables we'll need
+     Dim  intCounter, intStart, intEnd          
+     ' set the tell-tale counter to zero
+     intCounter = 0			       
+     ' convert to integers
+     ' NOTE:  there is no verification of data type here 	
+     intStart = CInt(txtStartNumber.Value)     
+     intEnd = CInt(txtEndCondition.Value)      
+     ' reset the tell-tale counter text box
+     txtOutputCounter.Value = CStr(intCounter) 
+     Do While intStart < intEnd
+     
+        'the following code will continue to execute while 
+        'the first number you entered is less than the
+        'second number
+
+        intStart = intStart + 1	      'increment start number by one
+        intCounter = intCounter + 1   'increment the tell-tale counter
+ 
+        ' check to make sure the tell-tale counter doesn't go over 500
+        If intCounter = 500 Then		
+           Exit Do                    'jump out of the loop
+        End If
+     Loop
+     ' whichever way we got here, 
+     '  show the value of the tell-tale counter
+     txtOutputCounter.Value = CStr(intCounter) 
+   End Sub
+
+  Sub cmdDoLoopWhile_OnClick()
+     Dim  intCounter, intStart, intEnd
+     intCounter = 0
+     intStart = CInt(txtStartNumber.Value)
+     intEnd = CInt(txtEndCondition.Value)
+     txtOutputCounter.Value = CStr(intCounter)
+   
+     ' this code will always execute at least once
+     Do 
+        intStart = intStart + 1
+        intCounter = intCounter + 1
+        If intCounter = 500 then
+           Exit Do
+        End If
+     ' here is where we check the condition
+     Loop While intStart < intEnd
+     ' this counter will always show at least one
+     txtOutputCounter.Value = CStr(intCounter)
+   End Sub
+
+   -->
+  </SCRIPT>
+ </HEAD>
+
+
+ <BODY BGCOLOR="white">
+  <CENTER>
+    Enter An Initial Value for your Condition
+    <INPUT TYPE="text" NAME="txtStartNumber"><P>
+    Enter An End Value for your Condition
+    <INPUT TYPE="text" NAME="txtEndCondition"><P>
+    <INPUT TYPE="button" NAME="cmdDoWhileLoop" VALUE="Do While">
+    <INPUT TYPE="button" NAME="cmdDoLoopWhile" VALUE="Loop While"><P>
+    The Loop repeated <INPUT TYPE="text" NAME="txtOutputCounter"> times<P>
+    <I>To demonstrate the difference between Do While and Loop While, <BR>
+    enter the same value for both start and end.<I>
+  </CENTER>
+ </BODY>
+</HTML>

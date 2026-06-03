@@ -1,0 +1,49 @@
+<HTML>
+<HEAD>
+<TITLE>Dynamic Array Application</TITLE>
+<SCRIPT LANGUAGE="vbscript">
+   OPTION EXPLICIT		'require all variables to be declared
+   ReDim myArray(0)		'create a dynamic array with 1 element
+   Dim intIndex    	 	'declare variable to track the array index number
+   Dim CRTN		        'variable for a neat Carriage Return trick in VBScript 1
+   CRTN = Chr(10) & Chr(13)     'assign carriage return to CRTN
+   intIndex = 0       		'assign the first index number to our counter
+     
+   Sub cmdButton1_OnClick
+	
+     myArray(intIndex) = Document.frmForm1.txtText1.Value       'Store the user input in the array
+     intIndex = intIndex + 1					'increment the array counter by one 
+     ReDim Preserve myArray(intIndex)				'increase the size of the array
+     Document.frmForm1.txtText1.Value = ""			'Empty the text box again
+  End Sub
+
+  Sub cmdButton2_OnClick
+     Dim x, y, strArrayContents				'declare some variables we're going to need
+         	
+     'repeat this process as many times as there are array elements
+     'note: the last element will always be empty because we've
+     'incremented the counter *after* the assignment.
+     'try changing the above sub so that we always fill every element
+        For x = 0 to intIndex - 1 
+           'assign a short description and the element no to the variable
+           strArrayContents =  strArrayContents & "Element No." & CStr(x) & " = "
+           'add to this the contents of the element and our carriage return
+           strArrayContents =  strArrayContents & myArray(x) & CRTN
+           'go back and do it again for the next value of x
+        Next
+        'when we've done show the result in a message box
+        y = MsgBox(strArrayContents,0,"Dynamic Array Application")
+     End Sub
+
+  </SCRIPT>
+ </HEAD>
+<BODY BGCOLOR="white">
+  <FORM NAME="frmForm1">
+   <INPUT TYPE="text" NAME="txtText1"><BR>
+   <INPUT TYPE="button" NAME="cmdButton1" VALUE="Add to array"><P>
+   <INPUT TYPE="button" NAME="cmdButton2" VALUE="Show Array Contents">
+  </FORM>
+</BODY>
+</HTML>
+
+

@@ -1,0 +1,70 @@
+#
+# Copyright Gradient Technologies, Inc. (1991, 1992, 1993, 1994)
+#
+
+# 
+# 
+# 
+# 
+# 
+#
+# Copyright (c) 1991, 1992, 1993, 1994 by Gradient Technologies, Inc.
+# All rights reserved.
+#
+#
+# 
+# 
+#
+# Makefile for the PC-DCE "inventory" sample application.
+#
+# NOTE: Please set up your NLSPATH, INCLUDE, LIB and PATH environment
+# variables as shown in the ADK Guide.
+#
+
+
+all: invensrv.exe explicit implicit
+
+OPTS            = -nologo -AL -Aw -Gw -G2 -W2 -Zi -Od
+DEFS            = -D__MSC__ -DMSW3 -D_WINDOWS -D__STDC__
+INCS            = -I.
+CFLAGS          = $(OPTS) $(DEFS) $(INCS)
+IDLFLAGS        = -v -keep c_source -client none -I$(DCEDIR)\include
+LFLAGS          = /map /co
+LLIBS           = dce llibcew libw
+
+SRCS            = i_server.c serverw.c i_proc.c imp_inv.c invens.c util.c 
+SOBJECTS        = serverw.obj i_server.obj invens.obj i_proc.obj util.obj imp_inv.obj
+
+$(SRCS): win.h inven.h dialogs.h
+
+inven.h: inven.idl
+        idl $(IDLFLAGS) $?
+
+invensrv.exe: $(SOBJECTS) $*.res
+        link $(LFLAGS) $(SOBJECTS),$*.exe,,$(LLIBS),$*.def
+        rc -30 -k $*.res
+
+explicit implicit:
+	cd $*
+	nmake
+	cd ..
+
+invensrv.res: $*.rc dialogs.h
+        rc -r $*.rc
+
+clean:
+        del *.exe
+        del *.res
+        del *.map
+        del *.obj
+        del inven.h
+        del invens.c
+
+	cd explicit
+	nmake clean
+	cd ..
+
+	cd explicit
+	nmake clean
+	cd ..
+

@@ -1,0 +1,33 @@
+These files are for publications from:
+
+        O'Reilly & Associates, Inc.
+        103 Morris Street, Suite A
+        Sebastopol, CA 95472 USA
+        e-mail: nuts@ora.com or uunet!ora.com!nuts
+        phone: (800)998-9938 toll-free in US and Canada
+               +1 707 829-0515 everywhere else
+        fax: +1 707 829-0104
+
+The subdirectories and files in them are listed below.
+The directory names end with a slash (/):
+
+Index             This file
+
+awt/		  Example files and programs from "Java AWT Reference"
+exploringjava/    README file with URL to get examples for "Exploring Java"
+java/		  Symbolic link to examples directory for "Java in a Nutshell"
+java2/		  Symbolic link to examples directory for "Java in a Nutshell,
+		  Second Edition"
+javabeans/	  Example files and programs from "Developing Java Beans"
+javadc/           Example files and programs from "Java Distributed
+                  Computing"
+java.netprog/     Example files and programs from "Java Network Programming"
+javasec/          Example files and programs from "Java Security"
+jdbc/		  Example files and programs from "Database Programming with
+		  JDBC and Java"
+jenut/		  Symbolic link to examples directory for "Java Examples
+		  in a Nutshell"
+threads/	  Example files and programs from "Java Threads"
+
+Note:  The examples for "Javascript: The Definitive Guide" can be
+found in /published/oreilly/nutshell/javascript.

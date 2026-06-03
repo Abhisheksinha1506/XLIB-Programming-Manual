@@ -1,0 +1,23 @@
+<%@ LANGUAGE="VBScript" %>
+<HTML>
+
+<%
+CODE THAT RETRIEVES A FIELD VALUE FROM A DATABASE
+%>
+
+
+
+<%@ LANGUAGE="VBScript" %>
+<%Response.Buffer = True %>
+<HTML>
+
+<%
+On Error Resume Next
+CODE WHICH RETRIEVES A FIELD VALUE FROM A DATABASE
+If Err.Number <> 0 Then
+	Response.Clear
+	Response.Write "There has been an error. Here is the SQL"
+	Response.Write "statement that caused the problem: " & strSQL
+	Response.End
+End If
+%>

@@ -1,0 +1,57 @@
+<HTML>
+ <HEAD>
+  <SCRIPT LANGUAGE="vbscript">
+
+   Sub cmdNewURL_OnClick
+    Top.RightFrame.Location.href = Prompt("Enter a URL","")
+   End Sub
+
+   Sub cmdShowURL_OnClick
+    Alert "Current URL = " & Top.RightFrame.Location.href
+   End Sub
+
+   Sub cmdProtocol_OnClick
+    Alert "Current Protocol = " & Top.RightFrame.Location.Protocol
+   End Sub
+
+   Sub cmdHost_OnClick
+    Alert "Current Host = " & Top.RightFrame.Location.Host
+   End Sub
+
+   Sub cmdHostName_OnClick
+    Alert "Current Host Name = " & Top.RightFrame.Location.HostName
+   End Sub
+
+   Sub cmdPort_OnClick
+    Alert "Current Port = " & Top.RightFrame.Location.Port
+   End Sub
+
+   Sub cmdPathName_OnClick
+    Alert "Current Path Name = " & Top.RightFrame.Location.PathName
+   End Sub
+
+   Sub cmdSearch_OnClick
+    Alert "Current Search = " & Top.RightFrame.Location.Search
+   End Sub
+
+   Sub cmdHash_OnClick
+    Alert "Current Hash = " & Top.RightFrame.Location.Hash
+   End Sub
+
+  </SCRIPT>
+ </HEAD>
+
+ <BODY BGCOLOR="white">
+  <CENTER>
+   <INPUT TYPE="button" NAME="cmdNewURL" VALUE="New URL"><P>
+   <INPUT TYPE="button" NAME="cmdShowURL" VALUE="Show URL"><P>
+   <INPUT TYPE="button" NAME="cmdProtocol" VALUE="Protocol"><P>
+   <INPUT TYPE="button" NAME="cmdHost" VALUE="Host"><P>
+   <INPUT TYPE="button" NAME="cmdHostName" VALUE="Host Name"><P>
+   <INPUT TYPE="button" NAME="cmdPort" VALUE="Port"><P>
+   <INPUT TYPE="button" NAME="cmdPathname" VALUE="Path Name"><P>
+   <INPUT TYPE="button" NAME="cmdSearch" VALUE="Search"><P>
+   <INPUT TYPE="button" NAME="cmdHash" VALUE="Hash"><P>
+  </CENTER>
+ </BODY>
+</HTML>

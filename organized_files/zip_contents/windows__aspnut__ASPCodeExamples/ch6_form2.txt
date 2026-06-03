@@ -1,0 +1,42 @@
+<%
+' UserInfo2.ASP
+' The following code determines whether or not the HTML
+' form (see the bottom portion of the script) has been 
+' filled out. If it has the some processing takes place
+' and one HTML output is sent back to the client. If not,
+' the HTML form is sent to the client.
+If Not IsEmpty(Request.Form("txtFirstName")) And _
+	Not IsEmpty(Request.Form("txtLastName")) Then
+
+	' The form has been filled out and the reply is
+	' a brief thank you.
+%>
+	<HTML>
+	<HEAD><TITLE>Thank You</TITLE>
+	</HEAD>
+	<BODY>
+	Thank you, <%= Request.Form("txtFirstName")%>&nbsp 
+<%= Request.Form("txtLastName")%> for your information. Have a nice day.
+	</BODY>
+	</HTML>
+<%
+Else
+%>
+	<HTML>
+	<HEAD><TITLE>Thank You</TITLE>
+	</HEAD>
+	<BODY>
+	
+	<FORM NAME = "frmInfo" ACTION="UserInfo2.ASP" METHOD = "POST">
+	First Name:	<INPUT TYPE="text" NAME = "txtFirstName"><BR>
+	Last Name: 	<INPUT TYPE="text" NAME = "txtLastName"><BR>
+
+	<INPUT TYPE = "Submit" VALUE = "Submit User Info">
+	
+	</FORM>
+	</BODY>
+	</HTML>
+<%
+End If
+
+%>

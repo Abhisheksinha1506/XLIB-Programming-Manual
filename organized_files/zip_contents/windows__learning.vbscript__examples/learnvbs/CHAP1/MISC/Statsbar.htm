@@ -1,0 +1,21 @@
+<HTML>
+<HEAD>
+<SCRIPT LANGUAGE="vbscript">
+ Randomize 
+
+ Sub cmdButton1_OnClick
+    dblNumber = Rnd()
+    If dblNumber <= .5 Then
+       Status = "Here's some text in the status bar"
+    Else	
+       Status = ""
+    End If
+ End Sub
+</SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white">
+<CENTER>
+<INPUT TYPE="button" NAME="cmdButton1" VALUE="Click Me">
+</CENTER>
+</BODY>
+</HTML>

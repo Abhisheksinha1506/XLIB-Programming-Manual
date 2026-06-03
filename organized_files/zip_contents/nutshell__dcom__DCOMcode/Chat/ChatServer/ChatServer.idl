@@ -1,0 +1,78 @@
+// ChatServer.idl : IDL source for ChatServer.dll
+//
+
+// This file will be processed by the MIDL tool to
+// produce the type library (ChatServer.tlb) and marshalling code.
+
+import "oaidl.idl";
+import "ocidl.idl";
+
+	[
+		object,
+		uuid(3284B5FE-6893-11D2-87CE-006008CDD9AE),
+	
+		helpstring("IRegisterChatServer Interface"),
+		pointer_default(unique)
+	]
+	interface IRegisterChatServer : IUnknown
+	{
+		[helpstring("method Register")] HRESULT Register([in] IUnknown *pChatServer, [in, string] wchar_t *pwszDiscussion);
+		[helpstring("method Unregister")] HRESULT Unregister([in, string] wchar_t *pwszDiscussion);
+	};
+
+	[
+		object,
+		uuid(3284B60C-6893-11D2-87CE-006008CDD9AE),
+	
+		helpstring("ISendMessage Interface"),
+		pointer_default(unique)
+	]
+	interface ISendMessage : IUnknown
+	{
+		[helpstring("method Talk")] HRESULT Talk([in, string] wchar_t *pMessage);
+	};
+
+// Defining the callback interface.
+	[	
+		object,
+		uuid(3CA09BF1-A827-11d1-87A6-006008CDD9AE),	
+		helpstring("IReceiveMessage Interface"),
+		pointer_default(unique)
+	]
+	interface IReceiveMessage : IUnknown
+	{
+		[helpstring("method OnReply")] HRESULT OnReply([in, string] wchar_t *pwszReply);
+	};
+
+
+[
+	uuid(3284B600-6893-11D2-87CE-006008CDD9AE),
+	version(1.0),
+	helpstring("ChatServer 1.0 Type Library")
+]
+library CHATSERVERLib
+{
+	importlib("stdole32.tlb");
+	importlib("stdole2.tlb");
+
+	[
+		uuid(3284B60E-6893-11D2-87CE-006008CDD9AE),
+		helpstring("_ISendMessageEvents Interface")
+	]
+	dispinterface _ISendMessageEvents
+	{
+		properties:
+		methods:
+	};
+
+	[
+		uuid(3284B60D-6893-11D2-87CE-006008CDD9AE),
+		helpstring("ChatServerObj Class")
+	]
+	coclass ChatServerObj
+	{
+		[default] interface ISendMessage;
+		[default, source] dispinterface _ISendMessageEvents;
+		[source] dispinterface IReceiveMessage;
+	};
+};

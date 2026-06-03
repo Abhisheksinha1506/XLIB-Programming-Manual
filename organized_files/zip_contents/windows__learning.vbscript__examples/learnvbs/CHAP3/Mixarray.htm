@@ -1,0 +1,22 @@
+<HTML>
+<HEAD>
+ <SCRIPT LANGUAGE="vbscript">
+   Dim myArray(10)
+
+   myArray(1) = 10
+   myArray(2) = "Hello World"
+   myArray(3) = 15.34
+   myArray(4) = True
+
+   Sub myButton_OnClick
+    x = VarType(myArray)
+    Alert x
+   End Sub
+ </SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white">
+ <CENTER>
+  <INPUT TYPE="button" NAME="myButton" VALUE="Click Me">
+ </CENTER>
+</BODY>
+</HTML>

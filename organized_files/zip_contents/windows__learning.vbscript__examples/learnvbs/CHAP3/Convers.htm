@@ -1,0 +1,64 @@
+<HTML>
+<HEAD>
+ <SCRIPT LANGUAGE="vbscript">
+  Sub cmdCBool_OnClick
+   x = CBool(Document.frmForm1.txtText1.Value)
+   Document.frmForm1.txtText2.Value = x
+  End Sub
+
+  Sub cmdCByte_OnClick
+   x = CByte(Document.frmForm1.txtText1.Value)
+   Document.frmForm1.txtText2.Value = x
+  End Sub
+
+  Sub cmdCDate_OnClick
+   x = CDate(Document.frmForm1.txtText1.Value)
+   Document.frmForm1.txtText2.Value = x
+  End Sub
+
+  Sub cmdCDbl_OnClick
+   x = CDbl(Document.frmForm1.txtText1.Value)
+   Document.frmForm1.txtText2.Value = x
+  End Sub
+
+  Sub cmdCInt_OnClick
+   x = CInt(Document.frmForm1.txtText1.Value)
+   Document.frmForm1.txtText2.Value = x
+  End Sub
+
+  Sub cmdCLng_OnClick
+   x = CLng(Document.frmForm1.txtText1.Value)
+   Document.frmForm1.txtText2.Value = x
+  End Sub
+
+  Sub cmdCSng_OnClick
+   x = CSng(Document.frmForm1.txtText1.Value)
+   Document.frmForm1.txtText2.Value = x
+  End Sub
+
+  Sub cmdCStr_OnClick
+   x = CStr(Document.frmForm1.txtText1.Value)
+   Document.frmForm1.txtText2.Value = x
+  End Sub
+ </SCRIPT>
+</HEAD>
+ 
+ <BODY BGCOLOR="white">
+  <FONT FACE="ARIAL" SIZE=2>
+  <CENTER>
+    <H3>Data Type Conversions</H3>
+  <P>
+  <FORM NAME="frmForm1">
+   Enter data to be converted: <INPUT TYPE="text" NAME="txtText1"><P>
+	<INPUT TYPE="button" Name="cmdCBool" Value="Convert to Boolean"><BR>
+	<INPUT TYPE="button" Name="cmdCByte" Value="Convert to Byte"><BR>
+	<INPUT TYPE="button" Name="cmdCDate" Value="Convert to Date"><BR>
+	<INPUT TYPE="button" Name="cmdCDbl" Value="Convert to Double"><BR>
+	<INPUT TYPE="button" Name="cmdCInt" Value="Convert to Integer"><BR>
+	<INPUT TYPE="button" Name="cmdCLng" Value="Convert to Long"><BR>
+	<INPUT TYPE="button" Name="cmdCSng" Value="Convert to Single"><BR>
+	<INPUT TYPE="button" Name="cmdCStr" Value="Convert to String"><P>
+        <INPUT TYPE="text" NAME="txtText2">
+  </FORM>
+ </BODY>
+</HTML>

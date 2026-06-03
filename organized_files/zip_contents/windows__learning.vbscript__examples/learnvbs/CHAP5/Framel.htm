@@ -1,0 +1,20 @@
+<HTML>
+ <HEAD>
+  <TITLE>Left hand frame</TITLE>
+ </HEAD>
+
+ <BODY BGCOLOR="white">
+   <SCRIPT LANGUAGE="vbscript">
+      Sub cmdLoadURL_OnClick
+         RightFrame.Location.Href = "framer.htm"   ' THIS GENERATES AN ERROR
+'         Top.RightFrame.Location.HRef = "framer.htm"    ' THIS IS CORRECT
+      End Sub
+   </SCRIPT>
+
+   <H1>FRAMEL</H1>
+   This is the left hand frame.
+   <FORM>
+      <INPUT TYPE=button NAME=cmdLoadURL VALUE="Load New URL">
+   </FORM>
+ </BODY>
+</HTML>

@@ -1,0 +1,33 @@
+<HTML>
+<HEAD>
+<TITLE>Form Input Validation - Asc</TITLE>
+<SCRIPT LANGUAGE="vbscript">
+Sub Command1_OnClick   
+Dim frm 
+    Set frm = Document.Form1    
+
+    If IsNumeric(frm.TextBox1.Value) Then
+      Alert "Please enter a word"
+      Exit Sub
+    End If
+
+    If Asc(frm.TextBox1.Value) >= 65 AND Asc(frm.TextBox1.Value) <= 90 Then
+      Alert "The first character is UPPERCASE"
+    ElseIf Asc(frm.TextBox1.Value) >= 97 AND Asc(frm.TextBox1.Value) <= 122 Then
+      Alert "The first character is lowercase"
+    Else
+      Alert "The first character isn't alphabetical"
+    End If 
+
+End Sub
+</SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white">
+<CENTER>
+<FORM NAME="form1">
+ Enter a word &nbsp;<INPUT TYPE="text" NAME="TextBox1"> 
+ <INPUT TYPE="button" NAME="Command1" VALUE="Click Me">
+</FORM>
+</CENTER>
+</BODY>
+</HTML>

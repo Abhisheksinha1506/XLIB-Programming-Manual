@@ -1,0 +1,261 @@
+Script started on Tue Mar  5 21:34:21 1991
+sys2:/tmp_mnt/enghome1/sdo/p/book/ms/search> set prompt = "% "
+% search1
+Segmentation fault (core dumped)
+% dbx search1
+Reading symbolic information...
+Read 79 symbols
+warning: core file read error: address not in data space
+warning: core file read error: address not in data space
+warning: core file read error: address not in data space
+program terminated by signal SEGV (no mapping at the fault address)
+(dbx) where
+warning: core file read error: address not in data space
+warning: core file read error: address not in data space
+warning: core file read error: address not in data space
+number() at 0xdd7d87a
+warning: core file read error: address not in data space
+warning: core file read error: address not in data space
+warning: core file read error: address not in data space
+warning: core file read error: address not in data space
+_doscan() at 0xdd7d329
+warning: core file read error: address not in data space
+warning: core file read error: address not in data space
+sscanf(0xdfffadc, 0x200e3, 0x0) at 0xdd7ce7f
+warning: core file read error: address not in data space
+main(0x1, 0xdfffb58, 0xdfffb60), line 41 in "/enghome1/sdo/p/book/ms/search/search1.c"
+(dbx) list 41
+   41           (void)sscanf(line, "%d", data[max_count]);
+(dbx) list 1
+    1   /********************************************************
+(dbx) list
+    2    * search -- Search a set of numbers                    *
+    3    *                                                      *
+    4    * Usage:                                               *
+    5    *      search                                          *
+    6    *              you will be asked numbers to lookup     *
+    7    *                                                      *
+    8    * Files:                                               *
+    9    *      numbers.dat -- numbers 1 per line to search     *
+   10    *                      (Numbers must be ordered)       *
+   11    ********************************************************/
+(dbx) list
+   12   #include <stdio.h>
+   13   #define MAX_NUMBERS     1000    /* Max numbers in file */
+   14   #define DATA_FILE       "numbers.dat"   /* File with numbers */
+   15   
+   16   int data[MAX_NUMBERS];  /* Array of numbers to search */
+   17   int max_count;          /* Number of valid elements in data */
+   18   main()
+   19   {
+   20       FILE *in_file;      /* Input file */
+   21       int middle;         /* Middle of our search range */
+(dbx) list
+   22       int low, high;      /* Upper/lower bound */
+   23       int search;         /* number to search for */
+   24       char line[80];      /* Input line */
+   25   
+   26       in_file = fopen(DATA_FILE, "r");
+   27       if (in_file == NULL) {
+   28           (void)fprintf(stderr,"Error:Unable to open %s\n", DATA_FILE);
+   29           exit (8);
+   30       }
+   31   
+(dbx) stop at 26
+(1) stop at "/enghome1/sdo/p/book/ms/search/search1.c":26
+(dbx) run
+Running: search1 
+stopped in main at line 26 in file "/enghome1/sdo/p/book/ms/search/search1.c"
+   26       in_file = fopen(DATA_FILE, "r");
+(dbx) step
+stopped in main at line 27 in file "/enghome1/sdo/p/book/ms/search/search1.c"
+   27       if (in_file == NULL) {
+(dbx) step
+stopped in main at line 35 in file "/enghome1/sdo/p/book/ms/search/search1.c"
+   35       max_count = 0;
+(dbx) step
+stopped in main at line 37 in file "/enghome1/sdo/p/book/ms/search/search1.c"
+   37           if (fgets(line, sizeof(line),  in_file) == NULL)
+(dbx) step
+stopped in main at line 41 in file "/enghome1/sdo/p/book/ms/search/search1.c"
+   41           (void)sscanf(line, "%d", data[max_count]);
+(dbx) step
+signal SEGV (no mapping at the fault address) in number at 0xdd7d87a
+number+0x520:           movl    a6@(0x1c),a0
+(dbx) quit
+% dbx s     
+% search2
+Enter number to search for or -1 to quit:4
+Found at index 0
+Found at index 0
+Not found
+Enter number to search for or -1 to quit:4
+Found at index 0
+Found at index 0
+Not found
+Enter number to search for or -1 to quit:^C% 
+% dbx search2
+Reading symbolic information...
+Read 79 symbols
+warning: core file read error: address not in data space
+warning: core file read error: address not in data space
+warning: core file read error: address not in data space
+program terminated by signal SEGV (no mapping at the fault address)
+(dbx) list 45
+   45       while (1) {
+(dbx) list
+   46           (void)printf("Enter number to search for or -1 to quit:" );
+   47           (void)fgets(line, sizeof(line), stdin);
+   48           (void)sscanf(line, "%d", &search);
+   49   
+   50           if (search == -1)
+   51               break;
+   52   
+   53           low = 0;
+   54           high = max_count;
+   55   
+(dbx) stop at 48
+(1) stop at "/enghome1/sdo/p/book/ms/search/search2.c":48
+(dbx) run
+Running: search2 
+Enter number to search for or -1 to quit:4
+stopped in main at line 48 in file "/enghome1/sdo/p/book/ms/search/search2.c"
+   48           (void)sscanf(line, "%d", &search);
+(dbx) step
+stopped in main at line 50 in file "/enghome1/sdo/p/book/ms/search/search2.c"
+   50           if (search == -1)
+(dbx) step
+stopped in main at line 53 in file "/enghome1/sdo/p/book/ms/search/search2.c"
+   53           low = 0;
+(dbx) step
+stopped in main at line 54 in file "/enghome1/sdo/p/book/ms/search/search2.c"
+   54           high = max_count;
+(dbx) step
+stopped in main at line 57 in file "/enghome1/sdo/p/book/ms/search/search2.c"
+   57               middle = (low + high) / 2;
+(dbx) list
+   58   
+   59               if (data[middle] == search) {
+   60                   (void)printf("Found at index %d\n", middle);
+   61               }
+   62   
+   63               if (low == high) {
+   64                   (void)printf("Not found\n");
+   65                   break;
+   66               }
+   67   
+(dbx) stop at 60
+(3) stop at "/enghome1/sdo/p/book/ms/search/search2.c":60
+(dbx) cont
+stopped in main at line 60 in file "/enghome1/sdo/p/book/ms/search/search2.c"
+   60                   (void)printf("Found at index %d\n", middle);
+(dbx) step
+Found at index 0
+stopped in main at line 63 in file "/enghome1/sdo/p/book/ms/search/search2.c"
+   63               if (low == high) {
+(dbx) step
+stopped in main at line 68 in file "/enghome1/sdo/p/book/ms/search/search2.c"
+   68               if (data[middle] < search)
+(dbx) step
+stopped in main at line 71 in file "/enghome1/sdo/p/book/ms/search/search2.c"
+   71                   high = middle;
+(dbx) step
+stopped in main at line 57 in file "/enghome1/sdo/p/book/ms/search/search2.c"
+   57               middle = (low + high) / 2;
+(dbx) quit
+% dbx search3
+Reading symbolic information...
+Read 80 symbols
+warning: core file read error: address not in data space
+warning: core file read error: address not in data space
+warning: core file read error: address not in data space
+program terminated by signal SEGV (no mapping at the fault address)
+(dbx) quit
+% rm core
+% dbx   
+% search3
+Enter number to search for or -1 to quit:4
+Found at index 0
+Enter number to search for or -1 to quit:6
+Found at index 1
+Enter number to search for or -1 to quit:3
+Not found
+Enter number to search for or -1 to quit:5
+^C% dbx search3
+Reading symbolic information...
+Read 80 symbols
+(dbx) run
+Running: search3 
+Enter number to search for or -1 to quit:5
+^C
+
+interrupt in main at line 70 in file "/enghome1/sdo/p/book/ms/search/search3.c"
+   70                   low = middle;
+(dbx) step    
+(dbx) print low
+low = 0
+(dbx) print high
+high = 1
+(dbx) step
+stopped in main at line 57 in file "/enghome1/sdo/p/book/ms/search/search3.c"
+   57               middle = (low + high) / 2;
+(dbx) step
+stopped in main at line 59 in file "/enghome1/sdo/p/book/ms/search/search3.c"
+   59               if (data[middle] == search) {
+(dbx) print middle
+middle = 0
+(dbx) print data[middle]
+data[middle] = 4
+(dbx) print search
+search = 5
+(dbx) step
+stopped in main at line 64 in file "/enghome1/sdo/p/book/ms/search/search3.c"
+   64               if (low == high) {
+(dbx) step
+stopped in main at line 69 in file "/enghome1/sdo/p/book/ms/search/search3.c"
+   69               if (data[middle] < search)
+(dbx) step
+stopped in main at line 70 in file "/enghome1/sdo/p/book/ms/search/search3.c"
+   70                   low = middle;
+(dbx) step
+stopped in main at line 57 in file "/enghome1/sdo/p/book/ms/search/search3.c"
+   57               middle = (low + high) / 2;
+(dbx) step
+stopped in main at line 59 in file "/enghome1/sdo/p/book/ms/search/search3.c"
+   59               if (data[middle] == search) {
+(dbx) step
+stopped in main at line 64 in file "/enghome1/sdo/p/book/ms/search/search3.c"
+   64               if (low == high) {
+(dbx) step
+stopped in main at line 69 in file "/enghome1/sdo/p/book/ms/search/search3.c"
+   69               if (data[middle] < search)
+(dbx) step
+stopped in main at line 70 in file "/enghome1/sdo/p/book/ms/search/search3.c"
+   70                   low = middle;
+(dbx) step
+stopped in main at line 57 in file "/enghome1/sdo/p/book/ms/search/search3.c"
+   57               middle = (low + high) / 2;
+(dbx) step
+stopped in main at line 59 in file "/enghome1/sdo/p/book/ms/search/search3.c"
+   59               if (data[middle] == search) {
+(dbx) step
+stopped in main at line 64 in file "/enghome1/sdo/p/book/ms/search/search3.c"
+   64               if (low == high) {
+(dbx) step
+stopped in main at line 69 in file "/enghome1/sdo/p/book/ms/search/search3.c"
+   69               if (data[middle] < search)
+(dbx) print low,middle,high
+low = 0
+middle = 0
+high = 1
+(dbx) print search
+search = 5
+(dbx) print data[0], data[1]
+data[0] = 4
+data[1] = 6
+(dbx) quit
+% exit
+% 
+script done on Tue Mar  5 21:39:26 1991
+
+script done on Tue Mar  5 21:39:26 1991

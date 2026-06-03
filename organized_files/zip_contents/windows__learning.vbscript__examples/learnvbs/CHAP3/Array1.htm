@@ -1,0 +1,28 @@
+<HTML>
+ <HEAD>
+  <SCRIPT LANGUAGE="vbscript">
+  OPTION EXPLICIT
+    Dim myArray(5)
+    myArray(0) = 12
+    myArray(1) = 3
+    myArray(2) = 13
+    myArray(3) = 64
+    myArray(4) = 245
+    myArray(5) = 75
+     
+      Sub cmdButton1_OnClick
+       Dim myValue
+       myValue = myArray(CInt(Document.frmForm1.txtText1.Value))
+       alert myValue     
+      End Sub
+
+  </SCRIPT>
+ </HEAD>
+<BODY BGCOLOR="white">
+  <FORM NAME="frmForm1">
+    Enter a Number between 0 and 5<BR>
+   <INPUT TYPE="text" NAME="txtText1"><BR>
+   <INPUT TYPE="button" NAME="cmdButton1" VALUE="Click Me">
+  </FORM>
+</BODY>
+</HTML>

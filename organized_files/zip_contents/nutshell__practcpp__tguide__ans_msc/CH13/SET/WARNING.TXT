@@ -1,0 +1,14 @@
+		WARNING WARNING WARNING
+
+
+There is a build in shell command "set" that conflicts with the name
+of this program.   
+
+To run this program on UNIX type:
+
+	./set
+
+To run this program on DOS type:
+
+	.\set
+

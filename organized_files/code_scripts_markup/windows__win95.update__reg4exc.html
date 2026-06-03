@@ -1,0 +1,683 @@
+<HTML><HEAD><TITLE>Inside the Windows 95 and NT Registry</TITLE></HEAD>
+<BODY BACKGROUND="back.gif">
+<H1>An Excerpt from<BR>
+<I>Inside the Windows 95 Registry</I></H1>
+<H2>by Ron Petrusha</H2>
+<H3>(Edited by Andrew Schulman)</H3>
+
+<A HREF="registry.html">
+<IMG WIDTH=190 HEIGHT=250 SRC="w95reg.gif"></A><P>
+
+<H1>Registry Locking</H1>
+
+
+<P>
+The registry, as we've mentioned, is really
+a centralized database of system settings and application state
+information. In Chapter 1, we characterized
+it as "the glue that holds Windows together"-i.e., a critical structure
+in Windows' and its applications' operation. Windows itself is a
+very capable 
+multitasking operating
+system. An examination of the voluminous output produced by <I>RegSpy95</I>
+(which is discussed in Chapter 10)
+shows that Windows and Windows applications access information in
+the registry hundreds or even thousands of times per second.
+<P>
+<P>
+Put all this together, and it's probably already occurred
+to you that, just as in any database application that is used intensively
+and that supports multiple processes, collisions are inevitable.
+At some point, one process is sure to attempt to read data that
+another process is busily writing. Or two processes eventually will
+attempt to update the same value, thereby thoroughly confusing and
+corrupting it. Recognizing this, you may even be reviewing the Win32
+API to refresh your memory about functions like <I>CreateMutex</I>
+and <I>ReleaseMutex</I>.
+<P>
+<hr><blockquote>
+In the event
+that you're unfamiliar with mutexes, they are objects used to protect
+a shared resource from simultaneous access by multiple threads or
+processes. Only one thread or process can have ownership of the
+mutex at any point, and only the thread or process with ownership
+of the mutex is allowed to access the resource guarded by the mutex.
+</blockquote><hr>
+
+<P>
+
+<P>
+Good news: internally, Windows 95 (or, more precisely, the
+Win95 Virtual Machine Manager) implements what appears to be robust
+locking to insure the integrity of registry data. A single 
+mutex
+is used to guard the entire registry. Whenever Windows or an application
+writes, and in most cases when it reads, a registry key or a value
+entry, the VMM calls an <tt>
+ENTRY_LOCK</tt>
+procedure that includes a call to the VMM's <I>
+_EnterMutex</I> service. If the mutex
+is unowned when <I>_EnterMutex</I> is invoked, the
+calling thread takes ownership of it, and can access a particular
+registry resource. If the mutex is already owned, the calling thread
+is blocked until the owning thread calls an <tt>
+EXIT_UNLOCK</tt> procedure, which in turn
+calls the VMM <I>
+_LeaveMutex</I>
+service. If this locking fails during registry access, the registry
+function returns <tt>ERROR_LOCK_FAILED</tt>.
+<P>
+
+<P>
+The following functions invoke the <tt>ENTRY_LOCK</tt>
+procedure:
+<UL>
+<LI>
+<I>RegCreateKey</I> and <I>RegCreateKeyEx</I>,
+which create or open a registry key
+<P>
+
+<LI>
+<I>RegOpenKey</I> and <I>RegOpenKeyEx</I>,
+which open a registry key
+<P>
+
+<LI>
+<I>RegEnumKey</I>, which retrieves information
+about a registry key
+<P>
+
+<LI>
+<I>RegQueryInfoKey</I>, which retrieves a variety
+of information about a registry key and its value entries
+<P>
+
+<LI>
+<I>
+RegDeleteKey</I>,
+which removes a registry key
+<P>
+
+<LI>
+<I>RegSetValue</I> and <I>RegSetValueEx</I>,
+which write data to a value entry and (optionally) create one or
+more keys
+<P>
+
+<LI>
+<I>RegDeleteValue</I>, which deletes a value
+entry from the registry
+<P>
+
+<LI>
+<I>RegEnumValue</I>, which retrieves information
+about a value entry
+<P>
+
+<LI>
+<I>
+RegQueryValue</I>,
+<I>RegQueryValueEx</I>, and <I>RegQueryMultipleValues</I>,
+which retrieve data from registry value entries
+<P>
+
+<LI>
+<I>RegFlushKey</I>, which commits the in-memory
+registry to disk
+<P>
+</UL>
+
+<P>
+To test the effectiveness of this scheme, we created two programs,
+the first a simple registry "writer" and the second a simple registry
+"reader." The writer program continuously wrote 16,364 bytes of
+<tt>REG_BINARY</tt> data (the maximum amount of data that
+can be stored to a single value) to a value entry. During each iteration
+of the loop, the <I>memset </I>function was used to
+assign each of these bytes the same value. After each iteration
+of the loop, that value was incremented by one. (Once the value
+of each byte reached 255, of course, it was reinitialized to 0.)
+The reader program meanwhile continuously retrieved the entry's
+<tt>REG_BINARY</tt> value, read its first byte, then reported
+if the value of any subsequent byte differed from the value of the
+first byte. In repeated tests, including one in which three instances
+of the writer and two instances of the reader application were running
+simultaneously, the reader application did not report a single divergent
+byte of data.
+<P>
+
+<P>
+This suggests that read and write operations performed on
+a single registry key or a single value entry are atomic, very much
+like those in Windows NT. That is, barring some catastrophic failure
+(like a loss of power), the locking scheme insures that a particular
+operation is completed before some other operation on that key or
+value entry-indeed, on <I>any</I> part of the registry-is
+permitted.
+<P>
+
+<P>
+However, it's important to recognize that a single thread
+owns the registry mutex only for the duration of its call to a particular
+registry API function; before each registry function exits, it calls
+an <tt>EXIT_UNLOCK</tt> procedure. For instance, the thread
+that calls <I>RegOpenKey</I> or <I>RegOpenKeyEx</I>
+takes ownership of the mutex, but only for the period that the function
+executes; the thread does not retain ownership of the registry mutex
+for the entire period that the key is open. (Otherwise, failing
+to call <I>RegCloseKey</I> would completely disable
+the entire system.)
+<P>
+
+<HR><blockquote>
+<H3>The Registry Mutex and RegConnectRegistry</H3>
+
+You might be wondering how the multithreaded <I>REGCONN</I>
+program is able to kill a thread while it's attempting to access
+a remote registry when this locking scheme is in place. The answer
+is that locking is implemented by the local VMM, but RegConnectRegistry
+is not implemented by calling down to the Virtual Machine Manager;
+instead, it calls WINREG.DLL, which does a remote procedure call
+(RPC) to <I>REGSERV.EXE</I> running on the remote
+machine, which calls down to its VMM (see Figure 4-1).
+<P>
+
+</blockquote><HR>
+
+
+<P>
+Multiple operations, thus, are not atomic. For instance, if
+your application uses <I>RegEnumValue</I> to enumerate
+all the values belonging to a particular key, a mutex is used to
+insure the integrity of the individual read operation. But the integrity
+of the enumeration as a whole cannot be guaranteed; that is, there
+is no guarantee that the properties of the value entries and the
+values themselves will be the same when you finish your enumeration
+as they were when you began your enumeration. In fact, since the
+registry's locking scheme is implemented at a system level by the
+Virtual Machine Manager, it is not possible to apply it to multiple
+operations, since the system has no way of knowing how many operations
+you intend to perform. Attempting to apply it to multiple operations
+would inevitably block other applications' access to the registry
+and bring the system to a crawl. Consequently, the documentation
+for <I>RegEnumKey</I>, <I>RegEnumKeyEx</I>,
+and <I>RegEnumValue</I> in the Win32 SDK warns that,
+while enumerating keys or values, your application should not modify
+any of the objects being enumerated.
+<P>
+
+<P>
+So it is quite possible, when you're in the middle of a series
+of registry operations, that some other application can change either
+the data itself or information about the data (like the number of
+value entries belonging to a subkey or the number of bytes in the
+longest data value). For instance, before using <I>RegEnumValue</I>
+to enumerate a series of values, you call <I>RegQueryInfoKey</I>
+to determine both the number of value entries and the length of
+the longest data item. As you're enumerating the values, another
+application deletes a value that you haven't yet enumerated, and
+writes new data to another value entry that you haven't enumerated
+that is significantly longer than <I>RegQueryInfoKey</I>
+reported. As you'll see in the next section, "I Was
+Shocked to Discover That It's a Whole New Registry...,"
+the absence of registry change notification messages or services
+means that you'll never be informed that anything has changed. Yet,
+your application undoubtedly is prepared to loop <I>x</I>
+times, until all keys have been read, and to store their data in
+a buffer of <I>y</I> bytes, which is just enough to
+accommodate the largest value entry. This means that your application
+will probably fail.
+<P>
+
+<P>
+Given this potential problem, what can you do to insure that
+your application continues to function reliably? You have two alternatives:
+<P>
+
+<UL>
+<LI>
+You can create a mutex to insure the integrity of a series
+of write operations. Sample code for doing this is contained in
+Ron Murray's article, "How to Use the Windows NT Registry in Your
+Application," on the Microsoft Developer Network CD-ROM.
+<P>
+
+<LI>
+You can rely on a combination of your error handling and the
+values returned by the registry API to correct problems and keep
+your application running. For instance, if the size of a value entry's
+data expands to become larger than the buffer you've allocated for
+it, the <I>RegQueryValueEx</I> function returns <tt>ERROR_MORE_DATA</tt>.
+The function's <tt><I>lpcbData</I></tt> parameter, though,
+indicates how many bytes are needed to store the entry's data.
+</UL>
+
+
+
+
+<H1>I Was Shocked to Discover That It's a Whole New Registry...</H1>
+
+
+<P>
+The
+registry is a very dynamic structure. Both Windows itself and individual
+applications use it to store user information, application state
+information, system information, and interapplication information,
+among other things. As a result, the registry is continually changing.
+Typically, though, applications read most of the basic registry
+settings that they need just once, when the application is loading.
+And, of course, they are aware of changes to registry settings that
+they themselves make. But from the time that an application last
+retrieves data from the registry, any other application can also
+modify the settings that it has read. How, then, do Windows applications
+learn that a registry setting on which they're depending has changed?
+<P>
+
+<P>
+In Win31, with its system of initialization files, the 
+Windows messaging system
+was responsible for notifying running applications of changes to
+<I>
+WIN.INI</I>,
+the major software configuration file. If Windows or an application
+changed <I>WIN.INI</I>, it could use either the <I>
+
+SendMessage</I>
+or the <I>PostMessage</I> function to send a <tt>
+WM_WININICHANGE</tt> message to selected
+windows or to all windows. The syntax of both functions in the Win32
+API is:
+<P>
+
+<PRE>
+BOOL PostMessage( <I>hWnd</I>, <I>Msg</I>, <I>wParam</I>, <I>lParam</I> ) ;
+BOOL SendMessage( <I>hWnd</I>, <I>Msg</I>, <I>wParam</I>, <I>lParam</I> ) ;
+</PRE>
+
+<table col=3>
+<TR>
+<TD>
+<tt>HWND</tt>
+</TD>
+<TD>
+<tt><I>hWnd</I></tt>
+</TD>
+<TD>
+Handle of the window to which the message
+is to be sent; if the message is intended for all open windows,
+its value should be HWND_BROADCAST (0xFFFF).
+</TD>
+</TR>
+<TR>
+<TD>
+<tt>UINT</tt>
+</TD>
+<TD>
+<tt><I>Msg</I></tt>
+</TD>
+<TD>
+Code number for the message to post,
+in this case WM_WININICHANGE (0x1A).
+</TD>
+</TR>
+<TR>
+<TD>
+<tt>WPARAM</tt>
+</TD>
+<TD>
+<tt><I>wParam</I></tt>
+</TD>
+<TD>
+The first message parameter; for WM_WININICHANGE,
+this parameter is not used and must be 0.
+</TD>
+</TR>
+<TR>
+<TD>
+<tt>LPARAM</tt>
+</TD>
+<TD>
+<tt><I>lParam</I></tt>
+</TD>
+<TD>
+The second message parameter; for WM_WININICHANGE,
+it should be a pointer to a null-terminated string containing the
+name of the section in WIN.INI that was modified. A NULL value indicates
+that multiple sections of WIN.INI have changed.
+</TD>
+</TR>
+</table>
+
+
+<P>
+In addition, the <tt>WM_WININICHANGE</tt> message
+could automatically be sent by the <I>
+SystemParametersInfo</I> function if
+it was used to modify the value of one of its predefined system
+settings in <I>WIN.INI</I>.
+<P>
+
+<HR>
+<BLOCKQUOTE>
+<H3>Notification and Atomic Operations</H3>
+<P>
+In the previous section, "Registry Locking,"
+we saw that only the operation of single registry functions are
+automatically protected by the registry mutex; multiple operations
+are not automatically protected. So even when accessing the registry
+for a series of operations (like enumerating a key's subkeys or
+value entries), Windows cannot guarantee that the information you're
+accessing differs from the state of the registry when you began
+your operation. That makes it important that Windows provide some
+mechanism to let you know that the registry has changed, and that
+those changes may affect the integrity of your series of operations.
+Once you've accessed information in the registry, this same mechanism
+should inform you that settings have changed, and that you need
+to read the original information once more. This section explores
+Win95's failure to implement such a mechanism.
+</BLOCKQUOTE>
+<HR>
+
+
+
+<P>
+<P>
+
+<P>
+In short, applications that modified <I>WIN.INI</I>
+were supposed to send a message indicating which section of <I>WIN.INI</I>
+they had modified. Conversely, all applications that depended on
+settings in <I>WIN.INI</I> were supposed to include
+an option for handling the <tt>WM_WININICHANGE</tt> message
+in their window procedures. This involved determining whether the
+application relied on any entries in the modified section and, if
+it did, rereading the section's values. Finally, a window procedure
+that processed the <tt>WM_WININICHANGE</tt> message was
+to return a 0, indicating that it had successfully handled the message.
+<P>
+
+<P>
+Unfortunately, though, this was more of an ideal than a reality.
+While generally applications did send messages notifying other applications
+that <I>WIN.INI</I> had changed, most applications
+failed to include the code to handle <tt>WM_WININICHANGE</tt>
+messages in their standard window procedures.
+<P>
+
+<P>
+This lack of compliance with the standards for Win31 may have
+inspired the current state, in which there is no standard way (and,
+in most cases, no meaningful way at all) to let other applications
+know that particular values or a particular area of the registry
+has changed. One would expect, of course, that since Win95 has moved
+the bulk of configuration information from initialization files
+to the registry, the Win32 API <I>should </I>include
+a new message, like <tt>WM_REGCHANGE</tt>, whose parameters
+indicate which key and possibly which value entry has changed. But
+instead, the Win32 API does not include a message that indicates
+the registry has changed.
+<P>
+
+<P>
+Rather than supporting a message to notify of registry changes,
+WinNT offers a function, <I>
+RegNotifyChangeKeyValue</I>. Its major
+purpose, though, is to allow for thread synchronization in multithreaded
+applications. And it is not implemented on Win95.
+<P>
+
+<P>
+Instead, Win95 adds a new message, <tt>
+WM_SETTINGCHANGE</tt>, to the Win32 API.
+According to the Win32 SDK documentation, it completely supplants
+<tt>WM_WININICHANGE</tt>, which is no longer supported
+by Win95.
+<P>
+
+<P>
+In contrast to <tt>WM_WININICHANGE</tt>, which was
+used to indicate any change to <I>WIN.INI</I> that
+might interest an application, <tt>WM_SETTINGCHANGE</tt>
+has a much more limited role: it indicates that one of the basic
+system parameters set by the <I>SystemParametersInfo</I>
+
+
+
+function has changed. This function
+both retrieves the state of individual system settings and allows
+a myriad of basic system options to be set, such as the dimensions
+of icons, whether a screen saver is enabled, or whether fast task
+switching (the use of Alt-Tab to navigate among tasks) is allowed.
+The last parameter of <I>SystemParametersInfo</I>
+defines the character of the changes: according to the documentation,
+a value of <tt>
+SPIF_UPDATEINIFILE</tt>
+makes the new value permanent by modifying the registry, while a
+value of <tt>
+SPIF_SENDWININICHANGE</tt>
+(sic) under Win95 presumably causes the function to send a <tt>WM_SETTINGCHANGE</tt>
+message. Since this message is implemented exclusively on Win95,
+WinNT continues to send the more traditional <tt>WM_WININICHANGE</tt>
+message.
+<P>
+
+<HR>
+<BLOCKQUOTE>
+The general syntax of <I>SystemParametersInfo</I> is:
+<PRE>
+BOOL SystemParametersInfo( UINT <I>uiAction</I>, UINT <I>uiParam</I>, PVOID <I>pvParam</I>, UINT <I>fWinINI</I> );
+</PRE>
+
+where: uiAction indicates the system parameter
+to query or set, and is generally represented by one of a vast array
+of constants; <tt><I>uiParam</I></tt> and <tt><I>pvParam</I></tt>
+provide additional information
+needed to change the setting indicated by <tt><I>uiAction</I></tt>;
+and <tt><I>fWinIni</I></tt>
+indicates whether modifications are to be made to the registry or
+to <tt><I>WIN.INI</I></tt>.
+</BLOCKQUOTE>
+<HR>
+
+<P>
+When the <tt>WM_SETTINGCHANGE</tt> message is sent,
+the <tt><I>wParam</I></tt> and <tt><I>lParam</I></tt>
+parameters to the <I>SendMessage</I> and the <I>PostMessage</I>
+functions are:
+<P>
+
+<table col=3>
+<TR>
+<TD>
+<tt>WPARAM</tt>
+</TD>
+<TD>
+<tt><I>wFlag</I></tt>
+</TD>
+<TD>
+Indicates which system parameter has
+been changed by the SystemParametersInfo function. This value is
+the same as the value supplied to the uiAction parameter of SystemParametersInfo.
+</TD>
+</TR>
+<TR>
+<TD>
+<tt>LPARAM</tt>
+</TD>
+<TD>
+<tt><I>pszMetrics</I></tt>
+</TD>
+<TD>
+Points to a buffer containing the string
+"WindowMetrics" if the value of wFlag is SPI_SETANIMATION, SPI_SETNONCLIENTMETRICS,
+SPI_SETICONMETRICS, or SPI_SETMINIMIZEDMETRICS. Otherwise, its value
+is NULL.
+</TD>
+</TR>
+</table>
+
+
+<P>
+An application that processes the <tt>WM_SETTINGCHANGE</tt>
+message should return 0 as the value of its window procedure.
+<P>
+
+<HR>
+<BLOCKQUOTE>
+<H3>SystemParametersInfo and MisInfo</H3>
+
+
+<P>
+Aside from the fact that its terminology (SPIF_UPDATEINIFILE
+and SPIF_SENDWININICHANGE) hasn't been updated, the behavior of
+the Win95 implementation of SystemParametersInfo differs from the
+behavior described in the documentation in two ways:
+<P>
+
+<UL><LI>According
+to the documentation, the fWinIni parameter, which determines whether
+changes are written to the registry and a WM_SETTINGCHANGE message
+sent, can be 0 or one of the two constants. In fact, if the program
+is to both update the registry and send a message, the two constants
+must be ORed.
+<P>
+<LI>But in any case, if you specify SPIF_SENDWININICHANGE,
+the function sends neither a WM_SETTINGCHANGE or a WM_WININICHANGE
+message. If you want to notify other applications of the change,
+you'll have to send the message yourself.
+</UL>
+</BLOCKQUOTE>
+<HR>
+
+<P>
+Interestingly, if we examine <I>
+WINUSER.H</I>, the header file that
+contains the definitions of Windows messages, we find the following
+lines:
+<P>
+
+<PRE>
+#define WM_WININICHANGE    0x1A
+#define WM_SETTINGCHANGE   WM_WININICHANGE
+</PRE>
+
+
+
+<P>
+So in fact, Windows does continue to support <tt>WM_WININICHANGE</tt>.
+<tt>WM_SETTINGCHANGE</tt> is simply a syntactical variation
+on the standard version of <tt>WM_WININICHANGE</tt>: <tt><I>wParam</I></tt>,
+instead of being 0, now indicates the specific system setting modified
+by <I>SystemParametersInfo</I>. Given the value of
+<tt><I>wParam</I></tt>, it is very easy for the application
+that processes the <tt>
+WM_SETTINGCHANGE</tt> message to use the
+<I>
+SystemParametersInfo</I>
+function to retrieve the new setting by calling the constant used
+to retrieve a setting instead of the constant used to modify it.
+For example, if an application has modified the width of windows'
+sizing borders, the following code fragment in the application's
+window procedure retrieves the new value:
+<P>
+
+<PRE>
+// Check for change using SystemParametersInfo
+case WM_SETTINGCHANGE:
+   switch (wParam)
+      {
+      case (SPI_SETBORDER):
+         SystemParametersInfo( SPI_GETBORDER, &#38;uintBorderSize, 0, 0 ) ;
+          etc. 
+</PRE>
+
+
+
+<P>
+The more conventional variation of <tt>WM_WININICHANGE</tt>,
+on the other hand, indicates which section of <I>WIN.INI</I>
+has changed. Given the very different structures of the registry
+and initialization files, in most cases this is of very little value
+in indicating which section of the registry has changed.
+
+
+<HR>
+<BLOCKQUOTE>
+This is not completely true of the message under Windows NT
+if it applies to an initialization file setting that has been relocated
+to the registry. Since Windows NT supports initialization file mapping,
+the GetProfileString and GetProfileInt functions, which can be used
+to retrieve initialization file settings, will instead retrieve
+information from the registry.
+</BLOCkQUOTE>
+<HR>
+
+<P>
+
+<P>
+Despite its lack of apparent utility, and despite the documentation's
+claim that <tt>WM_WININICHANGE</tt> is not implemented
+on Win95, Microsoft recommends that the <tt>WM_WININICHANGE</tt>
+message be used to indicate particular kinds of changes to the registry
+or to <I>WIN.INI</I>. Two of these special-purpose
+uses of <tt>WM_WININICHANGE</tt> include:
+<P>
+
+<UL>
+<LI>
+<I>The default printer.</I> 
+After an application modifies the default
+printer in <I>WIN.INI</I>, it should send a <tt>WM_WININICHANGE</tt>
+message to all open windows. The message's major recipient, though,
+is Windows itself; when it learns that the [Windows] section has
+been modified, it copies the default printer's information from
+<tt><I>WIN.INI</I></tt> to the Win95 registry.
+<P>
+
+<LI>
+<I>Environment variables.</I> 
+The Win32 SDK Knowledge Base recommends that
+the following <tt>
+WM_WININICHANGE</tt>
+message be sent under both Win95 and WinNT whenever the modification
+of an environment variable should take effect immediately, without
+requiring the user to log off and then log back on:
+<P>
+
+<PRE>
+SendMessage(HWND_BROADCAST, WM_WININICHANGE, 0, (LPARAM) "Environment")
+</PRE>
+
+
+
+<P>
+Since there is ordinarily no Environment section in <I>WIN.INI</I>,
+the message provides a very focused reference that the environment
+table should be examined and the environment variables defined in
+the registry enumerated. (User-specific environment variables are
+stored in <tt>HKEY_CURRENT_USER\Environment</tt>, while
+system environment variables are stored in <tt>HKEY_ LOCAL_MACHINE\System\CurrentControlSet\Control\SessionManager\Environment</tt>.)
+However, Win95 appears to ignore the message completely. Registry-defined
+environment variables remain unknown to the system, while environment
+table variables that are defined using the <I>_putenv</I>
+function become visible immediately.
+</UL>
+
+<P>
+This lack of a standardized method of notifying applications
+of changes to system-wide settings-and frequently the lack of <I>any</I>
+method of notifying applications of changes-is a real shortcoming
+in Win95. There is a certain irony in this situation: On the one
+hand, Win95 aims at putting an end to the anarchy of Win3x, where
+far too many applications behaved as if they were the only programs
+on the user's desktop; on the other hand, one excellent means of
+doing this, which complements the other methods-like a reliance
+on OLE and the extensive use of the registry-would involve further
+developing the Windows messaging system. In failing to do this,
+Win95 in some sense represents a step backwards from the viewpoint
+of one application letting other applications know what it is doing
+to the system as a whole. 
+<P><HR><P>
+<A HREF="registry.html">Inside the Windows 95 Registry</A><P>
+</BODY>
+</HTML>

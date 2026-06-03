@@ -1,0 +1,23 @@
+<HTML>
+ <HEAD>
+  <SCRIPT LANGUAGE="vbscript">
+    Sub cmdButton1_OnClick
+     dim strBrowser	
+     strBrowser = navigator.useragent
+     if instr(1,strBrowser,"MSIE 3") > 0 then 
+        Alert Document.frmMyForm.Elements.Count
+     Else	
+        Alert Document.frmMyForm.Elements.Length	
+     End If  
+     Alert Document.frmMyForm.Elements(1).Value
+    End Sub
+  </SCRIPT>
+ </HEAD>
+
+ <BODY BGCOLOR="white">
+ <FORM NAME="frmMyForm">
+  <INPUT TYPE="button" NAME="cmdButton1" VALUE="Button One">
+  <INPUT TYPE="button" NAME="cmdButton2" VALUE="Button Two">
+ </FORM>
+ </BODY>
+</HTML>

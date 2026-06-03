@@ -1,0 +1,16 @@
+#
+# Makefile for Microsoft Visual C++
+#
+CC=cl
+#
+# Flags 
+#	AL -- Compile for large model
+#	Zi -- Enable debugging
+#	W1 -- Turn on warnings
+#
+CFLAGS=/AL /Zi /W1
+bool.exe: bool.cpp
+	$(CC) $(CFLAGS)  bool.cpp
+
+clean:
+	erase bool.exe

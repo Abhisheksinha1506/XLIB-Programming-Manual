@@ -1,0 +1,17 @@
+<% 
+
+' The following piece of code sets a PICS label for the 
+' content of this page corresponding to the rating discussed
+' above.
+Dim strPicsLabel 
+
+strPicsLabel = "(PICS-1.1 <HTTP://www.rsac.org/ratingsv01.html> "
+strPicsLabel = strPicsLabel & "labels on " & Chr(34)
+strPicsLabel = strPicsLabel & "1998.03.20T06:00-0000" & Chr(34)
+strPicsLabel = strPicsLabel & " until " & Chr(34)
+strPicsLabel = strPicsLabel & "1999.12.31T23:59-0000" & Chr(34)
+strPicsLabel = strPicsLabel & "ratings (V 0 S 1 L 3 N 0))"
+
+Response.PICS(strPicsLabel)
+
+%>

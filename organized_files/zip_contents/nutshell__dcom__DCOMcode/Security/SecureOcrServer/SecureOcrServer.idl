@@ -1,0 +1,39 @@
+// SecureOcrServer.idl : IDL source for SecureOcrServer.dll
+//
+
+// This file will be processed by the MIDL tool to
+// produce the type library (SecureOcrServer.tlb) and marshalling code.
+
+import "oaidl.idl";
+import "ocidl.idl";
+	[
+		object,
+		uuid(7084559B-6CA1-11D2-87D2-006008CDD9AE),
+		dual,
+		helpstring("ISecureOcrProcessor Interface"),
+		pointer_default(unique)
+	]
+	interface ISecureOcrProcessor : IDispatch
+	{
+		[id(1), helpstring("method SecureOcrImage")] HRESULT SecureOcrImage();
+	};
+
+[
+	uuid(7084558F-6CA1-11D2-87D2-006008CDD9AE),
+	version(1.0),
+	helpstring("SecureOcrServer 1.0 Type Library")
+]
+library SECUREOCRSERVERLib
+{
+	importlib("stdole32.tlb");
+	importlib("stdole2.tlb");
+
+	[
+		uuid(7084559C-6CA1-11D2-87D2-006008CDD9AE),
+		helpstring("SecureOcrProcessor Class")
+	]
+	coclass SecureOcrProcessor
+	{
+		[default] interface ISecureOcrProcessor;
+	};
+};

@@ -1,0 +1,25 @@
+<HTML>
+<HEAD>
+<TITLE>Form Input Validation - IsNumeric</TITLE>
+<SCRIPT LANGUAGE="vbscript">
+Sub Command1_OnClick    
+Dim frm
+    Set frm = Document.Form1
+     
+    If Not IsNumeric(frm.TextBox1.Value) Then
+        Alert "This is NOT a numeric entry"
+    Else
+        Alert "This IS a numeric entry"
+    End If
+End Sub
+</SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white">
+<CENTER>
+<FORM NAME="form1">
+ <INPUT TYPE="text" NAME="TextBox1"> 
+ <INPUT TYPE="button" NAME="Command1" VALUE="Click Me">
+</FORM>
+</CENTER>
+</BODY>
+</HTML>

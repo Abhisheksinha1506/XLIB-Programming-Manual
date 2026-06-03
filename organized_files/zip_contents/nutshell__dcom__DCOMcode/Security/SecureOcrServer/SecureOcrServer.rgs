@@ -1,0 +1,11 @@
+HKCR
+{
+	NoRemove AppID
+	{
+		{70845590-6CA1-11D2-87D2-006008CDD9AE} = s 'SecureOcrServer'
+		'SecureOcrServer.EXE'
+		{
+			val AppID = s {70845590-6CA1-11D2-87D2-006008CDD9AE}
+		}
+	}
+}

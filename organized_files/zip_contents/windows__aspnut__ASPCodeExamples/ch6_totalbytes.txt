@@ -1,0 +1,26 @@
+<HTML>
+<HEAD><TITLE>Life StoryFile Upload Form</TITLE></HEAD>
+<BODY>
+<FORM ENCTYPE = "multipart/form-data 
+ACTION= " http://mycorp.com/secure.asp" METHOD="POST">
+Enter your life's storySelect a file to upload:
+<INPUT TYPE="textareafile" NAME="life_storyfilename" SIZE=60><BR>
+<INPUT TYPE="submit" VALUE="Submit the form">
+<INPUT TYPE="reset"  VALUE="Clear all fields">
+</FORM>
+</BODY> </HTML>
+You can use the TotalBytes property to determine exactly how many bytes of information were sent to the web server in the HTTP request:
+<% 
+
+' The following code retrieves the total number of
+' bytes sent in the user's HTTP request. This variable
+' is then used to determine how many bytes to retrieve
+' using the Request object's BinaryRead method.
+Dim lngTotalByteCount
+Dim vntRequestData
+
+lngTotalByteCount = Request.TotalBytes
+
+vntRequestData = Request.BinaryRead(lngTotalByteCount)
+
+%>

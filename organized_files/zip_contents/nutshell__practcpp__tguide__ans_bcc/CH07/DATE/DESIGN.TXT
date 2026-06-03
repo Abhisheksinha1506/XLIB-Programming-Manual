@@ -1,0 +1,15 @@
+Code design
+
+
+Ask the user for the first date
+Convert it to days since 0/0/0
+
+Same thing, second date.
+
+Output the difference.
+
+
+Note: Long integers are used since 16 bit integers max out at
+about 90 years of days.  
+
+

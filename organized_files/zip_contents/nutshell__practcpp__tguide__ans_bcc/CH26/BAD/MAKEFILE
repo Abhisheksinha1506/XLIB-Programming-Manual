@@ -1,0 +1,19 @@
+#
+# Makefile for Borland's Borland-C++ compiler
+#
+CC=bcc
+#
+# Flags 
+#     	-N  -- Check for stack overflow
+#	-v  -- Enable debugging
+#	-w  -- Turn on all warnings
+#	-ml -- Large model
+#
+CFLAGS=-N -v -w -ml -I..\double
+all: bad.exe
+
+bad.exe: bad.cpp ..\double\words.cpp ..\double\words.h
+	$(CC) $(CFLAGS) -ebad bad.cpp ..\double\words.cpp
+
+clean:
+	erase bad.exe

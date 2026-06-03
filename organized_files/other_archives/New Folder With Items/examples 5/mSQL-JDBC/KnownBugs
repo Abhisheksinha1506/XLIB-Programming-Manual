@@ -1,0 +1,12 @@
+* There is a bug in mSQL that causes an error to occur when the client
+has no reverse DNS lookup.  There is a patch available for mSQL 1.0.16
+and 2.0b4 if you look around.  I am not sure if the bug still exists
+in 2.0b5.
+
+* Until JDBC is incorporated into the core java library, browsers such
+as Netscape will not load java.sql classes since it sees them as
+security violations.  You cannot hack around this since the mSQL-JDBC
+implementation uses many JDK 1.1 features in addition to JDBC.
+
+* DatabaseMetaData is *almost* done.  I did not want to delay some
+important bugfixes for it though.

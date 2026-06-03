@@ -1,0 +1,60 @@
+RegEnumKeyExA(HND: HKLM,DW:0h,"wP",,,"",,)
+RegEnumKeyExA ret 0
+RegEnumKeyExA(HND: HKLM,DW:1h,"SOFTWARE",,,"",,)
+RegEnumKeyExA ret 0
+RegEnumKeyExA(HND: HKLM,DW:2h,"System",,,"",,)
+RegEnumKeyExA ret 0
+RegEnumKeyExA(HND: HKLM,DW:3h,"Enum",,,"",,)
+RegEnumKeyExA ret 0
+RegEnumKeyExA(HND: HKLM,DW:4h,"hardware",,,"",,)
+RegEnumKeyExA ret 0
+RegEnumKeyExA(HND: HKLM,DW:5h,"Security",,,"",,)
+RegEnumKeyExA ret 0
+RegEnumKeyExA(HND: HKLM,DW:6h,"Network",,,"",,)
+RegEnumKeyExA ret 0
+RegEnumKeyExA(HND: HKLM,DW:7h,"Config",,,"",,)
+RegEnumKeyExA ret 103
+RegEnumKeyExA(HND: HKU,DW:8h,"Config",,,"",,)
+RegEnumKeyExA ret 103
+RegOpenKeyExA(HND: HKLM,"Config",DW:0h,DW:20019h,)
+RegOpenKeyExA ret 0
+RegSaveKeyA(HND:C11929FCh,"C:\WINDOWS\REGBACKA",)
+RegSaveKeyA ret 0
+RegCloseKey(HND:C11929FCh)
+RegCloseKey ret 0
+RegOpenKeyExA(HND: HKLM,"Network",DW:0h,DW:20019h,)
+RegOpenKeyExA ret 0
+RegSaveKeyA(HND:C11929FCh,"C:\WINDOWS\REGBACKA",)
+RegSaveKeyA ret 0
+RegCloseKey(HND:C11929FCh)
+RegCloseKey ret 0
+RegOpenKeyExA(HND: HKLM,"Security",DW:0h,DW:20019h,)
+RegOpenKeyExA ret 0
+RegSaveKeyA(HND:C11929FCh,"C:\WINDOWS\REGBACKA",)
+RegSaveKeyA ret 0
+RegCloseKey(HND:C11929FCh)
+RegCloseKey ret 0
+RegOpenKeyExA(HND: HKLM,"hardware",DW:0h,DW:20019h,)
+RegOpenKeyExA ret 0
+RegSaveKeyA(HND:C11929FCh,"C:\WINDOWS\REGBACKA",)
+RegSaveKeyA ret 0
+RegCloseKey(HND:C11929FCh)
+RegCloseKey ret 0
+RegOpenKeyExA(HND: HKLM,"Enum",DW:0h,DW:20019h,)
+RegOpenKeyExA ret 0
+RegSaveKeyA(HND:C11929FCh,"C:\WINDOWS\REGBACKA",)
+RegSaveKeyA ret 0
+RegCloseKey(HND:C11929FCh)
+RegCloseKey ret 0
+RegOpenKeyExA(HND: HKLM,"System",DW:0h,DW:20019h,)
+RegOpenKeyExA ret 0
+RegSaveKeyA(HND:C11929FCh,"C:\WINDOWS\REGBACKA",)
+RegSaveKeyA ret 0
+RegCloseKey(HND:C11929FCh)
+RegCloseKey ret 0
+RegOpenKeyExA(HND: HKLM,"SOFTWARE",DW:0h,DW:20019h,)
+RegOpenKeyExA ret 0
+RegSaveKeyA(HND:C11929FCh,"C:\WINDOWS\REGBACKA",)
+RegSaveKeyA ret 0
+RegCloseKey(HND:C11929FCh)
+RegCloseKey ret 0

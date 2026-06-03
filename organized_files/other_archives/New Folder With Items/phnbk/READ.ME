@@ -1,0 +1,106 @@
+The source files in this directory form a complete distributed
+program, phnbk, that was developed for the O'Reilly & Associates
+book "Distributing Applications Across DCE and Windows NT."
+
+
+                                                                        B
+        _________________________________________________________________
+
+                                         The Simple Phonebook Application
+
+
+              This appendix describes the source code for the phonebook
+              application example. The simple version of phonebook takes
+              a server name passed on the command line. It does not use a
+              name service to find a server.
+
+        B.1 Simple Phonebook Source File Descriptions
+
+              This section describes the phonebook source files you can
+              use to build an executable client and server. The server
+              runs on OSF/1, ULTRIX, Microsoft Windows NT, and OpenVMS.
+              The client runs on these platforms and on DOS and Microsoft
+              Windows with a character-based interface. We also provide a
+              client with a Microsoft Windows interface.
+
+              We are not describing intermediate files like objects
+              and stub files because they are created and handled
+              automatically by the build tools. The DCE portability
+              header file included by these sources is shown in Appendix
+              E of the book.
+
+              PHNBK.IDL- Example B-1 is an interface definition file that
+              contains procedure declarations and defines data types so
+              that clients and servers can interpret each other's data.
+              This file is compiled with the attribute configuration file
+              to produce stub files and header files.
+
+              PHNBK.ACF- Example B-2 is an attribute configuration
+              file that tells the phonebook client and server to use
+              implicit bindings. This file is compiled with the interface
+              definition file to produce stub files and header files.
+
+              CLIENT.C- Example B-3 is a client application program that
+              provides a user interface for the phonebook server and
+              invokes remote procedure calls.
+
+              SERVER.C- Example B-4 is a server initialization file that
+              prepares the phonebook server to handle incoming remote
+              procedure calls. During server startup, the file invokes
+              RPC routines to register the interface and to set the
+              server so it listens for incoming calls.
+
+              MANAGER.C- Example B-5 is a file containing the remote
+              procedure. The procedure responds to client requests to
+              browse or search for information contained in the phnbk.txt
+              data file.
+
+              PHNBK.TXT- Example B-6 is an ASCII text file that contains
+              the data base of names used by the phonebook server. We
+              created it using a text editor. You can add your own lines
+              to this file. Make sure lines are under 100 characters in
+              length.
+
+              WCLIENT.C- Example B-7 is the Windows phonebook client
+              source file that provides a Windows interface for the
+              phonebook server. This Windows client does not use CDS
+              to get server binding information.
+
+              WPHNBK.H- Example B-8 is a header file you write that
+              defines constants used in WPHNBK.C and in the resource
+              file, WPHNBK.RC.
+
+              WPHNBK.DEF- Example B-9 is a Windows module definition file
+              written by application developers. This file defines the
+              name of the applications, the type of image to be produced,
+              and other attributes of the application.
+
+              WPHNBK.RC- Example B-10 is a Windows resource file. It
+              describes the size and appearance of the Windows dialog
+              box and controls (such as buttons, edit boxes) used by
+              the application. This file is written by the application
+              developer.
+
+              MAKEFILE.UNX- Example B-11 is a description file (makefile)
+              used by the ULTRIX make program to build (compile and link)
+              executable client and server programs for ULTRIX.
+
+              MAKEFILE.OSF- Example B-12 is a description file used
+              by the OSF/1 make program to build executable client and
+              server programs for OSF/1.
+
+              MAKEFILE.NT- Example B-13 is a description file used by the
+              Microsoft Windows NT nmake program to build an executable
+              client and server program for Microsoft Windows NT.
+
+              MAKEFILE.DOS- Example B-14 is a description file used by
+              the DOS nmake program to build an executable DOS client
+              program.
+
+              MAKEFILE.WIN- Example B-15 is a description file used by
+              the Microsoft Windows nmake program to build an executable
+              client program with a Windows interface.
+
+              MAKEFILE.COM- Example B-16 is a description file used
+              by OpenVMS systems to build executable client and server
+              programs for OpenVMS.

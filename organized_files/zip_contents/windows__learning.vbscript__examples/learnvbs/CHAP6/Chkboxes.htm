@@ -1,0 +1,38 @@
+<HTML>
+ <HEAD>
+  <SCRIPT LANGUAGE="vbscript">
+
+    Sub cmdButton1_OnClick
+    Dim x
+    For x = 0 to 6
+      Document.frmMyForm.Elements(x).Checked = True
+      Next
+    End Sub
+
+    Sub cmdButton2_OnClick
+    Dim x
+     For x = 0 to 6
+      Document.frmMyForm.Elements(x).Checked = False
+     Next
+    End Sub
+
+  </SCRIPT>
+ </HEAD>
+
+ <BODY BGCOLOR="white">
+ <FORM NAME="frmMyForm">
+ <TABLE>
+  <TD>Option One<TD><INPUT TYPE="checkbox" NAME="chk1" VALUE="One"><TR>
+  <TD>Option Two<TD><INPUT TYPE="checkbox" NAME="chk2" VALUE="Two"><TR>
+  <TD>Option Three<TD><INPUT TYPE="checkbox" NAME="chk3" VALUE="Three"><TR>
+  <TD>Option Four<TD><INPUT TYPE="checkbox" NAME="chk4" VALUE="Four"><TR>
+  <TD>Option Five<TD><INPUT TYPE="checkbox" NAME="chk5" VALUE="Five"><TR>
+  <TD>Option Six<TD><INPUT TYPE="checkbox" NAME="chk6" VALUE="Six"><TR>
+  <TD>Option Seven<TD><INPUT TYPE="checkbox" NAME="chk7" VALUE="Seven"><TR>
+ </TABLE>
+  <INPUT TYPE="button" NAME="cmdButton1" VALUE="ON Switch">
+  <INPUT TYPE="button" NAME="cmdButton2" VALUE="OFF Switch">
+
+ </FORM>
+ </BODY>
+</HTML>

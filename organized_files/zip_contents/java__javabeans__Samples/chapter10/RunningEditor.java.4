@@ -1,0 +1,135 @@
+// This example is from the book Developing Java Beans by Robert Englander. 
+// Copyright (c) 1997 O'Reilly & Associates.
+// You may study, use, modify, and distribute this example for any purpose.
+// This example is provided WITHOUT WARRANTY either expressed or implied.
+
+// Chapter 10 -- The fourth version of the RuningEditor class
+
+package BeansBook.Simulator;
+
+import java.beans.*;
+
+public class RunningEditor extends PropertyEditorSupport
+{
+   // the current state of the property
+   protected boolean bRunning;
+   
+   // set the value of the property
+   public void setValue(Object o)
+   {
+      // save the current value
+      bRunning = ((Running)o).value();
+   }
+   
+   // get the value of the property
+   public Object getValue()
+   {
+      // return the property value
+      return new Running(bRunning);
+   }
+
+   // indicate that we support paintValue
+   public boolean isPaintable()
+   {
+      return true;
+   }
+   
+   // implement the paintValue method
+   public void paintValue(Graphics gfx, Rectangle box)
+   {
+      // the string variable that holds the string to draw
+      String s;
+
+      if (bRunning)
+      {
+         // if running we paint YES
+         s = "YES";
+      }
+      else
+      {
+         // if not running we paint NO
+         s = "NO";
+      }
+      
+      // set the background color to white
+      gfx.setColor(Color.white);
+
+      // fill the rectangle with the background color
+      gfx.fillRect(box.x, box.y, box.width, box.height);
+      
+      // set the color to black for drawing text
+      gfx.setColor(Color.black);
+      
+      // find a reasonable place to draw the string based on the font
+      FontMetrics fm = gfx.getFontMetrics();
+      int w = fm.stringWidth(s);
+      int x = box.x + (box.width - w) / 2;
+      int y = box.y + box.height / 2;
+
+      // draw the string that represents the value of the property
+      gfx.drawString(s, x, y);
+   }
+
+   // we support a custom editor
+   public boolean supportsCustomEditor()
+   {
+      return true;
+   }
+
+   // return the custom editor
+   public Component getCustomEditor()
+   {
+      // create an instance of the custom editor
+      return new RunningPanel(this);
+   }
+}
+
+class RunningPanel extends Panel implements ActionListener
+{
+   // create the YES button
+   protected Button yes = new Button("YES");
+
+   // create the NO button
+   protected Button no = new Button("NO");
+
+   // the instance of the editor that we’re working for
+   protected RunningEditor editor;
+   
+   // the constructor
+   public RunningPanel(RunningEditor ed)
+   {
+      // save a reference to the editor we’re working for
+      editor = ed;
+      
+      // set the size of the buttons to 50 x 50
+      yes.setSize(50,50);
+      no.setSize(50,50);
+
+      // add the buttons to the panel
+      add(yes);
+      add(no);
+      
+      // become an action listener for the yes and no buttons
+      yes.addActionListener(this);
+      no.addActionListener(this);
+   }
+   
+   // handle the action performed event
+   public void actionPerformed(ActionEvent evt)
+   {
+      if (evt.getSource() == yes)
+      {
+         // tell the editor about the new value
+         editor.setValue(new Running(true));
+      }
+      else
+      {
+         // tell the editor about the new value
+         editor.setValue(new Running(false));
+      }
+
+      // tell the editor to fire a property change event to
+      // its listeners
+      editor.firePropertyChange();
+   }
+}

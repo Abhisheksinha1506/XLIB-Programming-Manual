@@ -1,0 +1,15 @@
+<%
+
+' Dimension local variables. 
+Dim fsoObject	' FileSystemObject
+' Instantiate the FileSystemObject variable.
+Set fsoObject = Server.CreateObject("Scripting.FileSystemObject")
+' Using the MoveFolder method, move all the folders under C:\APPS to
+' the D: drive.
+fsoObject.MoveFolder "C:\APPS\*.*", "D:\"
+
+.
+.
+.
+
+%>

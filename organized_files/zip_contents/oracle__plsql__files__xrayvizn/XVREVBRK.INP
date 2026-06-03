@@ -1,0 +1,839 @@
+
+/* Copyright (c) 1988 by the Oracle Corporation */
+
+
+SQL*FORMS_VERSION = 03.00.16.12.02
+TERSE = ON
+
+DEFINE FORM
+
+   NAME = XVREVBRK
+   TITLE = XRay Vision Break Review
+
+   DEFINE PROCEDURE
+
+      NAME = shift_review
+      DEFINITION = <<<
+      PROCEDURE shift_review (dir_in IN CHAR)
+      IS
+         max_size NUMBER := LEAST (:ws.max_size, 200);
+         shift_amt NUMBER := 45;
+      BEGIN
+         IF dir_in = 'RIGHT'
+         THEN
+            IF :ws.shift_by >= max_size-45 THEN :ws.shift_by := 1;
+            ELSE :ws.shift_by := :ws.shift_by + shift_amt;
+            END IF;
+         ELSIF dir_in = 'LEFT'
+         THEN
+            IF :ws.shift_by BETWEEN 2 AND shift_amt
+            THEN :ws.shift_by := 1;
+            ELSE :ws.shift_by := :ws.shift_by - shift_amt;
+            END IF;
+         END IF;
+         IF :ws.shift_by < 1
+            THEN :ws.shift_by := max_size-shift_amt; END IF;
+         IF :ws.shift_by > max_size THEN :ws.shift_by := 1; END IF;
+         display_review ('DISPLAY', :ws.shift_by);
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = switch_screen
+      DEFINITION = <<<
+      PROCEDURE switch_screen IS
+         currblk VARCHAR2(80) := :SYSTEM.TRIGGER_BLOCK;
+      BEGIN
+         MESSAGE (' This key is disabled in this screen...');
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = xv_list_get
+      DEFINITION = <<<
+      PROCEDURE xv_list_get (list_in IN CHAR,
+                          count_out IN OUT NUMBER,
+                          value_out IN OUT CHAR)
+      IS
+         list_int VARCHAR2(80) := 'GLOBAL.xvl_'||list_in;
+         value_int VARCHAR2(260) := UPPER (value_out);
+         list_cur VARCHAR2(80) := NULL;
+         --
+         get_count BOOLEAN := value_out IS NOT NULL;
+         get_value BOOLEAN := count_out IS NOT NULL;
+         --
+         put_value BOOLEAN := count_out < 0;
+         count_int NUMBER  := ABS (count_out);
+         lm_length NUMBER := 0;
+         num1 NUMBER := 0;
+         char1 VARCHAR2(255) := NULL;
+         still_no_match BOOLEAN := TRUE;
+         xv_defval VARCHAR2(20) := '*X*V*UNDEFINED*V*X*';
+         --
+      BEGIN
+      DEFAULT_VALUE ('255', 'GLOBAL.lm_list_length');
+      lm_length := TO_NUMBER(:GLOBAL.lm_list_length);
+      IF NOT get_count AND NOT get_value
+      THEN
+         NULL;
+      --
+      ELSIF get_value AND count_out = 0
+      THEN
+         value_out := NULL;
+      --
+      ELSIF get_value
+      THEN
+         list_cur := list_int || '_' || TO_CHAR(count_int);
+         DEFAULT_VALUE (xv_defval, list_cur);
+         IF NAME_IN (list_cur) = xv_defval
+         THEN
+            ERASE (list_cur);
+            value_out := NULL;
+         --
+         ELSIF put_value
+         THEN
+            COPY (value_out, list_cur);
+         --
+         ELSE
+            value_out := NAME_IN (list_cur);
+         END IF;
+      --
+      ELSIF get_count
+      THEN
+         /*
+         || Loop through the list and find a match.
+         */
+         WHILE still_no_match
+         LOOP
+            num1 := num1 + 1;
+            list_cur := list_int||'_'||TO_CHAR(num1);
+            DEFAULT_VALUE (xv_defval, list_cur);
+            char1 := NAME_IN (list_cur);
+            EXIT WHEN char1 = xv_defval;
+            still_no_match := char1 != value_int;
+         END LOOP;
+         IF still_no_match
+         THEN
+            ERASE (list_cur);
+            count_out := 0;
+         ELSE
+            count_out := num1;
+         END IF;
+      END IF;
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = xv_list_mgr
+      DEFINITION = <<<
+      PROCEDURE xv_list_mgr (list_in IN CHAR,
+                          cmd_in IN CHAR,
+                          value_in IN CHAR := NULL,
+                          dup_element_in IN CHAR := 'DUP')
+         IS
+         cmd_int VARCHAR2(20) := UPPER(cmd_in);
+         list_int VARCHAR2(80) := 'GLOBAL.xvl_'||list_in;
+         list_len VARCHAR2(80) := 'GLOBAL.xvll_'||list_in;
+         list_cur VARCHAR2(80) := NULL;
+         list_prev VARCHAR2(80) := NULL;
+         --
+         lm_length NUMBER;
+         num1 NUMBER(5);
+         char1 VARCHAR2(255);
+         shift_down BOOLEAN := FALSE;
+         --
+         BEGIN
+         DEFAULT_VALUE ('0', list_len);
+         num1 := TO_NUMBER (NAME_IN (list_len));
+         IF cmd_int = 'ADD'
+         THEN
+            IF num1 = 0
+            THEN
+               COPY ('1', list_len);
+               COPY (value_in, list_int||'_1');
+            ELSE
+               COPY (TO_CHAR (num1 + 1), list_len);
+               COPY (value_in, list_int || '_' || TO_CHAR (num1 + 1));
+            END IF;
+         --
+         ELSIF cmd_int IN ('REML', 'REMF', 'REMALL')
+         THEN
+            ERASE (list_len);
+            MESSAGE (' List Mgr action '||cmd_int||
+                     ' not currently supported.');
+         --
+         ELSIF cmd_int = 'REM'
+         THEN
+            IF num1 = 0
+            THEN
+               ERASE (list_len);
+            ELSE
+               /*
+               || Loop through all elements of the list. When a match
+               || is found shift down all the other elements of the list.
+               */
+               FOR i IN 1..num1
+               LOOP
+                  list_cur := list_int || '_' || TO_CHAR(i);
+                  char1 := NAME_IN (list_cur);
+                  IF shift_down
+                  THEN
+                     COPY (char1, list_prev);
+                  ELSE
+                     shift_down := char1 = value_in;
+                  END IF;
+                  list_prev := list_cur;
+               END LOOP;
+            END IF;
+         --
+         ELSIF cmd_int = 'CLR'
+         THEN
+            IF num1 > 0
+            THEN
+               FOR i IN 1..num1
+               LOOP
+                  ERASE (list_int||'_'||TO_CHAR(i));
+               END LOOP;
+            END IF;
+            ERASE (list_len);
+         --
+         ELSIF cmd_int = 'INIT'
+         THEN
+            xv_list_mgr (list_int, 'CLR');
+            xv_list_mgr (list_int, 'ADD', value_in);
+         --
+         ELSIF cmd_int = 'DEFVAL'
+         THEN
+            DEFAULT_VALUE (NULL, list_int||'_1');
+         END IF;
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = display_review
+      DEFINITION = <<<
+      PROCEDURE display_review (type_in IN CHAR := 'DISPLAY',
+                                shift_by_in IN NUMBER := 1)
+      IS
+         lim NUMBER := 1; diff NUMBER; cdiff VARCHAR2(5); loc NUMBER;
+         char1 VARCHAR2(255);
+         currrec NUMBER := :SYSTEM.CURSOR_RECORD;
+         lname VARCHAR2(80) := 'XRAY_BPREVIEW';
+      BEGIN
+            xv_list_get (lname, lim, char1);
+            IF char1 IS NULL AND type_in = 'DISPLAY'
+            THEN MESSAGE ('The Break Review is empty...');
+            ELSIF char1 IS NULL AND type_in = 'INITIAL'
+            THEN NULL;
+            ELSE
+               GO_BLOCK ('review'); CLEAR_BLOCK (NO_VALIDATE);
+               WHILE char1 IS NOT NULL
+               LOOP
+                  :review.zap_seq := lim;
+                  :review.zap_time := SUBSTR (char1, 1, 8);
+                  loc := INSTR (char1, ' ');
+                  diff := TO_NUMBER (SUBSTR (char1, 10, loc));
+                  IF diff > 9999 OR LENGTH(TO_CHAR(diff)) > 4 THEN
+                     diff := ROUND (diff / 60,1);
+                     IF diff > 9999 OR LENGTH(TO_CHAR(diff)) > 4 THEN
+                        diff := ROUND(diff / 24,1);
+                        IF diff > 9999 OR LENGTH(TO_CHAR(diff)) > 4
+                        THEN cdiff := '*****';
+                        ELSE cdiff := TO_CHAR(diff) || 'D';
+                        END IF;
+                     ELSE cdiff := TO_CHAR(diff) || 'M';
+                     END IF;
+                  ELSE cdiff := TO_CHAR(diff) || 'S';
+                  END IF;
+                  :review.since_last := LPAD (cdiff, 5);
+                  :review.text := SUBSTR (char1, loc+shift_by_in);
+                  IF type_in = 'INITIAL'
+                  THEN
+                     :ws.max_size := GREATEST (:ws.max_size,
+                                               LENGTH (:review.text));
+                  END IF;
+                  lim := lim + 1;
+                  xv_list_get (lname, lim, char1);
+                  CREATE_RECORD;
+               END LOOP;
+               IF :SYSTEM.CURSOR_RECORD > 1
+               THEN
+                  DELETE_RECORD;
+                  GO_RECORD (currrec);
+               END IF;
+            END IF;
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = xray_writereview
+      DEFINITION = <<<
+      PROCEDURE xray_writereview
+      IS
+         os VARCHAR2(30) := :GLOBAL.xray_opsys;
+         lim NUMBER; ctr NUMBER := 1;
+         char1 VARCHAR2(1000); char2 VARCHAR2(255);
+         write_line BOOLEAN := TRUE;
+      BEGIN
+         IF :to_file.file_name IS NOT NULL
+         THEN
+            WHILE write_line
+            LOOP
+               xv_list_get ('XRAY_BPREVIEW', ctr, char1);
+               write_line := char1 IS NOT NULL;
+               IF write_line
+               THEN
+                  IF ctr = 1
+                  THEN xray_writeline (os, :to_file.file_name, char1, 'NEW');
+                  ELSE xray_writeline (os, :to_file.file_name, char1);
+                  END IF;
+                  ctr := ctr + 1;
+               END IF;
+            END LOOP;
+            HOST (:GLOBAL.xray_editor || ' ' || :to_file.file_name);
+         ELSE
+            MESSAGE (' You must specify a file name for output...');
+         END IF;
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = xray_writeline
+      DEFINITION = <<<
+      PROCEDURE xray_writeline (os_in IN VARCHAR2, fname_in IN VARCHAR2,
+                                text_in IN VARCHAR2,
+                                type_in IN VARCHAR2 := 'APPEND')
+      IS
+         cmd VARCHAR2(1000);
+      BEGIN
+      IF type_in = 'NEW'
+      THEN
+         /*
+         || Need logic to open a new file (overwrite any existing info).
+         */
+         IF os_in IN ('DOS', 'UNIX')
+         THEN cmd := 'echo "'||text_in||'" > ' || fname_in;
+         ELSIF os_in = 'VMS'
+         THEN cmd := 'WRITE "'||fname_in||'" '||text_in;
+         END IF;
+         HOST (cmd, NO_SCREEN);
+      --
+      ELSIF type_in = 'APPEND'
+      THEN
+         IF os_in IN ('DOS', 'UNIX')
+         THEN cmd := 'echo "'||text_in||'" >> ' || fname_in;
+         ELSIF os_in = 'VMS'
+         THEN cmd := 'WRITE "'||fname_in||'" '||text_in;
+         END IF;
+         HOST (cmd, NO_SCREEN);
+      END IF;
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE TRIGGER
+
+      NAME = KEY-CLRFRM
+      TRIGGER_TYPE = V3
+      DESCRIPTION = Clear Review
+      TEXT = <<<
+      xv_list_mgr ('XRAY_BPREVIEW', 'CLR');
+      EXIT_FORM;
+      >>>
+
+   ENDDEFINE TRIGGER
+
+   DEFINE TRIGGER
+
+      NAME = KEY-COMMIT
+      TRIGGER_TYPE = V3
+      DESCRIPTION = Close Screen
+      TEXT = <<<
+      EXIT_FORM;
+      >>>
+
+   ENDDEFINE TRIGGER
+
+   DEFINE TRIGGER
+
+      NAME = KEY-EXIT
+      TRIGGER_TYPE = V3
+      DESCRIPTION = Close Screen
+      TEXT = <<<
+      EXIT_FORM;
+      >>>
+
+   ENDDEFINE TRIGGER
+
+   DEFINE TRIGGER
+
+      NAME = KEY-NXTBLK
+      TRIGGER_TYPE = V3
+      TEXT = <<<
+      switch_screen;
+      >>>
+
+   ENDDEFINE TRIGGER
+
+   DEFINE TRIGGER
+
+      NAME = KEY-MENU
+      TRIGGER_TYPE = V3
+      DESCRIPTION = Write Review
+      TEXT = <<<
+      DECLARE ctr NUMBER := 1; char1 VARCHAR2(255) := NULL;
+      BEGIN
+      IF :GLOBAL.xray_opsys = 'OTHER'
+      THEN
+         MESSAGE (' This operation is not available on your platform.');
+         RAISE FORM_TRIGGER_FAILURE;
+      ELSE
+         xv_list_get ('XRAY_BPREVIEW', ctr, char1);
+         IF char1 IS NULL
+         THEN
+            MESSAGE (' The Break Review is empty...');
+         ELSE
+            GO_FIELD ('to_file.file_name');
+         END IF;
+      END IF;
+      END;
+      >>>
+
+   ENDDEFINE TRIGGER
+
+   DEFINE TRIGGER
+
+      NAME = KEY-PRVBLK
+      TRIGGER_TYPE = V3
+      TEXT = <<<
+      switch_screen;
+      >>>
+
+   ENDDEFINE TRIGGER
+
+   DEFINE TRIGGER
+
+      NAME = KEY-STARTUP
+      TRIGGER_TYPE = V3
+      TEXT = <<<
+      :ws.shift_by := 1;
+      :ws.max_size := 0;
+      display_review ('INITIAL');
+      >>>
+
+   ENDDEFINE TRIGGER
+
+   DEFINE BLOCK
+
+      NAME = review
+      ROWS_DISPLAYED = 16
+      BASE_LINE = 4
+      LINES_PER_ROW = 1
+      ARRAY_SIZE = 0
+
+      DEFINE TRIGGER
+
+         NAME = KEY-DOWN
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Down
+         TEXT = <<<
+         IF :SYSTEM.LAST_RECORD = 'TRUE'
+         THEN
+            GO_RECORD (1);
+         ELSE
+            DOWN;
+         END IF;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-EDIT
+         TRIGGER_TYPE = V3
+         DESCRIPTION = EDIT FIELD
+         TEXT = <<<
+         EDIT_FIELD;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-NXTFLD
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Shift Right
+         TEXT = <<<
+         shift_review ('RIGHT');
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-PRVFLD
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Shift Left
+         TEXT = <<<
+         shift_review ('LEFT');
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-SCRDOWN
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Scroll Down
+         TEXT = <<<
+         SCROLL_DOWN;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-SCRUP
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Scroll Up
+         TEXT = <<<
+         SCROLL_UP;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-OTHERS
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         MESSAGE (' This key is not active in the Review.');
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-UP
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Up
+         TEXT = <<<
+         IF :SYSTEM.CURSOR_RECORD = 1
+         THEN
+            LAST_RECORD;
+         ELSE
+            UP;
+         END IF;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE FIELD
+
+         NAME = zap_seq
+         DATATYPE = INT
+         LENGTH = 5
+         DISPLAY_LENGTH = 3
+         QUERY_LENGTH = 0
+         PAGE = 1
+         LINE = 1
+         COLUMN = 2
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = zap_time
+         DATATYPE = CHAR
+         LENGTH = 8
+         DISPLAY_LENGTH = 8
+         QUERY_LENGTH = 8
+         PAGE = 1
+         LINE = 1
+         COLUMN = 6
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = since_last
+         DATATYPE = CHAR
+         LENGTH = 5
+         DISPLAY_LENGTH = 5
+         QUERY_LENGTH = 5
+         PAGE = 1
+         LINE = 1
+         COLUMN = 15
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = touch
+         DATATYPE = CHAR
+         LENGTH = 1
+         DISPLAY_LENGTH = 1
+         QUERY_LENGTH = 1
+         PAGE = 1
+         LINE = 1
+         COLUMN = 21
+         ECHO = OFF
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = text
+         DATATYPE = CHAR
+         LENGTH = 255
+         DISPLAY_LENGTH = 56
+         QUERY_LENGTH = 0
+         BASE_TABLE = OFF
+         PAGE = 1
+         LINE = 1
+         COLUMN = 22
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+   ENDDEFINE BLOCK
+
+   DEFINE BLOCK
+
+      NAME = to_file
+      ROWS_DISPLAYED = 1
+      BASE_LINE = 1
+      LINES_PER_ROW = 0
+      ARRAY_SIZE = 0
+
+      DEFINE TRIGGER
+
+         NAME = KEY-COMMIT
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Write Review
+         TEXT = <<<
+         xray_writereview;
+         GO_BLOCK ('review');
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-EXIT
+         TRIGGER_TYPE = V3
+         DESCRIPTION = CANCEL
+         TEXT = <<<
+         CLEAR_FIELD;
+         GO_BLOCK ('review');
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-NXTFLD
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Write Review
+         TEXT = <<<
+         xray_writereview;
+         GO_BLOCK ('review');
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-OTHERS
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         MESSAGE (' This key is not active on this field.');
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE FIELD
+
+         NAME = file_name
+         DATATYPE = CHAR
+         LENGTH = 60
+         DISPLAY_LENGTH = 12
+         QUERY_LENGTH = 0
+         PAGE = 1
+         LINE = 3
+         COLUMN = 63
+         HELP = % Enter name of file to which you wish to write the review.
+         AUTOHELP = ON
+
+      ENDDEFINE FIELD
+
+   ENDDEFINE BLOCK
+
+   DEFINE BLOCK
+
+      NAME = ws
+      ROWS_DISPLAYED = 1
+      BASE_LINE = 1
+      LINES_PER_ROW = 0
+      ARRAY_SIZE = 0
+
+      DEFINE FIELD
+
+         NAME = last_value
+         DATATYPE = CHAR
+         LENGTH = 10
+         DISPLAY_LENGTH = 1
+         QUERY_LENGTH = 0
+         DISPLAYED = OFF
+         PAGE = 0
+         LINE = 1
+         COLUMN = 1
+         EDIT_WORD_WRAP = OFF
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = shift_by
+         DATATYPE = INT
+         LENGTH = 4
+         DISPLAY_LENGTH = 1
+         QUERY_LENGTH = 0
+         DISPLAYED = OFF
+         PAGE = 0
+         LINE = 5
+         COLUMN = 1
+         EDIT_WORD_WRAP = OFF
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = max_size
+         DATATYPE = INT
+         LENGTH = 10
+         DISPLAY_LENGTH = 1
+         QUERY_LENGTH = 0
+         DISPLAYED = OFF
+         PAGE = 0
+         LINE = 7
+         COLUMN = 1
+         EDIT_WORD_WRAP = OFF
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+   ENDDEFINE BLOCK
+
+
+   DEFINE SCREEN
+
+      DEFINE PAGE
+
+         PAGE = 1
+         POPUP = ON
+         DISSOLVE = ON
+         PAGE_XS = 0
+         PAGE_YS = 0
+         PAGE_PX0 = 0
+         PAGE_PY0 = 0
+         PAGE_PXS = 78
+         PAGE_PYS = 23
+         PAGE_SX0 = 2
+         PAGE_SY0 = 1
+         MODE = TEXT
+         LINE = 2
+         BOILER = <<<
+                                   XRay Vision Break Review
+          #     Time   Delta                                   To File:
+         >>>
+         LINE = 21
+         BOILER = <<<
+           [Accept]/[Exit]=Close  [BlkMnu]=Write Review   [NxtFld] = Shift Right
+                                  [ClrFrm]=Clear Review   [PrvFld] = Shift Left
+         >>>
+         MODE = BOX
+         BOILER = <<<
+         p----------------------------------------------------------------------------q
+         |                                                                            |
+         ( ---->    ---     -----------------------------------                    ---)
+         |                                                                            |
+         |                                                                            |
+         |                                                                            |
+         |                                                                            |
+         |                                                                            |
+         |                                                                            |
+         |                                                                            |
+         |                                                                            |
+         |                                                                            |
+         |                                                                            |
+         |                                                                            |
+         |                                                                            |
+         |                                                                            |
+         |                                                                            |
+         |                                                                            |
+         |                                                                            |
+         (----------------------------------------------------------------------------)
+         |                                                                            |
+         |                                                                            |
+         b----------------------------------------------------------------------------d
+         >>>
+
+      ENDDEFINE PAGE
+
+      DEFINE PAGE
+
+         PAGE = 2
+         PAGE_XS = 0
+         PAGE_YS = 0
+         PAGE_PX0 = 0
+         PAGE_PY0 = 0
+         PAGE_PXS = 0
+         PAGE_PYS = 0
+         PAGE_SX0 = 0
+         PAGE_SY0 = 0
+
+      ENDDEFINE PAGE
+
+   ENDDEFINE SCREEN
+
+ENDDEFINE FORM
+

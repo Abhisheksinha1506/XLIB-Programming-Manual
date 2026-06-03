@@ -1,0 +1,6 @@
+# Shell script to reset the Kanji mode of KD+MSKermit.
+# 	This can happen if you do Control-C (Break) while
+#	Kanji sequence is being sent.
+echo   "(J[;H[2J"
+echo   "(J[;H[2J"
+echo	Kanji terminal has been reset.

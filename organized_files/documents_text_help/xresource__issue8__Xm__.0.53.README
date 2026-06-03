@@ -1,0 +1,41 @@
+Xm++ 0.53  (Internal release, August 31, 1993)
+=========
+
+* re-organization of the system dependend stuff, file config.h added
+  (should ease portability between systems and os releases)
+* listBox class completion/enhancements
+* A few minor bug fixes
+
+
+Xm++ 0.52  (June 30, 1993)
+=========
+
+* Xm++/CommonInteract runs on the IBM RISC6000 using the xlC compiler
+* Improvements to the XmDrawing and CommonInteract classes (redrawing on
+  slow displays is a bit better than before...)
+* Improvements to the dialog editor: editing grid and clipboard operations
+  make it easier to create good looking dialog boxes
+* A lot of minor bug fixes
+
+
+Xm++ 0.51  (June 3, 1993)
+=========
+
+* Xm++/CommonInteract works (again) with AT&T standard compilers, tested
+  currently on SUNs and HPs with CC 2.1
+* all file names were changed to have todays extensions: *.h, *.C instead
+  of *.cxx, *.hxx (yes, I finally broke with the old tradition coming
+  from Glockenspiel's early C++ on our Apollos a couple of years ago...)
+* corrected sample Makefiles, in .../lib for both compilers and SUN (bsd) -
+  and HP (sysV) - like environments
+* an additional little sample application (simple hex editor for
+  binary files)
+* corrections and some enhancements to the documentation (usersGuide.txt
+  and reference.txt)
+
+
+Xm++ 0.5   (May 12, 1993)
+========
+
+First 'offical' release of Xm++/CommonInteract for use outside
+our institue (initial uploads and announcements).

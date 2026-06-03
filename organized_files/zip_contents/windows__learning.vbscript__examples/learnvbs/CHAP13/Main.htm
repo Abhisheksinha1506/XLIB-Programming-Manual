@@ -1,0 +1,24 @@
+<HTML>
+<HEAD>
+<TITLE>The Main Web page</TITLE>
+</HEAD>
+
+<SCRIPT LANGUAGE="vbscript">
+dim bc
+dim fc
+
+selBc = Top.config.colors.bgcol.SelectedIndex
+selFc = Top.config.colors.fcol.SelectedIndex
+
+bc = Top.config.colors.bgcol.options(selBc).text
+fc = Top.config.colors.fcol.options(selFc).text
+
+
+Document.Write "<BODY BGCOLOR=" & bc & ">"
+Document.Write "<FONT FACE=arial SIZE=2 COLOR=" & fc & ">"
+</SCRIPT>
+
+<CENTER>
+<H2>The Main Page</H2>
+</CENTER>
+</HTML>

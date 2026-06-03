@@ -1,0 +1,36 @@
+#include <windows.h>
+#include "wphnbk.h"
+
+WPHNBK DIALOG  15, 33, 315, 102
+CAPTION "Windows RPC Phonebook"
+STYLE WS_OVERLAPPED | WS_BORDER | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX
+CLASS "WPHNBK"
+BEGIN
+    CONTROL "Search String:", 100, "static", SS_LEFT | WS_CHILD, 13, 18,
+             47, 10
+    CONTROL "Input", 101, "button", BS_GROUPBOX | WS_TABSTOP | WS_CHILD,
+             5, 3, 173, 32
+    CONTROL "", 102, "edit", ES_LEFT | WS_BORDER | WS_TABSTOP | WS_CHILD,
+             63, 17, 108, 12
+    CONTROL "Search Results:", 103, "static", SS_LEFT | WS_CHILD, 6, 50,
+             58, 7
+    CONTROL "", 104, "edit", ES_LEFT | WS_BORDER | WS_TABSTOP | WS_CHILD,
+             64, 48, 239, 12
+    CONTROL "Status:", 105, "static", SS_LEFT | WS_CHILD, 6, 80, 26, 8
+    CONTROL "", 106, "edit", ES_LEFT | WS_BORDER | WS_TABSTOP | WS_CHILD,
+             30, 78, 133, 12
+    CONTROL "Output", 108, "button", BS_GROUPBOX | WS_TABSTOP | WS_CHILD,
+             4, 36, 305, 31
+    CONTROL "Information", 111, "button", BS_GROUPBOX | WS_TABSTOP |
+             WS_CHILD, 4, 68, 305, 31
+    CONTROL "Find / Find Next", 113, "button", BS_PUSHBUTTON | WS_TABSTOP
+             | WS_CHILD, 192, 6, 112, 14
+    CONTROL "Reset", 110, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD,
+             192, 22, 50, 14
+    CONTROL "Browse", 112, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD,
+             258, 22, 46, 14
+    CONTROL "", HOSTNAMEBOX, "edit", ES_LEFT | WS_BORDER | WS_TABSTOP |
+             WS_CHILD, 228, 78, 76, 12 
+    CONTROL "Server Host Name:",107, "static", SS_LEFT | WS_CHILD, 166, 80,
+             62, 8
+END

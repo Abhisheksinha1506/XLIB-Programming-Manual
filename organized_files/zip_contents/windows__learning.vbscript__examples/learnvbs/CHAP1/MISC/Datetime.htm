@@ -1,0 +1,23 @@
+<HTML>
+<HEAD>
+<TITLE>Date/Time Example</TITLE>
+</HEAD>
+
+<BODY>
+<CENTER>
+<H3> Welcome to my Web page! </H3>
+<FORM NAME="frmMyForm">
+   <INPUT TYPE=text  NAME="timeinfo">
+   <INPUT TYPE=button VALUE="Update Time" NAME="btnTime">
+</FORM>
+
+<SCRIPT LANGUAGE="vbscript">
+    frmMyForm.timeinfo.value = Now
+
+    Sub btnTime_OnClick
+        frmMyForm.timeinfo.value = Now
+    End Sub
+</SCRIPT>
+
+</BODY>
+</HTML>

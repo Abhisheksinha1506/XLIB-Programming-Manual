@@ -1,0 +1,67 @@
+<html>
+<body>
+<pre>
+<h1>Build Log</h1>
+<h3>
+--------------------Configuration: SecureOcrClient - Win32 Debug--------------------
+</h3>
+<h3>Command Lines</h3>
+Creating command line "rc.exe /l 0x409 /fo"Debug/SecureOcrClient.res" /d "_DEBUG" /d "_AFXDLL" "D:\DCOM\VC6Code\Security\SecureOcrClient\SecureOcrClient.rc"" 
+Creating temporary file "C:\TEMP\RSP1AE.tmp" with contents
+[
+/nologo /MDd /W3 /Gm /GX /ZI /Od /D "_DEBUG" /D "WIN32" /D "_WINDOWS" /D "_AFXDLL" /D "_WIN32_DCOM" /FR"Debug/" /Fp"Debug/SecureOcrClient.pch" /Yu"stdafx.h" /Fo"Debug/" /Fd"Debug/" /FD /c 
+"D:\DCOM\VC6Code\Security\SecureOcrClient\SecureOcrClient.cpp"
+"D:\DCOM\VC6Code\Security\SecureOcrClient\SecureOcrClientDlg.cpp"
+]
+Creating command line "cl.exe @C:\TEMP\RSP1AE.tmp" 
+Creating temporary file "C:\TEMP\RSP1AF.tmp" with contents
+[
+/nologo /MDd /W3 /Gm /GX /ZI /Od /D "_DEBUG" /D "WIN32" /D "_WINDOWS" /D "_AFXDLL" /D "_WIN32_DCOM" /FR"Debug/" /Fp"Debug/SecureOcrClient.pch" /Yc"stdafx.h" /Fo"Debug/" /Fd"Debug/" /FD /c 
+"D:\DCOM\VC6Code\Security\SecureOcrClient\StdAfx.cpp"
+]
+Creating command line "cl.exe @C:\TEMP\RSP1AF.tmp" 
+Creating temporary file "C:\TEMP\RSP1B0.tmp" with contents
+[
+/nologo /MDd /W3 /Gm /GX /ZI /Od /D "_DEBUG" /D "WIN32" /D "_WINDOWS" /D "_AFXDLL" /D "_WIN32_DCOM" /FR"Debug/" /Fo"Debug/" /Fd"Debug/" /FD /c 
+"D:\DCOM\VC6Code\Security\SecureOcrServer\dlldata.c"
+"D:\DCOM\VC6Code\Security\SecureOcrServer\SecureOcrServer_i.c"
+"D:\DCOM\VC6Code\Security\SecureOcrServer\SecureOcrServer_p.c"
+]
+Creating command line "cl.exe @C:\TEMP\RSP1B0.tmp" 
+Creating temporary file "C:\TEMP\RSP1B1.tmp" with contents
+[
+rpcrt4.lib /nologo /subsystem:windows /incremental:yes /pdb:"Debug/SecureOcrClient.pdb" /debug /machine:I386 /out:"Debug/SecureOcrClient.exe" /pdbtype:sept 
+.\Debug\SecureOcrClient.obj
+.\Debug\SecureOcrClientDlg.obj
+.\Debug\StdAfx.obj
+.\Debug\dlldata.obj
+.\Debug\SecureOcrServer_i.obj
+.\Debug\SecureOcrServer_p.obj
+.\Debug\SecureOcrClient.res
+]
+Creating command line "link.exe @C:\TEMP\RSP1B1.tmp"
+<h3>Output Window</h3>
+Compiling resources...
+Compiling...
+StdAfx.cpp
+Compiling...
+SecureOcrClient.cpp
+SecureOcrClientDlg.cpp
+Generating Code...
+Compiling...
+dlldata.c
+SecureOcrServer_i.c
+SecureOcrServer_p.c
+Generating Code...
+Linking...
+Creating command line "bscmake.exe /nologo /o"Debug/SecureOcrClient.bsc"  .\Debug\StdAfx.sbr .\Debug\SecureOcrClient.sbr .\Debug\SecureOcrClientDlg.sbr .\Debug\dlldata.sbr .\Debug\SecureOcrServer_i.sbr .\Debug\SecureOcrServer_p.sbr"
+Creating browse info file...
+<h3>Output Window</h3>
+
+
+
+<h3>Results</h3>
+SecureOcrClient.exe - 0 error(s), 0 warning(s)
+</pre>
+</body>
+</html>

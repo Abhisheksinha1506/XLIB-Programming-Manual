@@ -1,0 +1,9 @@
+<%
+
+' The following code sets the amount of time before the
+' script times out to 100 seconds. If the script takes
+' more time than 100 seconds, the script will timeout and 
+' a timeout error will be sent to the client.
+Server.ScriptTimeout = 100
+
+%>

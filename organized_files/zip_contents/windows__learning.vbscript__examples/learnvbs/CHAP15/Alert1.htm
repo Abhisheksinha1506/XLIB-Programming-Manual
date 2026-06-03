@@ -1,0 +1,32 @@
+<HTML>
+<HEAD>
+<TITLE>Finding an Error</TITLE>
+<SCRIPT LANGUAGE="vbscript">
+Function substr(x, i, y, z)
+Alert "at #2"
+        v = y - (z * I)
+Alert "at #3"
+        substr = Mid(x, v, z)
+End Function
+
+Sub cmdButton1_OnClick
+    Dim i, y, z, v
+    y = 50
+    z = 5
+    i = 11
+Alert "at #1"  
+    v = substr("Hello World", i, y, z)
+Alert "at #4"
+    Alert v
+End Sub
+</SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white">
+<CENTER>
+<H2>Finding an Error</H2>
+<P>
+<INPUT TYPE="button" NAME="cmdButton1" VALUE="OK">
+</CENTER>
+</BODY>
+</HTML>
+

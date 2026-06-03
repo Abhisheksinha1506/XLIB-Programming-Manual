@@ -1,0 +1,24 @@
+<%
+
+' Dimension local variables.
+Dim objNewMail
+
+' Instantiate a NewMail object.
+Set objNewMail = Server.CreateObject("CDONTS.NewMail")
+
+' Set the body string for the message.
+objNewMail.Body = _
+	"Wow, this message takes just a few lines of code."
+
+' Set the From property to the sender's email address.
+objNewMail.From = "sender@usacom.com"
+
+' Send the message. For details about the Send method,
+' see the section on this chapter.
+' NOTE: Because we are including a value for the From
+' parameter to the Send method call, the value here
+' is actually sent to the message's recipient.
+objNewMail.Send("me@here.com","you@there.com", _
+	"This is the subject",,cdoHigh)  
+
+%>

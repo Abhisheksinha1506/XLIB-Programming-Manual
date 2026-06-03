@@ -1,0 +1,166 @@
+<html>
+<body bgcolor="#FFFFFF">
+<head>
+<title>RAM Compression Analysis</title>
+</head>
+
+<body>
+<I>But first, a word from our sponsor, O'Reilly & Associates...
+<A HREF="http://www.ora.com/www/info/opr">
+<IMG ALT="[O'Reilly Online Publishing Report]" SRC="opr.gif"></A><BR>
+A monthly survey of online-publishing standardization and specifictions
+</I><HR>
+
+<h1>RAM Compression Analysis</h1>
+<h3><i>Mark Russinovich and Bryce Cogswell</i></h3><p>
+<I>February 1, 1996</I><p>
+
+This document presents a mathematical model that we have derived for the technique of providing a system with a compressed pagefile ("swap file") cache. The fundamental concept that makes the model possible is viewing the code and data space of an application as a set of memory pages, each of which is accessed with varying frequency. Typically, applications exhibit roughly an exponential access distribution, meaning that if a graph is drawn with pages ordered with respect to the number of times they are accessed on the x-axis, and the number of accesses on the y-axis, that the distribution will look something like this:<p>
+<center>
+<IMG BORDER=0 ALIGN=center SRC="graph1.gif"><p>
+</center>
+Because Windows uses a Least Recently Used aging scheme for selecting pages to swap to disk, the exponential distribution above will match closely the page faulting behavior of the application. This means that if a vertical line is drawn through the graph at x=2, which would represent only 2MB available physical memory, that the sum of all the accesses to the right of that line (which is the integral under the exponential curve to the right of the line) will equal the number of page faults incurred by the application since these are accesses to pages that do not fit into memory.<p>
+
+By measuring the number of page reads and writes that occur during an application's execution, the curve representing the integral referred to above can be obtained. It in fact, will also have an exponential curve to it.   Thus, using the following graph of number of page faults given a certain memory size, one can determine the number of page faults on a machine of 8MB by looking at the value of the curve at that point.<p>
+<center>
+<IMG BORDER=0 ALIGN=center SRC="graph2.gif"><p>
+</center>
+All accesses to the right of the physical memory line result in page file accesses (disk accesses), while those to the left of the line are accesses to pages that are in physical RAM.<p>
+
+A compressed paging cache has several effects on the system. The first is that the system's usable memory size will decrease (line moves to the left) an amount equal to the size of the compression buffer. For example, if 1MB was taken for the compressed pagefile cache, Windows would only have 7MB to use for application memory, and the application would therefore generate page faults as if it were running on a 7MB machine. This is the first factor in determining cache effectiveness: causing more page faults.<p>
+
+The second effect of the pagefile cache is to create an intermediate range in the graph that extends on the x-axis from the place where the cache starts to the memory size and then beyond to a place determined by the compression ratio achieved. For example, if the cache was 1MB in size and a compression ratio of 2:1 is obtained, the cache effect area would extend from 7MB to 9MB (8MB memory size -1MB cache size + 1MB cache size * compression ratio of 2). This is shown in the graph below:<p>
+
+Because all page faults pass through the cache before making it to disk, any accesses to the right of the line at 7MB are accesses subjected to compression (and possibly decompression). This is the second factor in determining cache effectiveness: overhead of compression.Access that are to the right of the physical memory size line and to the left of the right cache line (at 9MB above) represent accesses that without the cache in place would have been disk accesses. With the cache in place, these accesses actually fall in the cache. This is the third factor in determining cache effectiveness: the number of disk accesses saved.<p>
+
+It should now be clear that for a cache to be effective, it basically has to satisfy the following releationship:<p>
+
+	<i>Overhead of compression for all accesses to the right of the buffer start (7MB in the example) must be less than the amount of time saved in avoiding disk I/O.</i><p>
+
+An additional factor that impacts a real implementation of pagefile caching under Windows 95 that is not taken into account in the above model is disk cache misses caused because the disk cache sizing policy is not set up to understand the effects of a pagefile cache. Another factor is additional disk accesses caused because the compression management strategy will most likely occasionally break page file writes, that come in blocks of 8 pages, into multiple writes in order to fit compressed pages into spots in the page file.<p>
+
+In order to get an idea of how well pagefile cacheing would work for real Windows applications, we measured the pagefile read and write rates of the Ziff-Davis Winstone benchmark. This gives us the access curves described above. The next thing we did is implement a pagefile cache compressor so that we could measure compression/decompression versus disk access overheads as well as compression ratios on the actual Winstone paging data. <p>
+
+We then derived a mathematical expression for the model described above and plugged in numbers obtained from the measurements. The result we obtained was that although it appears possible in theory to obtain a benifit from a compressed pagefile cache, that for realistic parameters it is extremely difficult. The empirical evidence that backs this claim up are the performance of RAM Doubler, MagnaRAM 2, and our own implementation, all of which ended up lowering the Winstone score by significant amounts when a 1MB cache was used on an 8MB machine (incidentally, our implementation did the best by a wide margin, but still slowed the machine down).<p>
+
+Here are the parameters used in the model:<p>
+<ul>
+<li><b>cd</b> = time in seconds for compression or decompression operation
+<li><b>ch</b> = time in seconds for hard disk read or write operation 
+<li><b>r</b>    = compression ratio (actual size divided by compressed size)
+<li><b>m</b>  = physical memory available on machine (MB)
+<li><b>d</b>   = size of compressed cache (MB)
+<li><b>frac</b> = number of additional disk accesses caused by compressed cache
+        management for every pagefile write
+</ul>
+
+The model takes into account both memory read accesses and memory write accesses. Essentially, all accesses that are to the right of the left side of the cache region in the graph cause an overhead of compression/decompression and whereas access to the cache region that are to the right of the physical memory size result in saved disk accesses. Therefore, each sub-equation takes the compression overhead and subtracts the saved disk accesses to obtain a total effect on performance i.e.:<p>
+
+	<i>performance effect = overhead of compression - time saved by avoided disk accesses</i><p>
+
+Positive results indicate a performance degredation (time added to a application's execution) and negative results are a performance improvement (time subtracted from an application's execution). The write execution equation has the additional term of overhead caused by increased pagefile writes (if any). The sum of the two sub-expressions (exec) is the overall effect of a compressed pagefile cache. The <i>Read</i>() and <i>Write</i>() functions used in the sub-expressions return the number of memory accesses that fall beyond the memory boundary passed as a parameter. For example, Read(8) returns the page faults, as determined through modeling or actual measurements, that occur when the application is run on an 8MB machine.<p>
+
+<center>
+<IMG BORDER=0 ALIGN=center SRC="equat1.gif"><p>
+</center>
+
+The rest of the document is broken down as follows: first the raw and interpolated data for Winstone pagefile reads and writes at varying memory sizes is shown. Then we present the values for the terms obtained from measurements and plug them into the model.<p>
+
+The following table shows the number of pagefile reads that occur for Winstone running with varying amounts of  available memory (6MB, 7MB, etc.).  Following the raw data is a graph of the data.<p>
+
+<center>
+<table  width=200 border cellpadding=2>
+<tr><td align=center><strong>Memory (MB)</td><td align=center><strong>Pagefile Reads</td>
+<tr><td align=center>6</td><td align=center>229089</td>
+<tr><td align=center>7</td><td align=center>97257</td>
+<tr><td align=center>8</td><td align=center>55594</td>
+<tr><td align=center>9</td><td align=center>37678</td>
+<tr><td align=center>10</td><td align=center>26633</td>
+<tr><td align=center>11</td><td align=center>19379</td>
+<tr><td align=center>12</td><td align=center>14815</td>
+<tr><td align=center>13</td><td align=center>11193</td>
+<tr><td align=center>14</td><td align=center>8297</td>
+<tr><td align=center>15</td><td align=center>7065</td>
+<tr><td align=center>16</td><td align=center>5044</td>
+</table>
+</center>	
+
+<br>The graph below is an interpolated curve of the raw pagefile read data shown in the table.<p>
+
+<center>
+<IMG BORDER=0 ALIGN=center SRC="graph3.gif"><p>
+</center>
+
+Here is the raw data for Winstone's pagefile writes at varying memory sizes.<p>
+<center>
+<table  width=200 border cellpadding=2>
+<tr><td align=center><strong>Memory (MB)</td><td align=center><strong>Pagefile Write</td>
+<tr><td align=center>6</td><td align=center>84533</td>
+<tr><td align=center>7</td><td align=center>51069</td>
+<tr><td align=center>8</td><td align=center>37106</td>
+<tr><td align=center>9</td><td align=center>30592</td>
+<tr><td align=center>10</td><td align=center>24964</td>
+<tr><td align=center>11</td><td align=center>20732</td>
+<tr><td align=center>12</td><td align=center>17599</td>
+<tr><td align=center>13</td><td align=center>14533</td>
+<tr><td align=center>14</td><td align=center>11700</td>
+<tr><td align=center>15</td><td align=center>10454</td>
+<tr><td align=center>16</td><td align=center>8479</td>
+</table>
+</center>	
+
+<p>Below is the interpolated curve for the pagefile write data.
+
+<center>
+<IMG BORDER=0 ALIGN=center SRC="graph4.gif"><p>
+</center>
+
+Here we present the parameter values that we've determined through measurements.
+<ul>
+<li> <b>cd</b> = 2		<i>milliseconds to compress or decompress a page</i>
+<li> <b>ch</b> = 0.01		<i>Disk access is about 10ms</i>
+<li> <b>r</b> = 1.6		<i>Copression ratio obtained for our algorithm on Winstone data</i>
+<li> <b>m</b> = 8		<i>Memory size of machine being modeled (MB)</i>
+<li> <b>frac</b> = 0		<i>Estimate at additional disk writes caused by cache management</i>
+<li> <b>d</b> = [0..16]		<i>Size of compressed buffer (MB)</i>
+</ul>
+What we discovered in our measurements is that even though it only takes about 50 microseconds to compress a page with our compression algorithm, a page fault results in a significantly larger overhead. Thus, the compression time listed above incorporates the cost of Windows servicing a page fault. 
+</ul>
+Given the parameters listed above, the curve below shows the overhead of a compressed pagefile cache versus the cache size. The least overhead occurs at a compressed pagefile cache size of about 0.8MB and is close to 100 seconds (1 1/2 minutes). In actual practice, our RAM compressor running with a 1MB cache lowered the Winstone score about 10% (higher scores are better), which is consistent with the benchmark taking the extra time indicated by the model. The dashed lines show the effects of the read and write sub-expressions.
+
+<center>
+<IMG BORDER=0 ALIGN=center SRC="graph5.gif"><p>
+</center>
+
+What we have learned from this model and the measurements we have taken is that:	
+<ul>
+<li> For realistic parameters RAM compression doesn't pay on the industry standard Winstone benchmarks
+<li> Even with high compression ratios and low compression overheads, improvements are small
+</ul>
+<i>Any questions or comments regarding this model are welcome. We can be reached at mer@cs.uoregon.edu and cogswell@cs.uoregon.edu.</i>
+
+<HR>
+<b>Visit these other O'Reilly online areas:</b>
+<P>
+<A HREF="http://www.ora.com/">
+<IMG ALT="[O'Reilly Home]"
+SRC="http://www.ora.com/graphics/ora-nav.gif"></A>
+<b><A HREF="http://www.ora.com/">Our homepage</A></b>, 
+with product information, feature articles, and more.
+<P>
+<A HREF="http://website.ora.com">
+<IMG ALT="[WebSite Home Page]"
+SRC="http://website.ora.com/images/homeicon.gif"></A>
+<b><A HREF="http://website.ora.com">WebSite Central</A></b>, 
+home of O'Reilly's hot, new, Windows Web server.
+<P>
+<A HREF="http://www.ora.com/windows/">
+<IMG ALT="[O'Reilly Windows Center]"
+SRC="http://www.ora.com/win/graphics/win-nav.gif"></A>
+<b><A HREF="http://www.ora.com/windows/">The O'Reilly Windows Center</A></b> 
+has Win 95 programming information, articles, and links.
+<A HREF="ftp://ftp.ora.com/pub/examples/windows/win95.update">
+FTP site, with newer versions</A>.
+</BODY></HTML>
+
+

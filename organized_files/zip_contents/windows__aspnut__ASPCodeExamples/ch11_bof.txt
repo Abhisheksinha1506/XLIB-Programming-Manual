@@ -1,0 +1,60 @@
+ <%@ LANGUAGE="VBSCRIPT" %>
+ <% Response.Buffer = True %>
+ <HTML>
+ <HEAD>
+ <TITLE>ADO Examples</TITLE>
+ </HEAD>
+ <BODY>
+ <%
+ ' Include the ADOVBS.INC so we can use the ADO constants.
+ %>
+ <!-- #include virtual = "/MySSIncludes/adovbs.inc" -->
+ <%
+ ' Instantiate an ADO Connection object.
+ Set objDBConn = Server.CreateObject("ADODB.Connection") 
+ 
+ ' Construct the connection string for the Connection object.
+ strConn = "driver={SQL Server};;uid=sa;pwd=;database=SalesDB"
+ 
+ ' Using the connection string, open the connection.
+ objDBConn.Open strConn
+ 
+ ' Instantiate an ADO Recordset object.
+ Set rsHighSales = Server.CreateObject("ADODB.Recordset")
+ 
+ ' Set the ActiveConnection property of the recordset.
+ rsHighSales.ActiveConnection = objDBConn
+ 
+ ' Construct the SQL to be used to open the recordset.
+ strSQL = "SELECT Buyer, Price FROM Sales WHERE Price > 70000"
+ 
+ ' Open the recordset. Note the lack of a connection object
+ ' specification.
+ rsHighSales.Open strSQL
+ 
+ ' Use the BOF property to determine whether or not there are
+ ' records in the recordset.
+ If Not rsHighSales.BOF Then
+ 	' There are records. Use the EOF property to loop through
+ 	' all the records in the recordset and display them to the
+ 	' screen.
+ 	Do While Not rsHighSales.EOF
+ %>
+ 		Buyer: <%=rsHighSales("Buyer")%><BR>
+ 		Price: <%=rsHighSales("Price")%><BR>
+ <%
+ 		rsHighSales.MoveNext
+ 	Loop
+ Else
+ 	' There are no records. Tell the user.
+ %>
+ 	There are no high sales.
+ <%
+ End If
+ 
+ ' Release the memory consumed by objects.
+ Set rsHighSales = Nothing
+ Set objDBConn = Nothing
+ %>
+ </BODY>
+ </HTML>

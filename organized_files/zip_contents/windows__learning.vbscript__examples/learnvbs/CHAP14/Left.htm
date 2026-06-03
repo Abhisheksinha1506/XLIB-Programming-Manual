@@ -1,0 +1,33 @@
+<HTML>
+<HEAD>
+<TITLE>Form Input Validation - Left</TITLE>
+<SCRIPT LANGUAGE="vbscript">
+Sub Command1_OnClick    
+Dim noChar
+Dim chars
+Dim frm
+
+    Set frm = Document.Form1   
+    If Not IsNumeric(frm.TextBox2.Value) Then
+       Alert "Number of Characters must be numeric"
+       Exit Sub
+    Else
+       noChar = frm.TextBox2.Value
+       chars = Left(frm.TextBox1.Value,noChar)     
+       Alert chars
+    End If
+End Sub
+</SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white">
+<CENTER>
+<FORM NAME="form1">
+ Enter a String &nbsp;
+ <INPUT TYPE="text" NAME="TextBox1"> <BR>
+ Enter Number of Characters &nbsp;
+ <INPUT TYPE="text" NAME="TextBox2"> <BR>
+ <INPUT TYPE="button" NAME="Command1" VALUE="Click Me">
+</FORM>
+</CENTER>
+</BODY>
+</HTML>

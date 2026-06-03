@@ -1,0 +1,53 @@
+<HTML>
+<HEAD>
+<TITLE>
+Manipulating Data from the Server
+</TITLE>
+<SCRIPT LANGUAGE="vbscript">
+    OPTION EXPLICIT
+    Dim dblPrices(2)
+    Dim dblShipping
+
+    dblPrices(0) = 25.95
+    dblPrices(1) = 30.50
+    dblPrices(2) = 50.55
+    dblShipping = 10.99
+
+Sub cmdCalc_OnClick
+    Dim intSelected
+    Dim dblTotal
+    Dim dblTot
+	
+    intSelected = frmForm1.cboProducts.SelectedIndex
+    dblTot = dblPrices(intSelected) * frmForm1.txtQty.Value
+    dblTot = dblTot + dblShipping
+    frmForm1.txtTotal.Value = "$" & dblTot
+End Sub
+
+</SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white">
+<FONT FACE="arial" SIZE=2><B>
+<CENTER>
+<H3>Order Form</H3>
+<P>
+Select the product you require from the list, then
+simply enter the quantity, and click the Calculate
+button to see the total cost.
+</P>
+<FORM NAME="frmForm1">
+<SELECT NAME="cboProducts">
+<OPTION>Product A
+<OPTION>Product B
+<OPTION>Product C
+</SELECT>
+&nbsp;&nbsp;Qty
+<INPUT TYPE="text" NAME="txtQty" SIZE=10>
+<P>
+<INPUT TYPE="button" NAME="cmdCalc" VALUE="Calculate">
+<P>
+Total Cost including Shipping and Handling
+<INPUT TYPE="text" NAME="txtTotal">
+</FORM>
+</BODY>
+</HTML>

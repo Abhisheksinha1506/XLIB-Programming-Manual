@@ -1,0 +1,49 @@
+<HTML>
+<HEAD>
+<TITLE>Favorite Games</TITLE>
+<BODY>
+<%
+
+' Dimension local variables.
+Dim intDoom
+Dim intQuake
+Dim intQuake2
+
+' Initialize the above variables using the current
+' values of the corresponding counters in the Counters
+' object (instantiated elsewhere).
+intDoom = gobjOptionCounter.Get("FavGameCounter_Doom")
+intQuake = gobjOptionCounter.Get("FavGameCounter_Quake")
+intQuake2 = gobjOptionCounter.Get("FavGameCounter_Quake2")
+
+' You can now display the current vote tallies for favorite game:
+%>
+Here are the current vote counts for favorite game:<BR>
+<TABLE WIDTH = 50%>
+<TR>
+	<TD WIDTH = 50%>
+		Doom
+	<TD>
+	<TD WIDTH = 50%>
+		<%= intDoom %>
+	<TD>
+</TR>
+<TR>
+	<TD WIDTH = 50%>
+		Quake
+	<TD>
+	<TD WIDTH = 50%>
+		<%= intQuake %>
+	<TD>
+</TR>
+
+<TR>
+	<TD WIDTH = 50%>
+		Quake 2
+	<TD>
+	<TD WIDTH = 50%>
+		<%= intQuake2 %>
+	<TD>
+</TR>
+</TABLE>
+.

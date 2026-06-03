@@ -1,0 +1,60 @@
+#
+#
+# Build PHNBK2 client and server for OSF/1 
+#
+#
+ALPHA_LIBFLAGS  = -ldce -lpthreads -lmach -lc_r
+LIBS            = -ldce -lpthreads -lmach -lc_r -ldnet
+CFLAGS          = -I. -std1 -c 
+
+all: phnbk2 phnbk2d
+
+#
+# Link client
+#
+phnbk2: client.o phnbk2_cstub.o
+	$(CC) -o phnbk2 client.o phnbk2_cstub.o $(LIBS)
+
+#
+# Link server
+#
+phnbk2d: server.o manager.o phnbk2_sstub.o
+	$(CC) -o phnbk2d server.o manager.o phnbk2_sstub.o $(LIBS)
+
+#
+# Compile client source code
+#
+client.o: client.c phnbk2.h
+	$(CC) $(CFLAGS) client.c
+
+#
+# Compile server source code
+#
+server.o: server.c phnbk2.h
+	$(CC) $(CFLAGS) server.c
+
+manager.o: manager.c phnbk2.h
+	$(CC) $(CFLAGS) manager.c
+
+#
+# Generate stubs and header file from interface definition
+#
+phnbk2.h: phnbk2.idl phnbk2.acf
+	idl phnbk2.idl
+
+#
+# Clean up for fresh build
+#
+clean:
+	rm -f *.o
+	rm -f phnbk2.h
+	rm -f *ub.c
+#
+# Clean up all byproducts of build
+#
+clobber: clean
+	rm -f phnbk2
+	rm -f phnbk2d
+
+
+

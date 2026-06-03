@@ -1,0 +1,35 @@
+Here is a sample response to a Usenet message:
+
+
+
+POSTER:
+
+Your message, posted and cross-posted multiple times to many
+newsgroups, constitutes abuse of Usenet. It is off-topic for most of
+the groups in which it appears, making it more difficult for people to
+use Usenet for its intended purpose. It also wastes resources on news
+servers worldwide. You may have posted a sufficient number of copies
+to warrant anyone on Usenet issuing cancel messages to prevent your
+article from appearing. You certainly have damaged your reputation -
+I will never do business with you or anyone associated with you. Any 
+further communication from you will be considered harassment and will 
+be dealt with accordingly.
+
+It is likely that your ISP prohibits this kind of abuse, and I am
+informing them of your actions.
+
+NEWS ADMINISTRATOR:
+
+I have attached a representative copy of an article that has been
+multiply posted and cross-posted to over 100 Usenet newsgroups at least
+twice this week. You are being contacted because the article appears
+to have been posted from your site, either by one of your users or by
+someone abusing your NNTP server.
+
+Please take whatever steps are necessary to prevent this from
+happening again. If you feel it is appropriate, I hope you will issue
+cancel messages for these articles (and charge the cost of your time
+to the poster!).
+
+Thanks.
+

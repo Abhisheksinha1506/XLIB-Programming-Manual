@@ -1,0 +1,73 @@
+/*
+**  Interface Definition File for Complete phnbk Client
+*/
+
+[
+ uuid(65C6918A-667E-11CC-BAF0-08002B24389A),
+ version(1.0),
+ pointer_default(ref)]
+interface phnbk2
+{
+/*
+** Constant for maximum line size
+*/
+const long LINESIZE = 100;
+
+/*
+** Flag for hitting end of phonebook file
+*/
+
+const short END = -1;
+
+/*
+** Flag for normal completion of operation
+*/
+const short NORMAL = 0;
+
+/*
+** Define all possible operations on phonebook file
+*/
+typedef enum 
+            {
+             FIRSTMATCH,
+             NEXTMATCH, 
+             BROWSE,
+             RESET,
+             BROWSE_RESET
+            } operations;
+
+/*
+** Context handle definition
+*/
+typedef [context_handle] void * phonebook_handle;
+
+/*
+** Establish context handle
+*/
+void 
+open_phonebook_file 
+           ( 
+            [out] phonebook_handle *ph
+           );
+
+/*
+** Clean up context handle 
+*/
+void 
+close_phonebook_file 
+           ( 
+            [in,out] phonebook_handle *ph 
+           );
+
+/*
+** Perform some operation on the phonebook
+*/ 
+short 
+lookup 
+      (
+       [in]         phonebook_handle ph,
+       [in]         operations       operation,
+       [in,string]  char             search_string[LINESIZE],
+       [out,string] char             return_string[LINESIZE]
+      );
+}

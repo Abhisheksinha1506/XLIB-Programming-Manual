@@ -1,0 +1,16 @@
+#
+# Makefile for Microsoft Visual C++
+#
+CC=cl
+#
+# Flags 
+#	AL -- Compile for large model
+#	Zi -- Enable debugging
+#	W1 -- Turn on warnings
+#
+CFLAGS=/AL /Zi /W1
+words2.exe: words2.cpp
+	$(CC) $(CFLAGS)  words2.cpp
+
+clean:
+	erase words2.exe

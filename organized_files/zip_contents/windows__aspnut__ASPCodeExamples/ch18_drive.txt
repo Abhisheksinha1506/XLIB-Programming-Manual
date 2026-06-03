@@ -1,0 +1,19 @@
+<%
+
+' Dimension local variables. 
+Dim fsoObject		' FileSystemObject
+Dim filObject		' File Object
+Dim strDrive		' Drive name.
+
+' Instantiate the FileSystemObject variable.
+Set fsoObject = Server.CreateObject("Scripting.FileSystemObject")
+' Using the GetFolder method of fsoObject, initialize a File object.
+Set filObject = fsoObject.GetFile("PublicDocs.txt")
+' Retrieve the drive name with which the File object is associated.
+strDrive = filObject.Drive
+' Note that this drive is actually the current drive in this case.
+.
+.
+.
+
+%>

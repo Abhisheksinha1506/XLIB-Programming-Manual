@@ -1,0 +1,31 @@
+<HTML>
+<HEAD>
+<SCRIPT LANGUAGE="vbscript">
+    Sub cmdButton1_OnClick
+        Dim x
+
+        If IsDate(frmForm1.txtText1.Value) Then
+            x = CDate(frmForm1.txtText1.Value)		
+        ElseIf IsNumeric(frmForm1.txtText1.Value) Then
+            x = CDbl(frmForm1.txtText1.Value)
+        ElseIf frmForm1.txtText1.Value > "" Then
+            x = Trim(frmForm1.txtText1.Value)
+        End If
+
+        Alert TypeName(x)
+
+    End Sub
+</SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white">
+<FONT FACE="arial">
+<CENTER>
+<H3>TypeName()</H3>
+<BR><BR>    
+<FORM NAME="frmForm1">
+<INPUT TYPE="text" NAME="txtText1"><BR><BR>	
+<INPUT TYPE="button" NAME="cmdButton1" VALUE="What Type?">
+</FORM>
+</CENTER>    
+</BODY>
+</HTML>

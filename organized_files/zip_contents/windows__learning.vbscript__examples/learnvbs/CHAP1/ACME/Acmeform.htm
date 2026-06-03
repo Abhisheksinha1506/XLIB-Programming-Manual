@@ -1,0 +1,34 @@
+<HTML>
+<HEAD>
+<TITLE>Acme Marketing Sample Form</TITLE>
+</HEAD>
+<BODY BGCOLOR="white">
+<FONT SIZE="3" FACE="ARIAL">
+<CENTER>
+<IMG SRC="acme1.gif">
+<H1> ACME MARKETING </H1>
+<P>
+<B>Please complete this form and press submit</B>
+<P>
+<FORM NAME="frmRegister" METHOD="Post" ACTION="/cgi-bin/cgiemail/register.txt">
+
+ <TABLE>
+  <TR><TD><B>Name<TD><INPUT NAME="N" TYPE="TEXT" SIZE=35></TR>
+  <TR><TD><B>Company<TD><INPUT NAME="h" TYPE="TEXT" SIZE=35></TR>
+  <TR><TD><B>Your E-Mail<TD><INPUT NAME="j" TYPE="TEXT" SIZE=35></TR>
+ </TABLE>
+<P>
+  <INPUT TYPE="submit" VALUE="Submit" onClick="Pressed" Language="VBScript">
+  <INPUT TYPE="reset" VALUE="Clear">
+ 
+</FORM>
+<SCRIPT LANGUAGE="VBSCRIPT">
+ sub pressed
+   If frmRegister.j.value = "" Then	
+      alert "Please enter your Email Address and Re-Submit"
+   End If
+ end sub
+</SCRIPT>
+</FONT>
+</BODY>
+</HTML>

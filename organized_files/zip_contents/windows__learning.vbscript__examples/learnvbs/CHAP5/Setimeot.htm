@@ -1,0 +1,33 @@
+<HTML>
+<HEAD>
+   <SCRIPT LANGUAGE="vbscript">
+      OPTION EXPLICIT
+   
+      Dim timerID
+      timerID = SetTimeout("noclick()", 3000)
+   
+      Sub cmdButton_OnClick
+      
+          ClearTimeOut timerID
+          Alert "The button was clicked!"
+      End Sub
+
+      Sub noClick()
+          Alert "Please click the button!"
+      End Sub
+   
+   </SCRIPT>
+</HEAD>
+
+
+<BODY BGCOLOR="white">
+   <INPUT TYPE="button" NAME="cmdButton" VALUE="Click Me!">
+</BODY>
+</HTML>
+
+
+
+
+
+
+

@@ -1,0 +1,26 @@
+<HTML>
+<HEAD>
+<TITLE>Document List</TITLE>
+<BODY>
+<%
+
+ ' Dimension local variables.
+Dim objContentRotr
+Dim strSelHTMLContent
+
+' Create an instance of the NextLink Content Rotator object.
+Set objContentRotr = Server.CreateObject("IISSample.ContentRotator") 
+
+' Retrieve a quotation from the Quote content schedule file for
+' December.
+strSelHTMLContent = _
+	objContentRotr.ChooseContent("/SchedFiles/DecemberQuotes.txt")
+
+' Now you can add the content thus retrieved to the HTML sent to
+' the client:
+%>
+Today's quote:<BR>
+<%= strSelHTMLContent %>
+.
+.
+.

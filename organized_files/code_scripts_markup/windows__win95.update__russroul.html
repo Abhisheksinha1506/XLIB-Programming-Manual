@@ -1,0 +1,39 @@
+<!doctype html public "-//IETF//DTD HTML//EN">
+<HTML>
+<HEAD>
+<TITLE>Unauthorized Windows 95: RUSSROUL</TITLE>
+</HEAD>
+<BODY>
+<H2><I>Unauthorized Windows 95</I> Update -- RUSSROUL</H2>
+<HR>
+
+<P>
+<A HREF="russroul.c">RUSSROUL.C</A> and 
+<A HREF="russroul.exe">RUSSROUL.EXE</A> -- 
+
+"Russian Roulette" is a Win32 program. To simulate a buggy program
+with an uninitialized pointer, RussRoul generates random pointers. It
+tries to write (poke) each randomly-generated pointer, thereby
+simulating a buggy program that writes through an uninitialized
+pointer (a common bug). For each randomly-generated pointer, RussRoul
+will ask you to press ENTER before trying to write to the pointer.<P>
+
+RussRoul will keep doing this until the program is halted with a GP
+Fault (this is what <I>SHOULD</I> happen in a genuine protected
+operating system with private address spaces), or until the operating
+system crashes or hangs.<P>
+
+In Windows 95, it usually won't take very long (less than a dozen
+random writes, generally) before the system crashes or hangs. (Hence
+this program's name, "Russian Roulette.") Worse, sometimes the
+program will trash away at memory for a long time <I>without</I>
+crashing the system: this is worse than crashing, because it means
+that silent memory corruption is occurring.
+
+<HR>
+<P>
+<A HREF="http://www.ora.com/windows/">The O'Reilly Windows Center</A> 
+<P>
+<A href="schulman.html"><I>Unauthorized Windows 95</I> Update</A> 
+</BODY>
+</HTML>

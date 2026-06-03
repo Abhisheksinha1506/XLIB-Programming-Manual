@@ -1,0 +1,15 @@
+<%
+
+' Declare local variables.
+Dim objPgCntr
+Dim lngHitCount
+
+' Instantiate a page counter object.
+Set objPgCntr = Server.CreateObject("IISSample.PageCounter")
+
+' Reset the hit count for the home page.
+objPgCntr.Reset("/Apps/Homepage.asp")
+.
+.
+.
+%>

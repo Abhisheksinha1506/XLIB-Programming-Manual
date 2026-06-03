@@ -1,0 +1,6 @@
+The examples from Programming Python are in this directory.  The
+file dos.zip contains the examples in PC format and the file
+unix.tar.gz contains the examples in Unix format.
+
+The files cdrom.errors and cdrom/README explain the contents of
+the cdrom directory.

@@ -1,0 +1,233 @@
+<!doctype html public "-//IETF//DTD HTML//EN">
+<HTML><HEAD><TITLE>Can Microsoft Catch Up to the Internet?</TITLE>
+</HEAD><BODY BACKGROUND="back.gif">
+<I>But first, a word from our sponsor, O'Reilly & Associates...
+<A HREF="http://software.ora.com/download/">
+<IMG ALT="[WebSite, the Web server for Windows 95 and NT]"
+SRC="wsfreead.gif"></A><BR>
+WebSite, the Web server for Windows 95 and Windows NT</I><HR>
+
+<H1>Can Microsoft Catch Up to the Internet?</H1>
+<H2>A Software Developer's Perspective</H2>
+<I>Last updated: March 19, 1996<BR>
+by Andrew Schulman<BR> 
+Senior Editor, O'Reilly & Associates<BR> 
+<A HREF="mailto:andrew@ora.com">andrew@ora.com</A></I>
+<HR><H3><B><A HREF="msinet2.html">Skip ahead to Part 2</A></B></H3><HR><BR>
+
+For years, I've been almost obsessed with Microsoft's Windows API,
+the "application programming interface" that developers use to create
+Windows programs. Not because it's a good, bad, or mediocre API, but
+because of its ubiquity. I felt that Windows's presence on tens of
+millions of machines -- perhaps as many as 150 million -- invested
+the Windows API with enough importance to justify even uncovering
+<I>additional</I>, undocumented interfaces. This was my thinking
+behind the books <I>Undocumented Windows</I>, <I>Undocumented DOS</I>
+(the second edition of which in many ways was a book about Windows),
+and <A HREF="unauthw.html"><I>Unauthorized Windows 95</I></A>. This
+also was the theme of the books I edited, such as <A
+HREF="dirty.html"> Matt Pietrek</A>'s <I>Windows Internals</I> and
+Geoff Chappell's <I>DOS Internals</I> (another book with DOS in
+the title which is at least as much about Windows).<P>
+
+Now I wonder if it makes sense to keep doing this. Shortly after
+joining O'Reilly as an editor, I quite suddenly realized I was
+spending a lot less of my time thinking about the Windows API. In
+fact, quite suddenly I found myself -- dare I say it? -- 
+<I>bored</I> with the Windows API.<P>
+
+Before you tell me that the Windows API (indeed, any API) <I>is</I>
+boring, and that the wonder isn't that I now find it so, but
+instead merely that it took me this long, let me note again that what
+interested me in Windows was not any inherent qualities it might or
+might not possess; I cared about the Windows API because of
+Microsoft's importance, and because of Windows's market share. When I
+spent hours looking at some small piece of Windows code, I didn't
+feel I was engaged in some obscure talmudic examination of esoterica,
+but was in fact exploring the manner in which the majority of
+the planet's computers actually operate.<P>
+
+Now, Windows's market share hasn't dropped. On the contrary, with
+each day, the Windows family moves in and takes over more and more
+places. True, Windows 95 has not taken off as quickly as expected,
+and there is a lot of confusion (at least, I'm confused) about whether
+Windows NT is really suitable as a desktop operating system. But no
+reasonable developer would deny that the Windows API (including
+Win32) is the API that matters, or more generally that Intel
+processors running Windows ("Wintel" machines) are the computers that
+matter. And Microsoft Office is so much the dominant applications
+suite that it practically counts as part of the Microsoft Windows
+operating system. In short, <I>Windows has won the operating-system
+wars.</I><P>
+
+So if the Wintel domination of machines, operating systems, and
+application suites still holds, how could I be <I>bored with Windows?</I><P>
+
+Maybe it's just that I've just been staring too closely at Windows
+for too long (I attended a "Microsoft University" course on Windows
+some time before the release of Windows 2.0) and need a break from
+KERNEL, USER, and GDI. Too much, even of a good thing, is still too
+much. Too much of a mediocre thing (and Windows's mediocrity is
+really the secret to its stunning success) is <I>definitely</I>
+too much.<P>
+
+But when I talk with others in the industry, I sense that they too are
+becoming bored with Windows.<P>
+
+In other words, just as Microsoft wins the war -- Apple is in
+shambles, IBM is clearly backing away from OS/2, and the Unix vendors
+are adopting via emulation the Windows API -- Windows quite suddenly
+looks a lot less interesting to people who had previously found it
+fascinating.<P>
+
+Why? What's going on?<P>
+
+Well, there are plenty of industry pundits who claim there is a Big
+Shift going on. The particularly pretentious ones (who have heard of,
+but probably not read, Thomas Kuhn's <I>The Structure of Scientific
+Revolutions</I>) like to call it a "paradigm shift." These pundits
+would say, I think, that Windows seems boring because the Internet --
+more precisely, the World Wide Web -- is where the action is.<P>
+
+This is a very plausible explanation, but ever since the days of
+OS/2 1.0, I don't pay much attention to these pundits. OS/2,
+you'll recall, was going to define the next generation of computing.
+So, in slightly later times, was the PowerPC, and pen computing,
+and who knows what else. It is always The Year of Something, or the
+Year of Something Else.<P>
+
+And certainly, the Web looks at times like another one of these
+hyperinflated "revolutions." Just take one example: While Microsoft
+stock sells at 6.5 times sales, Netscape stock sells at around
+<I>66</I> times sales. But the Internet, claims one stock analyst,
+"is not a market to which traditional valuation should apply" (quoted
+in <A HREF="http://nytsyn.com/live/News3/003_010396_172937_7175.html">
+"Taking Stock: Historical Look at Netscape, Microsoft"</A>, January
+3, 1996). Sheesh!<P>
+
+But genuine shifts <I>do</I> sometimes take place. An industry pundit
+(leaning back in his chair, and staring off into space with that
+"visionary" look) would, I think, put it this way: Just as there was
+a Big Shift from mainframe computers to minicomputers, and from 
+minis to desktop personal computers, so we are now part of a Big
+Shift from standalone desktop PCs to a worldwide, tightly integrated,
+web.<P>
+
+Such statements are usually issued as if the speaker had said
+something new or profound, and not as if they were just parroting
+some company's press release; in this particular case parroting
+Sun's self-serving slogan, "The Network is the Computer."<P>
+
+The problem I'm having is that, more and more, I'm seeing that this
+self-serving slogan is <I>true</I>, and that those annoying pundits
+and visionaries might just this time be right. The network is the
+computer? Yes.<P>
+
+Until just recently, I've assumed that (to go into the slogan-coining
+business) "The Operating System is the Computer."  This of course has
+been Microsoft's assumption. It has held true for the past five to
+ten years. Is it still true?<P>
+
+Microsoft hasn't quite met its goal of "a computer on every desk and
+in every home, running (exclusively) Microsoft software," but clearly
+the market is <A HREF="consolid.html">saturated</A>. With Windows now
+running on something like 150 million machines, establishing a
+platform that is so common that one can almost forget about it, it's
+time to ask, Where do we go from here?<P> 
+
+To get a big jump in productivity from all those Wintel machines out
+there, something more is needed than bigger and slower operating
+systems, and bigger and slower applications. Something more is needed
+even than faster processors, faster operating systems, and faster
+applications (not that the latter two are going to appear any time
+soon). For more than small incremental improvements, all these Wintel
+machines need to be hooked up into a tightly integrated worldwide
+network. And that was never on Microsoft's agenda.<P>
+
+Can Microsoft do as well when "The Network is the Computer" as it did
+when the OS was the computer?<P>
+
+More specifically, for developers: Is there life beyond the Windows
+API?<P>
+
+<H2>The Windows BIOS</H2> 
+<H3>(Or, Is Windows Becoming a Commodity?)</H3>
+
+At first, it seems absurd to ask if we're seeing the beginning of the
+end of Microsoft's domination of the software industry. Microsoft's
+consent decree with the US Department of Justice would seem to have
+given the company the green light to snap up more and more of the
+industry. And, as noted earlier, Windows is becoming more, not less,
+entrenched as the common substrate for most of the world's computers.<P>
+
+But that's just it: Windows looks more and more like mere substrate,
+or plumbing. Windows is becoming so common you can almost forget
+about it. It's just something that's there, that you can take for
+granted. All the really interesting things will be happening
+elsewhere.<P>
+
+In other words, Windows is slowly but surely becoming a BIOS. The
+BIOS is a completely ubiquitous type of software that runs on every
+PC, and that loads before the operating system. You see a brief
+message about it for a second when your turn on your machine, and
+that's it. Actually, Windows virtual device drivers such as VDD,
+VKD, VMD, and so on replace large parts of the BIOS. I don't mean to
+sound like a techno-philistine about this, but did you know, or do
+you care, that Windows replaces much of your BIOS? No, I didn't think
+so. That's what a BIOS is.<P>
+
+Now, it may sound absurd for me to say that commoditization,
+BIOS-ization if you will, is the inevitable price of wild success.
+And it may sound utterly stupid for me to suggest that, while
+Microsoft Windows underlies most computing, it may soon no longer
+<I>define</I> most computing. Underlie, but not define? How's that
+possible?<P>
+
+A few years back, Microsoft vice president Brad Silverberg (who was
+still on speaking terms with me then) told me his fears regarding
+Lotus Notes, how if Lotus could get apps written to the Notes API,
+then suddenly the Windows API would become a lot less important. I
+told Brad I thought he was being paranoid, because even in the
+unlikely event that Notes did succeed, it would still be running on
+top of Windows, so Microsoft would still come out ahead.<P>
+
+Not so, he told me (actually, what he said was "Andrew, you just
+don't get it, do you?"). In this event, the Windows API would be
+reduced to an easily-cloneable BIOS. "Microsoft doesn't want to be in
+the BIOS business," he said.<P>
+
+I've always been fascinated by the way that Microsoft could manage to
+develop a standard as crucial as the Windows API -- as seemingly
+BIOS-like as the Windows API -- and yet not be reduced to the lowly
+status of BIOS vendor. Microsoft has managed to make its standard
+ubiquitous, yet keep it proprietary.<P>
+
+But now I wonder if Brad's nightmare isn't possibly coming true. Not
+because of Notes, of course, but because of the Web.<P>
+
+<H3><B><A HREF="msinet2.html">Go to Part 2</A></B></H3>
+
+<HR>
+The digits.com <A
+HREF="http://www.digits.com/web_counter/">Web-Counter</A> claims that
+this page has been accessed <IMG
+SRC="http://counter.digits.com/wc?-d&6&-z&schulman_msinet"
+ALIGN=absmiddle HEIGHT=20 BORDER=1> times since February 5, 1996.
+<HR>
+
+<P><b>For more information, visit these other O'Reilly online
+areas:</b><P> <A HREF="http://www.ora.com/"> <IMG ALT="[O'Reilly
+Home]" SRC="http://www.ora.com/graphics/ora-nav.gif"></A> <b><A
+HREF="http://www.ora.com/">Our homepage</A></b>, with product
+information, feature articles, and more.  <P> <A
+HREF="http://website.ora.com"> <IMG ALT="[WebSite Home Page]"
+SRC="http://website.ora.com/images/homeicon.gif"></A> <b><A
+HREF="http://website.ora.com">WebSite Central</A></b>, home of
+O'Reilly's hot, new, Windows Web server.  <P> <A
+HREF="http://www.ora.com/windows/"> <IMG ALT="[O'Reilly Windows
+Center]" SRC="http://www.ora.com/win/graphics/win-nav.gif"></A> <b><A
+HREF="http://www.ora.com/windows/">The O'Reilly Windows
+Center</A></b> has Win 95 programming information, articles, and
+links.  <A
+HREF="ftp://ftp.ora.com/pub/examples/windows/win95.update"> FTP site,
+with newer versions</A>.  </BODY></HTML>

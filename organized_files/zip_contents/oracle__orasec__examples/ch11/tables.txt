@@ -1,0 +1,56 @@
+The Three Table Creation Scripts:
+
+The AUDIT_ROW table:
+
+REM AUDIT_ROW - one row per transaction.
+
+CREATE TABLE audit_row
+  (raid        NUMBER(10)   NOT NULL,         /* Row audit ID */
+   table_name  VARCHAR2(30) NOT NULL,         /* Table name */
+   rid         NUMBER(10)   NOT NULL,         /* Record ID (from table) 
+*/
+   action      VARCHAR2(1)  NOT NULL,         /* Action (I, U, D) */
+   REM use defaults to populate these columns - less overhead
+   timestamp   DATE DEFAULT SYSDATE NOT NULL, /* Time of action */
+   user_name   VARCHAR2(12) DEFAULT RTRIM(USER) NOT NULL) /* User */
+   TABLESPACE audit_ts
+   PCTFREE 0 
+   PCTUSED 90 
+   STORAGE (INITIAL 100k 
+               NEXT 100k
+         MAXEXTENTS UNLIMITED 
+        PCTINCREASE 0);
+
+The AUDIT_COLUMN table:
+
+REM AUDIT_COLUMN - one row per changed column.
+
+CREATE TABLE audit_column
+  (raid        NUMBER(10)   NOT NULL,   /* Row audit ID */
+   caid        NUMBER(10)   NOT NULL,   /* Column audit ID */
+   column_name VARCHAR2(30) NOT NULL  , /* Column name */ 
+   old_value   VARCHAR2(2000),          /* Old data value */
+   new_value   VARCHAR2(2000))          /* New data value */ 
+TABLESPACE audit_ts
+   PCTFREE 0 
+   PCTUSED 90 
+   STORAGE (INITIAL 100k 
+               NEXT 100k
+         MAXEXTENTS UNLIMITED 
+        PCTINCREASE 0); 
+
+The AUDIT_DELETE table:
+
+REM AUDIT_DELETE - one row per deleted row.
+
+CREATE TABLE audit_delete
+  (raid      NUMBER(10)     NOT NULL,     /* Row audit ID */ 
+   row_data  VARCHAR2(2000) NOT NULL)     /* Data from row */ 
+TABLESPACE audit_ts
+   PCTFREE 0 
+   PCTUSED 90 
+   STORAGE (INITIAL 100k 
+               NEXT 100k
+         MAXEXTENTS UNLIMITED 
+        PCTINCREASE 0); 
+

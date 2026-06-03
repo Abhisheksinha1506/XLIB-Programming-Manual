@@ -1,0 +1,80 @@
+Here is a sample response for unsolicited commercial
+email:
+
+
+
+TO THE SENDER:
+
+I have received unsolicited commercial email from you.
+
+I have to pay for my email, like most people. My private email
+facilities are not your advertising medium. You abused my resources
+and wasted my time, which is valuable to me.
+
+You are shifting the cost of your advertisement to your recipients,
+without their permission. That's like sending your junk postal mail
+postage-due, or like telemarketing collect. Or sending a junk
+fax--oops, those were made illegal in the United States (under the
+Federal Telephone Consumer Protection Act of 1991). Why? Because the
+Congress and the courts felt that forcing the recipient to pay the
+cost of advertising was wrong. I agree.  Therefore, I will never do
+business with you or anyone associated with you.  Any further
+communication from you will be considered harassment, and will be
+dealt with accordingly.
+
+I will also be informing your Internet Service Provider of your abuse
+of resources. All legitimate ISPs prohibit this sort of abuse.
+
+TO THE POSTMASTER:
+
+A user on your system has sent me (and apparently many others) the
+included unsolicited commercial email. You are being contacted either
+because the message originated at your site, used your SMTP mailer,
+has replies directed to your site, or solicited visits to a web page
+hosted by your site.
+
+Even if the sender purports to honor requests to remove my address
+from their unwelcome mailing list, that does not make this
+cost-shifting acceptable--I did not sign up to any sort of LISTSERV or
+Majordomo list in the first place, nor did I request any information
+from this user.  It is abuse and forgery to put someone's email
+address on a mailing list without their permission or knowledge.
+
+Likewise, if the sender's message claims that I will receive no other
+messages from them, it is still completely unacceptable that I (and
+other recipients) have been forced to subsidize the cost of this
+advertisement.  I have received nothing of value in return for this
+unauthorized commercial use of my email resources.
+
+I respectfully request that you, as sysop, take whatever steps are
+necessary to prevent this from happening to me or anyone else again.
+
+Thanks.
+
+----------------------------------------------------------------
+If the spam was a chain letter, you might add:
+----------------------------------------------------------------
+
+This sort of chain letter is a pyramid scheme, which in turn is a form
+of fraud.  It violates a U.S. federal statute, 18 U.S.C. sec. 1343,
+which reads:
+
+"Whoever, having devised or intending to devise any scheme or artifice
+to defraud, or for obtaining money or property by means of false or
+fraudulent pretenses, representations, or promises, transmits or
+causes to be transmitted by means of wire, radio, or television
+communication in interstate or foreign commerce, any writings, signs,
+signals, pictures, or sounds for the purpose of executing such scheme
+or artifice, shall be fined not more than $1,000 or imprisoned not
+more than five years, or both. If the violation affects a financial
+institution, such person shall be fined not more than $1,000,000 or
+imprisoned not more than 30 years, or both."
+
+If at any point the U.S. Mail is used, you also violate 18 U.S.C. sec. 
+1302, the Postal Lottery Statute. See
+
+     http://www.usps.gov/websites/depart/inspect/chainlet.htm
+
+This sort of chain letter is outlawed in Canada under the Section 206(1)(e) 
+of the Criminal Code and under Section 55 of the Competition Act.
+

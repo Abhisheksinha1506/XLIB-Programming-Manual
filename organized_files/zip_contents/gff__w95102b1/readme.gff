@@ -1,0 +1,54 @@
+This is GFF version 1.0/Win95/2beta1 for Windows 95
+
+This version should work with Netscape Navigator 3.0.  To enable
+Netscape, find your GFF.INI file.  It is in the \program\ directory
+under the directory where you installed GFF.  This is most
+frequently:
+
+  C:\Program Files\O'Reilly\gff\PROGRAM
+
+In GFF.INI, find the section named [DDE] near the top of the file.
+It will read:
+
+  [DDE]
+  Mosaic=C:\the\path\to\mosaic\emosaic.exe
+
+Insert a line for Netscape.  The Netscape line must point to the 
+executable for Netscape Navigator.  This is frequently
+
+  C:\Program Files\Netscape\Navigator\Program\Netscape.exe
+
+After you have edited the [DDE] section, it will read:
+
+  [DDE]
+  Netscape=C:\Program Files\Netscape\Navigator\Program\Netscape.exe
+  Mosaic=C:\the\path\to\mosaic\emosaic.exe
+
+Save GFF.INI.  
+
+After you have updated GFF.INI, GFF will automatically run Netscape
+as your GFF browser (if you are not already running Mosaic).
+
+GFF attempts to connect to a running browser before it starts a new one.
+
+---
+
+NETSCAPE PROBLEMS:
+
+Netscape does not appear to support the protocol that allows GFF to know
+when you exit the browser.  As a consequence, GFF will continue to run
+after you have exited Netscape until you terminate the program yourself.
+You can end the GFF program by pulling down the system menu in the upper
+left hand corner and selecting the Close option.
+
+If you exit your browser and restart it, GFF will not be able to use
+that browser until you either terminate and restart GFF or select the
+"Restart" menu option on the bottom of the GFF System menu.
+
+---
+
+INTERNET EXPLORER PROBLEMS
+
+Internet Explorer version 3.0 does not support the protocols necessary for
+GFF to function.
+

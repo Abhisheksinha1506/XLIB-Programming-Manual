@@ -1,0 +1,119 @@
+This directory contains the complete code for the better banking
+application shown in Appendix F of "Guide to Writing DCE
+Applications," 2nd edition, by John Shirley, Wei Hu, and David Magid,
+published by O'Reilly & Associates, Inc.  This program is a
+sophisticated implementation of the application underlying for the
+discussion of object UUIDs and importing by resource in Chapter 7.
+
+A makefile is also included in this directory.  You will probably have to
+change the libraries listed in the makefile, because the names and contents
+can vary from one vendor to another, and from one release to the next.
+
+The purpose of this application, and the RPC programming techniques that it
+illustrates, are covered in the book.  The rest of this README file consists
+of directions for building and running the application, taken from the text of
+the appendix.
+
+The contents of this directory are:
+
+-rw-r--r--  1        1298 Jan 19 13:28 Makefile
+-rw-r--r--  1        4510 Mar 11 11:28 README
+-rw-r--r--  1         291 Feb 15 14:39 banking.acf
+-rw-r--r--  1        1231 Feb 15 14:50 banking.idl
+-rw-r--r--  1       11044 Mar 11 11:26 btr_client.c
+-rw-r--r--  1        7155 Mar 11 11:26 btr_import.c
+-rw-r--r--  1        8255 Feb 15 14:33 btr_mgmt_auth.c
+-rw-r--r--  1       10887 Mar 11 11:26 btr_mgr.c
+-rw-r--r--  1        9904 Mar 10 10:39 btr_svr_main.c
+-rw-r--r--  1        1524 Feb 15 14:39 check_status.h
+-rw-r--r--  1        8705 Mar 11 11:27 svr_support.c
+-rw-r--r--  1         449 Feb 15 14:39 svr_support.h
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                        F
+        _________________________________________________________________
+
+                                           The Better Banking Application
+
+              This is the advanced version of the banking application
+              shown in the Appendix E.  While the version in Appendix
+              E required the client to know the object UUID of each
+              bank account, the version in this appendix associates a
+              name to each account, making requests easier.  This
+              appendix demonstrates the following advanced techniques
+              for manipulating object UUIDs:
+
+              o Assigning names to resources
+              
+              o Storing each object UUID in its own group entry
+
+               How to Run the Application
+              
+              To build and start the server, type the following:
+              
+              S> make interface server
+              S> i_server
+              
+              To build and run the client, type the
+              following:
+              
+              C> make interface client
+              C> i_client
+              
+              The client displays a menu of operations and you can
+              begin to create and manage accounts.
+              
+
+              Application Files
+              
+              The Better Banking application uses several of the same
+              files as the OK version.  See Appendix E for the
+              following files:
+              
+              o banking.idl 
+              
+              o banking.acf 
+              
+              o check_status.h 
+              
+              o svr_support.h 
+              
+              o svr_support.c
+              
+              Makefile contains descriptions of how the application is
+              compiled.
+              
+              btr_svr_main.c contains the initialization for the
+              server, including the preparation and display of the
+              list of bank accounts.
+
+              btr_mgr.c is the implementation of all the remote
+              procedures defined in this interface.
+
+              btr_mgmt_auth.c contains the management authorization
+              function that shuts down the server at the request of
+              the client.
+             
+              btr_client.c is the client, which displays a menu of
+              functions and invokes remote procedures on the server.
+              The file includes the get_name_and_binding function,
+              which queries the user for a name of a person who has an
+              account.
+              
+              btr_import.c contains two functions that choose a
+              server.  The client uses import_interface to find a
+              server when creating a new account or shutting down
+              servers.  For other transactions it uses
+              import_resource, called from get_name_and_binding.

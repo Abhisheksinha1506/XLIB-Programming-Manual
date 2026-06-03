@@ -1,0 +1,53 @@
+#
+#
+# Build SEARCHIT client for DOS
+#
+#
+DEV    = c:\c700
+LIBS   =   $(DEV)\lib\llibce $(DEV)\lib\rpc $(DEV)\lib\rpcndr 
+CFLAGS = -AL -c -w -nologo -Zp -Zi -Oatelr -I$(DEV)\include\dos
+
+all: searchit.exe
+
+#
+# Link client
+#
+searchit.exe: client.obj search_c.obj search_x.obj
+    link /co /nologo client.obj search_c.obj search_x.obj,\
+    searchit.exe,,/nod $(LIBS);
+
+#
+# Compile client source code
+#
+client.obj: client.c search.h
+    $(CC) $(CFLAGS) $*.c
+
+# 
+# Compile client stubs
+#
+search_c.obj : search_c.c
+    $(CC) $(CFLAGS) $*.c
+
+search_x.obj : search_x.c
+    $(CC) $(CFLAGS) $*.c
+
+#
+# Generate stubs and header file from interface definition
+#
+search.h : search.idl search.acf
+    midl search.idl
+
+#
+# Clean up for fresh build
+#
+clean:
+    del search_*.*
+    del *.obj
+    del search.h
+    del searchit.map
+
+#
+# Clean up all byproducts of build
+#
+clobber: clean
+    del searchit.exe

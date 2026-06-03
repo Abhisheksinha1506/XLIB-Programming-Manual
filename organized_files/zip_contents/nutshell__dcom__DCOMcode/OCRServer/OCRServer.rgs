@@ -1,0 +1,11 @@
+HKCR
+{
+	NoRemove AppID
+	{
+		{926AC9B8-6C4A-11D2-87D1-006008CDD9AE} = s 'OCRServer'
+		'OCRServer.EXE'
+		{
+			val AppID = s {926AC9B8-6C4A-11D2-87D1-006008CDD9AE}
+		}
+	}
+}

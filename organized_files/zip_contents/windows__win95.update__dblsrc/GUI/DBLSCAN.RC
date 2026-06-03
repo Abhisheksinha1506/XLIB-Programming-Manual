@@ -1,0 +1,160 @@
+//Microsoft App Studio generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#define APSTUDIO_HIDDEN_SYMBOLS
+#include "windows.h"
+#undef APSTUDIO_HIDDEN_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+
+//////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+DIALOG DIALOG DISCARDABLE  0, 0, 238, 122
+STYLE DS_MODALFRAME | WS_MINIMIZEBOX | WS_POPUP | WS_VISIBLE | WS_CAPTION | 
+    WS_SYSMENU
+CAPTION "Double Scan"
+FONT 8, "Arial"
+BEGIN
+    DEFPUSHBUTTON   "&Start",IDSTART,184,45,50,14
+    PUSHBUTTON      "&Help",IDHELP,184,64,50,14
+    PUSHBUTTON      "&About",IDABOUT,184,83,50,14
+    PUSHBUTTON      "&Exit",IDCANCEL,184,103,50,14
+    LTEXT           "Pages Allocated:",IDC_STATIC,10,30,68,9
+    LTEXT           "Disk Writes:",IDC_STATIC,10,43,76,9
+    GROUPBOX        "Test Analysis",IDC_STATIC,5,4,173,113
+    LTEXT           "Uncompressed Pages Found on Disk:",IDC_STATIC,10,71,122,
+                    9
+    LTEXT           "Uncompressed Pages Found in RAM:",IDC_STATIC,10,57,129,
+                    9
+    RTEXT           "Total Uncompressed Pages Found:",IDC_STATIC,21,85,121,9
+    EDITTEXT        IDC_PAGESALLOCATED,148,29,25,11,ES_AUTOHSCROLL | 
+                    ES_READONLY | NOT WS_TABSTOP
+    EDITTEXT        IDC_DISKWRITES,148,43,25,11,ES_AUTOHSCROLL | ES_READONLY | 
+                    NOT WS_TABSTOP
+    EDITTEXT        IDC_PAGESINRAM,148,57,25,11,ES_AUTOHSCROLL | ES_READONLY | 
+                    NOT WS_TABSTOP
+    EDITTEXT        IDC_PAGESONDISK,148,71,25,11,ES_AUTOHSCROLL | 
+                    ES_READONLY | NOT WS_TABSTOP
+    EDITTEXT        IDC_TOTALPAGES,148,85,25,11,ES_AUTOHSCROLL | ES_READONLY | 
+                    NOT WS_TABSTOP
+    RTEXT           "Total Time:",IDC_STATIC,99,99,43,9
+    EDITTEXT        IDC_TOTALTIME,148,99,25,11,ES_AUTOHSCROLL | ES_READONLY | 
+                    NOT WS_TABSTOP
+    LTEXT           "Pager Type:",IDC_STATIC,10,16,67,9
+    EDITTEXT        IDC_PAGERTYPE,148,15,25,11,ES_AUTOHSCROLL | ES_READONLY | 
+                    NOT WS_TABSTOP
+    ICON            "ICON",IDC_STATIC,200,14,18,20
+END
+
+ABOUT DIALOG DISCARDABLE  0, 0, 188, 99
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+CAPTION "About"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,66,79,50,14
+    CTEXT           "Double Scan",IDC_STATIC,56,9,76,9
+    CTEXT           "Copyright (C) 1995",IDC_STATIC,53,21,82,9
+    CTEXT           "Mark Russinovich and Bryce Cogswell",IDC_STATIC,14,34,
+                    159,11
+    ICON            "ICON",IDC_STATIC,23,9,18,20
+    CTEXT           "No guarantee is made about this program, its correctness, validity or its usefulness. ",
+                    IDC_STATIC,12,53,168,21
+END
+
+EXPERIMENT DIALOG DISCARDABLE  0, 0, 173, 78
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE
+FONT 8, "MS Sans Serif"
+BEGIN
+    CTEXT           "Please wait while your system's paging characteristics are being analyzed...",
+                    IDC_STATIC,38,23,97,32
+END
+
+REBOOT DIALOG DISCARDABLE  0, 0, 171, 85
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+CAPTION "Result Overview"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,64,62,50,14
+    CTEXT           "It is recommended that you reboot your machine after you view the results of this test.  Further runs may yield inaccurate results.",
+                    IDC_STATIC,8,26,154,31
+    CTEXT           "",IDC_RESULT,33,6,102,18
+END
+
+PARAMS DIALOG DISCARDABLE  0, 0, 173, 77
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION
+CAPTION "Test Parameters"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,62,53,50,14
+    LTEXT           "Scan signature (8 characters):",IDC_STATIC,6,9,103,10,
+                    SS_NOPREFIX
+    EDITTEXT        IDSIG,114,8,52,12,ES_AUTOHSCROLL
+    LTEXT           "Idle period at end of test (sec):",IDC_STATIC,6,28,103,
+                    10,SS_NOPREFIX
+    EDITTEXT        IDWAIT,114,27,26,12,ES_AUTOHSCROLL
+END
+
+#ifdef APSTUDIO_INVOKED
+//////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#define APSTUDIO_HIDDEN_SYMBOLS\r\n"
+    "#include ""windows.h""\r\n"
+    "#undef APSTUDIO_HIDDEN_SYMBOLS\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "\r\n"
+    "\0"
+END
+
+/////////////////////////////////////////////////////////////////////////////////////
+#endif    // APSTUDIO_INVOKED
+
+
+//////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+ICON                    ICON    DISCARDABLE     "ICON.ICO"
+
+//////////////////////////////////////////////////////////////////////////////
+//
+// Bitmap
+//
+
+CTL3D_3DCHECK           BITMAP  DISCARDABLE     "3DCHECK.BMP"
+
+#ifndef APSTUDIO_INVOKED
+////////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+
+/////////////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

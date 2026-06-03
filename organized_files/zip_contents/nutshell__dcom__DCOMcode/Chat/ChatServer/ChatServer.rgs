@@ -1,0 +1,11 @@
+HKCR
+{
+	NoRemove AppID
+	{
+		{3284B601-6893-11D2-87CE-006008CDD9AE} = s 'ChatServer'
+		'ChatServer.EXE'
+		{
+			val AppID = s {3284B601-6893-11D2-87CE-006008CDD9AE}
+		}
+	}
+}

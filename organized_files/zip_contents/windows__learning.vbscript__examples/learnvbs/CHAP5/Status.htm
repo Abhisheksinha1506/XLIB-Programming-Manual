@@ -1,0 +1,18 @@
+<HTML>
+ <HEAD>
+  <SCRIPT LANGUAGE="vbscript">
+   Sub AnyLink_MouseMove(s,b,x,y)
+      Top.Status = "This takes you to any link"
+      hTimeout = SetTimeout("Top.Status=''",4000)
+   End Sub
+   Sub AnyLink_OnMouseMove(s,b,x,y)
+      Top.Status = "This takes you to any link"
+      hTimeout = SetTimeOut("Top.Status=''",4000)
+   End Sub
+  </SCRIPT>
+ </HEAD>
+
+ <BODY BGCOLOR="white">
+   <A HREF="" ID="AnyLink">Any Link</A>
+ </BODY>
+</HTML>

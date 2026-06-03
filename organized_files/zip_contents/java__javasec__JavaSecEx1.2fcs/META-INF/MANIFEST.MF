@@ -1,0 +1,337 @@
+Manifest-Version: 1.0
+
+Name: ./chap1/Cat.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: trb0FciNYluh57HbbObBY1Epk9Y=
+MD5-Digest: euBojFAYGRteli7Cm85fkA==
+
+Name: ./chap1/JavaRunner.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: RtRNRe5HaFzq628U1AV2kBVUXyA=
+MD5-Digest: Mm6fDq+t0gu3HASfB6AMNg==
+
+Name: ./chap3/LoadClass.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: 3Sj3pGPxXwYd5aUguai0PL3gDdk=
+MD5-Digest: wfmOm/9NARRdFnZEGnD0fg==
+
+Name: ./chap3/JavaRunner.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: fMlxSop9TWH4EfKdjTmHHSmofVc=
+MD5-Digest: kio/kMYCRdIimTBdSei40Q==
+
+Name: ./chap3/JavaRunnerLoader.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: ETc6xS4PGvkVfaLKzcKytiY6aCs=
+MD5-Digest: xzbkx1lrAl1N3ifCdKcAtQ==
+
+Name: ./chap3/MultiLoader.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: 2Rn8A7tCVTGETnk/0K1l2jazLvU=
+MD5-Digest: m2RKLt/pqCo9CGYXA/iJiw==
+
+Name: ./chap3/JavaRunnerMulti.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: 07Qm/n3/SdlKeMmybhujcFFAg8w=
+MD5-Digest: CRM1S3jCPUi3ijPzIxrYNg==
+
+Name: ./chap3/JavaRunnerURL.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: OK/eqLoa18bQHXa/LSc68rZS8LY=
+MD5-Digest: hH0VFgrA6eCrS9yhYWRO6g==
+
+Name: ./chap3/JarLoader.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: GrnW+3P8mOIHKuGQ6KbyeAKyvp0=
+MD5-Digest: GBjmOa+cEQR8uUaFAW50AA==
+
+Name: ./chap3/JavaRunnerJar.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: W2V31+WN93oYJfWzkuYoeZ2toLM=
+MD5-Digest: 5ALYit5krsP2/iq8iJuEAg==
+
+Name: ./chap4/MaliciousApplet.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: dV/Jom6prDlGQL8vw5SNaDupskc=
+MD5-Digest: 7NrxMONSFt2yJGCMzeu0HA==
+
+Name: ./chap4/WriteTest.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: r4Vn0UuvVvs+XpaFwQBWXz4kRM8=
+MD5-Digest: 1ZuYh/vB6RdfB5cLK3nGWA==
+
+Name: ./chap4/MaliciousApplet.class
+Digest-Algorithms: SHA MD5 
+SHA-Digest: I3WOf61B+MpalEJmGxAn0q+vCco=
+MD5-Digest: vOIuaIAZHfJk40qF5mCtqA==
+
+Name: ./chap4/WriteTest.class
+Digest-Algorithms: SHA MD5 
+SHA-Digest: kjW5fqJSzIoyWkcfJOR1SVtlQFU=
+MD5-Digest: Q3zpzGAGCszdPrFTXH9nXQ==
+
+Name: ./chap5/XYZPayrollPermission.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: nq8s+EcvouUgvP1bafN4w1MP4pw=
+MD5-Digest: OPTnPr5vu9VWnM71TGXOHg==
+
+Name: ./chap5/AccessTest.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: 7c702dC+rzf3hbr2n4fv8UZNHNM=
+MD5-Digest: KsfdcGZj8uqGcjJqPhtiaQ==
+
+Name: ./chap5/GuardTest.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: NwA68ONQfDEoNENg580UdvRiCRw=
+MD5-Digest: yyGEDax5TQobZMYb0WxKTA==
+
+Name: ./chap5/XYZPayrollPermissionCollection.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: NmOW9iVNB4u3VvT34ILEC64Ohd8=
+MD5-Digest: NIxhGLxiCIf7JhJ52zoOmw==
+
+Name: ./chap6/CheckWriteTest.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: vfDHNG/37OXovzcWhVmn1fro/AA=
+MD5-Digest: +tYvoeSsXGKMiTLZD9kxrg==
+
+Name: ./chap6/JavaRunner.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: 2AWra+RfohO+yitzZFy6k104yTU=
+MD5-Digest: Mka9u+RQ3MHc/H1GZrzM4g==
+
+Name: ./chap6/JavaRunnerLoader.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: 7rQPcywrTYuVDY/wQuipfN6bxT8=
+MD5-Digest: s6RBXMmOEOcfmyi3atX/9Q==
+
+Name: ./chap6/JavaRunnerManager.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: 9ETsZ/fqRT/CWEwWNi1NIQpzVjQ=
+MD5-Digest: 0gNywnjt0DggcYaaIjSrGg==
+
+Name: ./chap8/XYZProvider.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: grP/7c+wZpBR2xA2h1kYsCBzF2I=
+MD5-Digest: vQ2gsEXusW87VELb0rNT5Q==
+
+Name: ./chap8/ExamineSecurity.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: BNS9rax66mskph05ePj3mqt2RB8=
+MD5-Digest: 0kweo+righrAecwwJRAwmQ==
+
+Name: ./chap9/Send.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: QbJKAuGnfLalh1qOOyP8IC643TI=
+MD5-Digest: S3r19iLJvYSx5Gdhkwa2Gg==
+
+Name: ./chap9/Receive.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: yl512HUF5zX8OzoIWZImGDGwCd0=
+MD5-Digest: oRzfNmlrYjxqGrXdVDpzMA==
+
+Name: ./chap9/SendStream.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: sW05UDj1LZTn4kv1jGgyvKdSLh8=
+MD5-Digest: prReGkLd5i1nVGeFpCrJqw==
+
+Name: ./chap9/ReceiveStream.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: O1S/ELHEcFkI9Fzlk3C0XMb/nuo=
+MD5-Digest: a4eZflCX5OOs5yNb5UKf0g==
+
+Name: ./chap9/XYZMessageDigest.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: 6hnaJdupwqVYu01LEozhnOMudlw=
+MD5-Digest: 58u14kjtvIpaROXp6qeG4Q==
+
+Name: ./chap9/SendXYZ.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: 8ibtujLyM6f24ltPYKyH1sbjuLM=
+MD5-Digest: /qmQPi/uzXsdWXnaB4KQiw==
+
+Name: ./chap9/XYZProvider.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: grP/7c+wZpBR2xA2h1kYsCBzF2I=
+MD5-Digest: vQ2gsEXusW87VELb0rNT5Q==
+
+Name: ./chap9/ReceiveXYZ.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: MjA6+/62GMNctTJ7a6pwjVrOTVA=
+MD5-Digest: 7dqIH7sFlRfOIF8Quj8r3w==
+
+Name: ./chap9/XYZMessageDigestSpi.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: m0fKrO8dJzECzzBuFda5MXe1eIA=
+MD5-Digest: O/rVxe9ij8c8idHVsmYxVg==
+
+Name: ./chap9/SendSecure.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: +MaHSWxQbuKcfr3W5UwKuiBRbpo=
+MD5-Digest: kLK15bgUQvmmB32OqwfSYw==
+
+Name: ./chap9/ReceiveSecure.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: 2vL12pV0gqB/dMA3Us9ZsaxQR2s=
+MD5-Digest: ZxzP5yAvkbyJyfM6/YcFOg==
+
+Name: ./chap10/PrintKey.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: 8bkrd4AAEdJR+jW2OKWZhIleCoo=
+MD5-Digest: 8Cb0EjqSMFP8Nv/pHZxmng==
+
+Name: ./chap10/XYZKey.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: A5QTVscGTyrLMi++N301zLeGGbU=
+MD5-Digest: VmKfdwNgndt7AwzQ8komAA==
+
+Name: ./chap10/XYZKeyPairGenerator.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: hC3u92segU6P+XTxVsbbQAJ/Wj0=
+MD5-Digest: N1OkwnrIK/kQsLZpdRUADA==
+
+Name: ./chap10/XYZKeyFactory.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: X7ngACbODXtyd57zkxy99YHNbKo=
+MD5-Digest: iruxGTVtgHNrAofrK5/6aw==
+
+Name: ./chap10/XYZPublicKey.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: yhjMyh+wDamhcia94TlUdnGFZak=
+MD5-Digest: QHVTaq/bOROHk5WkBKGxZA==
+
+Name: ./chap10/XYZPrivateKey.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: d32/ZQuT5zRW4uX15l/RkJtI7Tg=
+MD5-Digest: ebaGHuF4zaA0omFTlYU3WA==
+
+Name: ./chap10/Export.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: l9V0PsRuh2Iz5Ja3J4J3Dl01ouc=
+MD5-Digest: UjAFJ9Iiz1qhsGdcCA928g==
+
+Name: ./chap10/Import.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: 2VZqmc1TcPWmQydCrzUwE2eCWzI=
+MD5-Digest: nB9ml+vaZyxCLa8jpuw0ww==
+
+Name: ./chap10/PrintCert.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: EsoDNnBYlfLNzpRh8I47rPi0c4k=
+MD5-Digest: 3Z5plQQX2h+loaFAmKvsZA==
+
+Name: ./chap10/Verify.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: pNsHS+nHkXi1AV7H8ZX479lVh8I=
+MD5-Digest: VyyquUKmuPUSb7O7gUTesg==
+
+Name: ./chap10/XYZProvider.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: Lq1aVPt+e7BtOiCNtoltMqiOOcs=
+MD5-Digest: 4yqO0VWWEjpg/jEBrKrF3Q==
+
+Name: ./chap11/XYZIdentity.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: LhVaspDbmEL1sOdiYGXoCzcaDH4=
+MD5-Digest: nO4/qr/p2KtYShLA75ILQA==
+
+Name: ./chap11/KeyStoreLookup.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: QHTvRKt/BVsaZ8rhJFAfd949/Mw=
+MD5-Digest: O5+Iftj11DNCWJ5gmqiEVA==
+
+Name: ./chap11/XYZPolicy.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: EroL1uXyCYITM5jsFm2r5JJFiyc=
+MD5-Digest: LLs+azvTf7KabJ3QAEKS3Q==
+
+Name: ./chap12/Send.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: dOBp7An6FDPyJXtjPXCs9fCbhyU=
+MD5-Digest: HxWz7YPVNTX+UDwBFuyrLA==
+
+Name: ./chap12/Message.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: KdiZBezZX+BkEmH1wXbm7dBHqeE=
+MD5-Digest: ORg3/bsd8myOyM29TrNNZw==
+
+Name: ./chap12/SendObject.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: sDBqnvwIl10Y0Jw4pCAETVIgu8I=
+MD5-Digest: WTHxgI+CAVCS4I2/ROod8A==
+
+Name: ./chap12/Receive.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: BWKiyHBjedC1OoiEQkRaCUXlW3Q=
+MD5-Digest: BjUE2AWZsmzqFy5tAPcZPg==
+
+Name: ./chap12/ReceiveObject.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: MsloRkbuiADACHJMy+52DPL/DvA=
+MD5-Digest: /q8MHLjninwI1/2VwjhuqQ==
+
+Name: ./chap12/SignJar.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: s+F/AsMX/ES3oO+uVCupXd75NSw=
+MD5-Digest: tIESivwl5GVlPP7KhMOgFA==
+
+Name: ./chap12/ZipLoader.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: kP6X5dAs2g7DhFXkvphVaqencvQ=
+MD5-Digest: 2CX4dwd2uSAbLdpGVoxIVw==
+
+Name: ./chap12/XYZSign.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: GftYFmM3itkJmfOjw5suFZBHUVI=
+MD5-Digest: cgmG56QXiMHApS5Koj9OYA==
+
+Name: ./chap12/JavaRunner.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: 7CmZsKuO7Zkl6MQKLzSW6yrsiwM=
+MD5-Digest: uHOhMZTES68YL/l3gND34w==
+
+Name: ./chap12/JavaRunnerManager.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: Z7l1HKj3BF/BuCa05hzEM5WBGgo=
+MD5-Digest: 6zyYji8VVX/brDAkGBEVZg==
+
+Name: ./chap12/JarLoader.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: Yz72LUr9wNarW8BIIDUruK/XeEQ=
+MD5-Digest: 8JSMKY4zlSUHi1J18Z7BmA==
+
+Name: ./chap12/JavaRunnerZip.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: Zs6qnKsQyKfJdH1zyHi1+JaQvr0=
+MD5-Digest: Kipk8GAQJv99/ZJeRutFiw==
+
+Name: ./appC/XYZFileScope.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: vK3IEDKbzZC9LUtGnAtJX3sj8Lc=
+MD5-Digest: zenZwpzS7Vec6TulDzG23Q==
+
+Name: ./appC/XYZIdentity.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: eKEZEsDQKQqDX0JosmhPTf1t2dE=
+MD5-Digest: VHwU4gnYXqXntQlvD66KKA==
+
+Name: ./appC/XYZTrust.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: HuDD2BOea+jpjSBL+LQL80uufdE=
+MD5-Digest: Po3ZDeu0Na1eq8g/YA+kyA==
+
+Name: ./appC/XYZSigner.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: JjvaT2Mkhsut2NHEz8FEm0bs4fQ=
+MD5-Digest: fnNKS+v6j1SRvt9u4Bl3Aw==
+
+Name: ./appC/XYZIdentityScope.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: YoI5DUepv8sd6DDBQWDwYxfdSE0=
+MD5-Digest: K/ex8tClFLy13wlsUIzoJA==
+
+Name: ./appC/NewEmployee.java
+Digest-Algorithms: SHA MD5 
+SHA-Digest: XO7kQNVFcg5h2008ALHfjrt3VUI=
+MD5-Digest: dWw/q4V2o6ZxcdNzJOHkfA==
+

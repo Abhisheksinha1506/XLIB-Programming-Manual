@@ -1,0 +1,33 @@
+<HTML>
+<HEAD>
+<TITLE>MS Internet Explorer site only</TITLE>
+</HEAD>
+<BODY BGCOLOR="white">
+<CENTER>
+<SCRIPT LANGUAGE="javascript">
+<!--
+    var uagent;
+    uagent = navigator.userAgent;
+        if (uagent.substring(25,29) == "MSIE" && uagent.charAt(30) > 2)
+            {
+             document.write("<H2><A HREF=activexpages.html>");    
+             document.write("Welcome..please come in");
+             document.write("</A></H2>");        
+            }
+        else
+            {
+            document.write("<H2>This site can only be viewed<BR>");
+            document.write(" with Microsoft Internet Explorer</H2>");
+            document.write("<FONT SIZE=1><b>Go get it and come back<br>");
+            document.write("<a href=http://www.microsoft.com/ie/>");
+            document.write("<img src=http://www.microsoft.com/ie/images/ie_animated.gif ");
+            document.write("width=88 height=31 border=0");            
+            document.write(" alt= &quot;Microsoft Internet Explorer&quot;");
+            document.write(" vspace=7></a>");
+            document.write("<br>Click here to start.</b><br></font>");
+            }
+//-->
+</SCRIPT>
+
+</BODY>
+

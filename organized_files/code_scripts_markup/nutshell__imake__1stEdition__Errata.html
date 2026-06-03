@@ -1,0 +1,117 @@
+<HTML>
+<HEAD>
+<TITLE>Errata for "Software Portability with imake" (1st edition)</TITLE>
+</HEAD>
+<BODY>
+<H2>Errata for "Software Portability with imake" (1st edition)</H2>
+<HR>
+
+<P>This is the errata sheet for the first edition of the
+<A HREF="http://www.ora.com">O'Reilly & Associates</A>
+handbook
+<I>Software Portability with imake</I></A>.
+
+<HR>
+
+<P>
+p. 18, third paragraph. "emptytarget" should be "emptyrule".
+<P>
+p. 55, near bottom.  "ENV_VAR_NAME" should be "CFLAGS".
+<P>
+p. 106, second paragraph.  Sentence doesn't make sense.  It says:
+<P>
+<UL>
+In the resulting Makefile, VFORK_FLAGS is -DVFORK if vfork()
+is otherwise available and undefined, i.e., empty.
+</UL>
+<P>
+It should say:
+<P>
+<UL>
+In the resulting Makefile, VFORK_FLAGS is -DVFORK if vfork()
+is available, and undefined (empty) otherwise.
+</UL>
+<P>
+p. 210 (some printings), final code display.
+The rule names are reversed.  The display should look like this:
+<PRE>
+        #define InstallProgram(file,dir)                         @@\
+        InstallTarget(file,dir,-s -m 0755)
+        #define InstallManPage(file,dir)                         @@\
+        InstallManPage(file,dir,-m 0444)
+</PRE>
+
+<P>
+p. 231, third code display.  Line says:
+<PRE>
+        SpecialObjectRule(src.o,src,c,-DHASSHM=HasShm)
+</PRE>
+
+"src,c" should be "src.c", so this should say:
+<P>
+<PRE>
+        SpecialObjectRule(src.o,src.c,-DHASSHM=HasShm)
+</PRE>
+
+<P>
+p. 249, second code display.  Line says:
+<P>
+<PRE>
+        # some comment about ABC
+</PRE>
+
+It should say:
+<P>
+<PRE>
+        XCOMM some comment about ABC
+</PRE>
+<P>
+p. 295, fourth code display.  Line says:
+<P>
+<PRE>
+        % tar xf imake.tar.Z        (or tar xof imake.tar.Z)
+</PRE>
+<P>
+It should say:
+<P>
+<PRE>
+        % tar xf imake.tar          (or tar xof imake.tar)
+</PRE>
+<P>
+<STRONG>
+The following errata are present only in copies that have Appendix J.
+</STRONG>
+<P>
+p. 360, third paragraph.  Says that patch and compress are under xc/config.
+They're actually under xc/util.
+<P>
+
+p. 363, Figure J-1.  The lines bracketing inclusion of site.def are given
+like this three places:
+
+<PRE>
+        #define XXXX
+        #include <site.def>
+        #define XXXX
+</PRE>
+
+The second #define should be #undef each time:
+
+<PRE>
+        #define XXXX
+        #include <site.def>
+        #undef XXXX
+</PRE>
+
+<!-- websig begin -->
+<HR>
+Document written by:
+<A HREF="http://www.primate.wisc.edu/people/dubois">Paul DuBois</A>,
+<A HREF="mailto:dubois@primate.wisc.edu">dubois@primate.wisc.edu</A>
+<BR>
+Last updated:
+Tuesday, 15 October 1996 10:10
+<BR>
+<!-- websig end -->
+</BODY>
+</HTML>

@@ -1,0 +1,218 @@
+<html>
+<head>
+<title>Archive for "Software Portability with imake"</title>
+<link rev="made" href="mailto:webmaster@primate.wisc.edu">
+</head>
+<body>
+<h2>Archive for "Software Portability with imake" (2nd edition)</h2>
+
+<img WIDTH=189 HEIGHT=220 src="boa.gif" alt="cover animal" hspace=10 vspace=5 align=left valign=top>
+
+<P>
+This is the main distribution point for the software
+that accompanies the
+<a href="http://www.ora.com">O'Reilly & Associates</a>
+handbook
+<a href="http://www.ora.com/catalog/imake2/">
+<i>Software Portability with imake</i></a>, 2nd edition.
+
+<UL>
+<LI> <A HREF="Errata.html">Current Errata Sheet</A>
+<LI> <A HREF="book-cover2.gif">Book cover</A>
+<LI> <A HREF=#chapters>Online Handbook Chapters</A>
+<LI> <A HREF=#distributions>Software Distributions</A>
+<LI> <A HREF=1stEdition/index.html>1st Edition Archive</A>
+<LI> <A HREF=#other-info>Other Information</A>
+</UL>
+
+<P>
+If you have comments or questions about the book, please feel free to
+<a href="mailto:dubois@primate.wisc.edu">send me mail</a>.
+
+<BR clear=all>
+
+<A NAME=chapters></A>
+<H3>Online Chapters from the Handbook</H3>
+
+<P>
+Three chapters from the handbook are available online.
+The Preface gives an overview of what the book covers.
+Appendix A describes the software distributions accompanying the book
+that are available online, and how to get them.
+Appendix B describes how to build and install imake on your machine.
+
+<UL>
+
+<LI> Preface
+<BR>
+<A HREF=ch00.html>[HTML]</A>
+<A HREF=ch00.ps>[PostScript]</A>
+<A HREF=ch00.txt>[Plain text]</A>
+
+<LI> Appendix A: Obtaining Configuration Software
+<BR>
+<A HREF=appa.html>[HTML</A>
+<A HREF=appa.ps>[PostScript]</A>
+<A HREF=appa.txt>[Plain text]</A>
+
+<LI> Appendix B: Installing Configuration Software
+<BR>
+<A HREF=appb.html>[HTML]</A>
+<A HREF=appb.ps>[PostScript]</A>
+<A HREF=appb.txt>[Plain text]</A>
+
+</UL>
+
+<A NAME=distributions></A>
+<H3>Software Distributions</H3>
+
+<P>
+The distributions that accompany the handbook are described below.
+Those that contain X11 or X11-related configuration
+files are based on X11R6.1.
+Older distributions based on X11R5 are available in the
+<A HREF=1stEdition/index.html>first edition archive</A>.
+
+<P>
+<STRONG>itools Distribution</STRONG>
+<P>
+The itools distribution contains imake, X11 configuration files,
+makedepend, xmkmf, mkdirhier, imboot, msub, and imdent.
+Appendix B of the handbook (available above) contains installation
+instructions for this distribution.
+
+<UL>
+<LI> <A HREF="itools.tar.gz">itools.tar.gz</A> (gzip'ed tar file, 306KB)
+<LI> <A HREF="itools.tar.Z">itools.tar.Z</A> (compressed tar file, 471KB)
+</UL>
+
+<P>
+<STRONG>TOUR (imake Tour) Distribution</STRONG>
+<P>
+The TOUR distribution contains configuration files that are based on
+the X11R6.1 files, but have been simplified.
+You can use these to work the exercises in chapter 2 of the handbook,
+and, should you wish to examine them, you may find them easier to
+understand than the X11R6.1 files.
+<P>
+
+<UL>
+<LI> <A HREF="TOUR.tar.gz">TOUR.tar.gz</A> (gzip'ed tar file, 36KB)
+<LI> <A HREF="TOUR.tar.Z">TOUR.tar.Z</A> (compressed tar file, 56KB)
+</UL>
+
+TOUR changes:
+<P>
+20 Oct 96
+<UL>
+<LI>
+Updated distribution to correct problem with definition of ConfigDir.
+</UL>
+
+<P>
+<STRONG>SP (Starter Project) Distribution</STRONG>
+
+<P>
+The SP distribution is for the starter project discussed in
+chapter 9 of the handbook.
+
+<UL>
+<LI> <A HREF="SP.tar.gz">SP.tar.gz</A> (gzip'ed tar file, 71KB)
+<LI> <A HREF="SP.tar.Z">SP.tar.Z</A> (compressed tar file, 121KB)
+</UL>
+
+<P>
+<STRONG>DP (Demonstration Project) Distribution</STRONG>
+<P>
+The DP distribution is for the demonstration project discussed in
+chapters 11-12 of the handbook.
+
+<UL>
+<LI> <A HREF="DP.tar.gz">DP.tar.gz</A> (gzip'ed tar file, 131KB)
+<LI> <A HREF="DP.tar.Z">DP.tar.Z</A> (compressed tar file, 207KB)
+</UL>
+
+<P>
+<STRONG>EA (Extensible-Architecture Project) Distribution</STRONG>
+<P>
+The EA distribution is for the extensible-architecture project discussed in
+chapters 15-17 of the handbook.
+
+<UL>
+<LI> <A HREF="EA.tar.gz">EA.tar.gz</A> (gzip'ed tar file, 80KB)
+<LI> <A HREF="EA.tar.Z">EA.tar.Z</A> (compressed tar file, 141KB)
+</UL>
+
+EA changes:
+<P>
+17 Oct 96
+<UL>
+<LI>
+Updated distribution to correct problem with definition of ConfigDir.
+<A HREF=EA-patch01>[patch]</A>
+<LI>
+Fixed problem with recursive Makefile generation.
+<A HREF=EA-patch02>[patch]</A>
+</UL>
+
+<P>
+<STRONG>cpp Implementations</STRONG>
+
+<P>
+The "der Mouse" and DECUS implementations of cpp sometimes can
+be used with good success on systems that have cranky cpp versions
+that do not work well with imake.
+
+<UL>
+<LI> <a href="mouse-cpp.tar.gz">mouse-cpp.tar.gz</a> (gzip'ed tar file, 24KB)
+<LI> <a href="mouse-cpp.tar.Z">mouse-cpp.tar.Z</a> (compressed tar file, 41KB)
+<LI> <a href="DECUS-cpp.tar.gz">DECUS-cpp.tar.gz</a> (gzip'ed tar file, 51KB)
+<LI> <a href="DECUS-cpp.tar.Z">DECUS-cpp.tar.Z</a> (compressed tar file, 73KB)
+</UL>
+
+<P>
+<STRONG>Handbook Production Configuration File Distribution</STRONG>
+
+<P>
+This distribution consists of
+a set of configuration files used to format chapters from the handbook.
+
+<UL>
+<LI> <A HREF=bookcf.tar.gz>bookcf.tar.gz</A> (gzip'ed tar file, 49KB)
+<LI> <A HREF=bookcf.tar.Z>bookcf.tar.Z</A> (compressed tar file, 73KB)
+</UL>
+
+<A NAME=other-info></A>
+<H3>Other Information</H3>
+
+<P>
+Other imake information is available in the
+<A HREF="http://www.primate.wisc.edu/software/imake-stuff/index.html">imake-stuff</A>
+archive.
+
+<P>
+Information about the imake-talk mailing list:
+<a href=imake-talk.html>[general information]</a>
+<a href=http://www.primate.wisc.edu/majordomo/imake-talk/index.html>[archives]</a>
+
+<P>
+<HR>
+Go to <A HREF=http://www.primate.wisc.edu/software/imake-stuff/index.html>imake-stuff</A> page
+<BR>
+Go to
+<A HREF=http://www.primate.wisc.edu/software/index.html>WRPRC main software
+archives</A> page
+<!-- websig begin -->
+<HR>
+Document written by:
+<A HREF=http://www.primate.wisc.edu/people/dubois/>Paul DuBois</A>,
+<A HREF=mailto:dubois@primate.wisc.edu>dubois@primate.wisc.edu</A>
+<BR>
+Last updated:
+Sunday, 20 October 1996 16:10
+<BR>
+<!-- websig end -->
+
+
+</body>
+</html>

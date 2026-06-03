@@ -1,0 +1,33 @@
+<% 
+
+' The following code retrieves the country of origin
+' for the client's certificate issuer.
+strCertIssuerCountry = Request.ClientCertificate("IssuerC")
+
+%>
+
+<!-- #include file="cervbs.inc" -->
+
+<%
+' The next example code determines whether or
+' not the issuer is recognized by using the flags key.
+If Request.ClientCertificate("Flags") and ceUnrecognizedIssuer Then
+%>
+	Your identification is in question because your issuer is not
+	recognized.
+<%
+Else
+%>
+	Welcome to our site.
+<%
+End If
+
+' Finally the following code iterates through the ClientCertificate
+' collection and writes the key-key value pairs to the response
+' buffer.
+For Each key In Request.ClientCertificate
+	Response.Write "The " & key & " key contains the value "
+	Response.Write Request.ClientCertificate(key) & "<BR>"
+Next 
+
+%>

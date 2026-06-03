@@ -1,0 +1,21 @@
+/*
+ * Copyright Gradient Technologies, Inc. (1991, 1992, 1993, 1994)
+ */
+DLGINCLUDE RCDATA DISCARDABLE
+BEGIN
+    "DIALOGS.H\0"
+END
+
+ID_INVENTORY_SERVER DIALOG 12, 48, 248, 103
+STYLE DS_MODALFRAME | WS_MINIMIZEBOX | WS_POPUP | WS_VISIBLE | WS_CAPTION | 
+    WS_SYSMENU
+CAPTION "PC-DCE Inventory Server Program"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "START", IDOK, 193, 67, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 193, 86, 50, 14
+    LISTBOX         ID_STATUS, 9, 41, 177, 60, WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Server message log:", 104, 8, 30, 77, 8
+    EDITTEXT        ID_PROT_SEQ, 10, 15, 93, 12, ES_AUTOHSCROLL
+    LTEXT           "Protocol sequence (optional)", 105, 9, 4, 125, 8
+END

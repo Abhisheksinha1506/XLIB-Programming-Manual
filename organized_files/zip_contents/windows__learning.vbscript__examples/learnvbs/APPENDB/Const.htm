@@ -1,0 +1,19 @@
+<HTML>
+<HEAD>
+<TITLE>Constant Example</TITLE>
+<SCRIPT LANGUAGE="vbscript">
+
+    Const MYCONST = 5
+	
+    Sub CmdButton1_OnClick
+        Alert MYCONST
+        '*** the following line generates an error ***
+        MYCONST = 7
+    End Sub
+
+</SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white">
+<INPUT TYPE="button" NAME="cmdButton1" VALUE="Constant">
+</BODY>
+</HTML>

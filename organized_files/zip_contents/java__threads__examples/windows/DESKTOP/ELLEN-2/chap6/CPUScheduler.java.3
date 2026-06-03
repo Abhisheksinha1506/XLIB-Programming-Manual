@@ -1,0 +1,155 @@
+// This example is from the book _Java Threads_ by Scott Oaks and Henry Wong. 
+// Written by Scott Oaks and Henry Wong.
+// Copyright (c) 1997 O'Reilly & Associates.
+// You may study, use, modify, and distribute this example for any purpose.
+// This example is provided WITHOUT WARRANTY either expressed or implied.
+
+// Sample CPUScheduler -- Chapter 6, p. 156.  This CPUScheduler has refinements
+// to handle blocking threads; see also CPUScheduler.java.1 and
+// CPUScheduler.java.2
+
+class CPUSchedulerNode {
+    Thread thread;
+    boolean blocked;
+
+    CPUSchedulerNode(Thread t) {
+        thread = t;
+        blocked = false;
+    }
+
+    public boolean equals(Object o) {
+        if (thread == o)
+            return true;
+        return false;
+    }
+}
+
+class ThreadNotifier extends Thread {
+    CPUScheduler c;
+
+    public ThreadNotifier(CPUScheduler c) {
+        setPriority(3);
+        this.c = c;
+    }
+    public void run() {
+        boolean done = false;
+        while (!done) {
+            c.wakeup();
+        }
+    }    
+}
+
+public class CPUScheduler implements Runnable {
+    private CircularList threads;
+    private CPUSchedulerNode current;
+    private int nThreads = 0;
+    private ThreadNotifier notification;
+    private Thread scheduler;
+    private int timeslice;
+    private static boolean initialized = false;
+    private boolean needThreads = false;
+
+    private static synchronized boolean isInitialized() {
+        if (initialized)
+            return true;
+        initialized = true;
+        return false;
+    }
+
+    public CPUScheduler(int t) {
+        if (isInitialized())
+            throw new SecurityException("Already initialized");
+        threads = new CircularList();
+        timeslice = t;
+        nThreads = 0;
+    }
+
+    public synchronized void addThread(Thread t) {
+        CPUSchedulerNode n = new CPUSchedulerNode(t);
+        t.setPriority(2);
+        threads.insert(n);
+        nThreads++;
+        if (needThreads) {
+            needThreads = false;
+            notify();
+        }
+    }
+
+    public synchronized void removeThread(Thread t) {
+        Object n = threads.locate(t);
+        threads.delete(n);
+        if (t == current.thread)
+            current = null;
+        nThreads--;
+    }
+
+    public synchronized void wakeup() {
+        notify();
+    }
+ 
+    public void startScheduler() {
+        notification = new ThreadNotifier(this);
+        notification.setDaemon(true);
+        notification.start();
+        scheduler = new Thread(this);
+        scheduler.setDaemon(true);
+        scheduler.start();
+    }
+ 
+    public void stopScheduler() {
+        scheduler.stop();
+        notification.stop();
+    }
+
+    public synchronized void run() {
+        long now, then;
+        int nBlocked = 0;
+        Thread.currentThread().setPriority(6);
+        now = System.currentTimeMillis();
+        while (true) {
+            current = (CPUSchedulerNode) threads.getNext();
+            while (current == null) {
+                needThreads = true;
+                try {
+                    wait();
+                } catch (Exception e) {}
+                current = (CPUSchedulerNode) threads.getNext();
+            }
+            try {
+                current.thread.setPriority(4);
+            } catch (Exception e) {
+                removeThread(current.thread);
+                continue;
+            }
+            then = now;
+            if (nBlocked == nThreads)
+                notification.suspend();
+            else notification.resume();
+            try {
+                wait(timeslice);
+            } catch (InterruptedException ie) {};
+            now = System.currentTimeMillis();
+            if (current != null) {
+                try {
+                    current.thread.setPriority(2);
+                    if (now - then < timeslice) {
+                        // Thread must have blocked
+                        if (!current.blocked) {
+                            current.blocked = true;
+                            nBlocked++;
+                        }
+                    }
+                    else {
+                        if (current.blocked) {
+                            current.blocked = false;
+                            nBlocked--;
+                        }
+                    }
+                } catch (Exception e) {
+                    removeThread(current.thread);
+                }
+            }
+        }
+    }
+}
+

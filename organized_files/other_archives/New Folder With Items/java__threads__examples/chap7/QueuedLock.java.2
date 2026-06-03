@@ -1,0 +1,53 @@
+// This example is from the book _Java Threads_ by Scott Oaks and Henry Wong. 
+// Written by Scott Oaks and Henry Wong.
+// Copyright (c) 1997 O'Reilly & Associates.
+// You may study, use, modify, and distribute this example for any purpose.
+// This example is provided WITHOUT WARRANTY either expressed or implied.
+
+// Sample QueuedLock -- Chapter 7, p. 179.  This is the nested acquisition
+// version, see also QueuedLock.java.1
+
+import java.util.Vector;
+
+public class QueuedLock {
+    private Thread current = null;
+    private int nAcquires;
+    private Vector waiters;
+
+    public QueuedLock() {
+        waiters = new Vector();
+    }
+    public synchronized void acquire() {
+        Thread me = Thread.currentThread();
+        if (me == current) {
+            nAcquires++;
+            return;
+        }
+        waiters.addElement(me);
+        while ((Thread) waiters.elementAt(0) != me) {
+            try {
+                wait();
+            } catch (Exception e) {}
+        }
+        current = me;
+        nAcquires = 0;
+    }
+
+    public synchronized void release() {
+        if (Thread.currentThread() != current)
+            throw new IllegalArgumentException("QueuedLock not held");
+        if (nAcquires == 0) {
+            waiters.removeElementAt(0);
+            notifyAll();
+        }
+        else nAcquires--;
+    }
+
+    public synchronized boolean tryAcquire() {
+        if (waiters.size() != 0 && current != Thread.currentThread())
+            return false;
+        acquire();
+        return true;
+    }
+}
+

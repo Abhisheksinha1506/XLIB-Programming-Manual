@@ -1,0 +1,141 @@
+<HTML>
+<HEAD><TITLE>Introduction to Programming: Lesson 4 Looping</TITLE></HEAD>
+<BODY>
+Welcome to the Introduction to Programming, Lesson 4 Looping.<BR>
+
+[TEXT ABOUT LOOPING AND LOOP STRUCTURES]
+
+<!-- Begin navigation section construction -->
+<HR>
+You are currently viewing page # 4 of 5.<BR>
+Use the following links to navigate:<BR>
+<A HREF "Content3.asp">Previous: Lesson 3 Variables</A><BR>
+<A HREF "Content1.asp">Home: Lesson 1 Introduction</A><BR>
+<A HREF "Content5.asp">Next: Lesson 5 Pointers</A><BR>
+<!-- End navigation section construction -->
+</BODY>
+</HTML>
+
+
+
+
+[ONLINE_CONTENT_LIST.TXT]
+Content1.asp	Lesson 1 Background
+Content2.asp	Lesson 2 Code Style
+Content3.asp	Lesson 3 Variables
+Content4.asp	Lesson 4 Looping
+Content5.asp	Lesson 5 Pointers
+
+
+
+
+<!-- Begin navigation section construction -->
+<HR>
+<%
+Dim objContentLink
+
+Set objContentLink = Server.CreateObject("MSWC.NextLink")
+
+' Retrieve the index of the current page.
+intCurrentPageNumber = _
+	objContentLink.GetListIndex("ONLINE_CONTENT_LIST.TXT")
+
+' Retrieve the total number of pages.
+intTotalPageCount = _
+	objContentLink.GetListCount("ONLINE_CONTENT_LIST.TXT")
+
+' Retrieve the URL for the first page in the series.
+strHomeURL = _
+	objContentLink.GetNthURL("ONLINE_CONTENT_LIST.TXT", 1)
+
+' Retrieve the description for the first page in the series.
+strHomeDesc = _
+	objContentLink.GetNthDescription("ONLINE_CONTENT_LIST.TXT", 1)
+
+' If the current page index is greater than 1 (i.e. it is after
+' the home page), then retrieve information about the previous page.
+If intCurrentPageNumber > 1 Then
+	' Retrieve the description for the first page in the series.
+	strPrevURL = _
+		objContentLink.GetPreviousURL("ONLINE_CONTENT_LIST.TXT", 1)
+
+	' Retrieve the description for the previous page in the series.
+	strPrevDesc = _
+	objContentLink.GetPreviousDescription("ONLINE_CONTENT_LIST.TXT", 1)
+End If
+
+' If the current page index is less than the total page count (i.e.
+' it is before the last page), then retrieve information about the
+' next page.
+If intCurrentPageNumber < intTotalPageCount Then
+
+	' Retrieve the URL for the previous page in the series.
+	strNextURL = _
+		objContentLink.GetNextURL("ONLINE_CONTENT_LIST.TXT", 1)
+
+	' Retrieve the description for the Next page in the series.
+	strNextDesc = _
+	objContentLink.GetNextDescription("ONLINE_CONTENT_LIST.TXT", 1)
+
+End If
+
+' Now use the above information to construct the navigation
+' section of the current page:
+%>
+
+
+You are currently viewing page # <%=intCurrentPageNumber%> of 
+<%=intTotalPageCount%>.<BR>
+Use the following links to navigate:<BR>
+
+<%If intCurrentPageNumber > 1 Then%>
+<A HREF "<%=strPrevURL%>">Previous: <%=strPrevDesc%></A><BR>
+<%End If%>
+
+<A HREF "<%=strHomeURL%>">Home: <%=strHomeDesc%></A><BR>
+
+<%If intCurrentPageNumber < intTotalPageCount%>
+<A HREF "<%=strNextURL%>">Next: <%=strNextDesc%></A><BR>
+<%End If%>
+<!-- End navigation section construction -->
+
+
+<HTML>
+<HEAD><TITLE>Introduction to Programming: Lesson 4 Looping</TITLE></HEAD>
+<BODY>
+Welcome to the Introduction to Programming, Lesson 4 Looping.<BR>
+
+[TEXT ABOUT LOOPING AND LOOP STRUCTURES]
+
+<!-- Begin navigation section construction -->
+<HR>
+You are currently viewing page # 4 of 5.<BR>
+Use the following links to navigate:<BR>
+<A HREF "Content3.asp">Previous: Lesson 3 Variables</A><BR>
+<A HREF "Content1.asp">Home: Lesson 1 Introduction</A><BR>
+<A HREF "Content5.asp">Next: Lesson 5 Pointers</A><BR>
+<!-- End navigation section construction -->
+</BODY>
+</HTML>
+
+
+
+<HTML>
+<HEAD><TITLE>Introduction to Programming: Lesson 4 Looping</TITLE></HEAD>
+<BODY>
+Welcome to the Introduction to Programming, Lesson 4 Looping.<BR>
+
+[TEXT ABOUT LOOPING AND LOOP STRUCTURES]
+
+<!-- #INCLUDE FILE = NavConstruct.INC-->
+</BODY>
+
+
+
+[ONLINE_CONTENT_LIST.TXT]
+Content1.asp	Lesson 1 Background
+Content2.asp	Lesson 2 Code Style
+Content3.asp	Lesson 3 Variables
+Content3a.asp	Lession 3a Advanced Variables
+Content4.asp	Lesson 4 Looping
+Content5.asp	Lesson 5 Pointers

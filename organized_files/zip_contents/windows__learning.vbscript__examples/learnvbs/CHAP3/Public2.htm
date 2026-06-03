@@ -1,0 +1,18 @@
+<HTML>
+<HEAD>
+<SCRIPT LANGUAGE="vbscript">
+   OPTION EXPLICIT
+   Sub cmdButton1_onClick
+      Alert Top.FrameOne.myPublicVar
+   End Sub
+   Sub cmdButton2_onClick
+      Alert Top.FrameOne.myPrivateVar
+   End Sub
+</SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white">
+<H3>public2</H3>
+<INPUT TYPE="button" NAME="cmdButton1" VALUE="Show myPublicVar"><BR>
+<INPUT TYPE="button" NAME="cmdButton2" VALUE="Show myPrivateVar (causes error)">
+</BODY>
+</HTML>

@@ -1,0 +1,133 @@
+This directory and its subdirectories contain the complete code for
+the Grade Server application shown in Appendix G of "Guide to Writing DCE
+Applications," 2nd edition, by John Shirley, Wei Hu, and David Magid,
+published by O'Reilly & Associates, Inc.  This application is used
+throughout the discussion of security in Chapters 8 and 9.
+
+A makefile is also included in this directory.  You will probably have
+to change the libraries listed in the makefiles, because the names and
+contents can vary from one vendor to another, and from one release to
+the next.
+
+The purpose of this application, and the RPC programming techniques that it
+illustrates, are covered in the book.  The rest of this README file consists
+of directions for building and running the application, taken from the text of
+the appendix.
+
+The contents of this directory are:
+
+-rw-r--r--  1         765 Dec 23 13:31 Makefile
+-rw-r--r--  1        5719 Mar 22 16:45 README
+-rw-r--r--  1         499 Dec 23 13:31 check_status.h
+-rw-r--r--  1        3179 Mar 22 14:55 client.c
+-rw-r--r--  1        1130 Mar 22 16:40 config.sh
+-rw-r--r--  1         472 Dec 23 13:31 gpa.idl
+-rw-r--r--  1        3686 Mar 22 14:56 gpa_mgr.c
+-rw-r--r--  1        8307 Mar 22 14:56 server.c
+
+
+
+
+
+
+
+                                                                        G
+        _________________________________________________________________
+
+                                               The Grade Server Application
+
+              The Grade Server application consists of a server named
+              grade_server and a client with the executable filename
+              get_GPA.  The server stores a fixed database of student
+              names and their Grade Point Averages (GPAs).  The
+              get_GPA client queries the database.
+
+              The only interface defined for the Grade Server is the
+              gpa interface that is called by get_GPA.  This remote
+              procedure returns the GPA associated with a single
+              student.
+
+              The application illustrates the use of authenticated RPC
+              and DCE Security including:
+
+              o  Annotating a binding for authenticated RPC
+
+              o  Determining a server's principal name
+
+              o  Setting up a server's login context
+
+              o  Creating a thread to manage a server's secret key
+
+              o  A sample reference monitor that uses name and group
+                 membership for authorization.
+
+
+          How to Run the Application
+
+              See Chapters 8 and 9 for the administrative steps you
+              need to perform in order to set up accounts and access
+              rights.  The steps are automated in the shell script
+              config.sh.  Run this file on the system hosting the
+              server, in order to create the keytab file there.
+
+              To run the server, type the following:
+
+              S> login grade_server
+              S> make server
+              S> server &
+              
+              To run the client, type the following:
+
+              C> make client
+              C> dce_login student_1
+              C> get_GPA
+
+
+              Application Files
+
+              Makefile contains descriptions of how the applicaton is
+              compiled. Some files depend on the header file
+              check_status.h from the arithmetic application for the
+              CHECK_STATUS macro.
+
+              gpa.idl contains the description of the constants, data
+              types, and procedures for the interface.
+
+              client.c takes user input specifying the name of the
+              student whose GPA we want.  It imports a binding from
+              the name space.  It then queries the server specified by
+              the binding or the server's principal name and checks to
+              see if the server is a legitimate Grade Server.  If so,
+              it annotates the binding handle for authenticated RPC
+              and calls the get_GPA remote procedure to get the data.
+
+              server.c initializes the server with a series of runtime
+              calls prior to servicing remote procedure calls.  The
+              server, unlike the other examples in this book, runs
+              authenticated.  The server acquires its own login
+              context and establishes itself as a principal.  It then
+              creates a separate thread to manage its secret key and
+              registers its principal name with the RPC runtime.  In
+              addition, the server performs the normal initialization
+              steps.  It registers all available protocol sequences,
+              advertises itself in the name service, and registers its
+              endpoint in the endpoint mapper database.
+
+              gpa_mgr.c, part of the server, is an implementation of
+              the remote procedure defined in gpa.idl.  In addition,
+              it also implements the reference monitor for the Grade
+              Server.  Th code will check the authentication
+              parameters, contact the DCE Security registry to see if
+              the client is a member of the teacher group, and either
+              allow the call to proceed or signal a failure.  This
+              module contains an internal routine lookup_GPA that
+              actually finds the data.
+
+              check_status.h defines the CHECK_STATUS macro which
+              interprets error status codes that may return from RPC
+              runtime calls.
+	
+              config.sh contains the administrative steps listed in
+              Chapters 8 and 9 to set up user accounts and a keytab
+              file for the application.
+

@@ -1,0 +1,18 @@
+<HTML>
+<HEAD>
+<TITLE>Checking for Internet Explorer</TITLE>
+</HEAD>
+<BODY BGCOLOR="white">
+<CENTER><H2>
+<SCRIPT LANGUAGE="javascript">
+var uagent;
+uagent = navigator.userAgent;
+if (uagent.substring(25,29)=="MSIE" && uagent.charAt(30) > 2)
+   document.write("This is Internet Explorer 3+");    
+else
+   document.write("This isn't Internet Explorer");
+</SCRIPT>
+</H2>
+</BODY>
+
+

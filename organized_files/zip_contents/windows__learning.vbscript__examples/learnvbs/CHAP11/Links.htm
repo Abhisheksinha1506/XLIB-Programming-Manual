@@ -1,0 +1,70 @@
+<HTML>
+<HEAD>
+<TITLE>Link Descriptions</TITLE>
+<SCRIPT language="vbscript">
+Dim DescribeLink(5)
+DescribeLink(0) = "Find out all about us"
+DescribeLink(1) = "So good you'll want to stay for life"
+DescribeLink(2) = "The under 17's stay longer for free"
+DescribeLink(3) = "Our new Hotel now open in Communicado"
+DescribeLink(4) = "Frequently Asked Questions about Desert Holidays"
+DescribeLink(5) = "All the lastest news and gossip"
+
+
+Sub ShowLink(LinkNo)
+  text1.value = DescribeLink(CInt(LinkNo))
+End Sub
+
+Sub Link4_MouseMove(s,b,x,y)
+  text1.value = DescribeLink(3)
+End Sub
+
+Sub Link4_onMouseMove(s,b,x,y)
+   text1.value = DescribeLink(3)
+End Sub
+
+Sub Link5_MouseMove(s,b,x,y)
+  text1.value = DescribeLink(4)
+End Sub
+
+Sub Link5_onMouseMove(s,b,x,y)
+   text1.Value = DescribeLink(4)
+End Sub
+
+Sub Link6_MouseMove(s,b,x,y)
+  text1.value = DescribeLink(5)
+End Sub
+
+Sub Link6_MouseMove(s,b,x,y)
+   text1.value = DescribeLink(5)
+End Sub
+
+</SCRIPT>
+</HEAD>
+
+<BODY BGCOLOR="#80FFFF" TEXT="#FF0000">
+
+<P>
+<FONT FACE="arial" SIZE=2>
+<CENTER>
+<H2>Khalifa Desert Holidays</H2>
+<TABLE WIDTH=80%>
+<TD ALIGN=LEFT>
+<INPUT TYPE="text" NAME="text1" SIZE=40><P>
+<B>
+<A LANGUAGE="vbscript" NAME="Link1" OnMouseOver="call showLink(0)" HREF="">About Khalifa Desert Holidays</A><BR>
+<A LANGUAGE="vbscript" NAME="Link2" OnMouseOver="call showLink(1)" HREF="">Rates and Tariffs</A><BR>
+<A LANGUAGE="vbscript" NAME="Link3" OnMouseOver="call showLink(2)" HREF="">Special Deals for Children</A><BR>
+<A NAME="Link4" HREF="" VALUE=3>Some of Our Fine Hotels</A><BR>
+<A NAME="Link5" HREF="" VALUE=4>The Desert Holiday FAQ</A><BR>
+<A NAME="Link6" HREF="">What's New</A><BR>
+<TD ALIGN=CENTER>
+<IMG SRC="desert.gif">
+<TR>
+</TABLE>
+
+
+</BODY>
+</HTML>
+
+

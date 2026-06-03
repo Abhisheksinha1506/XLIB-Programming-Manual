@@ -1,0 +1,60 @@
+#
+#
+# Build PHNBK client and server for DEC OSF/1 
+#
+#
+ALPHA_LIBFLAGS  = -ldce -lpthreads -lmach -lc_r
+LIBS            = -ldce -lpthreads -lmach -lc_r -ldnet
+CFLAGS          = -I. -std1 -c 
+
+all: searchit searchd 
+
+#
+# Link client
+#
+searchit: client.o search_cstub.o
+	$(CC) -o searchit client.o search_cstub.o $(LIBS)
+
+#
+# Link server
+#
+searchd: server.o manager.o search_sstub.o
+	$(CC) -o searchd server.o manager.o search_sstub.o $(LIBS)
+
+#
+# Compile client source code
+#
+client.o: client.c search.h
+	$(CC) $(CFLAGS) client.c
+
+#
+# Compile server source code
+#
+server.o: server.c search.h
+	$(CC) $(CFLAGS) server.c
+
+manager.o: manager.c search.h
+	$(CC) $(CFLAGS) manager.c
+
+#
+# Generate stubs and header file from interface definition
+#
+search.h: search.idl search.acf
+	idl search.idl
+
+#
+# Clean up for fresh build
+#
+clean:
+	rm -f *.o
+	rm -f search.h
+	rm -f *ub.c
+#
+# Clean up all byproducts of build
+#
+clobber: clean
+	rm -f searchit 
+	rm -f searchd
+
+
+

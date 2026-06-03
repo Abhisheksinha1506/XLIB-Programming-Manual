@@ -1,0 +1,34 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<html>
+<head>
+</head>
+<body bgcolor="#ffffff">
+
+<form onsubmit="top.startsearch(); return false;">
+<table border=0 cellpadding=0 cellspacing=0 width=100%>
+ <tr>
+   <td>
+     <a href="../index.htm" target="_top"><img src="images/sm_header_left.jpg" align=top border=0></a>
+   </td>
+   <td align=right valign=top nowrap>
+     <div align=right>
+       <input type="text" name="search" size="20">
+       <font face=helvetica color="#990000">
+       <b><input type=button value="SEARCH" onclick="top.startsearch();"></b>
+       </font>
+       <br><img src="images/smmenu.jpg" border=0 usemap="#menu" ismap>
+     </div>
+   </td>
+ </tr>
+</table>
+
+<map name="menu">
+<area shape="Rect" coords = "98,0,140,22"  
+      href="help.htm" target="HELPWINDOW"
+      onmouseover="status='Help'; return true;">
+<area shape="Rect" coords = "-5,0,85,30"  
+      href="packages.htm" target=output
+      onmouseover="status='Package List'; return true;">
+</map>
+</body>
+</html>

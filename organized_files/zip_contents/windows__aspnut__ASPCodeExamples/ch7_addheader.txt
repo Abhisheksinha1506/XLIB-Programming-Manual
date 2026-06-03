@@ -1,0 +1,7 @@
+<% 
+
+' The following code adds the CUSTOM-ERROR HTML header to 
+' the HTTP response headers.
+Response.AddHeader "CUSTOM-ERROR", "Your browser is not IE."
+
+%>

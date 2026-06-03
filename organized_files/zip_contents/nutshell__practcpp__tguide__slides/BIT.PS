@@ -1,0 +1,7808 @@
+%%BoundingBox: (atend)
+%%Pages: (atend)
+%%DocumentFonts: (atend)
+%%EndComments
+%
+%
+/FMversion (3.0) def 
+	/FMPrintInColor systemdict /colorimage known
+		systemdict /currentcolortransfer known or def
+/FrameDict 195 dict def 
+systemdict /errordict known not {/errordict 10 dict def
+		errordict /rangecheck {stop} put} if
+FrameDict /tmprangecheck errordict /rangecheck get put 
+errordict /rangecheck {FrameDict /bug true put} put 
+FrameDict /bug false put 
+mark 
+currentfile 5 string readline
+00
+0000000000
+cleartomark 
+errordict /rangecheck FrameDict /tmprangecheck get put 
+FrameDict /bug get { 
+	/readline {
+		/gstring exch def
+		/gfile exch def
+		/gindex 0 def
+		{
+			gfile read pop 
+			dup 10 eq {exit} if 
+			dup 13 eq {exit} if 
+			gstring exch gindex exch put 
+			/gindex gindex 1 add def 
+		} loop
+		pop 
+		gstring 0 gindex getinterval true 
+		} def
+	} if
+/FMVERSION {
+	FMversion ne {
+		/Times-Roman findfont 18 scalefont setfont
+		100 100 moveto
+		(FrameMaker version does not match postscript_prolog!)
+		dup =
+		show showpage
+		} if
+	} def 
+/FMLOCAL {
+	FrameDict begin
+	0 def 
+	end 
+	} def 
+	/gstring FMLOCAL
+	/gfile FMLOCAL
+	/gindex FMLOCAL
+	/orgxfer FMLOCAL
+	/orgproc FMLOCAL
+	/organgle FMLOCAL
+	/orgfreq FMLOCAL
+	/yscale FMLOCAL
+	/xscale FMLOCAL
+	/manualfeed FMLOCAL
+	/paperheight FMLOCAL
+	/paperwidth FMLOCAL
+/FMDOCUMENT { 
+	array /FMfonts exch def 
+	/#copies exch def
+	FrameDict begin
+	0 ne dup {setmanualfeed} if
+	/manualfeed exch def
+	/paperheight exch def
+	/paperwidth exch def
+	/yscale exch def
+	/xscale exch def
+	currenttransfer cvlit /orgxfer exch def
+	currentscreen cvlit /orgproc exch def
+	/organgle exch def /orgfreq exch def
+	setpapername 
+	manualfeed {true} {papersize} ifelse 
+	{manualpapersize} {false} ifelse 
+	{desperatepapersize} if
+	end 
+	} def 
+	/pagesave FMLOCAL
+	/orgmatrix FMLOCAL
+	/landscape FMLOCAL
+/FMBEGINPAGE { 
+	FrameDict begin 
+	/pagesave save def
+	3.86 setmiterlimit
+	/landscape exch 0 ne def
+	landscape { 
+		90 rotate 0 exch neg translate pop 
+		}
+		{pop pop}
+		ifelse
+	xscale yscale scale
+	/orgmatrix matrix def
+	gsave 
+	} def 
+/FMENDPAGE {
+	grestore 
+	pagesave restore
+	end 
+	showpage
+	} def 
+/FMFONTDEFINE { 
+	FrameDict begin
+	findfont 
+	ReEncode 
+	1 index exch 
+	definefont 
+	FMfonts 3 1 roll 
+	put
+	end 
+	} def 
+/FMFILLS {
+	FrameDict begin
+	array /fillvals exch def
+	end 
+	} def 
+/FMFILL {
+	FrameDict begin
+	 fillvals 3 1 roll put
+	end 
+	} def 
+/FMNORMALIZEGRAPHICS { 
+	newpath
+	0.0 0.0 moveto
+	1 setlinewidth
+	0 setlinecap
+	0 0 0 sethsbcolor
+	0 setgray 
+	} bind def
+	/fx FMLOCAL
+	/fy FMLOCAL
+	/fh FMLOCAL
+	/fw FMLOCAL
+	/llx FMLOCAL
+	/lly FMLOCAL
+	/urx FMLOCAL
+	/ury FMLOCAL
+/FMBEGINEPSF { 
+	end 
+	/FMEPSF save def 
+	/showpage {} def 
+	FMNORMALIZEGRAPHICS 
+	[/fy /fx /fh /fw /ury /urx /lly /llx] {exch def} forall 
+	fx fy translate 
+	rotate
+	fw urx llx sub div fh ury lly sub div scale 
+	llx neg lly neg translate 
+	} bind def
+/FMENDEPSF {
+	FMEPSF restore
+	FrameDict begin 
+	} bind def
+FrameDict begin 
+/setmanualfeed {
+%%BeginFeature *ManualFeed True
+	 statusdict /manualfeed true put
+%%EndFeature
+	} def
+/max {2 copy lt {exch} if pop} bind def
+/min {2 copy gt {exch} if pop} bind def
+/inch {72 mul} def
+/pagedimen { 
+	paperheight sub abs 16 lt exch 
+	paperwidth sub abs 16 lt and
+	{/papername exch def} {pop} ifelse
+	} def
+	/papersizedict FMLOCAL
+/setpapername { 
+	/papersizedict 14 dict def 
+	papersizedict begin
+	/papername /unknown def 
+		/Letter 8.5 inch 11.0 inch pagedimen
+		/LetterSmall 7.68 inch 10.16 inch pagedimen
+		/Tabloid 11.0 inch 17.0 inch pagedimen
+		/Ledger 17.0 inch 11.0 inch pagedimen
+		/Legal 8.5 inch 14.0 inch pagedimen
+		/Statement 5.5 inch 8.5 inch pagedimen
+		/Executive 7.5 inch 10.0 inch pagedimen
+		/A3 11.69 inch 16.5 inch pagedimen
+		/A4 8.26 inch 11.69 inch pagedimen
+		/A4Small 7.47 inch 10.85 inch pagedimen
+		/B4 10.125 inch 14.33 inch pagedimen
+		/B5 7.16 inch 10.125 inch pagedimen
+	end
+	} def
+/papersize {
+	papersizedict begin
+		/Letter {lettertray letter} def
+		/LetterSmall {lettertray lettersmall} def
+		/Tabloid {11x17tray 11x17} def
+		/Ledger {ledgertray ledger} def
+		/Legal {legaltray legal} def
+		/Statement {statementtray statement} def
+		/Executive {executivetray executive} def
+		/A3 {a3tray a3} def
+		/A4 {a4tray a4} def
+		/A4Small {a4tray a4small} def
+		/B4 {b4tray b4} def
+		/B5 {b5tray b5} def
+		/unknown {unknown} def
+	papersizedict dup papername known {papername} {/unknown} ifelse get
+	end
+	/FMdicttop countdictstack 1 add def 
+	statusdict begin stopped end 
+	countdictstack -1 FMdicttop {pop end} for 
+	} def
+/manualpapersize {
+	papersizedict begin
+		/Letter {letter} def
+		/LetterSmall {lettersmall} def
+		/Tabloid {11x17} def
+		/Ledger {ledger} def
+		/Legal {legal} def
+		/Statement {statement} def
+		/Executive {executive} def
+		/A3 {a3} def
+		/A4 {a4} def
+		/A4Small {a4small} def
+		/B4 {b4} def
+		/B5 {b5} def
+		/unknown {unknown} def
+	papersizedict dup papername known {papername} {/unknown} ifelse get
+	end
+	stopped 
+	} def
+/desperatepapersize {
+	statusdict /setpageparams known
+		{
+		paperwidth paperheight 0 1 
+		statusdict begin
+		{setpageparams} stopped pop 
+		end
+		} if
+	} def
+/savematrix {
+	orgmatrix currentmatrix pop
+	} bind def
+/restorematrix {
+	orgmatrix setmatrix
+	} bind def
+/dmatrix matrix def
+/dpi    72 0 dmatrix defaultmatrix dtransform
+    dup mul exch   dup mul add   sqrt def
+/freq dpi 18.75 div 8 div round dup 0 eq {pop 1} if 8 mul dpi exch div def
+/sangle 1 0 dmatrix defaultmatrix dtransform exch atan def
+/DiacriticEncoding [
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /space /exclam /quotedbl
+/numbersign /dollar /percent /ampersand /quotesingle /parenleft
+/parenright /asterisk /plus /comma /hyphen /period /slash /zero /one
+/two /three /four /five /six /seven /eight /nine /colon /semicolon
+/less /equal /greater /question /at /A /B /C /D /E /F /G /H /I /J /K
+/L /M /N /O /P /Q /R /S /T /U /V /W /X /Y /Z /bracketleft /backslash
+/bracketright /asciicircum /underscore /grave /a /b /c /d /e /f /g /h
+/i /j /k /l /m /n /o /p /q /r /s /t /u /v /w /x /y /z /braceleft /bar
+/braceright /asciitilde /.notdef /Adieresis /Aring /Ccedilla /Eacute
+/Ntilde /Odieresis /Udieresis /aacute /agrave /acircumflex /adieresis
+/atilde /aring /ccedilla /eacute /egrave /ecircumflex /edieresis
+/iacute /igrave /icircumflex /idieresis /ntilde /oacute /ograve
+/ocircumflex /odieresis /otilde /uacute /ugrave /ucircumflex
+/udieresis /dagger /.notdef /cent /sterling /section /bullet
+/paragraph /germandbls /registered /copyright /trademark /acute
+/dieresis /.notdef /AE /Oslash /.notdef /.notdef /.notdef /.notdef
+/yen /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/ordfeminine /ordmasculine /.notdef /ae /oslash /questiondown
+/exclamdown /logicalnot /.notdef /florin /.notdef /.notdef
+/guillemotleft /guillemotright /ellipsis /.notdef /Agrave /Atilde
+/Otilde /OE /oe /endash /emdash /quotedblleft /quotedblright
+/quoteleft /quoteright /.notdef /.notdef /ydieresis /Ydieresis
+/fraction /currency /guilsinglleft /guilsinglright /fi /fl /daggerdbl
+/periodcentered /quotesinglbase /quotedblbase /perthousand
+/Acircumflex /Ecircumflex /Aacute /Edieresis /Egrave /Iacute
+/Icircumflex /Idieresis /Igrave /Oacute /Ocircumflex /.notdef /Ograve
+/Uacute /Ucircumflex /Ugrave /dotlessi /circumflex /tilde /macron
+/breve /dotaccent /ring /cedilla /hungarumlaut /ogonek /caron
+] def
+/ReEncode { 
+	dup 
+	length 
+	dict begin 
+	{
+	1 index /FID ne 
+		{def} 
+		{pop pop} ifelse 
+	} forall 
+	0 eq {/Encoding DiacriticEncoding def} if 
+	currentdict 
+	end 
+	} bind def
+/graymode true def
+	/bwidth FMLOCAL
+	/bpside FMLOCAL
+	/bstring FMLOCAL
+	/onbits FMLOCAL
+	/offbits FMLOCAL
+	/xindex FMLOCAL
+	/yindex FMLOCAL
+	/x FMLOCAL
+	/y FMLOCAL
+/setpattern {
+	 /bwidth  exch def
+	 /bpside  exch def
+	 /bstring exch def
+	 /onbits 0 def  /offbits 0 def
+	 freq sangle landscape {90 add} if 
+		{/y exch def
+		 /x exch def
+		 /xindex x 1 add 2 div bpside mul cvi def
+		 /yindex y 1 add 2 div bpside mul cvi def
+		 bstring yindex bwidth mul xindex 8 idiv add get
+		 1 7 xindex 8 mod sub bitshift and 0 ne
+		 {/onbits  onbits  1 add def 1}
+		 {/offbits offbits 1 add def 0}
+		 ifelse
+		}
+		setscreen
+	 {} settransfer
+	 offbits offbits onbits add div FMsetgray
+	/graymode false def
+	} bind def
+/grayness {
+	FMsetgray
+	graymode not {
+		/graymode true def
+		orgxfer cvx settransfer
+		orgfreq organgle orgproc cvx setscreen
+		} if
+	} bind def
+	/HUE FMLOCAL
+	/SAT FMLOCAL
+	/BRIGHT FMLOCAL
+	/Colors FMLOCAL
+FMPrintInColor 
+	
+	{
+	/HUE 0 def
+	/SAT 0 def
+	/BRIGHT 0 def
+	% array of arrays Hue and Sat values for the separations [HUE BRIGHT]
+	/Colors   
+	[[0    0  ]    % black
+	 [0    0  ]    % white
+	 [0.00 1.0]    % red
+	 [0.37 1.0]    % green
+	 [0.60 1.0]    % blue
+	 [0.50 1.0]    % cyan
+	 [0.83 1.0]    % magenta
+	 [0.16 1.0]    % comment / yellow
+	 ] def
+      
+	/BEGINBITMAPCOLOR { 
+		BITMAPCOLOR} def
+	/BEGINBITMAPCOLORc { 
+		BITMAPCOLORc} def
+	/BEGINBITMAPTRUECOLOR { 
+		BITMAPTRUECOLOR } def
+	/BEGINBITMAPCOLORc { 
+		BITMAPTRUECOLORc } def
+	/K { 
+		Colors exch get dup
+		0 get /HUE exch store 
+		1 get /BRIGHT exch store
+		  HUE 0 eq BRIGHT 0 eq and
+			{1.0 SAT sub setgray}
+			{HUE SAT BRIGHT sethsbcolor} 
+		  ifelse
+		} def
+	/FMsetgray { 
+		/SAT exch 1.0 exch sub store 
+		  HUE 0 eq BRIGHT 0 eq and
+			{1.0 SAT sub setgray}
+			{HUE SAT BRIGHT sethsbcolor} 
+		  ifelse
+		} bind def
+	}
+	
+	{
+	/BEGINBITMAPCOLOR { 
+		BITMAPGRAY} def
+	/BEGINBITMAPCOLORc { 
+		BITMAPGRAYc} def
+	/BEGINBITMAPTRUECOLOR { 
+		BITMAPTRUEGRAY } def
+	/BEGINBITMAPTRUECOLORc { 
+		BITMAPTRUEGRAYc } def
+	/FMsetgray {setgray} bind def
+	/K { 
+		pop
+		} def
+	}
+ifelse
+/normalize {
+	transform round exch round exch itransform
+	} bind def
+/dnormalize {
+	dtransform round exch round exch idtransform
+	} bind def
+/lnormalize { 
+	0 dtransform exch cvi 2 idiv 2 mul 1 add exch idtransform pop
+	} bind def
+/H { 
+	lnormalize setlinewidth
+	} bind def
+/Z {
+	setlinecap
+	} bind def
+	/fillvals FMLOCAL
+/X { 
+	fillvals exch get
+	dup type /stringtype eq
+	{8 1 setpattern} 
+	{grayness}
+	ifelse
+	} bind def
+/V { 
+	gsave eofill grestore
+	} bind def
+/N { 
+	stroke
+	} bind def
+/M {newpath moveto} bind def
+/E {lineto} bind def
+/D {curveto} bind def
+/O {closepath} bind def
+	/n FMLOCAL
+/L { 
+ 	/n exch def
+	newpath
+	normalize
+	moveto 
+	2 1 n {pop normalize lineto} for
+	} bind def
+/Y { 
+	L 
+	closepath
+	} bind def
+	/x1 FMLOCAL
+	/x2 FMLOCAL
+	/y1 FMLOCAL
+	/y2 FMLOCAL
+	/rad FMLOCAL
+/R { 
+	/y2 exch def
+	/x2 exch def
+	/y1 exch def
+	/x1 exch def
+	x1 y1
+	x2 y1
+	x2 y2
+	x1 y2
+	4 Y 
+	} bind def
+/RR { 
+	/rad exch def
+	normalize
+	/y2 exch def
+	/x2 exch def
+	normalize
+	/y1 exch def
+	/x1 exch def
+	newpath
+	x1 y1 rad add moveto
+	x1 y2 x2 y2 rad arcto
+	x2 y2 x2 y1 rad arcto
+	x2 y1 x1 y1 rad arcto
+	x1 y1 x1 y2 rad arcto
+	closepath
+	16 {pop} repeat
+	} bind def
+/C { 
+	grestore
+	gsave
+	R 
+	clip
+	} bind def
+	/FMpointsize FMLOCAL
+/F { 
+	FMfonts exch get
+	FMpointsize scalefont
+	setfont
+	} bind def
+/Q { 
+	/FMpointsize exch def
+	F 
+	} bind def
+/T { 
+	moveto show
+	} bind def
+/RF { 
+	rotate
+	0 ne {-1 1 scale} if
+	} bind def
+/TF { 
+	gsave
+	moveto 
+	RF
+	show
+	grestore
+	} bind def
+/P { 
+	moveto
+	0 32 3 2 roll widthshow
+	} bind def
+/PF { 
+	gsave
+	moveto 
+	RF
+	0 32 3 2 roll widthshow
+	grestore
+	} bind def
+/S { 
+	moveto
+	0 exch ashow
+	} bind def
+/SF { 
+	gsave
+	moveto
+	RF
+	0 exch ashow
+	grestore
+	} bind def
+/B { 
+	moveto
+	0 32 4 2 roll 0 exch awidthshow
+	} bind def
+/BF { 
+	gsave
+	moveto
+	RF
+	0 32 4 2 roll 0 exch awidthshow
+	grestore
+	} bind def
+/G { 
+	gsave
+	newpath
+	normalize translate 0.0 0.0 moveto 
+	dnormalize scale 
+	0.0 0.0 1.0 5 3 roll arc 
+	closepath fill
+	grestore
+	} bind def
+/A { 
+	gsave
+	savematrix
+	newpath
+	2 index 2 div add exch 3 index 2 div sub exch 
+	normalize 2 index 2 div sub exch 3 index 2 div add exch 
+	translate 
+	scale 
+	0.0 0.0 1.0 5 3 roll arc 
+	restorematrix
+	stroke
+	grestore
+	} bind def
+	/x FMLOCAL
+	/y FMLOCAL
+	/w FMLOCAL
+	/h FMLOCAL
+	/xx FMLOCAL
+	/yy FMLOCAL
+	/ww FMLOCAL
+	/hh FMLOCAL
+	/FMsaveobject FMLOCAL
+	/FMoptop FMLOCAL
+	/FMdicttop FMLOCAL
+/BEGINPRINTCODE { 
+	/FMdicttop countdictstack 1 add def 
+	/FMoptop count 4 sub def 
+	/FMsaveobject save def
+	userdict begin 
+	/showpage {} def 
+	FMNORMALIZEGRAPHICS 
+	3 index neg 3 index neg translate
+	} bind def
+/ENDPRINTCODE {
+	count -1 FMoptop {pop pop} for 
+	countdictstack -1 FMdicttop {pop end} for 
+	FMsaveobject restore 
+	} bind def
+/gn { 
+	0 
+	{	46 mul 
+		cf read pop 
+		32 sub 
+		dup 46 lt {exit} if 
+		46 sub add 
+		} loop
+	add 
+	} bind def
+	/str FMLOCAL
+/cfs { 
+	/str sl string def 
+	0 1 sl 1 sub {str exch val put} for 
+	str def 
+	} bind def
+/ic [ 
+	0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0223
+	0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0223
+	0
+	{0 hx} {1 hx} {2 hx} {3 hx} {4 hx} {5 hx} {6 hx} {7 hx} {8 hx} {9 hx}
+	{10 hx} {11 hx} {12 hx} {13 hx} {14 hx} {15 hx} {16 hx} {17 hx} {18 hx}
+	{19 hx} {gn hx} {0} {1} {2} {3} {4} {5} {6} {7} {8} {9} {10} {11} {12}
+	{13} {14} {15} {16} {17} {18} {19} {gn} {0 wh} {1 wh} {2 wh} {3 wh}
+	{4 wh} {5 wh} {6 wh} {7 wh} {8 wh} {9 wh} {10 wh} {11 wh} {12 wh}
+	{13 wh} {14 wh} {gn wh} {0 bl} {1 bl} {2 bl} {3 bl} {4 bl} {5 bl} {6 bl}
+	{7 bl} {8 bl} {9 bl} {10 bl} {11 bl} {12 bl} {13 bl} {14 bl} {gn bl}
+	{0 fl} {1 fl} {2 fl} {3 fl} {4 fl} {5 fl} {6 fl} {7 fl} {8 fl} {9 fl}
+	{10 fl} {11 fl} {12 fl} {13 fl} {14 fl} {gn fl}
+	] def
+	/sl FMLOCAL
+	/val FMLOCAL
+	/ws FMLOCAL
+	/im FMLOCAL
+	/bs FMLOCAL
+	/cs FMLOCAL
+	/len FMLOCAL
+	/pos FMLOCAL
+/ms { 
+	/sl exch def 
+	/val 255 def 
+	/ws cfs 
+	/im cfs 
+	/val 0 def 
+	/bs cfs 
+	/cs cfs 
+	} bind def
+400 ms 
+/ip { 
+	is 
+	0 
+	cf cs readline pop 
+	{	ic exch get exec 
+		add 
+		} forall 
+	pop 
+	
+	} bind def
+/wh { 
+	/len exch def 
+	/pos exch def 
+	ws 0 len getinterval im pos len getinterval copy pop
+	pos len 
+	} bind def
+/bl { 
+	/len exch def 
+	/pos exch def 
+	bs 0 len getinterval im pos len getinterval copy pop
+	pos len 
+	} bind def
+/s1 1 string def
+/fl { 
+	/len exch def 
+	/pos exch def 
+	/val cf s1 readhexstring pop 0 get def
+	pos 1 pos len add 1 sub {im exch val put} for
+	pos len 
+	} bind def
+/hx { 
+	3 copy getinterval 
+	cf exch readhexstring pop pop 
+	} bind def
+	/h FMLOCAL
+	/w FMLOCAL
+	/d FMLOCAL
+	/lb FMLOCAL
+	/bitmapsave FMLOCAL
+	/is FMLOCAL
+	/cf FMLOCAL
+/wbytes { 
+	dup 
+	8 eq {pop} {1 eq {7 add 8 idiv} {3 add 4 idiv} ifelse} ifelse
+	} bind def
+/BEGINBITMAPBWc { 
+	1 {} COMMONBITMAPc
+	} bind def
+/BEGINBITMAPGRAYc { 
+	8 {} COMMONBITMAPc
+	} bind def
+/BEGINBITMAP2BITc { 
+	2 {} COMMONBITMAPc
+	} bind def
+/COMMONBITMAPc { 
+	/r exch def
+	/d exch def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/lb w d wbytes def 
+	sl lb lt {lb ms} if 
+	/bitmapsave save def 
+	r                    
+	/is im 0 lb getinterval def 
+	ws 0 lb getinterval is copy pop 
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{ip} image 
+	bitmapsave restore 
+	grestore
+	} bind def
+/BEGINBITMAPBW { 
+	1 {} COMMONBITMAP
+	} bind def
+/BEGINBITMAPGRAY { 
+	8 {} COMMONBITMAP
+	} bind def
+/BEGINBITMAP2BIT { 
+	2 {} COMMONBITMAP
+	} bind def
+/COMMONBITMAP { 
+	/r exch def
+	/d exch def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/bitmapsave save def 
+	r                    
+	/is w d wbytes string def
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{cf is readhexstring pop} image
+	bitmapsave restore 
+	grestore
+	} bind def
+	/proc1 FMLOCAL
+	/proc2 FMLOCAL
+	/newproc FMLOCAL
+/Fmcc {
+    /proc2 exch cvlit def
+    /proc1 exch cvlit def
+    /newproc proc1 length proc2 length add array def
+    newproc 0 proc1 putinterval
+    newproc proc1 length proc2 putinterval
+    newproc cvx
+} bind def
+/ngrayt 256 array def
+/nredt 256 array def
+/nbluet 256 array def
+/ngreent 256 array def
+	/gryt FMLOCAL
+	/blut FMLOCAL
+	/grnt FMLOCAL
+	/redt FMLOCAL
+	/indx FMLOCAL
+	/cynu FMLOCAL
+	/magu FMLOCAL
+	/yelu FMLOCAL
+	/k FMLOCAL
+	/u FMLOCAL
+/colorsetup {
+	currentcolortransfer
+	/gryt exch def
+	/blut exch def
+	/grnt exch def
+	/redt exch def
+	0 1 255 {
+		/indx exch def
+		/cynu 1 red indx get 255 div sub def
+		/magu 1 green indx get 255 div sub def
+		/yelu 1 blue indx get 255 div sub def
+		/k cynu magu min yelu min def
+		/u k currentundercolorremoval exec def
+		nredt indx 1 0 cynu u sub max sub redt exec put
+		ngreent indx 1 0 magu u sub max sub grnt exec put
+		nbluet indx 1 0 yelu u sub max sub blut exec put
+		ngrayt indx 1 k currentblackgeneration exec sub gryt exec put
+	} for
+	{255 mul cvi nredt exch get}
+	{255 mul cvi ngreent exch get}
+	{255 mul cvi nbluet exch get}
+	{255 mul cvi ngrayt exch get}
+	setcolortransfer
+	{pop 0} setundercolorremoval
+	{} setblackgeneration
+	} bind def
+	/tran FMLOCAL
+/fakecolorsetup {
+	/tran 256 string def
+	0 1 255 {/indx exch def 
+		tran indx
+		red indx get 77 mul
+		green indx get 151 mul
+		blue indx get 28 mul
+		add add 256 idiv put} for
+	currenttransfer
+	{255 mul cvi tran exch get 255.0 div}
+	exch Fmcc settransfer
+} bind def
+/BITMAPCOLOR { 
+	/d 8 def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/bitmapsave save def 
+	colorsetup
+	/is w d wbytes string def
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{cf is readhexstring pop} {is} {is} true 3 colorimage 
+	bitmapsave restore 
+	grestore
+	} bind def
+/BITMAPCOLORc { 
+	/d 8 def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/lb w d wbytes def 
+	sl lb lt {lb ms} if 
+	/bitmapsave save def 
+	colorsetup
+	/is im 0 lb getinterval def 
+	ws 0 lb getinterval is copy pop 
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{ip} {is} {is} true 3 colorimage
+	bitmapsave restore 
+	grestore
+	} bind def
+/BITMAPTRUECOLORc { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        
+        /is w string def
+        
+        ws 0 w getinterval is copy pop 
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        {ip} {gip} {bip} true 3 colorimage
+        bitmapsave restore 
+        grestore
+        } bind def
+/BITMAPTRUECOLOR { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        /is w string def
+        /gis w string def
+        /bis w string def
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        { cf is readhexstring pop } 
+        { cf gis readhexstring pop } 
+        { cf bis readhexstring pop } 
+        true 3 colorimage 
+        bitmapsave restore 
+        grestore
+        } bind def
+/BITMAPTRUEGRAYc { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        
+        /is w string def
+        
+        ws 0 w getinterval is copy pop 
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        {ip gip bip w gray} image
+        bitmapsave restore 
+        grestore
+        } bind def
+/ww FMLOCAL
+/r FMLOCAL
+/g FMLOCAL
+/b FMLOCAL
+/i FMLOCAL
+/gray { 
+        /ww exch def
+        /b exch def
+        /g exch def
+        /r exch def
+        0 1 ww 1 sub { /i exch def r i get .299 mul g i get .587 mul
+			b i get .114 mul add add r i 3 -1 roll floor cvi put } for
+        r
+        } bind def
+/BITMAPTRUEGRAY { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        /is w string def
+        /gis w string def
+        /bis w string def
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        { cf is readhexstring pop 
+          cf gis readhexstring pop 
+          cf bis readhexstring pop w gray}  image
+        bitmapsave restore 
+        grestore
+        } bind def
+/BITMAPGRAY { 
+	8 {fakecolorsetup} COMMONBITMAP
+	} bind def
+/BITMAPGRAYc { 
+	8 {fakecolorsetup} COMMONBITMAPc
+	} bind def
+/ENDBITMAP {
+	} bind def
+end 
+	/ALDsave FMLOCAL
+	/ALDmatrix matrix def ALDmatrix currentmatrix pop
+/StartALD {
+	/ALDsave save def
+	 savematrix
+	 ALDmatrix setmatrix
+	} bind def
+/InALD {
+	 restorematrix
+	} bind def
+/DoneALD {
+	 ALDsave restore
+	} bind def
+%%EndProlog
+%%BeginSetup
+(3.0) FMVERSION
+1 1 612 792 0 1 12 FMDOCUMENT
+0 0 /Times-Bold FMFONTDEFINE
+1 0 /Times-Roman FMFONTDEFINE
+2 0 /Courier FMFONTDEFINE
+3 0 /Times-Italic FMFONTDEFINE
+32 FMFILLS
+0 0 FMFILL
+1 0.1 FMFILL
+2 0.3 FMFILL
+3 0.5 FMFILL
+4 0.7 FMFILL
+5 0.9 FMFILL
+6 0.97 FMFILL
+7 1 FMFILL
+8 <0f1e3c78f0e1c387> FMFILL
+9 <0f87c3e1f0783c1e> FMFILL
+10 <cccccccccccccccc> FMFILL
+11 <ffff0000ffff0000> FMFILL
+12 <8142241818244281> FMFILL
+13 <03060c183060c081> FMFILL
+14 <c06030180c060381> FMFILL
+16 1 FMFILL
+17 0.9 FMFILL
+18 0.7 FMFILL
+19 0.5 FMFILL
+20 0.3 FMFILL
+21 0.1 FMFILL
+22 0.03 FMFILL
+23 0 FMFILL
+24 <f0e1c3870f1e3c78> FMFILL
+25 <f0783c1e0f87c3e1> FMFILL
+26 <3333333333333333> FMFILL
+27 <0000ffff0000ffff> FMFILL
+28 <7ebddbe7e7dbbd7e> FMFILL
+29 <fcf9f3e7cf9f3f7e> FMFILL
+30 <3f9fcfe7f3f9fc7e> FMFILL
+%%EndSetup
+%%Page: "232" 1
+%%BeginPaperSize: Letter
+%%EndPaperSize
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(bit.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(232) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+1 96 Q
+(Chapter - 11) 161.07 620 T
+-7.82 (Bit operations) 130.35 512 P
+FMENDPAGE
+%%EndPage: "232" 2
+%%Page: "233" 2
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(bit.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(233) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Binary Numbers) 267.51 660 T
+1 18 Q
+0.98 (Almost all machines or) 108 624 P
+0.98 (ganize their memory into 8 bit bytes. This means that a) 278 624 P
+(single location can hold 8 binary digits \050bits\051 such as:) 108 600 T
+2 12 Q
+(01100100) 144 580 T
+1 18 Q
+(Example: 0xAF = 1010 1) 108 349.37 T
+(1) 290.38 349.37 T
+(1) 298.71 349.37 T
+(1\050binary\051.) 307.04 349.37 T
+1 14 Q
+(Hex) 112 519.67 T
+(Binary) 143.31 519.67 T
+(Hex) 189.4 519.67 T
+(Binary) 220.71 519.67 T
+(0) 112 499.46 T
+(0000) 143.31 499.46 T
+(8) 189.4 499.46 T
+(1000) 220.71 499.46 T
+(1) 112 482.88 T
+(0001) 143.31 482.88 T
+(9) 189.4 482.88 T
+(1001) 220.71 482.88 T
+(2) 112 466.3 T
+(0010) 143.31 466.3 T
+(A) 189.4 466.3 T
+(1010) 220.71 466.3 T
+(3) 112 449.72 T
+(0011) 143.31 449.72 T
+(B) 189.4 449.72 T
+(1011) 220.71 449.72 T
+(4) 112 433.14 T
+(0100) 143.31 433.14 T
+(C) 189.4 433.14 T
+(1100) 220.71 433.14 T
+(5) 112 416.56 T
+(0101) 143.31 416.56 T
+(D) 189.4 416.56 T
+(1101) 220.71 416.56 T
+(6) 112 399.98 T
+(0110) 143.31 399.98 T
+(E) 189.4 399.98 T
+(1110) 220.71 399.98 T
+(7) 112 383.4 T
+(0111) 143.31 383.4 T
+(F) 189.4 383.4 T
+(1111) 220.71 383.4 T
+139.31 534 139.31 379.24 2 L
+V
+0.25 H
+0 Z
+N
+184.15 534 184.15 379.49 2 L
+V
+0.5 H
+N
+186.65 534 186.65 379.49 2 L
+V
+N
+216.71 534 216.71 379.24 2 L
+V
+0.25 H
+N
+108 512 262.8 512 2 L
+V
+N
+108 379.37 262.8 379.37 2 L
+V
+N
+FMENDPAGE
+%%EndPage: "233" 3
+%%Page: "234" 3
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(bit.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(234) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Bit Operators) 289.52 660 T
+1 14 Q
+(Operator) 112 591.67 T
+(Meaning) 169.73 591.67 T
+(&) 112 571.46 T
+(Bitwise and) 169.73 571.46 T
+(|) 112 554.88 T
+(Bitwise or) 169.73 554.88 T
+(^) 112 538.3 T
+(Bitwise exclusive or) 169.73 538.3 T
+(~) 112 521.72 T
+(Complement) 169.73 521.72 T
+(<<) 112 505.14 T
+(Shift left) 169.73 505.14 T
+(>>) 112 488.56 T
+(Shift right) 169.73 488.56 T
+165.73 606 165.73 484.4 2 L
+V
+0.25 H
+0 Z
+N
+108 584 287.99 584 2 L
+V
+N
+108 484.53 287.99 484.53 2 L
+V
+N
+FMENDPAGE
+%%EndPage: "234" 4
+%%Page: "235" 4
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(bit.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(235) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(The and operator \050&\051) 229.54 660 T
+2 12 Q
+(int) 108 521.68 T
+(c1,) 158.37 521.68 T
+(c2;) 187.16 521.68 T
+(c1) 108 493.68 T
+(=) 129.59 493.68 T
+(0x45;) 143.98 493.68 T
+(c2) 108 479.68 T
+(=) 129.59 479.68 T
+(0x71;) 143.98 479.68 T
+(cout << "Result) 108 465.68 T
+(of) 223.14 465.68 T
+(") 244.73 465.68 T
+(<< hex << c1 << ") 259.12 465.68 T
+(&) 388.65 465.68 T
+(" << c2 << ") 403.04 465.68 T
+(=) 496.59 465.68 T
+(" <<) 510.98 465.68 T
+( \050c1 & c2\051 << dec << '\134n';) 316.68 451.68 T
+1 18 Q
+(The output of this program is:) 108 419.68 T
+2 12 Q
+(Result) 108 399.68 T
+(of) 158.37 399.68 T
+(45) 179.96 399.68 T
+(&) 201.55 399.68 T
+(71) 215.94 399.68 T
+(=) 237.53 399.68 T
+(41) 251.92 399.68 T
+1 14 Q
+(Bit1) 112 621.67 T
+(Bit2) 144.11 621.67 T
+(Bit1 & Bit2) 176.22 621.67 T
+(0) 112 601.46 T
+(0) 144.11 601.46 T
+(0) 176.22 601.46 T
+(0) 112 584.88 T
+(1) 144.11 584.88 T
+(0) 176.22 584.88 T
+(1) 112 568.3 T
+(0) 144.11 568.3 T
+(0) 176.22 568.3 T
+(1) 112 551.72 T
+(1) 144.11 551.72 T
+(1) 176.22 551.72 T
+(c1 = 0x45) 324.05 371.14 T
+(binary 01000101) 391.62 371.14 T
+(&) 305.16 354.56 T
+(c2 = 0x71) 324.05 354.56 T
+(binary 01110001) 391.62 354.56 T
+(=) 305.16 337.98 T
+(0x41) 324.05 337.98 T
+(binary 01000001) 391.62 337.98 T
+140.11 636 140.11 547.56 2 L
+V
+0.25 H
+0 Z
+N
+172.22 636 172.22 547.56 2 L
+V
+N
+108 614 246.32 614 2 L
+V
+N
+108 547.68 246.32 547.68 2 L
+V
+N
+301.16 350.53 490.84 350.53 2 L
+V
+0.5 H
+N
+FMENDPAGE
+%%EndPage: "235" 5
+%%Page: "236" 5
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(bit.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(236) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(The differ) 127.39 687 T
+(ence between) 281.7 687 T
+(\322and\323 \050&\051 and \322and and\323) 108.98 645 T
+(\050&&\051) 264.03 603 T
+2 12 Q
+([File: and/and.cc]) 81 571 T
+(#include) 81 557 T
+(<iostream.h>) 145.76 557 T
+(main\050\051) 81 543 T
+({) 81 529 T
+(int) 109.78 515 T
+(i1,) 138.57 515 T
+(i2;) 167.35 515 T
+(//) 196.14 515 T
+(two) 217.73 515 T
+(random) 246.51 515 T
+(integers) 296.88 515 T
+(i1) 109.78 487 T
+(=) 131.37 487 T
+(4;) 145.76 487 T
+(i2) 109.78 473 T
+(=) 131.37 473 T
+(2;) 145.76 473 T
+(//) 196.14 473 T
+(set) 217.73 473 T
+(values) 246.51 473 T
+(//) 109.78 445 T
+(Nice) 131.37 445 T
+(way) 167.35 445 T
+(of) 196.14 445 T
+(writing) 217.73 445 T
+(the) 275.29 445 T
+(conditional) 304.08 445 T
+(if) 109.78 431 T
+(\050\050i1) 131.37 431 T
+(!=) 167.35 431 T
+(0\051) 188.94 431 T
+(&&) 210.53 431 T
+(\050i2) 232.12 431 T
+(!=) 260.9 431 T
+(0\051\051) 282.49 431 T
+(cout) 138.57 417 T
+(<<) 174.55 417 T
+("Both) 196.14 417 T
+(are) 239.31 417 T
+(not) 268.1 417 T
+(zero) 296.88 417 T
+(#1\134n";) 332.86 417 T
+(//) 109.78 389 T
+(Shorthand) 131.37 389 T
+(way) 203.33 389 T
+(of) 232.12 389 T
+(doing) 253.71 389 T
+(the) 296.88 389 T
+(same) 325.67 389 T
+(thing) 361.65 389 T
+(//) 109.78 375 T
+(Correct) 131.37 375 T
+(C++) 188.94 375 T
+(code,) 217.73 375 T
+(but) 260.9 375 T
+(rotten) 289.68 375 T
+(style) 340.06 375 T
+(if) 109.78 361 T
+(\050i1) 131.37 361 T
+(&&) 160.16 361 T
+(i2\051) 181.74 361 T
+(cout) 138.57 347 T
+(<<) 174.55 347 T
+("Both) 196.14 347 T
+(are) 239.31 347 T
+(not) 268.1 347 T
+(zero) 296.88 347 T
+(#2\134n";) 332.86 347 T
+(//) 109.78 319 T
+(Incorrect) 131.37 319 T
+(use) 203.33 319 T
+(of) 232.12 319 T
+(bitwise) 253.71 319 T
+(and) 311.27 319 T
+(resulting) 340.06 319 T
+(in) 412.02 319 T
+(an) 433.61 319 T
+(error) 455.19 319 T
+(if) 109.78 305 T
+(\050i1) 131.37 305 T
+(&) 160.16 305 T
+(i2\051) 174.55 305 T
+(cout) 138.57 291 T
+(<<) 174.55 291 T
+("Both) 196.14 291 T
+(are) 239.31 291 T
+(not) 268.1 291 T
+(zero) 296.88 291 T
+(#3\134n";) 332.86 291 T
+(return) 109.78 277 T
+(\0500\051;) 160.16 277 T
+(}) 81 263 T
+FMENDPAGE
+%%EndPage: "236" 6
+%%Page: "237" 6
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(bit.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(237) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(\322and\323 example) 280.51 660 T
+2 12 Q
+(inline int even\050const int value\051) 144 628 T
+({) 144 604 T
+(return \050\050value & 1\051 == 0\051;) 172.78 580 T
+(}) 144 556 T
+FMENDPAGE
+%%EndPage: "237" 7
+%%Page: "238" 7
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(bit.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(238) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Bitwise or \050|\051) 298.07 660 T
+1 14 Q
+(Bit1) 112 591.67 T
+(Bit2) 144.11 591.67 T
+(Bit1 | Bit2) 176.22 591.67 T
+(0) 112 571.46 T
+(0) 144.11 571.46 T
+(0) 176.22 571.46 T
+(0) 112 554.88 T
+(1) 144.11 554.88 T
+(1) 176.22 554.88 T
+(1) 112 538.3 T
+(0) 144.11 538.3 T
+(1) 176.22 538.3 T
+(1) 112 521.72 T
+(1) 144.11 521.72 T
+(1) 176.22 521.72 T
+(i1=0x47) 346.03 457.14 T
+(01000111) 400.8 457.14 T
+(i2=0x53) 346.03 440.56 T
+(01010011) 400.8 440.56 T
+(|) 335.23 423.98 T
+(57) 346.03 423.98 T
+(01010111) 400.8 423.98 T
+140.11 606 140.11 517.56 2 L
+V
+0.25 H
+0 Z
+N
+172.22 606 172.22 517.56 2 L
+V
+N
+108 584 238.23 584 2 L
+V
+N
+108 517.68 238.23 517.68 2 L
+V
+N
+331.23 436.53 460.77 436.53 2 L
+V
+0.5 H
+N
+FMENDPAGE
+%%EndPage: "238" 8
+%%Page: "239" 8
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(bit.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(239) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(The Bitwise Exclusive Or \050^\051) 174.57 660 T
+1 14 Q
+(Bit1) 112 591.67 T
+(Bit2) 144.11 591.67 T
+(Bit1 ^ Bit2) 176.22 591.67 T
+(0) 112 571.46 T
+(0) 144.11 571.46 T
+(0) 176.22 571.46 T
+(0) 112 554.88 T
+(1) 144.11 554.88 T
+(1) 176.22 554.88 T
+(1) 112 538.3 T
+(0) 144.11 538.3 T
+(1) 176.22 538.3 T
+(1) 112 521.72 T
+(1) 144.11 521.72 T
+(0) 176.22 521.72 T
+(i1=0x47) 347.92 457.14 T
+(01000111) 402.68 457.14 T
+(i2=0x53) 347.92 440.56 T
+(01010011) 402.68 440.56 T
+(^) 333.35 423.98 T
+(14) 347.92 423.98 T
+(00010100) 402.68 423.98 T
+140.11 606 140.11 517.56 2 L
+V
+0.25 H
+0 Z
+N
+172.22 606 172.22 517.56 2 L
+V
+N
+108 584 241.99 584 2 L
+V
+N
+108 517.68 241.99 517.68 2 L
+V
+N
+329.35 436.53 462.65 436.53 2 L
+V
+0.5 H
+N
+FMENDPAGE
+%%EndPage: "239" 9
+%%Page: "240" 9
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(bit.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(240) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(The Ones Complement Operator) 142.56 660 T
+(\050Not\051 \050~\051) 330.18 618 T
+1 14 Q
+(Bit) 112 549.67 T
+(~Bit) 137.11 549.67 T
+(0) 112 529.46 T
+(1) 137.11 529.46 T
+(1) 112 512.88 T
+(0) 137.11 512.88 T
+(c=) 332.46 446.51 T
+(0x45) 362.14 446.51 T
+(01000101) 403.57 446.51 T
+(~c=) 332.46 426.3 T
+(0xBA) 362.14 426.3 T
+(10111010) 403.57 426.3 T
+133.11 564 133.11 508.72 2 L
+V
+0.25 H
+0 Z
+N
+108 542 165.79 542 2 L
+V
+N
+108 508.84 165.79 508.84 2 L
+V
+N
+328.46 438.84 463.54 438.84 2 L
+V
+0.5 H
+N
+FMENDPAGE
+%%EndPage: "240" 10
+%%Page: "241" 10
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(bit.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(241) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(The Left and Right Shift Operators) 123.53 660 T
+(\050<<, >>\051) 333.98 618 T
+3 18 Q
+(Right Shift Details) 108 472.84 T
+3 10 Q
+(.) 240.95 472.84 T
+1 14 Q
+(c=0x1C) 155.99 549.67 T
+(0001) 208.41 549.67 T
+(1) 235.88 549.67 T
+(100) 242.36 549.67 T
+(c << 1) 112 529.46 T
+(c=0x38) 155.99 529.46 T
+(00111000) 208.41 529.46 T
+(c >> 2) 112 512.88 T
+(c=0x07) 155.99 512.88 T
+(00000111) 208.41 512.88 T
+(signed char) 247.11 440.51 T
+(signed char) 349.84 440.51 T
+(unsigned char) 452.58 440.51 T
+(Expression) 112 420.3 T
+(9 >> 2) 247.11 420.3 T
+(-8 >> 2) 349.84 420.3 T
+(248 >> 2) 452.58 420.3 T
+(Binary Value>> 2) 112 403.72 T
+(0000 1010) 247.11 403.72 T
+1 11 Q
+(2) 306.57 400.22 T
+1 14 Q
+( >> 2) 312.07 403.72 T
+(1111 1000) 349.84 403.72 T
+1 11 Q
+(2) 409.31 400.22 T
+1 14 Q
+( >> 2) 414.8 403.72 T
+(1111 1000) 452.58 403.72 T
+1 11 Q
+(2) 512.05 400.22 T
+1 14 Q
+( >> 2) 517.54 403.72 T
+(Result) 112 384.29 T
+(??00 0010) 247.11 384.29 T
+1 11 Q
+(2) 305.01 380.79 T
+1 14 Q
+(??11 1110) 349.84 384.29 T
+1 11 Q
+(2) 407.74 380.79 T
+1 14 Q
+( >> 2) 413.24 384.29 T
+(??11 1110) 452.58 384.29 T
+1 11 Q
+(2) 510.48 380.79 T
+1 14 Q
+( >> 2) 515.97 384.29 T
+(Fill) 112 364.87 T
+(Sign Bit \0500\051) 247.11 364.87 T
+(Sign Bit \0501\051) 349.84 364.87 T
+(Zero) 452.58 364.87 T
+(Final Result \050Binary\051) 112 348.29 T
+(0000 0010) 247.11 348.29 T
+1 11 Q
+(2) 306.57 344.79 T
+1 14 Q
+(1111 1110) 349.84 348.29 T
+1 11 Q
+(2) 409.31 344.79 T
+1 14 Q
+(0011 1110) 452.58 348.29 T
+1 11 Q
+(2) 512.05 344.79 T
+1 14 Q
+(Final Result \050short int\051) 112 328.86 T
+(2) 247.11 328.86 T
+(-2) 349.84 328.86 T
+(62) 452.58 328.86 T
+151.99 564 151.99 508.72 2 L
+V
+0.25 H
+0 Z
+N
+204.41 564 204.41 508.72 2 L
+V
+N
+108 542 268.38 542 2 L
+V
+N
+108 508.84 268.38 508.84 2 L
+V
+N
+243.11 454.84 243.11 324.7 2 L
+V
+N
+345.84 454.84 345.84 324.7 2 L
+V
+N
+448.58 454.84 448.58 324.7 2 L
+V
+N
+108 432.84 551.31 432.84 2 L
+V
+N
+108 324.82 551.31 324.82 2 L
+V
+N
+FMENDPAGE
+%%EndPage: "241" 11
+%%Page: "242" 11
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(bit.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(242) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(De\336ning Bits) 296.49 660 T
+1 18 Q
+(A byte is divided into 8 bits.) 108 624 T
+(Example: 0xAF or 10101) 108 600 T
+(1) 290.73 600 T
+(1) 299.05 600 T
+(1 binary) 307.38 600 T
+(.) 365.67 600 T
+0.14 (Suppose we want to de\336ne \336ve \337ags and put them in a byte. W) 108 483.42 P
+0.14 (e start by assign-) 562.15 483.42 P
+(ing each \337ag a bit.) 108 459.42 T
+0 12 Q
+(T) 163.38 574 T
+(able 1:) 170.28 574 T
+1 14 Q
+(7) 114 546.67 T
+(6) 133 546.67 T
+(5) 151.99 546.67 T
+(4) 170.99 546.67 T
+(3) 189.99 546.67 T
+(2) 208.98 546.67 T
+(1) 227.98 546.67 T
+(0) 246.97 546.67 T
+(1) 114 520.46 T
+(0) 133 520.46 T
+(1) 151.99 520.46 T
+(0) 170.99 520.46 T
+(1) 189.99 520.46 T
+(1) 208.98 520.46 T
+(1) 227.98 520.46 T
+(1) 246.97 520.46 T
+(Bit) 112 427.09 T
+(Name) 137.11 427.09 T
+(0) 112 406.88 T
+(ERROR) 137.11 406.88 T
+(1) 112 390.3 T
+(FRAMING_ERROR) 137.11 390.3 T
+(2) 112 373.72 T
+(PARITY_ERROR) 137.11 373.72 T
+(3) 112 357.14 T
+(CARRIER_LOST) 137.11 357.14 T
+(4) 112 340.56 T
+(CHANNEL_DOWN) 137.11 340.56 T
+108 563.75 108 513.67 2 L
+V
+0.5 H
+0 Z
+N
+127 564.25 127 513.17 2 L
+V
+N
+145.99 564.25 145.99 513.17 2 L
+V
+N
+164.99 564.25 164.99 513.17 2 L
+V
+N
+183.99 564.25 183.99 513.17 2 L
+V
+N
+202.98 564.25 202.98 513.17 2 L
+V
+N
+221.98 564.25 221.98 513.17 2 L
+V
+N
+240.97 564.25 240.97 513.17 2 L
+V
+N
+259.97 563.75 259.97 513.67 2 L
+V
+N
+107.75 564 260.22 564 2 L
+V
+N
+108.25 537.25 259.72 537.25 2 L
+V
+N
+108.25 534.75 259.72 534.75 2 L
+V
+N
+107.75 513.42 260.22 513.42 2 L
+V
+N
+133.11 441.42 133.11 336.4 2 L
+V
+0.25 H
+N
+108 419.42 259.28 419.42 2 L
+V
+N
+108 336.53 259.28 336.53 2 L
+V
+N
+FMENDPAGE
+%%EndPage: "242" 12
+%%Page: "243" 12
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(bit.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(243) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Bit V) 204.67 660 T
+(alues the hard way) 282.34 660 T
+(.) 569.34 660 T
+2 12 Q
+(//) 108 455.37 T
+(True) 129.59 455.37 T
+(if) 165.57 455.37 T
+(any) 187.16 455.37 T
+(error) 215.94 455.37 T
+(is) 259.12 455.37 T
+(set) 280.7 455.37 T
+(const int ERROR) 108 441.37 T
+(=) 223.14 441.37 T
+(0x01;) 273.51 441.37 T
+(//) 108 413.37 T
+(A) 129.59 413.37 T
+(framing) 143.98 413.37 T
+(error) 201.55 413.37 T
+(occurred) 244.73 413.37 T
+(for) 309.49 413.37 T
+(this) 338.27 413.37 T
+(character) 374.25 413.37 T
+(const int) 108 399.37 T
+(FRAMING_ERROR) 179.96 399.37 T
+(=) 280.7 399.37 T
+(0x02;) 302.29 399.37 T
+(//) 108 371.37 T
+(Character) 129.59 371.37 T
+(had) 201.55 371.37 T
+(the) 230.33 371.37 T
+(wrong) 259.12 371.37 T
+(parity) 302.29 371.37 T
+(const int) 108 357.37 T
+(PARITY_ERROR =) 179.96 357.37 T
+(0x04;) 287.9 357.37 T
+(const int) 108 329.37 T
+(CARRIER_LOST =) 179.96 329.37 T
+(0x08;) 302.29 329.37 T
+( //) 359.86 329.37 T
+(The) 388.65 329.37 T
+(carrier) 417.43 329.37 T
+(signal) 475 329.37 T
+(went) 525.37 329.37 T
+(down) 561.35 329.37 T
+(const int) 108 315.37 T
+(CHANNEL_DOWN) 179.96 315.37 T
+(=) 273.51 315.37 T
+(0x10;) 302.29 315.37 T
+( //) 352.67 315.37 T
+(Power) 381.45 315.37 T
+(was) 424.63 315.37 T
+(lost) 453.41 315.37 T
+(on) 489.39 315.37 T
+(the) 510.98 315.37 T
+(communication) 539.76 315.37 T
+(device) 640.51 315.37 T
+1 14 Q
+(Bit) 112 621.67 T
+(Binary V) 137.11 621.67 T
+(alue) 187.25 621.67 T
+(Hex Constant) 218.56 621.67 T
+(7) 112 601.46 T
+(10000000) 137.11 601.46 T
+(0x80) 218.56 601.46 T
+(6) 112 584.88 T
+(01000000) 137.11 584.88 T
+(0x40) 218.56 584.88 T
+(5) 112 568.3 T
+(00100000) 137.11 568.3 T
+(0x20) 218.56 568.3 T
+(4) 112 551.72 T
+(00010000) 137.11 551.72 T
+(0x10) 218.56 551.72 T
+(3) 112 535.14 T
+(00001000) 137.11 535.14 T
+(0x08) 218.56 535.14 T
+(2) 112 518.56 T
+(00000100) 137.11 518.56 T
+(0x04) 218.56 518.56 T
+(1) 112 501.98 T
+(00000010) 137.11 501.98 T
+(0x02) 218.56 501.98 T
+(0) 112 485.4 T
+(00000001) 137.11 485.4 T
+(0x01) 218.56 485.4 T
+133.11 636 133.11 481.24 2 L
+V
+0.25 H
+0 Z
+N
+214.56 636 214.56 481.24 2 L
+V
+N
+108 614 299.12 614 2 L
+V
+N
+108 481.37 299.12 481.37 2 L
+V
+N
+FMENDPAGE
+%%EndPage: "243" 13
+%%Page: "244" 13
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(bit.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(244) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Bit V) 208.66 660 T
+(alues the Easy W) 286.34 660 T
+(ay) 547.34 660 T
+2 12 Q
+(const int) 108 432.59 T
+(ERROR =) 179.96 432.59 T
+(\0501<<0\051;) 295.1 432.59 T
+(//) 352.67 432.59 T
+(True) 374.25 432.59 T
+(if) 410.23 432.59 T
+(any) 431.82 432.59 T
+(error) 460.61 432.59 T
+(is) 503.78 432.59 T
+(set) 525.37 432.59 T
+(const int) 108 418.59 T
+(FRAMING_ERROR =) 179.96 418.59 T
+(\0501<<1\051;) 295.1 418.59 T
+(//) 352.67 418.59 T
+(A) 374.25 418.59 T
+(framing) 388.65 418.59 T
+(error) 446.21 418.59 T
+(occurred) 489.39 418.59 T
+(for) 554.16 418.59 T
+(this) 582.94 418.59 T
+(character) 618.92 418.59 T
+(const int) 108 404.59 T
+(PARITY_ERROR =) 179.96 404.59 T
+(\0501<<2\051;) 295.1 404.59 T
+(//) 352.67 404.59 T
+(Character) 374.25 404.59 T
+(had) 446.21 404.59 T
+(the) 475 404.59 T
+(wrong) 503.78 404.59 T
+(parity) 546.96 404.59 T
+(const int) 108 390.59 T
+(CARRIER_LOST =) 179.96 390.59 T
+(\0501<<3\051;) 295.1 390.59 T
+(//) 352.67 390.59 T
+(The) 374.25 390.59 T
+(carrier) 403.04 390.59 T
+(signal) 460.61 390.59 T
+(went) 510.98 390.59 T
+(down) 546.96 390.59 T
+(const int) 108 376.59 T
+(CHANNEL_DOWN =) 179.96 376.59 T
+(\0501<<4\051;) 295.1 376.59 T
+(//) 352.67 376.59 T
+(Power) 374.25 376.59 T
+(was) 417.43 376.59 T
+(lost) 446.21 376.59 T
+(on) 482.19 376.59 T
+(the) 503.78 376.59 T
+(communication) 532.57 376.59 T
+(device) 633.31 376.59 T
+1 14 Q
+(C++ Representation) 112 621.67 T
+(Base 2 Equivalent) 232.55 621.67 T
+(Result \050Base 2\051) 342.38 621.67 T
+(Bit Number) 436.65 621.67 T
+(1<<0) 112 601.46 T
+(00000001) 232.55 601.46 T
+1 11 Q
+(2) 288.52 597.96 T
+1 14 Q
+( << 0) 294.02 601.46 T
+(00000001) 342.38 601.46 T
+1 11 Q
+(2) 398.35 597.96 T
+1 14 Q
+(Bit 0) 436.65 601.46 T
+(1<<1) 112 582.03 T
+(00000001) 232.55 582.03 T
+1 11 Q
+(2) 288.52 578.53 T
+1 14 Q
+(<< 1) 296.76 582.03 T
+(00000010) 342.38 582.03 T
+1 11 Q
+(2) 398.35 578.53 T
+1 14 Q
+(Bit 1) 436.65 582.03 T
+(1<<2) 112 562.6 T
+(00000001) 232.55 562.6 T
+1 11 Q
+(2) 288.52 559.1 T
+1 14 Q
+( << 2) 294.02 562.6 T
+(00000100) 342.38 562.6 T
+1 11 Q
+(2) 398.35 559.1 T
+1 14 Q
+(Bit 2) 436.65 562.6 T
+(1<<3) 112 543.18 T
+(00000001) 232.55 543.18 T
+1 11 Q
+(2) 288.52 539.68 T
+1 14 Q
+(<< 3) 296.76 543.18 T
+(00001000) 342.38 543.18 T
+1 11 Q
+(2) 398.35 539.68 T
+1 14 Q
+(Bit 3) 436.65 543.18 T
+(1<<4) 112 523.75 T
+(00000001) 232.55 523.75 T
+1 11 Q
+(2) 288.52 520.25 T
+1 14 Q
+( << 4) 294.02 523.75 T
+(00010000) 342.38 523.75 T
+1 11 Q
+(2) 398.35 520.25 T
+1 14 Q
+(Bit 4) 436.65 523.75 T
+(1<<5) 112 504.32 T
+(00000001) 232.55 504.32 T
+1 11 Q
+(2) 288.52 500.82 T
+1 14 Q
+(<< 5) 296.76 504.32 T
+(00100000) 342.38 504.32 T
+1 11 Q
+(2) 398.35 500.82 T
+1 14 Q
+(Bit 5) 436.65 504.32 T
+(1<<6) 112 484.9 T
+(00000001) 232.55 484.9 T
+1 11 Q
+(2) 288.52 481.4 T
+1 14 Q
+( << 6) 294.02 484.9 T
+(01000000) 342.38 484.9 T
+1 11 Q
+(2) 398.35 481.4 T
+1 14 Q
+(Bit 6) 436.65 484.9 T
+(1<<7) 112 465.47 T
+(00000001) 232.55 465.47 T
+1 11 Q
+(2) 288.52 461.97 T
+1 14 Q
+(<< 7) 296.76 465.47 T
+(10000000) 342.38 465.47 T
+1 11 Q
+(2) 398.35 461.97 T
+1 14 Q
+(Bit 7) 436.65 465.47 T
+228.55 636 228.55 458.46 2 L
+V
+0.25 H
+0 Z
+N
+338.38 636 338.38 458.46 2 L
+V
+N
+432.65 636 432.65 458.46 2 L
+V
+N
+108 614 507.12 614 2 L
+V
+N
+108 458.59 507.12 458.59 2 L
+V
+N
+FMENDPAGE
+%%EndPage: "244" 14
+%%Page: "245" 14
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(bit.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(245) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Setting, T) 133.66 660 T
+(esting and Clearing a bit) 280.35 660 T
+3 18 Q
+(Setting) 108 612 T
+2 12 Q
+(char) 108 590 T
+(f) 165.57 590 T
+(lags) 172.76 590 T
+(=) 208.74 590 T
+(0;) 223.14 590 T
+(//) 251.92 590 T
+(start) 273.51 590 T
+(all) 316.68 590 T
+(f) 345.47 590 T
+(lags) 352.67 590 T
+(at) 388.65 590 T
+(0) 410.23 590 T
+(f) 136.78 562 T
+(lags) 143.98 562 T
+(|=) 179.96 562 T
+(CHANNEL_DOWN;) 201.55 562 T
+(//) 302.29 562 T
+(Channel) 323.88 562 T
+(just) 381.45 562 T
+(died) 417.43 562 T
+3 18 Q
+(T) 108 526 T
+(esting) 116.35 526 T
+2 12 Q
+(if) 136.78 504 T
+(\050\050f) 158.37 504 T
+(lags) 179.96 504 T
+(&) 215.94 504 T
+(ERROR\051) 230.33 504 T
+(!=) 280.7 504 T
+(0\051) 302.29 504 T
+(cerr << "Error) 165.57 490 T
+(f) 273.51 490 T
+(lag) 280.7 490 T
+(is) 309.49 490 T
+(set\134n";) 331.08 490 T
+(else) 136.78 476 T
+(cerr << "No) 165.57 462 T
+(error) 251.92 462 T
+(detected\134n";) 295.1 462 T
+3 18 Q
+(Clearing) 108 426 T
+2 12 Q
+(f) 136.78 404 T
+(lags) 143.98 404 T
+(&=) 179.96 404 T
+(~PARITY_ERROR;) 201.55 404 T
+(//) 309.49 404 T
+(Who) 331.08 404 T
+(cares) 359.86 404 T
+(about) 403.04 404 T
+(parity) 446.21 404 T
+1 14 Q
+(PARITY_ERROR) 112 375.46 T
+(00000100) 276.83 375.46 T
+(~) 112 358.88 T
+2 F
+(PARITY_ERROR) 119.57 358.88 T
+1 F
+(11111011) 276.83 358.88 T
+(flags) 112 342.3 T
+(00000101) 276.83 342.3 T
+(flags & ~PARITY_ERROR) 112 325.72 T
+(00000001) 276.83 325.72 T
+108 338.26 336.8 338.26 2 L
+V
+0.5 H
+0 Z
+N
+FMENDPAGE
+%%EndPage: "245" 15
+%%Page: "246" 15
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(bit.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(246) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Bitmapped Graphics) 235.5 660 T
+108 288 684 684 C
+108.75 288 683.25 648 C
+0 1 1 361 246 504 343 135.75 297 FMBEGINEPSF
+%%BeginDocument: /mount_c/book/cpp/teach.raw/slides/fig/C++.11.01.eps
+%%BoundingBox: 1 1 361 246
+/InitDictCount countdictstack def
+gsave
+save
+mark
+newpath
+/showpage {} def
+%%BoundingBox: 1 1 361 246
+/InitDictCount countdictstack def
+gsave
+save
+mark
+newpath
+/showpage {} def
+%%BoundingBox: 1 1 361 246
+/InitDictCount countdictstack def
+gsave
+save
+mark
+newpath
+/showpage {} def
+%%BoundingBox: 1 1 361 246
+/InitDictCount countdictstack def
+gsave
+save
+mark
+newpath
+/showpage {} def
+%%Title: C++.11.01
+%%Creator: Freehand 5.0
+%%CreationDate: 7/16/95 3:43 PM
+%%BoundingBox: 0 0 361 246
+%%FHPathName:cjr700:Active.Books:Practical.C++:C++.11.01
+%%FHPageNum:1
+%%DocumentSuppliedResources: procset Altsys_header 4 0
+%%ColorUsage: Color
+%%DocumentProcessColors: Cyan Magenta Yellow Black
+%%DocumentNeededResources: font Symbol
+%%+ font Helvetica
+%%DocumentFonts: Symbol
+%%+ Helvetica
+%%DocumentNeededFonts: Symbol
+%%+ Helvetica
+%%EndComments
+%%BeginAGDEmbeddedDoc: version 1.0
+%%EndAGDEmbeddedDoc
+%%BeginResource: procset Altsys_header 4 0
+userdict begin /AltsysDict 245 dict def end
+AltsysDict begin
+/bdf{bind def}bind def
+/xdf{exch def}bdf
+/defed{where{pop true}{false}ifelse}bdf
+/ndf{1 index where{pop pop pop}{dup xcheck{bind}if def}ifelse}bdf
+/d{setdash}bdf
+/h{closepath}bdf
+/H{}bdf
+/J{setlinecap}bdf
+/j{setlinejoin}bdf
+/M{setmiterlimit}bdf
+/n{newpath}bdf
+/N{newpath}bdf
+/q{gsave}bdf
+/Q{grestore}bdf
+/w{setlinewidth}bdf
+/sepdef{
+ dup where not
+ {
+AltsysSepDict
+ }
+ if 
+ 3 1 roll exch put
+}bdf
+/st{settransfer}bdf
+/colorimage defed /_rci xdf
+/_NXLevel2 defed { 
+ _NXLevel2 not {   
+/colorimage where {
+userdict eq {
+/_rci false def 
+} if
+} if
+ } if
+} if
+/md defed{ 
+ md type /dicttype eq {  
+/colorimage where { 
+md eq { 
+/_rci false def 
+}if
+}if
+/settransfer where {
+md eq {
+/st systemdict /settransfer get def
+}if
+}if
+ }if 
+}if
+/setstrokeadjust defed
+{
+ true setstrokeadjust
+ /C{curveto}bdf
+ /L{lineto}bdf
+ /m{moveto}bdf
+}
+{
+ /dr{transform .25 sub round .25 add 
+exch .25 sub round .25 add exch itransform}bdf
+ /C{dr curveto}bdf
+ /L{dr lineto}bdf
+ /m{dr moveto}bdf
+ /setstrokeadjust{pop}bdf 
+}ifelse
+/rectstroke defed /xt xdf
+xt {/yt save def} if
+/privrectpath { 
+ 4 -2 roll m
+ dtransform round exch round exch idtransform 
+ 2 copy 0 lt exch 0 lt xor
+ {dup 0 exch rlineto exch 0 rlineto neg 0 exch rlineto}
+ {exch dup 0 rlineto exch 0 exch rlineto neg 0 rlineto}
+ ifelse
+ closepath
+}bdf
+/rectclip{newpath privrectpath clip newpath}def
+/rectfill{gsave newpath privrectpath fill grestore}def
+/rectstroke{gsave newpath privrectpath stroke grestore}def
+xt {yt restore} if
+/_fonthacksave false def
+/currentpacking defed 
+{
+ /_bfh {/_fonthacksave currentpacking def false setpacking} bdf
+ /_efh {_fonthacksave setpacking} bdf
+}
+{
+ /_bfh {} bdf
+ /_efh {} bdf
+}ifelse
+/packedarray{array astore readonly}ndf
+/` 
+{ 
+ false setoverprint  
+ 
+ 
+ /-save0- save def
+ 5 index concat
+ pop
+ storerect left bottom width height rectclip
+ pop
+ 
+ userdict begin
+ 
+ /showpage {} def
+ 
+ 0 setgray 0 setlinecap 1 setlinewidth
+ 0 setlinejoin 10 setmiterlimit [] 0 setdash newpath
+ 
+} bdf
+/currentpacking defed{true setpacking}if
+/min{2 copy gt{exch}if pop}bdf
+/max{2 copy lt{exch}if pop}bdf
+/xformfont { currentfont exch makefont setfont } bdf
+/fhnumcolors 1 
+ statusdict begin
+/processcolors defed 
+{
+pop processcolors
+}
+{
+/deviceinfo defed {
+deviceinfo /Colors known {
+pop deviceinfo /Colors get
+} if
+} if
+} ifelse
+ end 
+def
+/printerRes 
+ gsave
+ matrix defaultmatrix setmatrix
+ 72 72 dtransform
+ abs exch abs
+ max
+ grestore
+ def
+/graycalcs
+[
+ {Angle Frequency}   
+ {GrayAngle GrayFrequency} 
+ {0 Width Height matrix defaultmatrix idtransform 
+dup mul exch dup mul add sqrt 72 exch div} 
+ {0 GrayWidth GrayHeight matrix defaultmatrix idtransform 
+dup mul exch dup mul add sqrt 72 exch div} 
+] def
+/calcgraysteps {
+ forcemaxsteps
+ {
+maxsteps
+ }
+ {
+/currenthalftone defed
+{currenthalftone /dicttype eq}{false}ifelse
+{
+currenthalftone begin
+HalftoneType 4 le
+{graycalcs HalftoneType 1 sub get exec}
+{
+HalftoneType 5 eq
+{
+Default begin
+{graycalcs HalftoneType 1 sub get exec}
+end
+}
+{0 60} 
+ifelse
+}
+ifelse
+end
+}
+{
+currentscreen pop exch 
+}
+ifelse
+ 
+printerRes 300 max exch div exch 
+2 copy 
+sin mul round dup mul 
+3 1 roll 
+cos mul round dup mul 
+add 1 add 
+dup maxsteps gt {pop maxsteps} if 
+ }
+ ifelse
+} bdf
+/nextrelease defed { 
+ /languagelevel defed not {    
+/framebuffer defed { 
+0 40 string framebuffer 9 1 roll 8 {pop} repeat
+dup 516 eq exch 520 eq or
+{
+/fhnumcolors 3 def
+/currentscreen {60 0 {pop pop 1}}bdf
+/calcgraysteps {maxsteps} bdf
+}if
+}if
+ }if
+}if
+fhnumcolors 1 ne {
+ /calcgraysteps {maxsteps} bdf
+} if
+/currentpagedevice defed {
+ 
+ 
+ currentpagedevice /PreRenderingEnhance known
+ {
+currentpagedevice /PreRenderingEnhance get
+{
+/calcgraysteps 
+{
+forcemaxsteps 
+{maxsteps}
+{256 maxsteps min}
+ifelse
+} def
+} if
+ } if
+} if
+/gradfrequency 144 def
+printerRes 1000 lt {
+ /gradfrequency 72 def
+} if
+/adjnumsteps {
+ 
+ dup dtransform abs exch abs max  
+ 
+ printerRes div       
+ 
+ gradfrequency mul      
+ round        
+ 5 max       
+ min        
+}bdf
+/goodsep {
+ spots exch get 4 get dup sepname eq exch (_vc_Registration) eq or
+}bdf
+/BeginGradation defed
+{/bb{BeginGradation}bdf}
+{/bb{}bdf}
+ifelse
+/EndGradation defed
+{/eb{EndGradation}bdf}
+{/eb{}bdf}
+ifelse
+/bottom -0 def 
+/delta -0 def 
+/frac -0 def 
+/height -0 def 
+/left -0 def 
+/numsteps1 -0 def 
+/radius -0 def 
+/right -0 def 
+/top -0 def 
+/width -0 def 
+/xt -0 def 
+/yt -0 def 
+/df currentflat def 
+/tempstr 1 string def 
+/clipflatness currentflat def 
+/inverted? 
+ 0 currenttransfer exec .5 ge def
+/tc1 [0 0 0 1] def 
+/tc2 [0 0 0 1] def 
+/storerect{/top xdf /right xdf /bottom xdf /left xdf 
+/width right left sub def /height top bottom sub def}bdf
+/concatprocs{
+ systemdict /packedarray known 
+ {dup type /packedarraytype eq 2 index type /packedarraytype eq or}{false}ifelse
+ { 
+/proc2 exch cvlit def /proc1 exch cvlit def
+proc1 aload pop proc2 aload pop
+proc1 length proc2 length add packedarray cvx
+ }
+ { 
+/proc2 exch cvlit def /proc1 exch cvlit def
+/newproc proc1 length proc2 length add array def
+newproc 0 proc1 putinterval newproc proc1 length proc2 putinterval
+newproc cvx
+ }ifelse
+}bdf
+/i{dup 0 eq
+ {pop df dup} 
+ {dup} ifelse 
+ /clipflatness xdf setflat
+}bdf
+version cvr 38.0 le
+{/setrgbcolor{
+currenttransfer exec 3 1 roll
+currenttransfer exec 3 1 roll
+currenttransfer exec 3 1 roll
+setrgbcolor}bdf}if
+/vms {/vmsv save def} bdf
+/vmr {vmsv restore} bdf
+/vmrs{vmsv restore /vmsv save def}bdf
+/eomode{ 
+ {/filler /eofill load def /clipper /eoclip load def}
+ {/filler /fill load def /clipper /clip load def}
+ ifelse
+}bdf
+/normtaper{}bdf
+/logtaper{9 mul 1 add log}bdf
+/CD{
+ /NF exch def 
+ {    
+exch dup 
+/FID ne 1 index/UniqueID ne and
+{exch NF 3 1 roll put}
+{pop pop}
+ifelse
+ }forall 
+ NF
+}bdf
+/MN{
+ 1 index length   
+ /Len exch def 
+ dup length Len add  
+ string dup    
+ Len     
+ 4 -1 roll    
+ putinterval   
+ dup     
+ 0      
+ 4 -1 roll   
+ putinterval   
+}bdf
+/RC{4 -1 roll /ourvec xdf 256 string cvs(|______)anchorsearch
+ {1 index MN cvn/NewN exch def cvn
+ findfont dup maxlength dict CD dup/FontName NewN put dup
+ /Encoding ourvec put NewN exch definefont pop}{pop}ifelse}bdf
+/RF{ 
+ dup      
+ FontDirectory exch   
+ known     
+ {pop 3 -1 roll pop}  
+ {RC}
+ ifelse
+}bdf
+/FF{dup 256 string cvs(|______)exch MN cvn dup FontDirectory exch known
+ {exch pop findfont 3 -1 roll pop}
+ {pop dup findfont dup maxlength dict CD dup dup
+ /Encoding exch /Encoding get 256 array copy 7 -1 roll 
+ {3 -1 roll dup 4 -2 roll put}forall put definefont}
+ ifelse}bdf
+/RFJ{ 
+ dup      
+ FontDirectory exch   
+ known     
+ {pop 3 -1 roll pop  
+ FontDirectory /Ryumin-Light-83pv-RKSJ-H known 
+ {pop pop /Ryumin-Light-83pv-RKSJ-H dup}if  
+ }      
+ {RC}
+ ifelse
+}bdf
+/FFJ{dup 256 string cvs(|______)exch MN cvn dup FontDirectory exch known
+ {exch pop findfont 3 -1 roll pop}
+ {pop
+dup FontDirectory exch known not 
+ {FontDirectory /Ryumin-Light-83pv-RKSJ-H known 
+{pop /Ryumin-Light-83pv-RKSJ-H}if 
+ }if            
+ dup findfont dup maxlength dict CD dup dup
+ /Encoding exch /Encoding get 256 array copy 7 -1 roll 
+ {3 -1 roll dup 4 -2 roll put}forall put definefont}
+ ifelse}bdf
+/fps{
+ currentflat   
+ exch     
+ dup 0 le{pop 1}if 
+ {
+dup setflat 3 index stopped
+{1.3 mul dup 3 index gt{pop setflat pop pop stop}if} 
+{exit} 
+ifelse
+ }loop 
+ pop setflat pop pop
+}bdf
+/fp{100 currentflat fps}bdf
+/clipper{clip}bdf 
+/W{/clipper load 100 clipflatness dup setflat fps}bdf
+userdict begin /BDFontDict 29 dict def end
+BDFontDict begin
+/bu{}def
+/bn{}def
+/setTxMode{av 70 ge{pop}if pop}def
+/gm{m}def
+/show{pop}def
+/gr{pop}def
+/fnt{pop pop pop}def
+/fs{pop}def
+/fz{pop}def
+/lin{pop pop}def
+/:M {pop pop} def
+/sf {pop} def
+/S {pop} def
+/@b {pop pop pop pop pop pop pop pop} def
+/_bdsave /save load def
+/_bdrestore /restore load def
+/save { dup /fontsave eq {null} {_bdsave} ifelse } def
+/restore { dup null eq { pop } { _bdrestore } ifelse } def
+/fontsave null def
+end
+/MacVec 256 array def 
+MacVec 0 /Helvetica findfont
+/Encoding get 0 128 getinterval putinterval
+MacVec 127 /DEL put MacVec 16#27 /quotesingle put MacVec 16#60 /grave put
+/NUL/SOH/STX/ETX/EOT/ENQ/ACK/BEL/BS/HT/LF/VT/FF/CR/SO/SI
+/DLE/DC1/DC2/DC3/DC4/NAK/SYN/ETB/CAN/EM/SUB/ESC/FS/GS/RS/US
+MacVec 0 32 getinterval astore pop
+/Adieresis/Aring/Ccedilla/Eacute/Ntilde/Odieresis/Udieresis/aacute
+/agrave/acircumflex/adieresis/atilde/aring/ccedilla/eacute/egrave
+/ecircumflex/edieresis/iacute/igrave/icircumflex/idieresis/ntilde/oacute
+/ograve/ocircumflex/odieresis/otilde/uacute/ugrave/ucircumflex/udieresis
+/dagger/degree/cent/sterling/section/bullet/paragraph/germandbls
+/registered/copyright/trademark/acute/dieresis/notequal/AE/Oslash
+/infinity/plusminus/lessequal/greaterequal/yen/mu/partialdiff/summation
+/product/pi/integral/ordfeminine/ordmasculine/Omega/ae/oslash 
+/questiondown/exclamdown/logicalnot/radical/florin/approxequal/Delta/guillemotleft
+/guillemotright/ellipsis/nbspace/Agrave/Atilde/Otilde/OE/oe
+/endash/emdash/quotedblleft/quotedblright/quoteleft/quoteright/divide/lozenge
+/ydieresis/Ydieresis/fraction/currency/guilsinglleft/guilsinglright/fi/fl
+/daggerdbl/periodcentered/quotesinglbase/quotedblbase
+/perthousand/Acircumflex/Ecircumflex/Aacute
+/Edieresis/Egrave/Iacute/Icircumflex/Idieresis/Igrave/Oacute/Ocircumflex
+/apple/Ograve/Uacute/Ucircumflex/Ugrave/dotlessi/circumflex/tilde
+/macron/breve/dotaccent/ring/cedilla/hungarumlaut/ogonek/caron
+MacVec 128 128 getinterval astore pop
+end %. AltsysDict
+%%EndResource
+%%EndProlog
+%%BeginSetup
+AltsysDict begin
+_bfh
+%%IncludeResource: font Symbol
+_efh
+0 dict dup begin
+end 
+/f0 /Symbol FF def
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+MacVec 256 array copy
+/f1 /|______Helvetica dup RF findfont def
+end %. AltsysDict
+%%EndSetup
+AltsysDict begin 
+/onlyk4{false}ndf
+/ccmyk{dup 5 -1 roll sub 0 max exch}ndf
+/cmyk2gray{
+ 4 -1 roll 0.3 mul 4 -1 roll 0.59 mul 4 -1 roll 0.11 mul
+ add add add 1 min neg 1 add
+}bdf
+/setcmykcolor{1 exch sub ccmyk ccmyk ccmyk pop setrgbcolor}ndf
+/maxcolor { 
+ max max max  
+} ndf
+/maxspot {
+ pop
+} ndf
+/setcmykcoloroverprint{4{dup -1 eq{pop 0}if 4 1 roll}repeat setcmykcolor}ndf
+/findcmykcustomcolor{5 packedarray}ndf
+/setcustomcolor{exch aload pop pop 4{4 index mul 4 1 roll}repeat setcmykcolor pop}ndf
+/setseparationgray{setgray}ndf
+/setoverprint{pop}ndf 
+/currentoverprint false ndf
+/cmykbufs2gray{
+ 0 1 2 index length 1 sub
+ { 
+4 index 1 index get 0.3 mul 
+4 index 2 index get 0.59 mul 
+4 index 3 index get 0.11 mul 
+4 index 4 index get 
+add add add cvi 255 min
+255 exch sub
+2 index 3 1 roll put
+ }for
+ 4 1 roll pop pop pop
+}bdf
+/colorimage{
+ pop pop
+ [
+5 -1 roll/exec cvx 
+6 -1 roll/exec cvx 
+7 -1 roll/exec cvx 
+8 -1 roll/exec cvx
+/cmykbufs2gray cvx
+ ]cvx 
+ image
+}
+version cvr 47.1 le 
+statusdict /product get (Lino) anchorsearch{pop pop true}{pop false}ifelse
+and{userdict begin bdf end}{ndf}ifelse
+fhnumcolors 1 ne {/yt save def} if
+/customcolorimage{
+ aload pop
+ (_vc_Registration) eq 
+ {
+pop pop pop pop separationimage
+ }
+ {
+/ik xdf /iy xdf /im xdf /ic xdf
+ic im iy ik cmyk2gray /xt xdf
+currenttransfer
+{dup 1.0 exch sub xt mul add}concatprocs
+st 
+image
+ }
+ ifelse
+}ndf
+fhnumcolors 1 ne {yt restore} if
+fhnumcolors 3 ne {/yt save def} if
+/customcolorimage{
+ aload pop 
+ (_vc_Registration) eq 
+ {
+pop pop pop pop separationimage
+ }
+ {
+/ik xdf /iy xdf /im xdf /ic xdf
+1.0 dup ic ik add min sub 
+1.0 dup im ik add min sub 
+1.0 dup iy ik add min sub 
+/ic xdf /iy xdf /im xdf
+currentcolortransfer
+4 1 roll 
+{dup 1.0 exch sub ic mul add}concatprocs 4 1 roll 
+{dup 1.0 exch sub iy mul add}concatprocs 4 1 roll 
+{dup 1.0 exch sub im mul add}concatprocs 4 1 roll 
+setcolortransfer
+{/dummy xdf dummy}concatprocs{dummy}{dummy}true 3 colorimage
+ }
+ ifelse
+}ndf
+fhnumcolors 3 ne {yt restore} if
+fhnumcolors 4 ne {/yt save def} if
+/customcolorimage{
+ aload pop
+ (_vc_Registration) eq 
+ {
+pop pop pop pop separationimage
+ }
+ {
+/ik xdf /iy xdf /im xdf /ic xdf
+currentcolortransfer
+{1.0 exch sub ik mul ik sub 1 add}concatprocs 4 1 roll
+{1.0 exch sub iy mul iy sub 1 add}concatprocs 4 1 roll
+{1.0 exch sub im mul im sub 1 add}concatprocs 4 1 roll
+{1.0 exch sub ic mul ic sub 1 add}concatprocs 4 1 roll
+setcolortransfer
+{/dummy xdf dummy}concatprocs{dummy}{dummy}{dummy}
+true 4 colorimage
+ }
+ ifelse
+}ndf
+fhnumcolors 4 ne {yt restore} if
+/separationimage{image}ndf
+/newcmykcustomcolor{6 packedarray}ndf
+/inkoverprint false ndf
+/setinkoverprint{pop}ndf 
+/setspotcolor { 
+ spots exch get
+ dup 4 get (_vc_Registration) eq
+ {pop 1 exch sub setseparationgray}
+ {0 5 getinterval exch setcustomcolor}
+ ifelse
+}ndf
+/currentcolortransfer{currenttransfer dup dup dup}ndf
+/setcolortransfer{st pop pop pop}ndf
+/fas{}ndf
+/sas{}ndf
+/fhsetspreadsize{pop}ndf
+/filler{fill}bdf 
+/F{gsave {filler}fp grestore}bdf
+/f{closepath F}bdf
+/S{gsave {stroke}fp grestore}bdf
+/s{closepath S}bdf
+/bc4 [0 0 0 0] def 
+/_lfp4 {
+ /iosv inkoverprint def
+ /cosv currentoverprint def
+ /yt xdf       
+ /xt xdf       
+ /ang xdf      
+ storerect
+ /taperfcn xdf
+ /k2 xdf /y2 xdf /m2 xdf /c2 xdf
+ /k1 xdf /y1 xdf /m1 xdf /c1 xdf
+ c1 c2 sub abs
+ m1 m2 sub abs
+ y1 y2 sub abs
+ k1 k2 sub abs
+ maxcolor      
+ calcgraysteps mul abs round  
+ height abs adjnumsteps   
+ dup 2 lt {pop 1} if    
+ 1 sub /numsteps1 xdf
+ currentflat mark    
+ currentflat clipflatness  
+ /delta top bottom sub numsteps1 1 add div def 
+ /right right left sub def  
+ /botsv top delta sub def  
+ {
+{
+W
+xt yt translate 
+ang rotate
+xt neg yt neg translate 
+dup setflat 
+/bottom botsv def
+0 1 numsteps1 
+{
+numsteps1 dup 0 eq {pop 0.5 } { div } ifelse 
+taperfcn /frac xdf
+bc4 0 c2 c1 sub frac mul c1 add put
+bc4 1 m2 m1 sub frac mul m1 add put
+bc4 2 y2 y1 sub frac mul y1 add put
+bc4 3 k2 k1 sub frac mul k1 add put
+bc4 vc
+1 index setflat 
+{ 
+mark {newpath left bottom right delta rectfill}stopped
+{cleartomark exch 1.3 mul dup setflat exch 2 copy gt{stop}if}
+{cleartomark exit}ifelse
+}loop
+/bottom bottom delta sub def
+}for
+}
+gsave stopped grestore
+{exch pop 2 index exch 1.3 mul dup 100 gt{cleartomark setflat stop}if}
+{exit}ifelse
+ }loop
+ cleartomark setflat
+ iosv setinkoverprint
+ cosv setoverprint
+}bdf
+/bcs [0 0] def 
+/_lfs4 {
+ /iosv inkoverprint def
+ /cosv currentoverprint def
+ /yt xdf       
+ /xt xdf       
+ /ang xdf      
+ storerect
+ /taperfcn xdf
+ /tint2 xdf      
+ /tint1 xdf      
+ bcs exch 1 exch put    
+ tint1 tint2 sub abs    
+ bcs 1 get maxspot    
+ calcgraysteps mul abs round  
+ height abs adjnumsteps   
+ dup 2 lt {pop 2} if    
+ 1 sub /numsteps1 xdf
+ currentflat mark    
+ currentflat clipflatness  
+ /delta top bottom sub numsteps1 1 add div def 
+ /right right left sub def  
+ /botsv top delta sub def  
+ {
+{
+W
+xt yt translate 
+ang rotate
+xt neg yt neg translate 
+dup setflat 
+/bottom botsv def
+0 1 numsteps1 
+{
+numsteps1 div taperfcn /frac xdf
+bcs 0
+1.0 tint2 tint1 sub frac mul tint1 add sub
+put bcs vc
+1 index setflat 
+{ 
+mark {newpath left bottom right delta rectfill}stopped
+{cleartomark exch 1.3 mul dup setflat exch 2 copy gt{stop}if}
+{cleartomark exit}ifelse
+}loop
+/bottom bottom delta sub def
+}for
+}
+gsave stopped grestore
+{exch pop 2 index exch 1.3 mul dup 100 gt{cleartomark setflat stop}if}
+{exit}ifelse
+ }loop
+ cleartomark setflat
+ iosv setinkoverprint
+ cosv setoverprint
+}bdf
+/_rfs4 {
+ /iosv inkoverprint def
+ /cosv currentoverprint def
+ /tint2 xdf      
+ /tint1 xdf      
+ bcs exch 1 exch put    
+ /radius xdf      
+ /yt xdf       
+ /xt xdf       
+ tint1 tint2 sub abs    
+ bcs 1 get maxspot    
+ calcgraysteps mul abs round  
+ radius abs adjnumsteps   
+ dup 2 lt {pop 2} if    
+ 1 sub /numsteps1 xdf
+ radius numsteps1 div 2 div /halfstep xdf 
+ currentflat mark    
+ currentflat clipflatness  
+ {
+{
+dup setflat 
+W 
+0 1 numsteps1 
+{
+dup /radindex xdf
+numsteps1 div /frac xdf
+bcs 0
+tint2 tint1 sub frac mul tint1 add
+put bcs vc
+1 index setflat 
+{ 
+newpath mark xt yt radius 1 frac sub mul halfstep add 0 360
+{ arc
+radindex numsteps1 ne 
+{
+xt yt 
+radindex 1 add numsteps1 
+div 1 exch sub 
+radius mul halfstep add
+dup xt add yt moveto 
+360 0 arcn 
+} if
+fill
+}stopped
+{cleartomark exch 1.3 mul dup setflat exch 2 copy gt{stop}if}
+{cleartomark exit}ifelse
+}loop
+}for
+}
+gsave stopped grestore
+{exch pop 2 index exch 1.3 mul dup 100 gt{cleartomark setflat stop}if}
+{exit}ifelse
+ }loop
+ cleartomark setflat
+ iosv setinkoverprint
+ cosv setoverprint
+}bdf
+/_rfp4 {
+ /iosv inkoverprint def
+ /cosv currentoverprint def
+ /k2 xdf /y2 xdf /m2 xdf /c2 xdf
+ /k1 xdf /y1 xdf /m1 xdf /c1 xdf
+ /radius xdf      
+ /yt xdf       
+ /xt xdf       
+ c1 c2 sub abs
+ m1 m2 sub abs
+ y1 y2 sub abs
+ k1 k2 sub abs
+ maxcolor      
+ calcgraysteps mul abs round  
+ radius abs adjnumsteps   
+ dup 2 lt {pop 1} if    
+ 1 sub /numsteps1 xdf
+ radius numsteps1 dup 0 eq {pop} {div} ifelse 
+ 2 div /halfstep xdf 
+ currentflat mark    
+ currentflat clipflatness  
+ {
+{
+dup setflat 
+W 
+0 1 numsteps1 
+{
+dup /radindex xdf
+numsteps1 dup 0 eq {pop 0.5 } { div } ifelse 
+/frac xdf
+bc4 0 c2 c1 sub frac mul c1 add put
+bc4 1 m2 m1 sub frac mul m1 add put
+bc4 2 y2 y1 sub frac mul y1 add put
+bc4 3 k2 k1 sub frac mul k1 add put
+bc4 vc
+1 index setflat 
+{ 
+newpath mark xt yt radius 1 frac sub mul halfstep add 0 360
+{ arc
+radindex numsteps1 ne 
+{
+xt yt 
+radindex 1 add 
+numsteps1 dup 0 eq {pop} {div} ifelse 
+1 exch sub 
+radius mul halfstep add
+dup xt add yt moveto 
+360 0 arcn 
+} if
+fill
+}stopped
+{cleartomark exch 1.3 mul dup setflat exch 2 copy gt{stop}if}
+{cleartomark exit}ifelse
+}loop
+}for
+}
+gsave stopped grestore
+{exch pop 2 index exch 1.3 mul dup 100 gt{cleartomark setflat stop}if}
+{exit}ifelse
+ }loop
+ cleartomark setflat
+ iosv setinkoverprint
+ cosv setoverprint
+}bdf
+/lfp4{_lfp4}ndf
+/lfs4{_lfs4}ndf
+/rfs4{_rfs4}ndf
+/rfp4{_rfp4}ndf
+/cvc [0 0 0 1] def 
+/vc{
+ AltsysDict /cvc 2 index put 
+ aload length 4 eq
+ {setcmykcolor}
+ {setspotcolor}
+ ifelse
+}bdf 
+/origmtx matrix currentmatrix def
+/ImMatrix matrix currentmatrix def
+0 setseparationgray
+/imgr {0 0 540 684 } def 
+/bleed 0 def 
+/clpr {0 0 540 684 } def 
+/xs 1 def 
+/ys 1 def 
+/botx 0 def 
+/overlap 0 def 
+/wdist 18 def 
+0 2 mul fhsetspreadsize 
+0 0 ne {/df 0 def /clipflatness 0 def} if 
+/maxsteps 256 def 
+/forcemaxsteps false def 
+-35 -71 translate
+/currentpacking defed{false setpacking}if 
+/spots[
+1 0 0 0 (Process Cyan) false newcmykcustomcolor
+0 1 0 0 (Process Magenta) false newcmykcustomcolor
+0 0 1 0 (Process Yellow) false newcmykcustomcolor
+0 0 0 1 (Process Black) false newcmykcustomcolor
+]def
+/textopf false def
+/curtextmtx{}def
+/otw .25 def
+/msf{dup/curtextmtx xdf makefont setfont}bdf
+/makesetfont/msf load def
+/curtextheight{.707104 .707104 curtextmtx dtransform
+ dup mul exch dup mul add sqrt}bdf
+/ta2{ 
+tempstr 2 index gsave exec grestore 
+cwidth cheight rmoveto 
+4 index eq{5 index 5 index rmoveto}if 
+2 index 2 index rmoveto 
+}bdf
+/ta{exch systemdict/cshow known
+{{/cheight xdf/cwidth xdf tempstr 0 2 index put ta2}exch cshow} 
+{{tempstr 0 2 index put tempstr stringwidth/cheight xdf/cwidth xdf ta2}forall} 
+ifelse 6{pop}repeat}bdf
+/sts{/textopf currentoverprint def vc setoverprint
+/ts{awidthshow}def exec textopf setoverprint}bdf
+/stol{/xt currentlinewidth def 
+ setlinewidth vc newpath 
+ /ts{{false charpath stroke}ta}def exec 
+ xt setlinewidth}bdf 
+ 
+/strk{/textopf currentoverprint def vc setoverprint
+ /ts{{false charpath stroke}ta}def exec 
+ textopf setoverprint
+ }bdf 
+n
+[] 0 d
+3.863708 M
+1 w
+0 j
+0 J
+false setoverprint
+0 i
+false eomode
+[0 0 0 1] vc
+vms
+36.1115 316.4153 m
+396.1115 316.4153 L
+396.1115 71.6153 L
+36.1115 71.6153 L
+36.1115 316.4153 L
+0.5 w
+3.863693 M
+s 
+n
+bb
+157.4068 302.0153 m
+157.4068 100.416 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+171.8095 302.0153 m
+171.8095 100.416 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+186.2059 302.0153 m
+186.2059 100.416 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+200.6055 302.0153 m
+200.6055 100.416 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+215.0081 302.0153 m
+215.0081 100.416 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+229.4077 302.0153 m
+229.4077 100.416 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+243.8042 302.0153 m
+243.8042 100.416 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+258.2068 302.0153 m
+258.2068 100.416 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+272.6064 302.0153 m
+272.6064 100.416 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+287.0059 302.0153 m
+287.0059 100.416 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+301.4055 302.0153 m
+301.4055 100.416 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+315.8051 302.0153 m
+315.8051 100.416 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+330.2046 302.0153 m
+330.2046 100.416 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+344.6073 302.0153 m
+344.6073 100.416 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+359.0068 302.0153 m
+359.0068 100.416 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+eb
+bb
+359.0065 302.0153 m
+157.4072 302.0153 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+359.0065 287.6127 m
+157.4072 287.6127 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+359.0065 273.2162 m
+157.4072 273.2162 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+vmrs
+359.0065 258.8167 m
+157.4072 258.8167 L
+0.5 w
+3.863693 M
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+359.0065 244.414 m
+157.4072 244.414 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+359.0065 230.0145 m
+157.4072 230.0145 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+359.0065 215.618 m
+157.4072 215.618 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+359.0065 201.2153 m
+157.4072 201.2153 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+359.0065 186.8158 m
+157.4072 186.8158 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+359.0065 172.4162 m
+157.4072 172.4162 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+359.0065 158.0166 m
+157.4072 158.0166 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+359.0065 143.6171 m
+157.4072 143.6171 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+359.0065 129.2175 m
+157.4072 129.2175 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+359.0065 114.8149 m
+157.4072 114.8149 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+359.0065 100.4153 m
+157.4072 100.4153 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+eb
+true eomode
+257.9592 84.289 m
+258.4545 84.289 L
+258.4545 84.2851 L
+257.9592 84.2851 L
+257.9592 84.289 L
+f 
+0.9999 w
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+257.9592 113.089 m
+258.4545 113.089 L
+258.4545 113.0851 L
+257.9592 113.0851 L
+257.9592 113.089 L
+f 
+0.5 w
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+258.2068 302.0153 m
+258.2068 100.416 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+258.2068 302.0153 m
+258.2068 100.416 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+258.2068 302.0153 m
+258.2068 100.416 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+258.2068 302.0153 m
+258.2068 100.416 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+258.2068 302.0153 m
+258.2068 100.416 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+vmrs
+true eomode
+257.9592 84.289 m
+258.4545 84.289 L
+258.4545 84.2851 L
+257.9592 84.2851 L
+257.9592 84.289 L
+f 
+0.5 w
+3.863693 M
+true setoverprint
+S 
+false setoverprint
+n
+257.9592 84.289 m
+258.4545 84.289 L
+258.4545 84.2851 L
+257.9592 84.2851 L
+257.9592 84.289 L
+[0 0 0 0]  vc
+f 
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+257.9592 84.289 m
+258.4545 84.289 L
+258.4545 84.2851 L
+257.9592 84.2851 L
+257.9592 84.289 L
+[0 0 0 1]  vc
+f 
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+false eomode
+301.4068 143.6153 m
+301.4068 158.0153 L
+315.8068 158.0153 L
+315.8068 186.8153 L
+287.0068 186.8153 L
+287.0068 172.4153 L
+272.6068 172.4153 L
+272.6068 143.6153 L
+301.4068 143.6153 L
+h
+243.8068 230.077 m
+243.8068 258.8153 L
+215.0068 258.8153 L
+215.0068 244.4153 L
+200.6068 244.4153 L
+200.6068 215.6153 L
+229.4068 215.6153 L
+229.4068 230.077 L
+243.8068 230.077 L
+h
+272.6068 215.6153 m
+243.8068 215.6153 L
+243.8068 186.8153 L
+272.6068 186.8153 L
+272.6068 215.6153 L
+h
+315.8068 215.6153 m
+315.8068 244.4153 L
+301.4068 244.4153 L
+301.4068 258.8153 L
+272.6068 258.8153 L
+272.6068 230.0153 L
+287.0068 230.0153 L
+287.0068 215.6153 L
+315.8068 215.6153 L
+h
+315.8068 244.4153 m
+330.2068 244.4153 L
+330.2068 215.6153 L
+359.0068 215.6153 L
+359.0068 186.8153 L
+330.061 186.8153 L
+330.061 158.0153 L
+315.8068 158.0153 L
+315.8068 143.6153 L
+301.4068 143.6153 L
+301.4068 129.2153 L
+272.6068 129.2153 L
+272.6068 100.4153 L
+243.8068 100.4153 L
+243.8068 129.2153 L
+215.0068 129.2153 L
+215.0068 143.652 L
+243.8068 143.652 L
+243.8068 172.4153 L
+229.4068 172.4153 L
+229.4068 186.8153 L
+200.6068 186.8153 L
+200.6068 158.0153 L
+215.0684 158.0153 L
+215.0684 143.7461 L
+200.6068 143.7461 L
+200.6068 158.0153 L
+186.2068 158.0153 L
+186.2068 186.8153 L
+157.4068 186.8153 L
+157.4068 215.6153 L
+186.2068 215.6153 L
+186.2068 244.4153 L
+200.6068 244.4153 L
+200.6068 258.8153 L
+215.0068 258.8153 L
+215.0068 273.2153 L
+243.8068 273.2153 L
+243.8068 302.0153 L
+272.6068 302.0153 L
+272.6068 273.2153 L
+301.4068 273.2153 L
+301.4068 258.8153 L
+315.8068 258.8153 L
+315.8068 244.4153 L
+f 
+q
+W
+n
+vms
+bb
+157.4068 302.0153 m
+157.4068 100.416 L
+[0 0 0 0]  vc
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+171.8095 302.0153 m
+171.8095 100.416 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+186.2059 302.0153 m
+186.2059 100.416 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+200.6055 302.0153 m
+200.6055 100.416 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+215.0081 302.0153 m
+215.0081 100.416 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+229.4077 302.0153 m
+229.4077 100.416 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+243.8042 302.0153 m
+243.8042 100.416 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+258.2068 302.0153 m
+258.2068 100.416 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+272.6064 302.0153 m
+272.6064 100.416 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+287.0059 302.0153 m
+287.0059 100.416 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+301.4055 302.0153 m
+301.4055 100.416 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+315.8051 302.0153 m
+315.8051 100.416 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+330.2046 302.0153 m
+330.2046 100.416 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+344.6073 302.0153 m
+344.6073 100.416 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+359.0068 302.0153 m
+359.0068 100.416 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+eb
+bb
+359.0062 302.0153 m
+157.4068 302.0153 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+359.0062 287.6127 m
+157.4068 287.6127 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+359.0062 273.2162 m
+157.4068 273.2162 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+359.0062 258.8167 m
+157.4068 258.8167 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+vmrs
+359.0062 244.414 m
+157.4068 244.414 L
+[0 0 0 0]  vc
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+359.0062 230.0145 m
+157.4068 230.0145 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+359.0062 215.618 m
+157.4068 215.618 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+359.0062 201.2153 m
+157.4068 201.2153 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+359.0062 186.8158 m
+157.4068 186.8158 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+359.0062 172.4162 m
+157.4068 172.4162 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+359.0062 158.0166 m
+157.4068 158.0166 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+359.0062 143.6171 m
+157.4068 143.6171 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+359.0062 129.2175 m
+157.4068 129.2175 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+359.0062 114.8149 m
+157.4068 114.8149 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+359.0062 100.4153 m
+157.4068 100.4153 L
+[2 2 ] 0 d
+S 
+[] 0 d
+n
+eb
+vmr
+Q
+n
+96.6818 194.0153 m
+96.6818 195.8153 L
+98.4818 195.8153 L
+98.4818 199.4153 L
+94.8818 199.4153 L
+94.8818 197.6153 L
+93.0818 197.6153 L
+93.0818 194.0153 L
+96.6818 194.0153 L
+h
+89.4818 204.823 m
+89.4818 208.4153 L
+85.8818 208.4153 L
+85.8818 206.6153 L
+84.0818 206.6153 L
+84.0818 203.0153 L
+87.6818 203.0153 L
+87.6818 204.823 L
+89.4818 204.823 L
+h
+93.0818 203.0153 m
+89.4818 203.0153 L
+89.4818 199.4153 L
+93.0818 199.4153 L
+93.0818 203.0153 L
+h
+98.4818 203.0153 m
+98.4818 206.6153 L
+96.6818 206.6153 L
+96.6818 208.4153 L
+93.0818 208.4153 L
+93.0818 204.8153 L
+94.8818 204.8153 L
+94.8818 203.0153 L
+98.4818 203.0153 L
+h
+98.4818 206.6153 m
+100.2818 206.6153 L
+100.2818 203.0153 L
+103.8818 203.0153 L
+103.8818 199.4153 L
+100.2636 199.4153 L
+100.2636 195.8153 L
+98.4818 195.8153 L
+98.4818 194.0153 L
+96.6818 194.0153 L
+96.6818 192.2153 L
+93.0818 192.2153 L
+93.0818 188.6153 L
+89.4818 188.6153 L
+89.4818 192.2153 L
+85.8818 192.2153 L
+85.8818 194.0199 L
+89.4818 194.0199 L
+89.4818 197.6153 L
+87.6818 197.6153 L
+87.6818 199.4153 L
+84.0818 199.4153 L
+84.0818 195.8153 L
+85.8895 195.8153 L
+85.8895 194.0317 L
+84.0818 194.0317 L
+84.0818 195.8153 L
+82.2818 195.8153 L
+82.2818 199.4153 L
+78.6818 199.4153 L
+78.6818 203.0153 L
+82.2818 203.0153 L
+82.2818 206.6153 L
+84.0818 206.6153 L
+84.0818 208.4153 L
+85.8818 208.4153 L
+85.8818 210.2153 L
+89.4818 210.2153 L
+89.4818 213.8153 L
+93.0818 213.8153 L
+93.0818 210.2153 L
+96.6818 210.2153 L
+96.6818 208.4153 L
+98.4818 208.4153 L
+98.4818 206.6153 L
+false setoverprint
+f 
+n
+107.9568 179.6153 m
+74.6068 179.6153 L
+74.6068 166.5166 L
+107.9568 166.5166 L
+107.9568 179.6153 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f1 [8 0 0 8 0 0] makesetfont
+80.177139 173.215439 m
+0 0 32 0 0 (Bitmap) ts
+}
+true
+[0 0 0 1]sts
+Q
+285.1815 89.6153 m
+231.2322 89.6153 L
+231.2322 80.5495 L
+285.1815 80.5495 L
+285.1815 89.6153 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f1 [8 0 0 8 0 0] makesetfont
+231.232178 83.215439 m
+0 0 32 0 0 (Enlarged bitmap) ts
+}
+true
+[0 0 0 1]sts
+Q
+vmr
+end
+%%Trailer
+%%DocumentNeededResources: font Symbol
+%%+ font Helvetica
+%%DocumentFonts: Symbol
+%%+ Helvetica
+%%DocumentNeededFonts: Symbol
+%%+ Helvetica
+countdictstack InitDictCount sub { end } repeat
+cleartomark
+restore
+grestore
+countdictstack InitDictCount sub { end } repeat
+cleartomark
+restore
+grestore
+countdictstack InitDictCount sub { end } repeat
+cleartomark
+restore
+grestore
+countdictstack InitDictCount sub { end } repeat
+cleartomark
+restore
+grestore
+
+%%EndDocument
+FMENDEPSF
+108 288 684 684 C
+0 180 792 792 C
+FMENDPAGE
+%%EndPage: "246" 16
+%%Page: "247" 16
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(bit.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(247) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Setting a bit in a 16 by 16 bitmap) 142 660 T
+108 288 684 684 C
+108 297 684 648 C
+0 1 1 361 217 504 302.4 123 334.8 FMBEGINEPSF
+%%BeginDocument: /mount_c/book/cpp/teach.raw/slides/fig/C++.11.02.eps
+%%BoundingBox: 1 1 361 217
+/InitDictCount countdictstack def
+gsave
+save
+mark
+newpath
+/showpage {} def
+%%BoundingBox: 1 1 361 217
+/InitDictCount countdictstack def
+gsave
+save
+mark
+newpath
+/showpage {} def
+%%BoundingBox: 1 1 361 217
+/InitDictCount countdictstack def
+gsave
+save
+mark
+newpath
+/showpage {} def
+%%BoundingBox: 1 1 361 217
+/InitDictCount countdictstack def
+gsave
+save
+mark
+newpath
+/showpage {} def
+%%Title: C++.11.02
+%%Creator: Freehand 5.0
+%%CreationDate: 7/16/95 3:44 PM
+%%BoundingBox: 0 0 361 217
+%%FHPathName:cjr700:Active.Books:Practical.C++:C++.11.02
+%%FHPageNum:1
+%%DocumentSuppliedResources: procset Altsys_header 4 0
+%%ColorUsage: Color
+%%DocumentProcessColors: Cyan Magenta Yellow Black
+%%DocumentNeededResources: font Symbol
+%%+ font Helvetica-Oblique
+%%+ font Helvetica
+%%DocumentFonts: Symbol
+%%+ Helvetica-Oblique
+%%+ Helvetica
+%%DocumentNeededFonts: Symbol
+%%+ Helvetica-Oblique
+%%+ Helvetica
+%%EndComments
+%%BeginAGDEmbeddedDoc: version 1.0
+%%EndAGDEmbeddedDoc
+%%BeginResource: procset Altsys_header 4 0
+userdict begin /AltsysDict 245 dict def end
+AltsysDict begin
+/bdf{bind def}bind def
+/xdf{exch def}bdf
+/defed{where{pop true}{false}ifelse}bdf
+/ndf{1 index where{pop pop pop}{dup xcheck{bind}if def}ifelse}bdf
+/d{setdash}bdf
+/h{closepath}bdf
+/H{}bdf
+/J{setlinecap}bdf
+/j{setlinejoin}bdf
+/M{setmiterlimit}bdf
+/n{newpath}bdf
+/N{newpath}bdf
+/q{gsave}bdf
+/Q{grestore}bdf
+/w{setlinewidth}bdf
+/sepdef{
+ dup where not
+ {
+AltsysSepDict
+ }
+ if 
+ 3 1 roll exch put
+}bdf
+/st{settransfer}bdf
+/colorimage defed /_rci xdf
+/_NXLevel2 defed { 
+ _NXLevel2 not {   
+/colorimage where {
+userdict eq {
+/_rci false def 
+} if
+} if
+ } if
+} if
+/md defed{ 
+ md type /dicttype eq {  
+/colorimage where { 
+md eq { 
+/_rci false def 
+}if
+}if
+/settransfer where {
+md eq {
+/st systemdict /settransfer get def
+}if
+}if
+ }if 
+}if
+/setstrokeadjust defed
+{
+ true setstrokeadjust
+ /C{curveto}bdf
+ /L{lineto}bdf
+ /m{moveto}bdf
+}
+{
+ /dr{transform .25 sub round .25 add 
+exch .25 sub round .25 add exch itransform}bdf
+ /C{dr curveto}bdf
+ /L{dr lineto}bdf
+ /m{dr moveto}bdf
+ /setstrokeadjust{pop}bdf 
+}ifelse
+/rectstroke defed /xt xdf
+xt {/yt save def} if
+/privrectpath { 
+ 4 -2 roll m
+ dtransform round exch round exch idtransform 
+ 2 copy 0 lt exch 0 lt xor
+ {dup 0 exch rlineto exch 0 rlineto neg 0 exch rlineto}
+ {exch dup 0 rlineto exch 0 exch rlineto neg 0 rlineto}
+ ifelse
+ closepath
+}bdf
+/rectclip{newpath privrectpath clip newpath}def
+/rectfill{gsave newpath privrectpath fill grestore}def
+/rectstroke{gsave newpath privrectpath stroke grestore}def
+xt {yt restore} if
+/_fonthacksave false def
+/currentpacking defed 
+{
+ /_bfh {/_fonthacksave currentpacking def false setpacking} bdf
+ /_efh {_fonthacksave setpacking} bdf
+}
+{
+ /_bfh {} bdf
+ /_efh {} bdf
+}ifelse
+/packedarray{array astore readonly}ndf
+/` 
+{ 
+ false setoverprint  
+ 
+ 
+ /-save0- save def
+ 5 index concat
+ pop
+ storerect left bottom width height rectclip
+ pop
+ 
+ userdict begin
+ 
+ /showpage {} def
+ 
+ 0 setgray 0 setlinecap 1 setlinewidth
+ 0 setlinejoin 10 setmiterlimit [] 0 setdash newpath
+ 
+} bdf
+/currentpacking defed{true setpacking}if
+/min{2 copy gt{exch}if pop}bdf
+/max{2 copy lt{exch}if pop}bdf
+/xformfont { currentfont exch makefont setfont } bdf
+/fhnumcolors 1 
+ statusdict begin
+/processcolors defed 
+{
+pop processcolors
+}
+{
+/deviceinfo defed {
+deviceinfo /Colors known {
+pop deviceinfo /Colors get
+} if
+} if
+} ifelse
+ end 
+def
+/printerRes 
+ gsave
+ matrix defaultmatrix setmatrix
+ 72 72 dtransform
+ abs exch abs
+ max
+ grestore
+ def
+/graycalcs
+[
+ {Angle Frequency}   
+ {GrayAngle GrayFrequency} 
+ {0 Width Height matrix defaultmatrix idtransform 
+dup mul exch dup mul add sqrt 72 exch div} 
+ {0 GrayWidth GrayHeight matrix defaultmatrix idtransform 
+dup mul exch dup mul add sqrt 72 exch div} 
+] def
+/calcgraysteps {
+ forcemaxsteps
+ {
+maxsteps
+ }
+ {
+/currenthalftone defed
+{currenthalftone /dicttype eq}{false}ifelse
+{
+currenthalftone begin
+HalftoneType 4 le
+{graycalcs HalftoneType 1 sub get exec}
+{
+HalftoneType 5 eq
+{
+Default begin
+{graycalcs HalftoneType 1 sub get exec}
+end
+}
+{0 60} 
+ifelse
+}
+ifelse
+end
+}
+{
+currentscreen pop exch 
+}
+ifelse
+ 
+printerRes 300 max exch div exch 
+2 copy 
+sin mul round dup mul 
+3 1 roll 
+cos mul round dup mul 
+add 1 add 
+dup maxsteps gt {pop maxsteps} if 
+ }
+ ifelse
+} bdf
+/nextrelease defed { 
+ /languagelevel defed not {    
+/framebuffer defed { 
+0 40 string framebuffer 9 1 roll 8 {pop} repeat
+dup 516 eq exch 520 eq or
+{
+/fhnumcolors 3 def
+/currentscreen {60 0 {pop pop 1}}bdf
+/calcgraysteps {maxsteps} bdf
+}if
+}if
+ }if
+}if
+fhnumcolors 1 ne {
+ /calcgraysteps {maxsteps} bdf
+} if
+/currentpagedevice defed {
+ 
+ 
+ currentpagedevice /PreRenderingEnhance known
+ {
+currentpagedevice /PreRenderingEnhance get
+{
+/calcgraysteps 
+{
+forcemaxsteps 
+{maxsteps}
+{256 maxsteps min}
+ifelse
+} def
+} if
+ } if
+} if
+/gradfrequency 144 def
+printerRes 1000 lt {
+ /gradfrequency 72 def
+} if
+/adjnumsteps {
+ 
+ dup dtransform abs exch abs max  
+ 
+ printerRes div       
+ 
+ gradfrequency mul      
+ round        
+ 5 max       
+ min        
+}bdf
+/goodsep {
+ spots exch get 4 get dup sepname eq exch (_vc_Registration) eq or
+}bdf
+/BeginGradation defed
+{/bb{BeginGradation}bdf}
+{/bb{}bdf}
+ifelse
+/EndGradation defed
+{/eb{EndGradation}bdf}
+{/eb{}bdf}
+ifelse
+/bottom -0 def 
+/delta -0 def 
+/frac -0 def 
+/height -0 def 
+/left -0 def 
+/numsteps1 -0 def 
+/radius -0 def 
+/right -0 def 
+/top -0 def 
+/width -0 def 
+/xt -0 def 
+/yt -0 def 
+/df currentflat def 
+/tempstr 1 string def 
+/clipflatness currentflat def 
+/inverted? 
+ 0 currenttransfer exec .5 ge def
+/tc1 [0 0 0 1] def 
+/tc2 [0 0 0 1] def 
+/storerect{/top xdf /right xdf /bottom xdf /left xdf 
+/width right left sub def /height top bottom sub def}bdf
+/concatprocs{
+ systemdict /packedarray known 
+ {dup type /packedarraytype eq 2 index type /packedarraytype eq or}{false}ifelse
+ { 
+/proc2 exch cvlit def /proc1 exch cvlit def
+proc1 aload pop proc2 aload pop
+proc1 length proc2 length add packedarray cvx
+ }
+ { 
+/proc2 exch cvlit def /proc1 exch cvlit def
+/newproc proc1 length proc2 length add array def
+newproc 0 proc1 putinterval newproc proc1 length proc2 putinterval
+newproc cvx
+ }ifelse
+}bdf
+/i{dup 0 eq
+ {pop df dup} 
+ {dup} ifelse 
+ /clipflatness xdf setflat
+}bdf
+version cvr 38.0 le
+{/setrgbcolor{
+currenttransfer exec 3 1 roll
+currenttransfer exec 3 1 roll
+currenttransfer exec 3 1 roll
+setrgbcolor}bdf}if
+/vms {/vmsv save def} bdf
+/vmr {vmsv restore} bdf
+/vmrs{vmsv restore /vmsv save def}bdf
+/eomode{ 
+ {/filler /eofill load def /clipper /eoclip load def}
+ {/filler /fill load def /clipper /clip load def}
+ ifelse
+}bdf
+/normtaper{}bdf
+/logtaper{9 mul 1 add log}bdf
+/CD{
+ /NF exch def 
+ {    
+exch dup 
+/FID ne 1 index/UniqueID ne and
+{exch NF 3 1 roll put}
+{pop pop}
+ifelse
+ }forall 
+ NF
+}bdf
+/MN{
+ 1 index length   
+ /Len exch def 
+ dup length Len add  
+ string dup    
+ Len     
+ 4 -1 roll    
+ putinterval   
+ dup     
+ 0      
+ 4 -1 roll   
+ putinterval   
+}bdf
+/RC{4 -1 roll /ourvec xdf 256 string cvs(|______)anchorsearch
+ {1 index MN cvn/NewN exch def cvn
+ findfont dup maxlength dict CD dup/FontName NewN put dup
+ /Encoding ourvec put NewN exch definefont pop}{pop}ifelse}bdf
+/RF{ 
+ dup      
+ FontDirectory exch   
+ known     
+ {pop 3 -1 roll pop}  
+ {RC}
+ ifelse
+}bdf
+/FF{dup 256 string cvs(|______)exch MN cvn dup FontDirectory exch known
+ {exch pop findfont 3 -1 roll pop}
+ {pop dup findfont dup maxlength dict CD dup dup
+ /Encoding exch /Encoding get 256 array copy 7 -1 roll 
+ {3 -1 roll dup 4 -2 roll put}forall put definefont}
+ ifelse}bdf
+/RFJ{ 
+ dup      
+ FontDirectory exch   
+ known     
+ {pop 3 -1 roll pop  
+ FontDirectory /Ryumin-Light-83pv-RKSJ-H known 
+ {pop pop /Ryumin-Light-83pv-RKSJ-H dup}if  
+ }      
+ {RC}
+ ifelse
+}bdf
+/FFJ{dup 256 string cvs(|______)exch MN cvn dup FontDirectory exch known
+ {exch pop findfont 3 -1 roll pop}
+ {pop
+dup FontDirectory exch known not 
+ {FontDirectory /Ryumin-Light-83pv-RKSJ-H known 
+{pop /Ryumin-Light-83pv-RKSJ-H}if 
+ }if            
+ dup findfont dup maxlength dict CD dup dup
+ /Encoding exch /Encoding get 256 array copy 7 -1 roll 
+ {3 -1 roll dup 4 -2 roll put}forall put definefont}
+ ifelse}bdf
+/fps{
+ currentflat   
+ exch     
+ dup 0 le{pop 1}if 
+ {
+dup setflat 3 index stopped
+{1.3 mul dup 3 index gt{pop setflat pop pop stop}if} 
+{exit} 
+ifelse
+ }loop 
+ pop setflat pop pop
+}bdf
+/fp{100 currentflat fps}bdf
+/clipper{clip}bdf 
+/W{/clipper load 100 clipflatness dup setflat fps}bdf
+userdict begin /BDFontDict 29 dict def end
+BDFontDict begin
+/bu{}def
+/bn{}def
+/setTxMode{av 70 ge{pop}if pop}def
+/gm{m}def
+/show{pop}def
+/gr{pop}def
+/fnt{pop pop pop}def
+/fs{pop}def
+/fz{pop}def
+/lin{pop pop}def
+/:M {pop pop} def
+/sf {pop} def
+/S {pop} def
+/@b {pop pop pop pop pop pop pop pop} def
+/_bdsave /save load def
+/_bdrestore /restore load def
+/save { dup /fontsave eq {null} {_bdsave} ifelse } def
+/restore { dup null eq { pop } { _bdrestore } ifelse } def
+/fontsave null def
+end
+/MacVec 256 array def 
+MacVec 0 /Helvetica findfont
+/Encoding get 0 128 getinterval putinterval
+MacVec 127 /DEL put MacVec 16#27 /quotesingle put MacVec 16#60 /grave put
+/NUL/SOH/STX/ETX/EOT/ENQ/ACK/BEL/BS/HT/LF/VT/FF/CR/SO/SI
+/DLE/DC1/DC2/DC3/DC4/NAK/SYN/ETB/CAN/EM/SUB/ESC/FS/GS/RS/US
+MacVec 0 32 getinterval astore pop
+/Adieresis/Aring/Ccedilla/Eacute/Ntilde/Odieresis/Udieresis/aacute
+/agrave/acircumflex/adieresis/atilde/aring/ccedilla/eacute/egrave
+/ecircumflex/edieresis/iacute/igrave/icircumflex/idieresis/ntilde/oacute
+/ograve/ocircumflex/odieresis/otilde/uacute/ugrave/ucircumflex/udieresis
+/dagger/degree/cent/sterling/section/bullet/paragraph/germandbls
+/registered/copyright/trademark/acute/dieresis/notequal/AE/Oslash
+/infinity/plusminus/lessequal/greaterequal/yen/mu/partialdiff/summation
+/product/pi/integral/ordfeminine/ordmasculine/Omega/ae/oslash 
+/questiondown/exclamdown/logicalnot/radical/florin/approxequal/Delta/guillemotleft
+/guillemotright/ellipsis/nbspace/Agrave/Atilde/Otilde/OE/oe
+/endash/emdash/quotedblleft/quotedblright/quoteleft/quoteright/divide/lozenge
+/ydieresis/Ydieresis/fraction/currency/guilsinglleft/guilsinglright/fi/fl
+/daggerdbl/periodcentered/quotesinglbase/quotedblbase
+/perthousand/Acircumflex/Ecircumflex/Aacute
+/Edieresis/Egrave/Iacute/Icircumflex/Idieresis/Igrave/Oacute/Ocircumflex
+/apple/Ograve/Uacute/Ucircumflex/Ugrave/dotlessi/circumflex/tilde
+/macron/breve/dotaccent/ring/cedilla/hungarumlaut/ogonek/caron
+MacVec 128 128 getinterval astore pop
+end %. AltsysDict
+%%EndResource
+%%EndProlog
+%%BeginSetup
+AltsysDict begin
+_bfh
+%%IncludeResource: font Symbol
+_efh
+0 dict dup begin
+end 
+/f0 /Symbol FF def
+_bfh
+%%IncludeResource: font Helvetica-Oblique
+_efh
+MacVec 256 array copy
+/f1 /|______Helvetica-Oblique dup RF findfont def
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+MacVec 256 array copy
+/f2 /|______Helvetica dup RF findfont def
+end %. AltsysDict
+%%EndSetup
+AltsysDict begin 
+/onlyk4{false}ndf
+/ccmyk{dup 5 -1 roll sub 0 max exch}ndf
+/cmyk2gray{
+ 4 -1 roll 0.3 mul 4 -1 roll 0.59 mul 4 -1 roll 0.11 mul
+ add add add 1 min neg 1 add
+}bdf
+/setcmykcolor{1 exch sub ccmyk ccmyk ccmyk pop setrgbcolor}ndf
+/maxcolor { 
+ max max max  
+} ndf
+/maxspot {
+ pop
+} ndf
+/setcmykcoloroverprint{4{dup -1 eq{pop 0}if 4 1 roll}repeat setcmykcolor}ndf
+/findcmykcustomcolor{5 packedarray}ndf
+/setcustomcolor{exch aload pop pop 4{4 index mul 4 1 roll}repeat setcmykcolor pop}ndf
+/setseparationgray{setgray}ndf
+/setoverprint{pop}ndf 
+/currentoverprint false ndf
+/cmykbufs2gray{
+ 0 1 2 index length 1 sub
+ { 
+4 index 1 index get 0.3 mul 
+4 index 2 index get 0.59 mul 
+4 index 3 index get 0.11 mul 
+4 index 4 index get 
+add add add cvi 255 min
+255 exch sub
+2 index 3 1 roll put
+ }for
+ 4 1 roll pop pop pop
+}bdf
+/colorimage{
+ pop pop
+ [
+5 -1 roll/exec cvx 
+6 -1 roll/exec cvx 
+7 -1 roll/exec cvx 
+8 -1 roll/exec cvx
+/cmykbufs2gray cvx
+ ]cvx 
+ image
+}
+version cvr 47.1 le 
+statusdict /product get (Lino) anchorsearch{pop pop true}{pop false}ifelse
+and{userdict begin bdf end}{ndf}ifelse
+fhnumcolors 1 ne {/yt save def} if
+/customcolorimage{
+ aload pop
+ (_vc_Registration) eq 
+ {
+pop pop pop pop separationimage
+ }
+ {
+/ik xdf /iy xdf /im xdf /ic xdf
+ic im iy ik cmyk2gray /xt xdf
+currenttransfer
+{dup 1.0 exch sub xt mul add}concatprocs
+st 
+image
+ }
+ ifelse
+}ndf
+fhnumcolors 1 ne {yt restore} if
+fhnumcolors 3 ne {/yt save def} if
+/customcolorimage{
+ aload pop 
+ (_vc_Registration) eq 
+ {
+pop pop pop pop separationimage
+ }
+ {
+/ik xdf /iy xdf /im xdf /ic xdf
+1.0 dup ic ik add min sub 
+1.0 dup im ik add min sub 
+1.0 dup iy ik add min sub 
+/ic xdf /iy xdf /im xdf
+currentcolortransfer
+4 1 roll 
+{dup 1.0 exch sub ic mul add}concatprocs 4 1 roll 
+{dup 1.0 exch sub iy mul add}concatprocs 4 1 roll 
+{dup 1.0 exch sub im mul add}concatprocs 4 1 roll 
+setcolortransfer
+{/dummy xdf dummy}concatprocs{dummy}{dummy}true 3 colorimage
+ }
+ ifelse
+}ndf
+fhnumcolors 3 ne {yt restore} if
+fhnumcolors 4 ne {/yt save def} if
+/customcolorimage{
+ aload pop
+ (_vc_Registration) eq 
+ {
+pop pop pop pop separationimage
+ }
+ {
+/ik xdf /iy xdf /im xdf /ic xdf
+currentcolortransfer
+{1.0 exch sub ik mul ik sub 1 add}concatprocs 4 1 roll
+{1.0 exch sub iy mul iy sub 1 add}concatprocs 4 1 roll
+{1.0 exch sub im mul im sub 1 add}concatprocs 4 1 roll
+{1.0 exch sub ic mul ic sub 1 add}concatprocs 4 1 roll
+setcolortransfer
+{/dummy xdf dummy}concatprocs{dummy}{dummy}{dummy}
+true 4 colorimage
+ }
+ ifelse
+}ndf
+fhnumcolors 4 ne {yt restore} if
+/separationimage{image}ndf
+/newcmykcustomcolor{6 packedarray}ndf
+/inkoverprint false ndf
+/setinkoverprint{pop}ndf 
+/setspotcolor { 
+ spots exch get
+ dup 4 get (_vc_Registration) eq
+ {pop 1 exch sub setseparationgray}
+ {0 5 getinterval exch setcustomcolor}
+ ifelse
+}ndf
+/currentcolortransfer{currenttransfer dup dup dup}ndf
+/setcolortransfer{st pop pop pop}ndf
+/fas{}ndf
+/sas{}ndf
+/fhsetspreadsize{pop}ndf
+/filler{fill}bdf 
+/F{gsave {filler}fp grestore}bdf
+/f{closepath F}bdf
+/S{gsave {stroke}fp grestore}bdf
+/s{closepath S}bdf
+/bc4 [0 0 0 0] def 
+/_lfp4 {
+ /iosv inkoverprint def
+ /cosv currentoverprint def
+ /yt xdf       
+ /xt xdf       
+ /ang xdf      
+ storerect
+ /taperfcn xdf
+ /k2 xdf /y2 xdf /m2 xdf /c2 xdf
+ /k1 xdf /y1 xdf /m1 xdf /c1 xdf
+ c1 c2 sub abs
+ m1 m2 sub abs
+ y1 y2 sub abs
+ k1 k2 sub abs
+ maxcolor      
+ calcgraysteps mul abs round  
+ height abs adjnumsteps   
+ dup 2 lt {pop 1} if    
+ 1 sub /numsteps1 xdf
+ currentflat mark    
+ currentflat clipflatness  
+ /delta top bottom sub numsteps1 1 add div def 
+ /right right left sub def  
+ /botsv top delta sub def  
+ {
+{
+W
+xt yt translate 
+ang rotate
+xt neg yt neg translate 
+dup setflat 
+/bottom botsv def
+0 1 numsteps1 
+{
+numsteps1 dup 0 eq {pop 0.5 } { div } ifelse 
+taperfcn /frac xdf
+bc4 0 c2 c1 sub frac mul c1 add put
+bc4 1 m2 m1 sub frac mul m1 add put
+bc4 2 y2 y1 sub frac mul y1 add put
+bc4 3 k2 k1 sub frac mul k1 add put
+bc4 vc
+1 index setflat 
+{ 
+mark {newpath left bottom right delta rectfill}stopped
+{cleartomark exch 1.3 mul dup setflat exch 2 copy gt{stop}if}
+{cleartomark exit}ifelse
+}loop
+/bottom bottom delta sub def
+}for
+}
+gsave stopped grestore
+{exch pop 2 index exch 1.3 mul dup 100 gt{cleartomark setflat stop}if}
+{exit}ifelse
+ }loop
+ cleartomark setflat
+ iosv setinkoverprint
+ cosv setoverprint
+}bdf
+/bcs [0 0] def 
+/_lfs4 {
+ /iosv inkoverprint def
+ /cosv currentoverprint def
+ /yt xdf       
+ /xt xdf       
+ /ang xdf      
+ storerect
+ /taperfcn xdf
+ /tint2 xdf      
+ /tint1 xdf      
+ bcs exch 1 exch put    
+ tint1 tint2 sub abs    
+ bcs 1 get maxspot    
+ calcgraysteps mul abs round  
+ height abs adjnumsteps   
+ dup 2 lt {pop 2} if    
+ 1 sub /numsteps1 xdf
+ currentflat mark    
+ currentflat clipflatness  
+ /delta top bottom sub numsteps1 1 add div def 
+ /right right left sub def  
+ /botsv top delta sub def  
+ {
+{
+W
+xt yt translate 
+ang rotate
+xt neg yt neg translate 
+dup setflat 
+/bottom botsv def
+0 1 numsteps1 
+{
+numsteps1 div taperfcn /frac xdf
+bcs 0
+1.0 tint2 tint1 sub frac mul tint1 add sub
+put bcs vc
+1 index setflat 
+{ 
+mark {newpath left bottom right delta rectfill}stopped
+{cleartomark exch 1.3 mul dup setflat exch 2 copy gt{stop}if}
+{cleartomark exit}ifelse
+}loop
+/bottom bottom delta sub def
+}for
+}
+gsave stopped grestore
+{exch pop 2 index exch 1.3 mul dup 100 gt{cleartomark setflat stop}if}
+{exit}ifelse
+ }loop
+ cleartomark setflat
+ iosv setinkoverprint
+ cosv setoverprint
+}bdf
+/_rfs4 {
+ /iosv inkoverprint def
+ /cosv currentoverprint def
+ /tint2 xdf      
+ /tint1 xdf      
+ bcs exch 1 exch put    
+ /radius xdf      
+ /yt xdf       
+ /xt xdf       
+ tint1 tint2 sub abs    
+ bcs 1 get maxspot    
+ calcgraysteps mul abs round  
+ radius abs adjnumsteps   
+ dup 2 lt {pop 2} if    
+ 1 sub /numsteps1 xdf
+ radius numsteps1 div 2 div /halfstep xdf 
+ currentflat mark    
+ currentflat clipflatness  
+ {
+{
+dup setflat 
+W 
+0 1 numsteps1 
+{
+dup /radindex xdf
+numsteps1 div /frac xdf
+bcs 0
+tint2 tint1 sub frac mul tint1 add
+put bcs vc
+1 index setflat 
+{ 
+newpath mark xt yt radius 1 frac sub mul halfstep add 0 360
+{ arc
+radindex numsteps1 ne 
+{
+xt yt 
+radindex 1 add numsteps1 
+div 1 exch sub 
+radius mul halfstep add
+dup xt add yt moveto 
+360 0 arcn 
+} if
+fill
+}stopped
+{cleartomark exch 1.3 mul dup setflat exch 2 copy gt{stop}if}
+{cleartomark exit}ifelse
+}loop
+}for
+}
+gsave stopped grestore
+{exch pop 2 index exch 1.3 mul dup 100 gt{cleartomark setflat stop}if}
+{exit}ifelse
+ }loop
+ cleartomark setflat
+ iosv setinkoverprint
+ cosv setoverprint
+}bdf
+/_rfp4 {
+ /iosv inkoverprint def
+ /cosv currentoverprint def
+ /k2 xdf /y2 xdf /m2 xdf /c2 xdf
+ /k1 xdf /y1 xdf /m1 xdf /c1 xdf
+ /radius xdf      
+ /yt xdf       
+ /xt xdf       
+ c1 c2 sub abs
+ m1 m2 sub abs
+ y1 y2 sub abs
+ k1 k2 sub abs
+ maxcolor      
+ calcgraysteps mul abs round  
+ radius abs adjnumsteps   
+ dup 2 lt {pop 1} if    
+ 1 sub /numsteps1 xdf
+ radius numsteps1 dup 0 eq {pop} {div} ifelse 
+ 2 div /halfstep xdf 
+ currentflat mark    
+ currentflat clipflatness  
+ {
+{
+dup setflat 
+W 
+0 1 numsteps1 
+{
+dup /radindex xdf
+numsteps1 dup 0 eq {pop 0.5 } { div } ifelse 
+/frac xdf
+bc4 0 c2 c1 sub frac mul c1 add put
+bc4 1 m2 m1 sub frac mul m1 add put
+bc4 2 y2 y1 sub frac mul y1 add put
+bc4 3 k2 k1 sub frac mul k1 add put
+bc4 vc
+1 index setflat 
+{ 
+newpath mark xt yt radius 1 frac sub mul halfstep add 0 360
+{ arc
+radindex numsteps1 ne 
+{
+xt yt 
+radindex 1 add 
+numsteps1 dup 0 eq {pop} {div} ifelse 
+1 exch sub 
+radius mul halfstep add
+dup xt add yt moveto 
+360 0 arcn 
+} if
+fill
+}stopped
+{cleartomark exch 1.3 mul dup setflat exch 2 copy gt{stop}if}
+{cleartomark exit}ifelse
+}loop
+}for
+}
+gsave stopped grestore
+{exch pop 2 index exch 1.3 mul dup 100 gt{cleartomark setflat stop}if}
+{exit}ifelse
+ }loop
+ cleartomark setflat
+ iosv setinkoverprint
+ cosv setoverprint
+}bdf
+/lfp4{_lfp4}ndf
+/lfs4{_lfs4}ndf
+/rfs4{_rfs4}ndf
+/rfp4{_rfp4}ndf
+/cvc [0 0 0 1] def 
+/vc{
+ AltsysDict /cvc 2 index put 
+ aload length 4 eq
+ {setcmykcolor}
+ {setspotcolor}
+ ifelse
+}bdf 
+/origmtx matrix currentmatrix def
+/ImMatrix matrix currentmatrix def
+0 setseparationgray
+/imgr {0 0 540 684 } def 
+/bleed 0 def 
+/clpr {0 0 540 684 } def 
+/xs 1 def 
+/ys 1 def 
+/botx 0 def 
+/overlap 0 def 
+/wdist 18 def 
+0 2 mul fhsetspreadsize 
+0 0 ne {/df 0 def /clipflatness 0 def} if 
+/maxsteps 256 def 
+/forcemaxsteps false def 
+-35 -71 translate
+/currentpacking defed{false setpacking}if 
+/spots[
+1 0 0 0 (Process Cyan) false newcmykcustomcolor
+0 1 0 0 (Process Magenta) false newcmykcustomcolor
+0 0 1 0 (Process Yellow) false newcmykcustomcolor
+0 0 0 1 (Process Black) false newcmykcustomcolor
+]def
+/textopf false def
+/curtextmtx{}def
+/otw .25 def
+/msf{dup/curtextmtx xdf makefont setfont}bdf
+/makesetfont/msf load def
+/curtextheight{.707104 .707104 curtextmtx dtransform
+ dup mul exch dup mul add sqrt}bdf
+/ta2{ 
+tempstr 2 index gsave exec grestore 
+cwidth cheight rmoveto 
+4 index eq{5 index 5 index rmoveto}if 
+2 index 2 index rmoveto 
+}bdf
+/ta{exch systemdict/cshow known
+{{/cheight xdf/cwidth xdf tempstr 0 2 index put ta2}exch cshow} 
+{{tempstr 0 2 index put tempstr stringwidth/cheight xdf/cwidth xdf ta2}forall} 
+ifelse 6{pop}repeat}bdf
+/sts{/textopf currentoverprint def vc setoverprint
+/ts{awidthshow}def exec textopf setoverprint}bdf
+/stol{/xt currentlinewidth def 
+ setlinewidth vc newpath 
+ /ts{{false charpath stroke}ta}def exec 
+ xt setlinewidth}bdf 
+ 
+/strk{/textopf currentoverprint def vc setoverprint
+ /ts{{false charpath stroke}ta}def exec 
+ textopf setoverprint
+ }bdf 
+n
+[] 0 d
+3.863708 M
+1 w
+0 j
+0 J
+false setoverprint
+0 i
+false eomode
+[0 0 0 1] vc
+vms
+36 287.5 m
+396 287.5 L
+396 71.5 L
+36 71.5 L
+36 287.5 L
+0.5 w
+3.863693 M
+s 
+n
+279.7423 87.6826 m
+161.3618 87.6826 L
+161.3618 78.6168 L
+279.7423 78.6168 L
+279.7423 87.6826 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica-Oblique
+_efh
+{
+f1 [8 0 0 8 0 0] makesetfont
+161.384338 81.282715 m
+0 0 32 0 0 (Pixel \(4,7\) set in a 16x16 array of bits) ts
+}
+true
+[0 0 0 1]sts
+Q
+177.2898 193.8119 m
+188.1047 193.8119 L
+188.1047 183.0051 L
+177.2898 183.0051 L
+177.2898 193.8119 L
+false setoverprint
+f 
+n
+141.8579 279.2432 m
+137.7325 279.2432 L
+137.7325 272.1938 L
+141.8579 272.1938 L
+141.8579 279.2432 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f2 [6 0 0 6 0 0] makesetfont
+137.732529 274.443253 m
+0 0 32 0 0 (0) ts
+}
+true
+[0 0 0 1]sts
+Q
+163.1387 279.2432 m
+159.0134 279.2432 L
+159.0134 272.1938 L
+163.1387 272.1938 L
+163.1387 279.2432 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f2 [6 0 0 6 0 0] makesetfont
+159.013382 274.443253 m
+0 0 32 0 0 (2) ts
+}
+true
+[0 0 0 1]sts
+Q
+174.0892 279.2432 m
+169.9638 279.2432 L
+169.9638 272.1938 L
+174.0892 272.1938 L
+174.0892 279.2432 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f2 [6 0 0 6 0 0] makesetfont
+169.963806 274.443253 m
+0 0 32 0 0 (3) ts
+}
+true
+[0 0 0 1]sts
+Q
+184.7633 279.2432 m
+180.638 279.2432 L
+180.638 272.1938 L
+184.7633 272.1938 L
+184.7633 279.2432 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f2 [6 0 0 6 0 0] makesetfont
+180.637955 274.443253 m
+0 0 32 0 0 (4) ts
+}
+true
+[0 0 0 1]sts
+Q
+195.4375 279.2432 m
+191.3121 279.2432 L
+191.3121 272.1938 L
+195.4375 272.1938 L
+195.4375 279.2432 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f2 [6 0 0 6 0 0] makesetfont
+191.312119 274.443253 m
+0 0 32 0 0 (5) ts
+}
+true
+[0 0 0 1]sts
+Q
+206.4094 279.2432 m
+202.284 279.2432 L
+202.284 272.1938 L
+206.4094 272.1938 L
+206.4094 279.2432 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f2 [6 0 0 6 0 0] makesetfont
+202.284012 274.443253 m
+0 0 32 0 0 (6) ts
+}
+true
+[0 0 0 1]sts
+Q
+217.415 279.2432 m
+213.2896 279.2432 L
+213.2896 272.1938 L
+217.415 272.1938 L
+217.415 279.2432 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f2 [6 0 0 6 0 0] makesetfont
+213.289627 274.443253 m
+0 0 32 0 0 (7) ts
+}
+true
+[0 0 0 1]sts
+Q
+228.0891 279.2432 m
+223.9638 279.2432 L
+223.9638 272.1938 L
+228.0891 272.1938 L
+228.0891 279.2432 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f2 [6 0 0 6 0 0] makesetfont
+223.963776 274.443253 m
+0 0 32 0 0 (8) ts
+}
+true
+[0 0 0 1]sts
+Q
+238.7633 279.2432 m
+234.638 279.2432 L
+234.638 272.1938 L
+238.7633 272.1938 L
+238.7633 279.2432 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f2 [6 0 0 6 0 0] makesetfont
+234.637955 274.443253 m
+0 0 32 0 0 (9) ts
+}
+true
+[0 0 0 1]sts
+Q
+250.9845 279.2432 m
+243.765 279.2432 L
+243.765 272.1938 L
+250.9845 272.1938 L
+250.9845 279.2432 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f2 [6 0 0 6 0 0] makesetfont
+243.765045 274.443253 m
+0 0 32 0 0 (10) ts
+}
+true
+[0 0 0 1]sts
+Q
+261.9564 279.2432 m
+254.7369 279.2432 L
+254.7369 272.1938 L
+261.9564 272.1938 L
+261.9564 279.2432 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f2 [6 0 0 6 0 0] makesetfont
+254.736938 274.443253 m
+0 0 32 0 0 (11) ts
+}
+true
+[0 0 0 1]sts
+Q
+272.9621 279.2432 m
+265.7426 279.2432 L
+265.7426 272.1938 L
+272.9621 272.1938 L
+272.9621 279.2432 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f2 [6 0 0 6 0 0] makesetfont
+265.742554 274.443253 m
+0 0 32 0 0 (12) ts
+}
+true
+[0 0 0 1]sts
+Q
+283.9677 279.2432 m
+276.7482 279.2432 L
+276.7482 272.1938 L
+283.9677 272.1938 L
+283.9677 279.2432 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f2 [6 0 0 6 0 0] makesetfont
+276.748169 274.443253 m
+0 0 32 0 0 (13) ts
+}
+true
+[0 0 0 1]sts
+Q
+152.4983 279.2432 m
+148.373 279.2432 L
+148.373 272.1938 L
+152.4983 272.1938 L
+152.4983 279.2432 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f2 [6 0 0 6 0 0] makesetfont
+148.372955 274.443253 m
+0 0 32 0 0 (1) ts
+}
+true
+[0 0 0 1]sts
+Q
+295.1028 279.2432 m
+287.8833 279.2432 L
+287.8833 272.1938 L
+295.1028 272.1938 L
+295.1028 279.2432 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f2 [6 0 0 6 0 0] makesetfont
+287.883286 274.443253 m
+0 0 32 0 0 (14) ts
+}
+true
+[0 0 0 1]sts
+Q
+305.5912 279.2432 m
+298.3717 279.2432 L
+298.3717 272.1938 L
+305.5912 272.1938 L
+305.5912 279.2432 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f2 [6 0 0 6 0 0] makesetfont
+298.371704 274.443253 m
+0 0 32 0 0 (15) ts
+}
+true
+[0 0 0 1]sts
+Q
+132.9338 265.474 m
+129.0661 265.4741 L
+129.0659 258.6747 L
+132.9337 258.6746 L
+132.9338 265.474 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f2 [6.000244 -0.000122 0.000122 6.000122 0 0] makesetfont
+129.065979 260.674103 m
+0 0 32 0 0 (0) ts
+}
+true
+[0 0 0 1]sts
+Q
+vmrs
+132.9338 243.8813 m
+129.0661 243.8814 L
+129.0659 237.082 L
+132.9337 237.0819 L
+132.9338 243.8813 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f2 [6.000244 -0.000122 0.000122 6.000122 0 0] makesetfont
+129.065979 239.081406 m
+0 0 32 0 0 (2) ts
+}
+true
+[0 0 0 1]sts
+Q
+132.9338 232.9277 m
+129.0661 232.9278 L
+129.0659 226.1283 L
+132.9337 226.1282 L
+132.9338 232.9277 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f2 [6.000244 -0.000122 0.000122 6.000122 0 0] makesetfont
+129.065979 228.127762 m
+0 0 32 0 0 (3) ts
+}
+true
+[0 0 0 1]sts
+Q
+132.9338 222.0527 m
+129.0661 222.0528 L
+129.0659 215.2533 L
+132.9337 215.2532 L
+132.9338 222.0527 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f2 [6.000244 -0.000122 0.000122 6.000122 0 0] makesetfont
+129.065979 217.252762 m
+0 0 32 0 0 (4) ts
+}
+true
+[0 0 0 1]sts
+Q
+132.9338 211.1777 m
+129.0661 211.1778 L
+129.0659 204.3783 L
+132.9337 204.3782 L
+132.9338 211.1777 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f2 [6.000244 -0.000122 0.000122 6.000122 0 0] makesetfont
+129.065979 206.377762 m
+0 0 32 0 0 (5) ts
+}
+true
+[0 0 0 1]sts
+Q
+132.9338 200.6777 m
+129.0661 200.6778 L
+129.0659 193.8783 L
+132.9337 193.8782 L
+132.9338 200.6777 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f2 [6.000244 -0.000122 0.000122 6.000122 0 0] makesetfont
+129.065979 195.877762 m
+0 0 32 0 0 (6) ts
+}
+true
+[0 0 0 1]sts
+Q
+132.9338 189.8027 m
+129.0661 189.8028 L
+129.0659 183.0033 L
+132.9337 183.0032 L
+132.9338 189.8027 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f2 [6.000244 -0.000122 0.000122 6.000122 0 0] makesetfont
+129.065979 185.002762 m
+0 0 32 0 0 (7) ts
+}
+true
+[0 0 0 1]sts
+Q
+132.9338 178.9277 m
+129.0661 178.9278 L
+129.0659 172.1283 L
+132.9337 172.1282 L
+132.9338 178.9277 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f2 [6.000244 -0.000122 0.000122 6.000122 0 0] makesetfont
+129.065979 174.127762 m
+0 0 32 0 0 (8) ts
+}
+true
+[0 0 0 1]sts
+Q
+132.9338 168.0527 m
+129.0661 168.0528 L
+129.0659 161.2533 L
+132.9337 161.2532 L
+132.9338 168.0527 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f2 [6.000244 -0.000122 0.000122 6.000122 0 0] makesetfont
+129.065979 163.252762 m
+0 0 32 0 0 (9) ts
+}
+true
+[0 0 0 1]sts
+Q
+132.9338 157.1777 m
+125.9718 157.1778 L
+125.9717 150.3783 L
+132.9337 150.3782 L
+132.9338 157.1777 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f2 [6.000244 -0.000122 0.000122 6.000122 0 0] makesetfont
+125.97171 152.377792 m
+0 0 32 0 0 (10) ts
+}
+true
+[0 0 0 1]sts
+Q
+132.9338 146.3027 m
+125.9718 146.3028 L
+125.9717 139.5033 L
+132.9337 139.5032 L
+132.9338 146.3027 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f2 [6.000244 -0.000122 0.000122 6.000122 0 0] makesetfont
+125.97171 141.502792 m
+0 0 32 0 0 (11) ts
+}
+true
+[0 0 0 1]sts
+Q
+132.9338 135.8027 m
+125.9718 135.8028 L
+125.9717 129.0033 L
+132.9337 129.0032 L
+132.9338 135.8027 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f2 [6.000244 -0.000122 0.000122 6.000122 0 0] makesetfont
+125.97171 131.002792 m
+0 0 32 0 0 (12) ts
+}
+true
+[0 0 0 1]sts
+Q
+132.9338 124.5527 m
+125.9718 124.5528 L
+125.9717 117.7533 L
+132.9337 117.7532 L
+132.9338 124.5527 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f2 [6.000244 -0.000122 0.000122 6.000122 0 0] makesetfont
+125.97171 119.752792 m
+0 0 32 0 0 (13) ts
+}
+true
+[0 0 0 1]sts
+Q
+132.9338 254.7563 m
+129.0661 254.7564 L
+129.0659 247.957 L
+132.9337 247.9569 L
+132.9338 254.7563 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f2 [6.000244 -0.000122 0.000122 6.000122 0 0] makesetfont
+129.065979 249.956406 m
+0 0 32 0 0 (1) ts
+}
+true
+[0 0 0 1]sts
+Q
+132.9338 114.0527 m
+125.9718 114.0528 L
+125.9717 107.2533 L
+132.9337 107.2532 L
+132.9338 114.0527 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f2 [6.000244 -0.000122 0.000122 6.000122 0 0] makesetfont
+125.97171 109.252792 m
+0 0 32 0 0 (14) ts
+}
+true
+[0 0 0 1]sts
+Q
+132.9338 103.1777 m
+125.9718 103.1778 L
+125.9717 96.3783 L
+132.9337 96.3782 L
+132.9338 103.1777 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f2 [6.000244 -0.000122 0.000122 6.000122 0 0] makesetfont
+125.97171 98.377792 m
+0 0 32 0 0 (15) ts
+}
+true
+[0 0 0 1]sts
+Q
+bb
+134.2234 269.4386 m
+306.8807 269.4385 L
+0.5 w
+3.863693 M
+false setoverprint
+S 
+n
+134.2115 258.6344 m
+306.8926 258.6344 L
+S 
+n
+134.1996 247.8328 m
+306.9045 247.8328 L
+S 
+n
+134.1877 237.0286 m
+306.9164 237.0286 L
+S 
+n
+134.1758 226.2245 m
+306.9284 226.2244 L
+S 
+n
+vmrs
+134.1638 215.4203 m
+306.9403 215.4203 L
+0.5 w
+3.863693 M
+S 
+n
+134.1519 204.6161 m
+306.9522 204.6161 L
+S 
+n
+134.14 193.8119 m
+306.9641 193.8119 L
+S 
+n
+134.1281 183.0051 m
+306.976 183.0051 L
+S 
+n
+134.1162 172.2035 m
+306.9879 172.2035 L
+S 
+n
+134.1043 161.3994 m
+306.9998 161.3994 L
+S 
+n
+134.0923 150.5952 m
+307.0118 150.5952 L
+S 
+n
+134.0804 139.791 m
+307.0237 139.791 L
+S 
+n
+134.0685 128.9868 m
+307.0356 128.9868 L
+S 
+n
+134.0566 118.1826 m
+307.0475 118.1826 L
+S 
+n
+134.0447 107.3758 m
+307.0594 107.3758 L
+S 
+n
+134.0328 96.5716 m
+307.0714 96.5716 L
+S 
+n
+eb
+bb
+134.0328 96.6764 m
+134.0328 269.3337 L
+S 
+n
+144.8477 96.6645 m
+144.8477 269.3456 L
+S 
+n
+155.6599 96.6526 m
+155.66 269.3575 L
+S 
+n
+166.4749 96.6407 m
+166.4749 269.3695 L
+S 
+n
+177.2898 96.6288 m
+177.2898 269.3814 L
+S 
+n
+188.1047 96.6169 m
+188.1047 269.3933 L
+S 
+n
+198.9196 96.6049 m
+198.9196 269.4052 L
+S 
+n
+vmrs
+209.7345 96.593 m
+209.7345 269.4171 L
+0.5 w
+3.863693 M
+S 
+n
+220.5521 96.5811 m
+220.5521 269.429 L
+S 
+n
+231.3643 96.5692 m
+231.3643 269.4409 L
+S 
+n
+242.1792 96.5573 m
+242.1792 269.4529 L
+S 
+n
+252.9941 96.5454 m
+252.9942 269.4648 L
+S 
+n
+263.8091 96.5334 m
+263.8091 269.4767 L
+S 
+n
+274.624 96.5215 m
+274.624 269.4886 L
+S 
+n
+285.4389 96.5096 m
+285.4389 269.5005 L
+S 
+n
+296.2564 96.4977 m
+296.2564 269.5125 L
+S 
+n
+307.0714 96.4858 m
+307.0714 269.5244 L
+S 
+n
+eb
+vmr
+end
+%%Trailer
+%%DocumentNeededResources: font Symbol
+%%+ font Helvetica-Oblique
+%%+ font Helvetica
+%%DocumentFonts: Symbol
+%%+ Helvetica-Oblique
+%%+ Helvetica
+%%DocumentNeededFonts: Symbol
+%%+ Helvetica-Oblique
+%%+ Helvetica
+countdictstack InitDictCount sub { end } repeat
+cleartomark
+restore
+grestore
+countdictstack InitDictCount sub { end } repeat
+cleartomark
+restore
+grestore
+countdictstack InitDictCount sub { end } repeat
+cleartomark
+restore
+grestore
+countdictstack InitDictCount sub { end } repeat
+cleartomark
+restore
+grestore
+
+%%EndDocument
+FMENDEPSF
+108 288 684 684 C
+0 180 792 792 C
+FMENDPAGE
+%%EndPage: "247" 17
+%%Page: "248" 17
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(bit.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(248) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Array of Bytes) 283.05 660 T
+1 18 Q
+(T) 108 318 T
+(o set the bit at 4,7 we need byte 0,7) 117.73 318 T
+2 12 Q
+(bit_array[0][7]) 144 298 T
+(|=) 259.14 298 T
+(\0500x80) 280.73 298 T
+(>>) 323.9 298 T
+(\0504\051\051;) 345.49 298 T
+108 288 684 684 C
+109.5 342 682.5 648 C
+0 1 1 361 239 421.19 278.45 195.9 354.07 FMBEGINEPSF
+%%BeginDocument: /mount_c/book/cpp/teach.raw/slides/fig/C++.11.03.eps
+%%BoundingBox: 1 1 361 239
+/InitDictCount countdictstack def
+gsave
+save
+mark
+newpath
+/showpage {} def
+%%BoundingBox: 1 1 361 239
+/InitDictCount countdictstack def
+gsave
+save
+mark
+newpath
+/showpage {} def
+%%Title: C++.11.03
+%%Creator: Freehand 5.0
+%%CreationDate: 8/2/95 4:39 PM
+%%BoundingBox: 0 0 361 239
+%%FHPathName:cjr700:Active.Books:Practical.C++:C++.11.03
+%%FHPageNum:1
+%%DocumentSuppliedResources: procset Altsys_header 4 0
+%%ColorUsage: Color
+%%DocumentProcessColors: Cyan Magenta Yellow Black
+%%DocumentNeededResources: font Symbol
+%%+ font Helvetica
+%%+ font Helvetica-Bold
+%%+ font Helvetica-Oblique
+%%DocumentFonts: Symbol
+%%+ Helvetica
+%%+ Helvetica-Bold
+%%+ Helvetica-Oblique
+%%DocumentNeededFonts: Symbol
+%%+ Helvetica
+%%+ Helvetica-Bold
+%%+ Helvetica-Oblique
+%%EndComments
+%%BeginAGDEmbeddedDoc: version 1.0
+%%EndAGDEmbeddedDoc
+%%BeginResource: procset Altsys_header 4 0
+userdict begin /AltsysDict 245 dict def end
+AltsysDict begin
+/bdf{bind def}bind def
+/xdf{exch def}bdf
+/defed{where{pop true}{false}ifelse}bdf
+/ndf{1 index where{pop pop pop}{dup xcheck{bind}if def}ifelse}bdf
+/d{setdash}bdf
+/h{closepath}bdf
+/H{}bdf
+/J{setlinecap}bdf
+/j{setlinejoin}bdf
+/M{setmiterlimit}bdf
+/n{newpath}bdf
+/N{newpath}bdf
+/q{gsave}bdf
+/Q{grestore}bdf
+/w{setlinewidth}bdf
+/sepdef{
+ dup where not
+ {
+AltsysSepDict
+ }
+ if 
+ 3 1 roll exch put
+}bdf
+/st{settransfer}bdf
+/colorimage defed /_rci xdf
+/_NXLevel2 defed { 
+ _NXLevel2 not {   
+/colorimage where {
+userdict eq {
+/_rci false def 
+} if
+} if
+ } if
+} if
+/md defed{ 
+ md type /dicttype eq {  
+/colorimage where { 
+md eq { 
+/_rci false def 
+}if
+}if
+/settransfer where {
+md eq {
+/st systemdict /settransfer get def
+}if
+}if
+ }if 
+}if
+/setstrokeadjust defed
+{
+ true setstrokeadjust
+ /C{curveto}bdf
+ /L{lineto}bdf
+ /m{moveto}bdf
+}
+{
+ /dr{transform .25 sub round .25 add 
+exch .25 sub round .25 add exch itransform}bdf
+ /C{dr curveto}bdf
+ /L{dr lineto}bdf
+ /m{dr moveto}bdf
+ /setstrokeadjust{pop}bdf 
+}ifelse
+/rectstroke defed /xt xdf
+xt {/yt save def} if
+/privrectpath { 
+ 4 -2 roll m
+ dtransform round exch round exch idtransform 
+ 2 copy 0 lt exch 0 lt xor
+ {dup 0 exch rlineto exch 0 rlineto neg 0 exch rlineto}
+ {exch dup 0 rlineto exch 0 exch rlineto neg 0 rlineto}
+ ifelse
+ closepath
+}bdf
+/rectclip{newpath privrectpath clip newpath}def
+/rectfill{gsave newpath privrectpath fill grestore}def
+/rectstroke{gsave newpath privrectpath stroke grestore}def
+xt {yt restore} if
+/_fonthacksave false def
+/currentpacking defed 
+{
+ /_bfh {/_fonthacksave currentpacking def false setpacking} bdf
+ /_efh {_fonthacksave setpacking} bdf
+}
+{
+ /_bfh {} bdf
+ /_efh {} bdf
+}ifelse
+/packedarray{array astore readonly}ndf
+/` 
+{ 
+ false setoverprint  
+ 
+ 
+ /-save0- save def
+ 5 index concat
+ pop
+ storerect left bottom width height rectclip
+ pop
+ 
+ userdict begin
+ 
+ /showpage {} def
+ 
+ 0 setgray 0 setlinecap 1 setlinewidth
+ 0 setlinejoin 10 setmiterlimit [] 0 setdash newpath
+ 
+} bdf
+/currentpacking defed{true setpacking}if
+/min{2 copy gt{exch}if pop}bdf
+/max{2 copy lt{exch}if pop}bdf
+/xformfont { currentfont exch makefont setfont } bdf
+/fhnumcolors 1 
+ statusdict begin
+/processcolors defed 
+{
+pop processcolors
+}
+{
+/deviceinfo defed {
+deviceinfo /Colors known {
+pop deviceinfo /Colors get
+} if
+} if
+} ifelse
+ end 
+def
+/printerRes 
+ gsave
+ matrix defaultmatrix setmatrix
+ 72 72 dtransform
+ abs exch abs
+ max
+ grestore
+ def
+/graycalcs
+[
+ {Angle Frequency}   
+ {GrayAngle GrayFrequency} 
+ {0 Width Height matrix defaultmatrix idtransform 
+dup mul exch dup mul add sqrt 72 exch div} 
+ {0 GrayWidth GrayHeight matrix defaultmatrix idtransform 
+dup mul exch dup mul add sqrt 72 exch div} 
+] def
+/calcgraysteps {
+ forcemaxsteps
+ {
+maxsteps
+ }
+ {
+/currenthalftone defed
+{currenthalftone /dicttype eq}{false}ifelse
+{
+currenthalftone begin
+HalftoneType 4 le
+{graycalcs HalftoneType 1 sub get exec}
+{
+HalftoneType 5 eq
+{
+Default begin
+{graycalcs HalftoneType 1 sub get exec}
+end
+}
+{0 60} 
+ifelse
+}
+ifelse
+end
+}
+{
+currentscreen pop exch 
+}
+ifelse
+ 
+printerRes 300 max exch div exch 
+2 copy 
+sin mul round dup mul 
+3 1 roll 
+cos mul round dup mul 
+add 1 add 
+dup maxsteps gt {pop maxsteps} if 
+ }
+ ifelse
+} bdf
+/nextrelease defed { 
+ /languagelevel defed not {    
+/framebuffer defed { 
+0 40 string framebuffer 9 1 roll 8 {pop} repeat
+dup 516 eq exch 520 eq or
+{
+/fhnumcolors 3 def
+/currentscreen {60 0 {pop pop 1}}bdf
+/calcgraysteps {maxsteps} bdf
+}if
+}if
+ }if
+}if
+fhnumcolors 1 ne {
+ /calcgraysteps {maxsteps} bdf
+} if
+/currentpagedevice defed {
+ 
+ 
+ currentpagedevice /PreRenderingEnhance known
+ {
+currentpagedevice /PreRenderingEnhance get
+{
+/calcgraysteps 
+{
+forcemaxsteps 
+{maxsteps}
+{256 maxsteps min}
+ifelse
+} def
+} if
+ } if
+} if
+/gradfrequency 144 def
+printerRes 1000 lt {
+ /gradfrequency 72 def
+} if
+/adjnumsteps {
+ 
+ dup dtransform abs exch abs max  
+ 
+ printerRes div       
+ 
+ gradfrequency mul      
+ round        
+ 5 max       
+ min        
+}bdf
+/goodsep {
+ spots exch get 4 get dup sepname eq exch (_vc_Registration) eq or
+}bdf
+/BeginGradation defed
+{/bb{BeginGradation}bdf}
+{/bb{}bdf}
+ifelse
+/EndGradation defed
+{/eb{EndGradation}bdf}
+{/eb{}bdf}
+ifelse
+/bottom -0 def 
+/delta -0 def 
+/frac -0 def 
+/height -0 def 
+/left -0 def 
+/numsteps1 -0 def 
+/radius -0 def 
+/right -0 def 
+/top -0 def 
+/width -0 def 
+/xt -0 def 
+/yt -0 def 
+/df currentflat def 
+/tempstr 1 string def 
+/clipflatness currentflat def 
+/inverted? 
+ 0 currenttransfer exec .5 ge def
+/tc1 [0 0 0 1] def 
+/tc2 [0 0 0 1] def 
+/storerect{/top xdf /right xdf /bottom xdf /left xdf 
+/width right left sub def /height top bottom sub def}bdf
+/concatprocs{
+ systemdict /packedarray known 
+ {dup type /packedarraytype eq 2 index type /packedarraytype eq or}{false}ifelse
+ { 
+/proc2 exch cvlit def /proc1 exch cvlit def
+proc1 aload pop proc2 aload pop
+proc1 length proc2 length add packedarray cvx
+ }
+ { 
+/proc2 exch cvlit def /proc1 exch cvlit def
+/newproc proc1 length proc2 length add array def
+newproc 0 proc1 putinterval newproc proc1 length proc2 putinterval
+newproc cvx
+ }ifelse
+}bdf
+/i{dup 0 eq
+ {pop df dup} 
+ {dup} ifelse 
+ /clipflatness xdf setflat
+}bdf
+version cvr 38.0 le
+{/setrgbcolor{
+currenttransfer exec 3 1 roll
+currenttransfer exec 3 1 roll
+currenttransfer exec 3 1 roll
+setrgbcolor}bdf}if
+/vms {/vmsv save def} bdf
+/vmr {vmsv restore} bdf
+/vmrs{vmsv restore /vmsv save def}bdf
+/eomode{ 
+ {/filler /eofill load def /clipper /eoclip load def}
+ {/filler /fill load def /clipper /clip load def}
+ ifelse
+}bdf
+/normtaper{}bdf
+/logtaper{9 mul 1 add log}bdf
+/CD{
+ /NF exch def 
+ {    
+exch dup 
+/FID ne 1 index/UniqueID ne and
+{exch NF 3 1 roll put}
+{pop pop}
+ifelse
+ }forall 
+ NF
+}bdf
+/MN{
+ 1 index length   
+ /Len exch def 
+ dup length Len add  
+ string dup    
+ Len     
+ 4 -1 roll    
+ putinterval   
+ dup     
+ 0      
+ 4 -1 roll   
+ putinterval   
+}bdf
+/RC{4 -1 roll /ourvec xdf 256 string cvs(|______)anchorsearch
+ {1 index MN cvn/NewN exch def cvn
+ findfont dup maxlength dict CD dup/FontName NewN put dup
+ /Encoding ourvec put NewN exch definefont pop}{pop}ifelse}bdf
+/RF{ 
+ dup      
+ FontDirectory exch   
+ known     
+ {pop 3 -1 roll pop}  
+ {RC}
+ ifelse
+}bdf
+/FF{dup 256 string cvs(|______)exch MN cvn dup FontDirectory exch known
+ {exch pop findfont 3 -1 roll pop}
+ {pop dup findfont dup maxlength dict CD dup dup
+ /Encoding exch /Encoding get 256 array copy 7 -1 roll 
+ {3 -1 roll dup 4 -2 roll put}forall put definefont}
+ ifelse}bdf
+/RFJ{ 
+ dup      
+ FontDirectory exch   
+ known     
+ {pop 3 -1 roll pop  
+ FontDirectory /Ryumin-Light-83pv-RKSJ-H known 
+ {pop pop /Ryumin-Light-83pv-RKSJ-H dup}if  
+ }      
+ {RC}
+ ifelse
+}bdf
+/FFJ{dup 256 string cvs(|______)exch MN cvn dup FontDirectory exch known
+ {exch pop findfont 3 -1 roll pop}
+ {pop
+dup FontDirectory exch known not 
+ {FontDirectory /Ryumin-Light-83pv-RKSJ-H known 
+{pop /Ryumin-Light-83pv-RKSJ-H}if 
+ }if            
+ dup findfont dup maxlength dict CD dup dup
+ /Encoding exch /Encoding get 256 array copy 7 -1 roll 
+ {3 -1 roll dup 4 -2 roll put}forall put definefont}
+ ifelse}bdf
+/fps{
+ currentflat   
+ exch     
+ dup 0 le{pop 1}if 
+ {
+dup setflat 3 index stopped
+{1.3 mul dup 3 index gt{pop setflat pop pop stop}if} 
+{exit} 
+ifelse
+ }loop 
+ pop setflat pop pop
+}bdf
+/fp{100 currentflat fps}bdf
+/clipper{clip}bdf 
+/W{/clipper load 100 clipflatness dup setflat fps}bdf
+userdict begin /BDFontDict 29 dict def end
+BDFontDict begin
+/bu{}def
+/bn{}def
+/setTxMode{av 70 ge{pop}if pop}def
+/gm{m}def
+/show{pop}def
+/gr{pop}def
+/fnt{pop pop pop}def
+/fs{pop}def
+/fz{pop}def
+/lin{pop pop}def
+/:M {pop pop} def
+/sf {pop} def
+/S {pop} def
+/@b {pop pop pop pop pop pop pop pop} def
+/_bdsave /save load def
+/_bdrestore /restore load def
+/save { dup /fontsave eq {null} {_bdsave} ifelse } def
+/restore { dup null eq { pop } { _bdrestore } ifelse } def
+/fontsave null def
+end
+/MacVec 256 array def 
+MacVec 0 /Helvetica findfont
+/Encoding get 0 128 getinterval putinterval
+MacVec 127 /DEL put MacVec 16#27 /quotesingle put MacVec 16#60 /grave put
+/NUL/SOH/STX/ETX/EOT/ENQ/ACK/BEL/BS/HT/LF/VT/FF/CR/SO/SI
+/DLE/DC1/DC2/DC3/DC4/NAK/SYN/ETB/CAN/EM/SUB/ESC/FS/GS/RS/US
+MacVec 0 32 getinterval astore pop
+/Adieresis/Aring/Ccedilla/Eacute/Ntilde/Odieresis/Udieresis/aacute
+/agrave/acircumflex/adieresis/atilde/aring/ccedilla/eacute/egrave
+/ecircumflex/edieresis/iacute/igrave/icircumflex/idieresis/ntilde/oacute
+/ograve/ocircumflex/odieresis/otilde/uacute/ugrave/ucircumflex/udieresis
+/dagger/degree/cent/sterling/section/bullet/paragraph/germandbls
+/registered/copyright/trademark/acute/dieresis/notequal/AE/Oslash
+/infinity/plusminus/lessequal/greaterequal/yen/mu/partialdiff/summation
+/product/pi/integral/ordfeminine/ordmasculine/Omega/ae/oslash 
+/questiondown/exclamdown/logicalnot/radical/florin/approxequal/Delta/guillemotleft
+/guillemotright/ellipsis/nbspace/Agrave/Atilde/Otilde/OE/oe
+/endash/emdash/quotedblleft/quotedblright/quoteleft/quoteright/divide/lozenge
+/ydieresis/Ydieresis/fraction/currency/guilsinglleft/guilsinglright/fi/fl
+/daggerdbl/periodcentered/quotesinglbase/quotedblbase
+/perthousand/Acircumflex/Ecircumflex/Aacute
+/Edieresis/Egrave/Iacute/Icircumflex/Idieresis/Igrave/Oacute/Ocircumflex
+/apple/Ograve/Uacute/Ucircumflex/Ugrave/dotlessi/circumflex/tilde
+/macron/breve/dotaccent/ring/cedilla/hungarumlaut/ogonek/caron
+MacVec 128 128 getinterval astore pop
+end %. AltsysDict
+%%EndResource
+%%EndProlog
+%%BeginSetup
+AltsysDict begin
+_bfh
+%%IncludeResource: font Symbol
+_efh
+0 dict dup begin
+end 
+/f0 /Symbol FF def
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+MacVec 256 array copy
+/f1 /|______Helvetica dup RF findfont def
+_bfh
+%%IncludeResource: font Helvetica-Bold
+_efh
+MacVec 256 array copy
+/f2 /|______Helvetica-Bold dup RF findfont def
+_bfh
+%%IncludeResource: font Helvetica-Oblique
+_efh
+MacVec 256 array copy
+/f3 /|______Helvetica-Oblique dup RF findfont def
+end %. AltsysDict
+%%EndSetup
+AltsysDict begin 
+/onlyk4{false}ndf
+/ccmyk{dup 5 -1 roll sub 0 max exch}ndf
+/cmyk2gray{
+ 4 -1 roll 0.3 mul 4 -1 roll 0.59 mul 4 -1 roll 0.11 mul
+ add add add 1 min neg 1 add
+}bdf
+/setcmykcolor{1 exch sub ccmyk ccmyk ccmyk pop setrgbcolor}ndf
+/maxcolor { 
+ max max max  
+} ndf
+/maxspot {
+ pop
+} ndf
+/setcmykcoloroverprint{4{dup -1 eq{pop 0}if 4 1 roll}repeat setcmykcolor}ndf
+/findcmykcustomcolor{5 packedarray}ndf
+/setcustomcolor{exch aload pop pop 4{4 index mul 4 1 roll}repeat setcmykcolor pop}ndf
+/setseparationgray{setgray}ndf
+/setoverprint{pop}ndf 
+/currentoverprint false ndf
+/cmykbufs2gray{
+ 0 1 2 index length 1 sub
+ { 
+4 index 1 index get 0.3 mul 
+4 index 2 index get 0.59 mul 
+4 index 3 index get 0.11 mul 
+4 index 4 index get 
+add add add cvi 255 min
+255 exch sub
+2 index 3 1 roll put
+ }for
+ 4 1 roll pop pop pop
+}bdf
+/colorimage{
+ pop pop
+ [
+5 -1 roll/exec cvx 
+6 -1 roll/exec cvx 
+7 -1 roll/exec cvx 
+8 -1 roll/exec cvx
+/cmykbufs2gray cvx
+ ]cvx 
+ image
+}
+version cvr 47.1 le 
+statusdict /product get (Lino) anchorsearch{pop pop true}{pop false}ifelse
+and{userdict begin bdf end}{ndf}ifelse
+fhnumcolors 1 ne {/yt save def} if
+/customcolorimage{
+ aload pop
+ (_vc_Registration) eq 
+ {
+pop pop pop pop separationimage
+ }
+ {
+/ik xdf /iy xdf /im xdf /ic xdf
+ic im iy ik cmyk2gray /xt xdf
+currenttransfer
+{dup 1.0 exch sub xt mul add}concatprocs
+st 
+image
+ }
+ ifelse
+}ndf
+fhnumcolors 1 ne {yt restore} if
+fhnumcolors 3 ne {/yt save def} if
+/customcolorimage{
+ aload pop 
+ (_vc_Registration) eq 
+ {
+pop pop pop pop separationimage
+ }
+ {
+/ik xdf /iy xdf /im xdf /ic xdf
+1.0 dup ic ik add min sub 
+1.0 dup im ik add min sub 
+1.0 dup iy ik add min sub 
+/ic xdf /iy xdf /im xdf
+currentcolortransfer
+4 1 roll 
+{dup 1.0 exch sub ic mul add}concatprocs 4 1 roll 
+{dup 1.0 exch sub iy mul add}concatprocs 4 1 roll 
+{dup 1.0 exch sub im mul add}concatprocs 4 1 roll 
+setcolortransfer
+{/dummy xdf dummy}concatprocs{dummy}{dummy}true 3 colorimage
+ }
+ ifelse
+}ndf
+fhnumcolors 3 ne {yt restore} if
+fhnumcolors 4 ne {/yt save def} if
+/customcolorimage{
+ aload pop
+ (_vc_Registration) eq 
+ {
+pop pop pop pop separationimage
+ }
+ {
+/ik xdf /iy xdf /im xdf /ic xdf
+currentcolortransfer
+{1.0 exch sub ik mul ik sub 1 add}concatprocs 4 1 roll
+{1.0 exch sub iy mul iy sub 1 add}concatprocs 4 1 roll
+{1.0 exch sub im mul im sub 1 add}concatprocs 4 1 roll
+{1.0 exch sub ic mul ic sub 1 add}concatprocs 4 1 roll
+setcolortransfer
+{/dummy xdf dummy}concatprocs{dummy}{dummy}{dummy}
+true 4 colorimage
+ }
+ ifelse
+}ndf
+fhnumcolors 4 ne {yt restore} if
+/separationimage{image}ndf
+/newcmykcustomcolor{6 packedarray}ndf
+/inkoverprint false ndf
+/setinkoverprint{pop}ndf 
+/setspotcolor { 
+ spots exch get
+ dup 4 get (_vc_Registration) eq
+ {pop 1 exch sub setseparationgray}
+ {0 5 getinterval exch setcustomcolor}
+ ifelse
+}ndf
+/currentcolortransfer{currenttransfer dup dup dup}ndf
+/setcolortransfer{st pop pop pop}ndf
+/fas{}ndf
+/sas{}ndf
+/fhsetspreadsize{pop}ndf
+/filler{fill}bdf 
+/F{gsave {filler}fp grestore}bdf
+/f{closepath F}bdf
+/S{gsave {stroke}fp grestore}bdf
+/s{closepath S}bdf
+/bc4 [0 0 0 0] def 
+/_lfp4 {
+ /iosv inkoverprint def
+ /cosv currentoverprint def
+ /yt xdf       
+ /xt xdf       
+ /ang xdf      
+ storerect
+ /taperfcn xdf
+ /k2 xdf /y2 xdf /m2 xdf /c2 xdf
+ /k1 xdf /y1 xdf /m1 xdf /c1 xdf
+ c1 c2 sub abs
+ m1 m2 sub abs
+ y1 y2 sub abs
+ k1 k2 sub abs
+ maxcolor      
+ calcgraysteps mul abs round  
+ height abs adjnumsteps   
+ dup 2 lt {pop 1} if    
+ 1 sub /numsteps1 xdf
+ currentflat mark    
+ currentflat clipflatness  
+ /delta top bottom sub numsteps1 1 add div def 
+ /right right left sub def  
+ /botsv top delta sub def  
+ {
+{
+W
+xt yt translate 
+ang rotate
+xt neg yt neg translate 
+dup setflat 
+/bottom botsv def
+0 1 numsteps1 
+{
+numsteps1 dup 0 eq {pop 0.5 } { div } ifelse 
+taperfcn /frac xdf
+bc4 0 c2 c1 sub frac mul c1 add put
+bc4 1 m2 m1 sub frac mul m1 add put
+bc4 2 y2 y1 sub frac mul y1 add put
+bc4 3 k2 k1 sub frac mul k1 add put
+bc4 vc
+1 index setflat 
+{ 
+mark {newpath left bottom right delta rectfill}stopped
+{cleartomark exch 1.3 mul dup setflat exch 2 copy gt{stop}if}
+{cleartomark exit}ifelse
+}loop
+/bottom bottom delta sub def
+}for
+}
+gsave stopped grestore
+{exch pop 2 index exch 1.3 mul dup 100 gt{cleartomark setflat stop}if}
+{exit}ifelse
+ }loop
+ cleartomark setflat
+ iosv setinkoverprint
+ cosv setoverprint
+}bdf
+/bcs [0 0] def 
+/_lfs4 {
+ /iosv inkoverprint def
+ /cosv currentoverprint def
+ /yt xdf       
+ /xt xdf       
+ /ang xdf      
+ storerect
+ /taperfcn xdf
+ /tint2 xdf      
+ /tint1 xdf      
+ bcs exch 1 exch put    
+ tint1 tint2 sub abs    
+ bcs 1 get maxspot    
+ calcgraysteps mul abs round  
+ height abs adjnumsteps   
+ dup 2 lt {pop 2} if    
+ 1 sub /numsteps1 xdf
+ currentflat mark    
+ currentflat clipflatness  
+ /delta top bottom sub numsteps1 1 add div def 
+ /right right left sub def  
+ /botsv top delta sub def  
+ {
+{
+W
+xt yt translate 
+ang rotate
+xt neg yt neg translate 
+dup setflat 
+/bottom botsv def
+0 1 numsteps1 
+{
+numsteps1 div taperfcn /frac xdf
+bcs 0
+1.0 tint2 tint1 sub frac mul tint1 add sub
+put bcs vc
+1 index setflat 
+{ 
+mark {newpath left bottom right delta rectfill}stopped
+{cleartomark exch 1.3 mul dup setflat exch 2 copy gt{stop}if}
+{cleartomark exit}ifelse
+}loop
+/bottom bottom delta sub def
+}for
+}
+gsave stopped grestore
+{exch pop 2 index exch 1.3 mul dup 100 gt{cleartomark setflat stop}if}
+{exit}ifelse
+ }loop
+ cleartomark setflat
+ iosv setinkoverprint
+ cosv setoverprint
+}bdf
+/_rfs4 {
+ /iosv inkoverprint def
+ /cosv currentoverprint def
+ /tint2 xdf      
+ /tint1 xdf      
+ bcs exch 1 exch put    
+ /radius xdf      
+ /yt xdf       
+ /xt xdf       
+ tint1 tint2 sub abs    
+ bcs 1 get maxspot    
+ calcgraysteps mul abs round  
+ radius abs adjnumsteps   
+ dup 2 lt {pop 2} if    
+ 1 sub /numsteps1 xdf
+ radius numsteps1 div 2 div /halfstep xdf 
+ currentflat mark    
+ currentflat clipflatness  
+ {
+{
+dup setflat 
+W 
+0 1 numsteps1 
+{
+dup /radindex xdf
+numsteps1 div /frac xdf
+bcs 0
+tint2 tint1 sub frac mul tint1 add
+put bcs vc
+1 index setflat 
+{ 
+newpath mark xt yt radius 1 frac sub mul halfstep add 0 360
+{ arc
+radindex numsteps1 ne 
+{
+xt yt 
+radindex 1 add numsteps1 
+div 1 exch sub 
+radius mul halfstep add
+dup xt add yt moveto 
+360 0 arcn 
+} if
+fill
+}stopped
+{cleartomark exch 1.3 mul dup setflat exch 2 copy gt{stop}if}
+{cleartomark exit}ifelse
+}loop
+}for
+}
+gsave stopped grestore
+{exch pop 2 index exch 1.3 mul dup 100 gt{cleartomark setflat stop}if}
+{exit}ifelse
+ }loop
+ cleartomark setflat
+ iosv setinkoverprint
+ cosv setoverprint
+}bdf
+/_rfp4 {
+ /iosv inkoverprint def
+ /cosv currentoverprint def
+ /k2 xdf /y2 xdf /m2 xdf /c2 xdf
+ /k1 xdf /y1 xdf /m1 xdf /c1 xdf
+ /radius xdf      
+ /yt xdf       
+ /xt xdf       
+ c1 c2 sub abs
+ m1 m2 sub abs
+ y1 y2 sub abs
+ k1 k2 sub abs
+ maxcolor      
+ calcgraysteps mul abs round  
+ radius abs adjnumsteps   
+ dup 2 lt {pop 1} if    
+ 1 sub /numsteps1 xdf
+ radius numsteps1 dup 0 eq {pop} {div} ifelse 
+ 2 div /halfstep xdf 
+ currentflat mark    
+ currentflat clipflatness  
+ {
+{
+dup setflat 
+W 
+0 1 numsteps1 
+{
+dup /radindex xdf
+numsteps1 dup 0 eq {pop 0.5 } { div } ifelse 
+/frac xdf
+bc4 0 c2 c1 sub frac mul c1 add put
+bc4 1 m2 m1 sub frac mul m1 add put
+bc4 2 y2 y1 sub frac mul y1 add put
+bc4 3 k2 k1 sub frac mul k1 add put
+bc4 vc
+1 index setflat 
+{ 
+newpath mark xt yt radius 1 frac sub mul halfstep add 0 360
+{ arc
+radindex numsteps1 ne 
+{
+xt yt 
+radindex 1 add 
+numsteps1 dup 0 eq {pop} {div} ifelse 
+1 exch sub 
+radius mul halfstep add
+dup xt add yt moveto 
+360 0 arcn 
+} if
+fill
+}stopped
+{cleartomark exch 1.3 mul dup setflat exch 2 copy gt{stop}if}
+{cleartomark exit}ifelse
+}loop
+}for
+}
+gsave stopped grestore
+{exch pop 2 index exch 1.3 mul dup 100 gt{cleartomark setflat stop}if}
+{exit}ifelse
+ }loop
+ cleartomark setflat
+ iosv setinkoverprint
+ cosv setoverprint
+}bdf
+/lfp4{_lfp4}ndf
+/lfs4{_lfs4}ndf
+/rfs4{_rfs4}ndf
+/rfp4{_rfp4}ndf
+/cvc [0 0 0 1] def 
+/vc{
+ AltsysDict /cvc 2 index put 
+ aload length 4 eq
+ {setcmykcolor}
+ {setspotcolor}
+ ifelse
+}bdf 
+/origmtx matrix currentmatrix def
+/ImMatrix matrix currentmatrix def
+0 setseparationgray
+/imgr {0 0 540 684 } def 
+/bleed 0 def 
+/clpr {0 0 540 684 } def 
+/xs 1 def 
+/ys 1 def 
+/botx 0 def 
+/overlap 0 def 
+/wdist 18 def 
+0 2 mul fhsetspreadsize 
+0 0 ne {/df 0 def /clipflatness 0 def} if 
+/maxsteps 256 def 
+/forcemaxsteps false def 
+-35 -71 translate
+/currentpacking defed{false setpacking}if 
+/spots[
+1 0 0 0 (Process Cyan) false newcmykcustomcolor
+0 1 0 0 (Process Magenta) false newcmykcustomcolor
+0 0 1 0 (Process Yellow) false newcmykcustomcolor
+0 0 0 1 (Process Black) false newcmykcustomcolor
+]def
+/textopf false def
+/curtextmtx{}def
+/otw .25 def
+/msf{dup/curtextmtx xdf makefont setfont}bdf
+/makesetfont/msf load def
+/curtextheight{.707104 .707104 curtextmtx dtransform
+ dup mul exch dup mul add sqrt}bdf
+/ta2{ 
+tempstr 2 index gsave exec grestore 
+cwidth cheight rmoveto 
+4 index eq{5 index 5 index rmoveto}if 
+2 index 2 index rmoveto 
+}bdf
+/ta{exch systemdict/cshow known
+{{/cheight xdf/cwidth xdf tempstr 0 2 index put ta2}exch cshow} 
+{{tempstr 0 2 index put tempstr stringwidth/cheight xdf/cwidth xdf ta2}forall} 
+ifelse 6{pop}repeat}bdf
+/sts{/textopf currentoverprint def vc setoverprint
+/ts{awidthshow}def exec textopf setoverprint}bdf
+/stol{/xt currentlinewidth def 
+ setlinewidth vc newpath 
+ /ts{{false charpath stroke}ta}def exec 
+ xt setlinewidth}bdf 
+ 
+/strk{/textopf currentoverprint def vc setoverprint
+ /ts{{false charpath stroke}ta}def exec 
+ textopf setoverprint
+ }bdf 
+n
+[] 0 d
+3.863708 M
+1 w
+0 j
+0 J
+false setoverprint
+0 i
+false eomode
+[0 0 0 1] vc
+vms
+36 309.1 m
+396 309.1 L
+396 71.5 L
+36 71.5 L
+36 309.1 L
+0.5 w
+3.863693 M
+s 
+n
+134.2234 283.9067 m
+136.0234 285.6754 L
+172.6411 285.6755 L
+175.6234 288.6578 L
+178.6058 285.6755 L
+215.2234 285.6754 L
+217.0234 283.8754 L
+0.25 w
+1 J
+1 j
+S 
+n
+223.2 283.9067 m
+225 285.6754 L
+261.6176 285.6755 L
+264.6 288.6578 L
+267.5824 285.6755 L
+304.2 285.6754 L
+306 283.8754 L
+S 
+n
+bb
+134.2234 270.5963 m
+306.8807 270.5963 L
+0.5 w
+0 J
+0 j
+S 
+n
+134.2115 259.7921 m
+306.8926 259.7921 L
+S 
+n
+134.1996 248.9906 m
+306.9045 248.9906 L
+S 
+n
+134.1877 238.1864 m
+306.9164 238.1864 L
+S 
+n
+134.1758 227.3822 m
+306.9284 227.3822 L
+S 
+n
+134.1638 216.578 m
+306.9403 216.578 L
+S 
+n
+134.1519 205.7738 m
+306.9522 205.7738 L
+S 
+n
+134.14 194.9697 m
+306.9641 194.9697 L
+S 
+n
+134.1281 184.1628 m
+306.976 184.1628 L
+S 
+n
+134.1162 173.3613 m
+306.9879 173.3613 L
+S 
+n
+134.1043 162.5571 m
+306.9998 162.5571 L
+S 
+n
+134.0923 151.7529 m
+307.0118 151.7529 L
+S 
+n
+134.0804 140.9487 m
+307.0237 140.9487 L
+S 
+n
+134.0685 130.1446 m
+307.0356 130.1446 L
+S 
+n
+134.0566 119.3404 m
+307.0475 119.3404 L
+S 
+n
+134.0447 108.5336 m
+307.0594 108.5336 L
+S 
+n
+134.0328 97.7294 m
+307.0714 97.7294 L
+S 
+n
+vmrs
+eb
+bb
+134.0328 97.8342 m
+134.0328 270.4915 L
+0.5 w
+3.863693 M
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+144.8477 97.8223 m
+144.8477 270.5034 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+155.6599 97.8104 m
+155.66 270.5153 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+166.4749 97.7984 m
+166.4749 270.5272 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+177.2898 97.7865 m
+177.2898 270.5391 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+188.1047 97.7746 m
+188.1047 270.5511 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+198.9196 97.7627 m
+198.9196 270.563 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+209.7345 97.7508 m
+209.7345 270.5749 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+220.5521 97.7389 m
+220.5521 270.5868 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+231.3643 97.727 m
+231.3643 270.5987 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+242.1792 97.715 m
+242.1792 270.6106 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+252.9941 97.7031 m
+252.9942 270.6225 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+263.8091 97.6912 m
+263.8091 270.6345 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+274.624 97.6793 m
+274.624 270.6464 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+285.4389 97.6674 m
+285.4389 270.6583 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+296.2564 97.6555 m
+296.2564 270.6702 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+307.0714 97.6436 m
+307.0714 270.6821 L
+[1 1 ] 0 d
+S 
+[] 0 d
+n
+eb
+230.0341 280.4009 m
+225.9087 280.4009 L
+225.9087 273.3516 L
+230.0341 273.3516 L
+230.0341 280.4009 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f1 [6 0 0 6 0 0] makesetfont
+225.908737 275.601013 m
+0 0 32 0 0 (0) ts
+}
+true
+[0 0 0 1]sts
+Q
+vmrs
+251.315 280.4009 m
+247.1896 280.4009 L
+247.1896 273.3516 L
+251.315 273.3516 L
+251.315 280.4009 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f1 [6 0 0 6 0 0] makesetfont
+247.18959 275.601013 m
+0 0 32 0 0 (2) ts
+}
+true
+[0 0 0 1]sts
+Q
+262.2654 280.4009 m
+258.14 280.4009 L
+258.14 273.3516 L
+262.2654 273.3516 L
+262.2654 280.4009 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f1 [6 0 0 6 0 0] makesetfont
+258.140015 275.601013 m
+0 0 32 0 0 (3) ts
+}
+true
+[0 0 0 1]sts
+Q
+272.9395 280.4009 m
+268.8142 280.4009 L
+268.8142 273.3516 L
+272.9395 273.3516 L
+272.9395 280.4009 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f1 [6 0 0 6 0 0] makesetfont
+268.814163 275.601013 m
+0 0 32 0 0 (4) ts
+}
+true
+[0 0 0 1]sts
+Q
+283.6137 280.4009 m
+279.4883 280.4009 L
+279.4883 273.3516 L
+283.6137 273.3516 L
+283.6137 280.4009 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f1 [6 0 0 6 0 0] makesetfont
+279.488327 275.601013 m
+0 0 32 0 0 (5) ts
+}
+true
+[0 0 0 1]sts
+Q
+294.5856 280.4009 m
+290.4602 280.4009 L
+290.4602 273.3516 L
+294.5856 273.3516 L
+294.5856 280.4009 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f1 [6 0 0 6 0 0] makesetfont
+290.46022 275.601013 m
+0 0 32 0 0 (6) ts
+}
+true
+[0 0 0 1]sts
+Q
+305.5912 280.4009 m
+301.4658 280.4009 L
+301.4658 273.3516 L
+305.5912 273.3516 L
+305.5912 280.4009 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f1 [6 0 0 6 0 0] makesetfont
+301.465836 275.601013 m
+0 0 32 0 0 (7) ts
+}
+true
+[0 0 0 1]sts
+Q
+240.6745 280.4009 m
+236.5492 280.4009 L
+236.5492 273.3516 L
+240.6745 273.3516 L
+240.6745 280.4009 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f1 [6 0 0 6 0 0] makesetfont
+236.549164 275.601013 m
+0 0 32 0 0 (1) ts
+}
+true
+[0 0 0 1]sts
+Q
+220.5521 97.6436 m
+220.5521 270.6821 L
+1.5 w
+3.863693 M
+false setoverprint
+S 
+n
+307.0714 97.6436 m
+307.0714 270.6821 L
+0.5 w
+S 
+n
+134.0328 97.6436 m
+134.0328 270.6821 L
+S 
+n
+186.5662 298.9577 m
+164.6806 298.9577 L
+164.6806 289.892 L
+186.5662 289.892 L
+186.5662 298.9577 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica-Bold
+_efh
+{
+f2 [8 0 0 8 0 0] makesetfont
+164.680603 292.557846 m
+0 0 32 0 0 (Byte 0) ts
+}
+true
+[0 0 0 1]sts
+Q
+275.5428 299.4577 m
+253.6572 299.4577 L
+253.6572 290.392 L
+275.5428 290.392 L
+275.5428 299.4577 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica-Bold
+_efh
+{
+f2 [8 0 0 8 0 0] makesetfont
+253.657181 293.057846 m
+0 0 32 0 0 (Byte 1) ts
+}
+true
+[0 0 0 1]sts
+Q
+281.4065 88.8404 m
+159.6976 88.8404 L
+159.6976 79.7746 L
+281.4065 79.7746 L
+281.4065 88.8404 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica-Oblique
+_efh
+{
+f3 [8 0 0 8 0 0] makesetfont
+159.723083 82.440475 m
+0 0 32 0 0 (Same pixel set in a 2x16 array of bytes) ts
+}
+true
+[0 0 0 1]sts
+Q
+177.2898 194.9697 m
+188.1047 194.9697 L
+188.1047 184.1628 L
+177.2898 184.1628 L
+177.2898 194.9697 L
+false setoverprint
+f 
+n
+141.8579 280.4009 m
+137.7325 280.4009 L
+137.7325 273.3516 L
+141.8579 273.3516 L
+141.8579 280.4009 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f1 [6 0 0 6 0 0] makesetfont
+137.732529 275.601013 m
+0 0 32 0 0 (0) ts
+}
+true
+[0 0 0 1]sts
+Q
+163.1387 280.4009 m
+159.0134 280.4009 L
+159.0134 273.3516 L
+163.1387 273.3516 L
+163.1387 280.4009 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f1 [6 0 0 6 0 0] makesetfont
+159.013382 275.601013 m
+0 0 32 0 0 (2) ts
+}
+true
+[0 0 0 1]sts
+Q
+174.0892 280.4009 m
+169.9638 280.4009 L
+169.9638 273.3516 L
+174.0892 273.3516 L
+174.0892 280.4009 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f1 [6 0 0 6 0 0] makesetfont
+169.963806 275.601013 m
+0 0 32 0 0 (3) ts
+}
+true
+[0 0 0 1]sts
+Q
+184.7633 280.4009 m
+180.638 280.4009 L
+180.638 273.3516 L
+184.7633 273.3516 L
+184.7633 280.4009 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f1 [6 0 0 6 0 0] makesetfont
+180.637955 275.601013 m
+0 0 32 0 0 (4) ts
+}
+true
+[0 0 0 1]sts
+Q
+195.4375 280.4009 m
+191.3121 280.4009 L
+191.3121 273.3516 L
+195.4375 273.3516 L
+195.4375 280.4009 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f1 [6 0 0 6 0 0] makesetfont
+191.312119 275.601013 m
+0 0 32 0 0 (5) ts
+}
+true
+[0 0 0 1]sts
+Q
+vmrs
+206.4094 280.4009 m
+202.284 280.4009 L
+202.284 273.3516 L
+206.4094 273.3516 L
+206.4094 280.4009 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f1 [6 0 0 6 0 0] makesetfont
+202.284012 275.601013 m
+0 0 32 0 0 (6) ts
+}
+true
+[0 0 0 1]sts
+Q
+217.415 280.4009 m
+213.2896 280.4009 L
+213.2896 273.3516 L
+217.415 273.3516 L
+217.415 280.4009 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f1 [6 0 0 6 0 0] makesetfont
+213.289627 275.601013 m
+0 0 32 0 0 (7) ts
+}
+true
+[0 0 0 1]sts
+Q
+152.4983 280.4009 m
+148.373 280.4009 L
+148.373 273.3516 L
+152.4983 273.3516 L
+152.4983 280.4009 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f1 [6 0 0 6 0 0] makesetfont
+148.372955 275.601013 m
+0 0 32 0 0 (1) ts
+}
+true
+[0 0 0 1]sts
+Q
+132.9338 266.6318 m
+129.0661 266.6319 L
+129.0659 259.8324 L
+132.9337 259.8323 L
+132.9338 266.6318 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f1 [6.000244 -0.000122 0.000122 6.000122 0 0] makesetfont
+129.065979 261.831863 m
+0 0 32 0 0 (0) ts
+}
+true
+[0 0 0 1]sts
+Q
+132.9338 245.0391 m
+129.0661 245.0392 L
+129.0659 238.2397 L
+132.9337 238.2396 L
+132.9338 245.0391 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f1 [6.000244 -0.000122 0.000122 6.000122 0 0] makesetfont
+129.065979 240.239166 m
+0 0 32 0 0 (2) ts
+}
+true
+[0 0 0 1]sts
+Q
+132.9338 234.0855 m
+129.0661 234.0856 L
+129.0659 227.2861 L
+132.9337 227.286 L
+132.9338 234.0855 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f1 [6.000244 -0.000122 0.000122 6.000122 0 0] makesetfont
+129.065979 229.285522 m
+0 0 32 0 0 (3) ts
+}
+true
+[0 0 0 1]sts
+Q
+132.9338 223.2105 m
+129.0661 223.2106 L
+129.0659 216.4111 L
+132.9337 216.411 L
+132.9338 223.2105 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f1 [6.000244 -0.000122 0.000122 6.000122 0 0] makesetfont
+129.065979 218.410522 m
+0 0 32 0 0 (4) ts
+}
+true
+[0 0 0 1]sts
+Q
+132.9338 212.3355 m
+129.0661 212.3356 L
+129.0659 205.5361 L
+132.9337 205.536 L
+132.9338 212.3355 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f1 [6.000244 -0.000122 0.000122 6.000122 0 0] makesetfont
+129.065979 207.535522 m
+0 0 32 0 0 (5) ts
+}
+true
+[0 0 0 1]sts
+Q
+132.9338 201.8355 m
+129.0661 201.8356 L
+129.0659 195.0361 L
+132.9337 195.036 L
+132.9338 201.8355 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f1 [6.000244 -0.000122 0.000122 6.000122 0 0] makesetfont
+129.065979 197.035522 m
+0 0 32 0 0 (6) ts
+}
+true
+[0 0 0 1]sts
+Q
+132.9338 190.9605 m
+129.0661 190.9606 L
+129.0659 184.1611 L
+132.9337 184.161 L
+132.9338 190.9605 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f1 [6.000244 -0.000122 0.000122 6.000122 0 0] makesetfont
+129.065979 186.160522 m
+0 0 32 0 0 (7) ts
+}
+true
+[0 0 0 1]sts
+Q
+132.9338 180.0855 m
+129.0661 180.0856 L
+129.0659 173.2861 L
+132.9337 173.286 L
+132.9338 180.0855 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f1 [6.000244 -0.000122 0.000122 6.000122 0 0] makesetfont
+129.065979 175.285522 m
+0 0 32 0 0 (8) ts
+}
+true
+[0 0 0 1]sts
+Q
+132.9338 169.2105 m
+129.0661 169.2106 L
+129.0659 162.4111 L
+132.9337 162.411 L
+132.9338 169.2105 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f1 [6.000244 -0.000122 0.000122 6.000122 0 0] makesetfont
+129.065979 164.410522 m
+0 0 32 0 0 (9) ts
+}
+true
+[0 0 0 1]sts
+Q
+132.9338 158.3354 m
+125.9718 158.3356 L
+125.9717 151.5361 L
+132.9337 151.5359 L
+132.9338 158.3354 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f1 [6.000244 -0.000122 0.000122 6.000122 0 0] makesetfont
+125.97171 153.535553 m
+0 0 32 0 0 (10) ts
+}
+true
+[0 0 0 1]sts
+Q
+132.9338 147.4604 m
+125.9718 147.4606 L
+125.9717 140.6611 L
+132.9337 140.6609 L
+132.9338 147.4604 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f1 [6.000244 -0.000122 0.000122 6.000122 0 0] makesetfont
+125.97171 142.660553 m
+0 0 32 0 0 (11) ts
+}
+true
+[0 0 0 1]sts
+Q
+132.9338 136.9604 m
+125.9718 136.9606 L
+125.9717 130.1611 L
+132.9337 130.1609 L
+132.9338 136.9604 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f1 [6.000244 -0.000122 0.000122 6.000122 0 0] makesetfont
+125.97171 132.160553 m
+0 0 32 0 0 (12) ts
+}
+true
+[0 0 0 1]sts
+Q
+132.9338 125.7104 m
+125.9718 125.7106 L
+125.9717 118.9111 L
+132.9337 118.9109 L
+132.9338 125.7104 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f1 [6.000244 -0.000122 0.000122 6.000122 0 0] makesetfont
+125.97171 120.910553 m
+0 0 32 0 0 (13) ts
+}
+true
+[0 0 0 1]sts
+Q
+132.9338 255.9141 m
+129.0661 255.9142 L
+129.0659 249.1147 L
+132.9337 249.1146 L
+132.9338 255.9141 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f1 [6.000244 -0.000122 0.000122 6.000122 0 0] makesetfont
+129.065979 251.114166 m
+0 0 32 0 0 (1) ts
+}
+true
+[0 0 0 1]sts
+Q
+132.9338 115.2104 m
+125.9718 115.2106 L
+125.9717 108.4111 L
+132.9337 108.4109 L
+132.9338 115.2104 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f1 [6.000244 -0.000122 0.000122 6.000122 0 0] makesetfont
+125.97171 110.410553 m
+0 0 32 0 0 (14) ts
+}
+true
+[0 0 0 1]sts
+Q
+132.9338 104.3354 m
+125.9718 104.3356 L
+125.9717 97.5361 L
+132.9337 97.5359 L
+132.9338 104.3354 L
+n
+q
+_bfh
+%%IncludeResource: font Helvetica
+_efh
+{
+f1 [6.000244 -0.000122 0.000122 6.000122 0 0] makesetfont
+125.97171 99.535553 m
+0 0 32 0 0 (15) ts
+}
+true
+[0 0 0 1]sts
+Q
+vmr
+end
+%%Trailer
+%%DocumentNeededResources: font Symbol
+%%+ font Helvetica
+%%+ font Helvetica-Bold
+%%+ font Helvetica-Oblique
+%%DocumentFonts: Symbol
+%%+ Helvetica
+%%+ Helvetica-Bold
+%%+ Helvetica-Oblique
+%%DocumentNeededFonts: Symbol
+%%+ Helvetica
+%%+ Helvetica-Bold
+%%+ Helvetica-Oblique
+countdictstack InitDictCount sub { end } repeat
+cleartomark
+restore
+grestore
+countdictstack InitDictCount sub { end } repeat
+cleartomark
+restore
+grestore
+
+%%EndDocument
+FMENDEPSF
+108 288 684 684 C
+0 180 792 792 C
+FMENDPAGE
+%%EndPage: "248" 18
+%%Page: "249" 18
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(bit.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(249) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Bit addr) 285.82 660 T
+(essing) 414.18 660 T
+1 18 Q
+(T) 108 624 T
+(ranslating \050X,Y\051 from a bit address to a byte address.) 118.36 624 T
+(X needs to get turned into a byte, bit pair) 108 576 T
+(.) 401.82 576 T
+(X-Byte = X / 8 \0508 bits per byte\051) 108 528 T
+(X-Bit = 0x80 >> \050X % 8\051;) 108 480 T
+(\050Start with left most bit and shift over one for each bit needed.\051) 108 456 T
+(Y translates directly \050that was easy\051) 108 408 T
+(C++ V) 108 360 T
+(ersion:) 155.78 360 T
+2 12 Q
+(void inline set_bit\050const int x,const int y\051) 108 340 T
+({) 108 326 T
+(graphics[\050x\051/8][y]) 136.78 312 T
+(|=) 273.51 312 T
+(\0500x80) 295.1 312 T
+(>>) 338.27 312 T
+(\050\050x\051%8\051\051) 359.86 312 T
+(}) 108 298 T
+FMENDPAGE
+%%EndPage: "249" 19
+%%Page: "250" 19
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(bit.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(250) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Graphics Pr) 161.86 687 T
+(ogram) 350.18 687 T
+2 12 Q
+([File: graph/graph.cc]) 81 655 T
+(#include) 81 641 T
+(<iostream.h>) 145.76 641 T
+(const) 81 613 T
+(int) 124.18 613 T
+(X_SIZE) 152.96 613 T
+(=) 203.33 613 T
+(40;) 217.73 613 T
+(//) 246.51 613 T
+(size) 268.1 613 T
+(of) 304.08 613 T
+(array) 325.67 613 T
+(in) 368.84 613 T
+(the) 390.43 613 T
+(X) 419.21 613 T
+(direction) 433.61 613 T
+(const) 81 599 T
+(int) 124.18 599 T
+(Y_SIZE) 152.96 599 T
+(=) 203.33 599 T
+(60;) 217.73 599 T
+(//) 246.51 599 T
+(size) 268.1 599 T
+(of) 304.08 599 T
+(the) 325.67 599 T
+(array) 354.45 599 T
+(in) 397.63 599 T
+(Y) 419.21 599 T
+(direction) 433.61 599 T
+(/*) 81 585 T
+(*) 88.2 571 T
+(We) 102.59 571 T
+(use) 124.18 571 T
+(X_SIZE/8) 152.96 571 T
+(because) 217.73 571 T
+(we) 275.29 571 T
+(pack) 296.88 571 T
+(8) 332.86 571 T
+(bits) 347.25 571 T
+(per) 383.23 571 T
+(byte) 412.02 571 T
+(*/) 88.2 557 T
+(char) 81 543 T
+(graphics[X_SIZE) 116.98 543 T
+(/) 232.12 543 T
+(8][Y_SIZE];) 246.51 543 T
+(//) 347.25 543 T
+(the) 368.84 543 T
+(graphics) 397.63 543 T
+(data) 462.39 543 T
+(/********************************************************) 81 515 T
+(*) 88.2 501 T
+(set_bit) 102.59 501 T
+(--) 160.16 501 T
+(set) 181.74 501 T
+(a) 210.53 501 T
+(bit) 224.92 501 T
+(in) 253.71 501 T
+(the) 275.29 501 T
+(graphics) 304.08 501 T
+(array.) 368.84 501 T
+(*) 483.98 501 T
+(*) 88.2 487 T
+(*) 483.98 487 T
+(*) 88.2 473 T
+(Parameters) 102.59 473 T
+(*) 483.98 473 T
+(*) 88.2 459 T
+(x,y) 138.57 459 T
+(--) 167.35 459 T
+(location) 188.94 459 T
+(of) 253.71 459 T
+(the) 275.29 459 T
+(bit.) 304.08 459 T
+(*) 483.98 459 T
+(********************************************************/) 88.2 445 T
+(inline) 81 431 T
+(void) 131.37 431 T
+(set_bit\050const) 167.35 431 T
+(int) 268.1 431 T
+(x,const) 296.88 431 T
+(int) 354.45 431 T
+(y\051) 383.23 431 T
+({) 81 417 T
+(graphics[\050x\051/8][y]) 109.78 403 T
+(|=) 246.51 403 T
+(\0500x80) 268.1 403 T
+(>>\050\050x\051%8\051\051;) 311.27 403 T
+(}) 81 389 T
+(main\050\051) 81 361 T
+({) 81 347 T
+(int) 109.78 333 T
+(loc;) 152.96 333 T
+(//) 239.31 333 T
+(current) 260.9 333 T
+(location) 318.47 333 T
+(we) 383.23 333 T
+(are) 404.82 333 T
+(setting) 433.61 333 T
+(void) 109.78 319 T
+(print_graphics\050void\051;) 152.96 319 T
+(//) 311.27 319 T
+(print) 332.86 319 T
+(the) 376.04 319 T
+(data) 404.82 319 T
+(for) 109.78 291 T
+(\050loc) 138.57 291 T
+(=) 174.55 291 T
+(0;) 188.94 291 T
+(loc) 210.53 291 T
+(<) 239.31 291 T
+(X_SIZE;) 253.71 291 T
+(++loc\051) 311.27 291 T
+(set_bit\050loc,) 138.57 277 T
+(loc\051;) 232.12 277 T
+(print_graphics\050\051;) 109.78 249 T
+(return) 109.78 235 T
+(\0500\051;) 160.16 235 T
+(}) 81 221 T
+FMENDPAGE
+%%EndPage: "250" 20
+%%Page: "251" 20
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(bit.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(251) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Graphics Pr) 107.88 687 T
+(ogram \050cont.\051) 296.21 687 T
+2 12 Q
+(/********************************************************) 81 655 T
+(*) 88.2 641 T
+(print_graphics) 102.59 641 T
+(--) 210.53 641 T
+(print) 232.12 641 T
+(the) 275.29 641 T
+(graphics) 304.08 641 T
+(bit) 368.84 641 T
+(array) 397.63 641 T
+(*) 483.98 641 T
+(*) 88.2 627 T
+(as) 196.14 627 T
+(a) 217.73 627 T
+(set) 232.12 627 T
+(of) 260.9 627 T
+(X) 282.49 627 T
+(and) 296.88 627 T
+(.'s.) 325.67 627 T
+(*) 483.98 627 T
+(********************************************************/) 88.2 613 T
+(void) 81 599 T
+(print_graphics\050void\051) 116.98 599 T
+({) 81 585 T
+(int) 109.78 571 T
+(x;) 138.57 571 T
+(//) 188.94 571 T
+(current) 210.53 571 T
+(x) 268.1 571 T
+(BYTE) 282.49 571 T
+(int) 109.78 557 T
+(y;) 138.57 557 T
+(//) 188.94 557 T
+(current) 210.53 557 T
+(y) 268.1 557 T
+(location) 282.49 557 T
+(int) 109.78 543 T
+(bit;) 138.57 543 T
+(//) 188.94 543 T
+(bit) 210.53 543 T
+(we) 239.31 543 T
+(are) 260.9 543 T
+(testing) 289.68 543 T
+(in) 347.25 543 T
+(the) 368.84 543 T
+(current) 397.63 543 T
+(byte) 455.19 543 T
+(for) 109.78 515 T
+(\050y) 138.57 515 T
+(=) 160.16 515 T
+(0;) 174.55 515 T
+(y) 196.14 515 T
+(<) 210.53 515 T
+(Y_SIZE;) 224.92 515 T
+(++y\051) 282.49 515 T
+({) 318.47 515 T
+(//) 138.57 487 T
+(Loop) 160.16 487 T
+(for) 196.14 487 T
+(each) 224.92 487 T
+(byte) 260.9 487 T
+(in) 296.88 487 T
+(the) 318.47 487 T
+(array) 347.25 487 T
+(for) 138.57 473 T
+(\050x) 167.35 473 T
+(=) 188.94 473 T
+(0;) 203.33 473 T
+(x) 224.92 473 T
+(<) 239.31 473 T
+(X_SIZE) 253.71 473 T
+(/) 304.08 473 T
+(8;) 318.47 473 T
+(++x\051) 340.06 473 T
+({) 376.04 473 T
+(//) 167.35 445 T
+(Handle) 188.94 445 T
+(each) 239.31 445 T
+(bit) 275.29 445 T
+(for) 167.35 431 T
+(\050bit) 196.14 431 T
+(=) 232.12 431 T
+(0x80;) 246.51 431 T
+(bit) 289.68 431 T
+(>) 318.47 431 T
+(0;) 332.86 431 T
+(bit) 354.45 431 T
+(=) 383.23 431 T
+(\050bit) 397.63 431 T
+(>>) 433.61 431 T
+(1\051\051) 455.19 431 T
+({) 483.98 431 T
+(if) 196.14 417 T
+(\050\050graphics[x][y]) 217.73 417 T
+(&) 340.06 417 T
+(bit\051) 354.45 417 T
+(!=) 390.43 417 T
+(0\051) 412.02 417 T
+(cout) 224.92 403 T
+(<<) 260.9 403 T
+('X';) 282.49 403 T
+(else) 196.14 389 T
+(cout) 224.92 375 T
+(<<) 260.9 375 T
+('.';) 282.49 375 T
+(}) 167.35 361 T
+(}) 138.57 347 T
+(cout) 138.57 333 T
+(<<) 174.55 333 T
+('\134n';) 196.14 333 T
+(}) 109.78 319 T
+(}) 81 305 T
+FMENDPAGE
+%%EndPage: "251" 21
+%%Page: "252" 21
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(bit.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(252) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(One loop works, the other doesn\325t.) 131.54 660 T
+(Why?) 350 618 T
+2 12 Q
+([File: loop/loop.cc]) 108 586 T
+(#include) 108 572 T
+(<iostream.h>) 172.76 572 T
+(main\050\051) 108 558 T
+({) 108 544 T
+(short) 136.78 530 T
+(int) 179.96 530 T
+(i;) 208.74 530 T
+(//) 136.78 502 T
+(Works) 158.37 502 T
+(for) 136.78 488 T
+(\050i) 165.57 488 T
+(=) 187.16 488 T
+(0x80;) 201.55 488 T
+(i) 244.73 488 T
+(!=) 259.12 488 T
+(0;) 280.7 488 T
+(i) 302.29 488 T
+(=) 316.68 488 T
+(\050i) 331.08 488 T
+(>>) 352.67 488 T
+(1\051\051) 374.25 488 T
+({) 403.04 488 T
+(cout) 165.57 474 T
+(<<) 201.55 474 T
+("i) 223.14 474 T
+(is) 244.73 474 T
+(") 266.31 474 T
+(<<) 280.7 474 T
+(hex) 302.29 474 T
+(<<) 331.08 474 T
+(i) 352.67 474 T
+(<<) 367.06 474 T
+(dec) 388.65 474 T
+(<<) 417.43 474 T
+('\134n';) 439.02 474 T
+(}) 136.78 460 T
+(signed) 136.78 432 T
+(char) 187.16 432 T
+(ch;) 223.14 432 T
+(//) 136.78 404 T
+(Fails) 158.37 404 T
+(for) 136.78 390 T
+(\050ch) 165.57 390 T
+(=) 194.35 390 T
+(0x80;) 208.74 390 T
+(ch) 251.92 390 T
+(!=) 273.51 390 T
+(0;) 295.1 390 T
+(ch) 316.68 390 T
+(=) 338.27 390 T
+(\050ch) 352.67 390 T
+(>>) 381.45 390 T
+(1\051\051) 403.04 390 T
+({) 431.82 390 T
+(cout) 165.57 376 T
+(<<) 201.55 376 T
+("ch) 223.14 376 T
+(is) 251.92 376 T
+(") 273.51 376 T
+(<<) 287.9 376 T
+(hex) 309.49 376 T
+(<<) 338.27 376 T
+(int\050ch\051) 359.86 376 T
+(<<) 417.43 376 T
+(dec) 439.02 376 T
+(<<) 467.8 376 T
+('\134n';) 489.39 376 T
+(}) 136.78 362 T
+(return) 136.78 348 T
+(\0500\051;) 187.16 348 T
+(}) 108 334 T
+FMENDPAGE
+%%EndPage: "252" 22
+%%Trailer
+%%BoundingBox: 0 0 612 792
+%%Pages: 21 1
+%%DocumentFonts: Times-Bold
+%%+ Times-Roman
+%%+ Courier
+%%+ Times-Italic

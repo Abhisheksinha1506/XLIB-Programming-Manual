@@ -1,0 +1,42 @@
+<!doctype html public "-//IETF//DTD HTML//EN">
+<HTML>
+<HEAD>
+<TITLE>Unauthorized Windows 95: CHGDIR</TITLE>
+</HEAD>
+<BODY>
+<IMG SRC="unautiny.gif">
+<H2><I>Unauthorized Windows 95</I> Update -- CHGDIR</H2>
+<HR>
+
+<UL>
+<LI><A HREF="chgdir.c">CHGDIR.C</A> -- Source code for a Win32 Console
+app which demonstrates that Win32 tasks in Windows 95 maintain
+the current drive and directory in a Win16 task data block (TDB).
+This version is corrected from the version that appears in <I>Unauthorized
+Windows 95</I> (IDG Books, 1994), pp. 446-448.<BR>
+After the book was written, the <I>GetCurrentThreadId function</I>
+in Win95 changed to return obfuscated thread IDs. CHGDIR.C now
+uses the TIDToTDB() function from <A href="unobfusc.html">UNOBFUSC.C</A>
+to de-obfuscate the thread ID into a Ring 3 thread control block.
+<BR>
+ Also after the book was written, KERNEL32.DLL stopped exporting
+the <I>VxDCall</I> function by name. This function has ordinal
+#1 in KERNEL32.DLL. However, KERNEL32 does not allow imports by
+ordinal. To access <I>VxDCall</I>, CHGDIR.C now uses the <I>GetK32ProcAddress</I>
+function from <A href="k32exp.html">K32EXP.C.</A>
+<LI><A href="chgdir.exe">CHGDIR.EXE</A> -- The CHGDIR executable
+file (a character-mode Win32 app). See <I>Unauthorized Windows
+95</I>, page 450, for an explanation of how to use CHGDIR, and
+see pages 444-451 (&quot;Where's the Windows 95 Current Directory?&quot;)
+for a more general explanation.
+<LI><A href="chgdir.zip">CHGDIR.ZIP</A> -- A zip file containing
+everything needed to build the CHGDIR example. You can download
+this rather than getting all the individual files.
+</UL>
+<HR>
+<P>
+<A HREF="http://www.ora.com/windows/">The O'Reilly Windows Center</A> 
+<P>
+<A href="schulman.html"><I>Unauthorized Windows 95</I> Update</A> 
+</BODY>
+</HTML>

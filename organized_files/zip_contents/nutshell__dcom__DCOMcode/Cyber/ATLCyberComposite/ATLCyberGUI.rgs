@@ -1,0 +1,34 @@
+HKCR
+{
+	ATLCyberComposite.ATLCyberGUI.1 = s 'ATLCyberGUI Class'
+	{
+		CLSID = s '{34DEBD7F-6D5D-11D2-87D3-006008CDD9AE}'
+	}
+	ATLCyberComposite.ATLCyberGUI = s 'ATLCyberGUI Class'
+	{
+		CLSID = s '{34DEBD7F-6D5D-11D2-87D3-006008CDD9AE}'
+		CurVer = s 'ATLCyberComposite.ATLCyberGUI.1'
+	}
+	NoRemove CLSID
+	{
+		ForceRemove {34DEBD7F-6D5D-11D2-87D3-006008CDD9AE} = s 'ATLCyberGUI Class'
+		{
+			ProgID = s 'ATLCyberComposite.ATLCyberGUI.1'
+			VersionIndependentProgID = s 'ATLCyberComposite.ATLCyberGUI'
+			ForceRemove 'Programmable'
+			InprocServer32 = s '%MODULE%'
+			{
+				val ThreadingModel = s 'Apartment'
+			}
+			ForceRemove 'Control'
+			ForceRemove 'Insertable'
+			ForceRemove 'ToolboxBitmap32' = s '%MODULE%, 101'
+			'MiscStatus' = s '0'
+			{
+			    '1' = s '131473'
+			}
+			'TypeLib' = s '{34DEBD71-6D5D-11D2-87D3-006008CDD9AE}'
+			'Version' = s '1.0'
+		}
+	}
+}

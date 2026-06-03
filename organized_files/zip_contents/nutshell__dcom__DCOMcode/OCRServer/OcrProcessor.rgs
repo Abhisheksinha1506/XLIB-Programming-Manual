@@ -1,0 +1,24 @@
+HKCR
+{
+	OCRServer.OcrProcessor.1 = s 'OcrProcessor Class'
+	{
+		CLSID = s '{926AC9C4-6C4A-11D2-87D1-006008CDD9AE}'
+	}
+	OCRServer.OcrProcessor = s 'OcrProcessor Class'
+	{
+		CLSID = s '{926AC9C4-6C4A-11D2-87D1-006008CDD9AE}'
+		CurVer = s 'OCRServer.OcrProcessor.1'
+	}
+	NoRemove CLSID
+	{
+		ForceRemove {926AC9C4-6C4A-11D2-87D1-006008CDD9AE} = s 'OcrProcessor Class'
+		{
+			ProgID = s 'OCRServer.OcrProcessor.1'
+			VersionIndependentProgID = s 'OCRServer.OcrProcessor'
+			ForceRemove 'Programmable'
+			LocalServer32 = s '%MODULE%'
+			val AppID = s '{926AC9B8-6C4A-11D2-87D1-006008CDD9AE}'
+			'TypeLib' = s '{926AC9B7-6C4A-11D2-87D1-006008CDD9AE}'
+		}
+	}
+}

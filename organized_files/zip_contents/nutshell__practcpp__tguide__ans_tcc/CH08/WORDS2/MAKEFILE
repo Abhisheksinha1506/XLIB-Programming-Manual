@@ -1,0 +1,17 @@
+#
+# Makefile for Borland's Turbo-C++ compiler
+#
+CC=tcc
+#
+# Flags 
+#     	-N  -- Check for stack overflow
+#	-v  -- Enable debugging
+#	-w  -- Turn on all warnings
+#	-ml -- Large model
+#
+CFLAGS=-N -v -w -ml
+words2.exe: words2.cpp
+	$(CC) $(CFLAGS) -ewords2 words2.cpp
+
+clean:
+	erase words2.exe

@@ -1,0 +1,24 @@
+<HTML>
+ <HEAD>
+  <SCRIPT LANGUAGE="vbscript">
+       Document.LinkColor = "Blue"
+       Document.vLinkColor = "Yellow"  
+   
+   Sub CmdButton1_OnClick
+       Document.LinkColor = "Red"
+       Document.vLinkColor = "Green"  
+   End Sub 
+  </SCRIPT>
+ </HEAD>
+
+ <BODY BGCOLOR="white">
+  <FONT FACE="arial" SIZE=3>
+<CENTER>
+<A NAME="test"></A>
+<A HREF="linkcolors.htm">This is a link</A><BR>
+<A HREF="#test">This is another link</A>
+<P>
+<INPUT TYPE="button" NAME="cmdButton1" VALUE="Change Link Colors">
+</CENTER>
+ </BODY>
+</HTML>

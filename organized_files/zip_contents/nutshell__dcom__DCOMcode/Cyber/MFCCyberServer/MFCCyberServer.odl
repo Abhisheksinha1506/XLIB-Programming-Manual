@@ -1,0 +1,70 @@
+// MFCCyberServer.odl : type library source for ActiveX Control project.
+
+// This file will be processed by the Make Type Library (mktyplib) tool to
+// produce the type library (MFCCyberServer.tlb) that will become a resource in
+// MFCCyberServer.ocx.
+
+#include <olectl.h>
+#include <idispids.h>
+
+[ uuid(A9567605-6C8F-11D2-87D1-006008CDD9AE), version(1.0),
+  helpfile("MFCCyberServer.hlp"),
+  helpstring("MFCCyberServer ActiveX Control module"),
+  control ]
+library MFCCYBERSERVERLib
+{
+	importlib(STDOLE_TLB);
+	importlib(STDTYPE_TLB);
+
+	//  Primary dispatch interface for CMFCCyberServerCtrl
+
+	[ uuid(A9567606-6C8F-11D2-87D1-006008CDD9AE),
+	  helpstring("Dispatch interface for MFCCyberServer Control"), hidden ]
+	dispinterface _DMFCCyberServer
+	{
+		properties:
+			// NOTE - ClassWizard will maintain property information here.
+			//    Use extreme caution when editing this section.
+			//{{AFX_ODL_PROP(CMFCCyberServerCtrl)
+			[id(1)] boolean ShowToolbar;
+			//}}AFX_ODL_PROP
+
+		methods:
+			// NOTE - ClassWizard will maintain method information here.
+			//    Use extreme caution when editing this section.
+			//{{AFX_ODL_METHOD(CMFCCyberServerCtrl)
+			//}}AFX_ODL_METHOD
+
+			[id(DISPID_ABOUTBOX)] void AboutBox();
+	};
+
+	//  Event dispatch interface for CMFCCyberServerCtrl
+
+	[ uuid(A9567607-6C8F-11D2-87D1-006008CDD9AE),
+	  helpstring("Event interface for MFCCyberServer Control") ]
+	dispinterface _DMFCCyberServerEvents
+	{
+		properties:
+			//  Event interface has no properties
+
+		methods:
+			// NOTE - ClassWizard will maintain event information here.
+			//    Use extreme caution when editing this section.
+			//{{AFX_ODL_EVENT(CMFCCyberServerCtrl)
+			//}}AFX_ODL_EVENT
+	};
+
+	//  Class information for CMFCCyberServerCtrl
+
+	[ uuid(A9567608-6C8F-11D2-87D1-006008CDD9AE),
+	  helpstring("MFCCyberServer Control"), control ]
+	coclass MFCCyberServer
+	{
+		[default] dispinterface _DMFCCyberServer;
+		[default, source] dispinterface _DMFCCyberServerEvents;
+	};
+
+
+	//{{AFX_APPEND_ODL}}
+	//}}AFX_APPEND_ODL}}
+};

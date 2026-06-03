@@ -1,0 +1,12 @@
+<%
+' This code exists in the server-side section of a script
+' on the web site.
+Application.Contents.Item(7) = "Florida"
+Application.Contents(8) = "Tennessee"
+Application(9) = "Mississippi"
+
+Application.Contents.Item("STATE_TENTH") = "New York"
+Application.Contents("STATE_ELEVENTH") = "New Jersey"
+Application("STATE_TWELTH") = "Vermont"
+
+%>

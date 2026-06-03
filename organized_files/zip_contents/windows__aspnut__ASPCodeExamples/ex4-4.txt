@@ -1,0 +1,32 @@
+<%
+' Create an array variable and add it to Contents collection.
+ReDim arystrNames(3)
+
+arystrNames(0) = "Chris"
+arystrNames(1) = "Julie"
+arystrNames(2) = "Vlad"
+arystrNames(3) = "Kelly"
+
+Application("arystrUserNames") = arystrNames
+
+%>
+
+The second name in the User Names array is 
+<%= Application("arystrUserNames")(1) %>
+<BR>
+<%
+
+' Change an element of the array being held in the
+' Contents collection.
+ReDim arystrNames(3)
+
+arystrNamesLocal = Application("arystrUserNames")
+arystrNamesLocal(1) = "Mark"
+
+Application("arystrUserNames") = arystrNamesLocal
+' The second name is now Mark.
+
+%>
+Now, the second name in the User Names array is
+<%= Application("arystrUserNames")(1) %>
+<BR>

@@ -1,0 +1,86 @@
+/* FILE NAME: inv.idl */
+[                                           /* brackets enclose attributes  */
+uuid(A61E3FC0-A53F-101A-B1AF-08002B2E5B76), /* universal unique identifier  */
+version(1.0),                               /* version of this interface    */
+pointer_default(unique)                     /* pointer default              */
+] interface  inv                            /* interface name               */
+{
+   const long MAX_STRING = 30;                /* constant for string size   */
+
+   typedef long     part_num;                    /* inventory part number   */
+
+   typedef [string] char part_name[MAX_STRING+1];         /* name of part   */
+
+   typedef [string, unique] char *paragraph;       /* description of part   */
+
+   typedef enum {
+      ITEM, GRAM, KILOGRAM
+   } part_units;                                 /* units of measurement    */
+
+   typedef struct part_price {                           /* price of part   */
+      part_units units;
+      double     per_unit;
+   } part_price;
+
+   typedef union switch(part_units units) total {     /* quantity of part   */
+      case ITEM:     long int number;
+      case GRAM:
+      case KILOGRAM: double   weight;
+   } part_quantity;
+
+   typedef struct part_list{                     /* list of part numbers    */
+      long                     size;           /* number of parts in array  */
+      [size_is(size)] part_num numbers[*];     /* conformant array of parts */
+   } part_list;
+
+   typedef struct part_record {                       /* data for each part */
+      part_num      number;
+      part_name     name;
+      paragraph     description;
+      part_price    price;
+      part_quantity quantity;
+      part_list     subparts;
+   } part_record;
+
+   typedef long account_num;                         /* user account number */
+
+   /************************ Procedure Declarations *************************/
+   boolean is_part_available(           /* return true if in inventory      */
+      [in] part_num number              /* input part number */
+   );
+
+   void whatis_part_name(               /* get part name from inventory     */
+      [in]  part_num  number,           /* input part number */
+      [in, out] part_name name          /* output part name  */
+   );
+
+   paragraph get_part_description(      /* return a pointer to a string     */
+      [in]  part_num  number
+   );
+
+   void whatis_part_price(              /* get part price from inventory    */
+      [in]  part_num   number,
+      [out] part_price *price
+   );
+
+   void whatis_part_quantity(           /* get part quantity from inventory */
+      [in]  part_num      number,
+      [out] part_quantity *quantity
+   );
+
+   void whatare_subparts(               /* get list of subpart numbers      */
+      [in]  part_num  number,
+      [out] part_list **subparts        /* structure containing the array   */
+   );
+
+   /* Order part from inventory with part number, quantity desired, and     */
+   /* account number.  If inventory does not have enough, output lesser     */
+   /* quantity ordered.  Return values:  1=ordered OK,                      */
+   /* -1=invalid part, -2=invalid quantity, -3=invalid account.             */
+
+   long order_part(   /* order part from inventory, return OK or error code */
+      [in]     part_num      number,
+      [in,out] part_quantity *quantity,               /* quantity ordered   */
+      [in]     account_num   account
+   );
+} /* end of interface definition */

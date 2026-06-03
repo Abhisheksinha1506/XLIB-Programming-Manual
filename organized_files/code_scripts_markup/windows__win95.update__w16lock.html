@@ -1,0 +1,58 @@
+<!doctype html public "-//IETF//DTD HTML//EN">
+<HTML>
+<HEAD>
+<TITLE>Unauthorized Windows 95: W16LOCK</TITLE>
+</HEAD>
+<BODY BACKGROUND="back.gif">
+<IMG SRC="unautiny.gif">
+<H2><I>Unauthorized Windows 95</I> Update -- W16LOCK</H2>
+<H3>This page last updated January 12, 1996</H3>
+<HR>
+
+<UL>
+<LI><A href="w16lock.c">W16LOCK.C</A> -- Source code for a small
+Win32 program which demonstrates the Win16Lock in Windows 95.
+This version is corrected from the version that appears in <I>Unauthorized
+Windows 95</I>, page 553.<BR>
+
+After the book was written, KERNEL32.DLL stopped exporting the
+undocumented <I>GetpWin16Lock</I>, <I>_EnterSysLevel</I>, and
+<I>_LeaveSysLevel</I> Win32 functions by name. These functions
+<I>are</I> still present, and are exported-but by number, not name.
+(<I>GetpWin16Lock</I> is KERNEL32.93, <I>_EnterSysLevel</I> is
+KERNEL32.97, and <I>_LeaveSysLevel</I> is KERNEL32.98.) However,
+KERNEL32 does not allow imports by ordinal. To access these
+functions, W16LOCK.C now uses the <I>GetK32ProcAddress</I> function
+from <A href="k32exp.html">K32EXP.C</A>.<BR>
+
+Note: The Win16Lock is definitely <I>not</I> a mutex, even though
+Microsoft now calls it the &quot;Win16Mutex.&quot; As can be seen
+from this program, it's a single DWORD, located down in conventional
+memory (below 1MB) no less. <A HREF="dirty.html">Matt Pietrek</A>
+informs me that Win16Lock is "really a critical section (KERNEL32
+object type 4). It just happens to be a global critical section,
+rather than task specific."<BR>
+
+An interesting Win95 phenomenon, which I believe has to do with Win16Lock:
+close all Win16 programs, so you're only running Win32 code; run some
+Win32 program that updates the display frequently, such as WinBezMT or the
+Win32 version of Clock; click down on any window titlebar 
+a titlebar and hold the mouse down (you can move the window around if you
+want; just keep the mouse clicked dow); notice that all display stops
+while the mouse is clicked down in the titlebar! Interesting, enabling
+<CODE>Control Panel | Display | Plus! | "Show window contents while dragging"
+</CODE> has the side effect of fixing this nasty behavior.<BR>
+
+<LI><A href="w16lock.exe">W16LOCK.EXE</A> -- A small Win32 program
+which demonstrates how easy it is to grab the Win16Lock in Windows
+95, and thus stop the entire system. The Win16Lock is grabbed
+with the undocumented <I>_EnterSysLevel</I> Win32 API, and released
+with <I>_LeaveSysLevel</I>.
+</UL>
+<HR>
+<P>
+<A HREF="http://www.ora.com/windows/">The O'Reilly Windows Center</A> 
+<P>
+<A href="schulman.html"><I>Unauthorized Windows 95</I> Update</A> 
+</BODY>
+</HTML>

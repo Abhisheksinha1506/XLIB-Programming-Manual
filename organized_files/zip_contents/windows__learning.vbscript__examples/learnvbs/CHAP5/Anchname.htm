@@ -1,0 +1,62 @@
+<HTML>
+ <HEAD>
+  <SCRIPT LANGUAGE="vbscript">
+    Dim CRLF
+    CRLF = Chr(13) & Chr(10)
+
+    Sub cmdLinkCount_OnClick
+        Alert CStr(Document.Links.Length)
+    End Sub
+
+    Sub cmdAnchorName_OnClick
+        Dim x, y
+        Dim strMsg
+	
+	if instr(1,navigator.useragent,"MSIE 3") > 0 then
+           strMsg = "This page contains " & CStr(Document.Anchors.Count) & " Anchors" & vbCRLF  
+    
+           For x = 0 to Document.Anchors.Count - 1 
+               strMsg = strMsg & Document.Anchors(x).Name & vbCRLF
+           Next
+	Else
+           strMsg = "This page contains " & CStr(Document.Anchors.Length) & " Anchors" & vbCRLF
+
+	   For x = 0 to Document.Anchors.Length - 1
+ 	      strMsg = strMsg & Document.Anchors(x).Name & vbCRLF
+           Next        
+        End If
+        ' Fix bug with name including null-terminated string 
+        For x = 1 to Len(strMsg)
+           If Mid(strMsg, x, 1) = Chr(0) Then 
+              strMsg = Left(strMsg, x - 1) & " " & _
+                       Right(strMsg, Len(strMsg) - x)
+           End If                       
+        Next 
+
+        y = MsgBox(strMsg,0,"Anchors")
+                        
+    End Sub
+   
+  </SCRIPT>
+ </HEAD>
+
+
+ <BODY BGCOLOR="white">
+   <A NAME="link1" HREF="http://www.vbscripts.com/">VBScripts.COM</A><P>
+   <A NAME="link2" HREF="#anchor4">Goto Anchor 4</A>
+   <A NAME="anchor1"></A><BR>
+   <A NAME="anchor2"></A><BR>
+   <A NAME="anchor3"></A><BR>
+   <A NAME="anchor4"></A><BR>
+   <INPUT TYPE="button" NAME="cmdLinkCount" VALUE="Links"><P>
+   <INPUT TYPE="button" NAME="cmdAnchorName" VALUE="Anchor Name">
+ </BODY>
+
+
+</HTML>
+
+
+
+
+
+

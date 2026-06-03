@@ -1,0 +1,26 @@
+<%
+
+' The following code demonstrates the use of the LCID property 'to temporarily set the locale identifier to
+' Standard French.
+
+Dim intOrigLCID
+Dim intFrenchLCID
+
+intFrenchLCID = 1036
+intOrigLCID = Session.LCID
+
+Session.LCID = intFrenchLCID
+%>
+' +------------------------------------------------------------+
+' | This text sent to the client browser will be formatted	|
+' | according to the rules set by the locale identifier for 	|
+' | Standard French. For example, dates would be formatter 	|
+' | using the Day/Month/Year format, instead of the US 		|
+' | standard Month/Day/Year.						|
+' +------------------------------------------------------------+
+<%
+
+' The next line resets the LCID property:
+Session.LCID = intOrigLCID
+
+%>

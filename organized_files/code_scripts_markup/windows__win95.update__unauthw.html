@@ -1,0 +1,137 @@
+<!doctype html public "-//IETF//DTD HTML//EN">
+<HTML>
+<HEAD>
+<TITLE>Unauthorized Windows 95 Update</TITLE>
+</HEAD>
+<BODY BACKGROUND="back.gif">
+<I>But first, a word from our sponsor, O'Reilly & Associates...<BR>
+<A HREF="http://www.ora.com/www/info/wj">
+<IMG ALT="[The World Wide Web Journal]" WIDTH=257 HEIGHT=90
+SRC="w3j.gif"></A><BR>
+A publication of the World Wide Web Consortium (W3C)
+</I><HR>
+
+<H3>The O'Reilly Windows Center</H3>
+<H1><I>Unauthorized Windows 95</I> Update</H1>
+<H3>This page last updated August 8, 1996</H3>
+<HR><P>
+
+<A HREF="books.html#unreskit">
+<IMG SRC="unauthw.gif" WIDTH=131 HEIGHT=162></A>
+<A HREF="books.html#unreskit">
+<I>Click here to order</I></A>
+<P>
+Updates to the book <I>Unauthorized Windows 95</I> by Andrew
+Schulman. Plus lots of other material, not covered in
+<I>Unauthorized Windows 95</I>, but important for an understanding of
+Win95.<BR>
+<P>
+<A HREF="http://www.ora.com/www/win/brochure/index.html">Windows 95:
+What It Isn't, What It Is, Why It Matters</A>: a lengthy online
+brochure describing the architecture of Windows 95, how it differs
+from Microsoft's description of that architecture, and how this 
+difference can have real-world consequences for end users. In particular, 
+Win95's "separate address spaces" aren't really separate. Surprisingly, 
+this topic was not discussed at all in <I>Unauthorized Windows 95</I>.
+<P>
+<B>NOTE! These programs have been tested with the shrink-wrap commercial
+release of Windows 95 (Build 950). However, many have not yet been tested
+with the debug SDK version of Windows 95, nor have they (except in a few
+cases) been checked under Win32s or Windows NT.</B><P>
+<UL>
+
+<P><LI><A HREF="vxdlib.zip">VXDLIB.ZIP</A> -- VMM32.VXD now uses the
+compressed W4 file format, rather than the W3 format described on pp.
+65-67 of the book. Clive Turvey has an excellent VXDLIB utility that
+works with W4 files: you can dump out the contents of VMM32.VXD,
+decompress it, recompress it, and extract individual VxDs from it.
+VXDLIB.ZIP includes VXDLIB.EXE and VXDLIB.DOC. Source code will be
+provided in a forthcoming <I>Dr. Dobb's Journal</I> "Undocumented
+Corner." This is a beta version of VXDLIB; please send feedback to <A
+HREF="mailto:74011.1732@compuserve.com">Clive Turvey</A>.
+
+<P><LI><A HREF="dynlnk32.html">DYNLNK32</A> -- Win32 Console app which
+demonstrates how to call the undocumented <I>LoadLibrary16</I> and
+<I>GetProcAddress16</I> APIs provided by KERNEL32.
+
+<P><LI><A HREF="chgdir.html">CHGDIR</A> -- Win32 Console app which
+demonstrates that Win32 tasks in Windows 95 maintain the current
+drive and directory in a Win16 task data block (TDB). The source code
+illustrates how a Win32 program can make DOS calls via the
+undocumented <I>VxDCall</I> API.
+
+<P><LI><A HREF="unobfusc.html">UNOBFUSC</A> -- Code to de-obfuscate
+process and thread IDs in Win95. Useful in working with Toolhelp32.
+
+<P><LI><A HREF="k32exp.html">K32EXP</A> -- Code to allow imports by
+ordinal from KERNEL32.DLL in Win95. Useful for getting at
+undocumented Win32 calls such as <I>VxDCall, GetProcAddress16,</I>
+and <I>GetpWin16Lock</I>. Also see the complete list of undocumented
+KERNEL32 exports in Matt Pietrek's <A HREF="dirty.html"><I>Windows 95 
+System Programming Secrets</I></A>, pp. 756-758.
+
+<P><LI><A HREF="vxdchain.html">VXDCHAIN</A> -- Win32 functions to
+manipulate the Windows Virtual Device Driver (VxD) chain. Includes a
+general-purpose <I>Get_VxD_Proc_Address</I> function, and a Win32
+program that displays the VxD list in Win95.
+
+<P><LI><A HREF="w16lock.html">W16LOCK</A> -- A small Win32 program which
+demonstrates the Win16Lock in Windows 95.
+
+<P><LI><A HREF="walkwin.html">WALKWIN</A> -- A Win32 Console app which
+recursive walks the Windows 95 window list, showing that all windows
+(even Win32 windows) have Win16 underpinnings. The source code
+illustrates how a Win32 program can use <I>VxDCall</I> to make DOS
+and DPMI calls.
+
+<P><LI><A HREF="dosmem.html">DOSMEM</A> (How does Windows 95 behave when all
+DOS memory is allocated?)
+
+<P><LI><A HREF="fill.html">FILL</A> (Win32 version of the DEBUG F command)
+
+<P><LI><A HREF="memprobe.html">MEMPROBE</A> (Walk Win32 address space, finding
+read-only, read/write, and protected areas). Apparently MEMPROBE can crash
+Windows for Workgroups 3.11 running Win32s.
+
+<P><LI><A HREF="randrw.html">RANDRW</A> (Generate random pointers, see if
+protected)
+
+<P><LI><A HREF="russroul.html">RUSSROUL</A> (Win32 "Russian Roulette" program:
+How many times can you blast a random spot in memory before crashing
+Win95?)
+
+<P><LI><A HREF="win32psp.html">WIN32PSP</A> (Win32 program that accesses its
+own real-mode DOS PSP: yes, every Win32 process in Win95 must have its own
+real-mode DOS Program Segment Prefix, located down in conventional
+memory!). Apparently generates an unhandled-exception error under Win32s.
+
+<P><LI><A HREF="mapfile.c">MAPFILE.C</A> (Win32 Console app that shows
+the connection between memory-mapped file I/O and DOS file handles)
+
+<P><LI><A HREF="w32hand.c">W32HAND.C</A> (small demo program for the
+undocumented Win32HandleToDosFileHandle function in Win95)
+
+</UL><P>
+<B>Coming eventually!</B>
+<ul>
+<P><LI>VM (Calling VMM functions from Win32) -- vm.c, vm.exe
+<P><LI>TH32 (Toolhelp32 testing) -- th32.c, th32.exe
+<P><LI>MEMLOOK (Win32 memory dumper and protection tester) -- memlook.c, memlook.exe
+</UL><HR>
+Two sections that were accidentally dropped from the "Industry Section"
+section of <I>Unauthorized Windows 95</I>: 
+<UL>
+<LI><A HREF="consolid.html">Consolidation of the PC Software Industry</A>
+<LI><A HREF="bagel.html">Windows 95: Like Toasting a Bagel?</A>
+</UL>
+<HR>
+This page is under construction. It may soon be reorganized into
+a chapter-by-chapter update of the book. For example:
+<UL>
+<P><LI>WINBOOT.SYS in chapter 1 is now called IO.SYS in the retail
+version of Windows 95
+<P><LI>CAB32.EXE in chapter 2 is now called EXPLORER.EXE in the retail
+version of Windows 95
+</UL>
+<HR><P><A HREF="schulman.html">The O'Reilly Windows Center</A> 
+</BODY></HTML>

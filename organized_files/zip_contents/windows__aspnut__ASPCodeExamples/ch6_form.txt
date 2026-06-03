@@ -1,0 +1,79 @@
+<HTML>
+<HEAD>
+<TITLE>User Information</TITLE>
+</HEAD>
+<BODY>
+<CENTER>
+<H1>User Information</H1>
+Please enter your user information using the form below:
+<FORM NAME = "frmInfo" ACTION="UserInfo.ASP" METHOD = "POST">
+First Name:	<INPUT TYPE="text" NAME = "txtFirstName"><BR>
+Last Name: 	<INPUT TYPE="text" NAME = "txtLastName"><BR>
+Zipcode: 		<INPUT TYPE="text" NAME = "txtZipCode"><BR>
+Occupation: 	<INPUT TYPE="text" NAME = "txtOccupation"><BR>
+Please select your connection speed:
+<SELECT NAME = "optConnSpeed">
+<OPTION VALUE = "28.8" SELECTED>28.8 Modem
+<OPTION VALUE = "ISDN" >ISDN
+<OPTION VALUE = "T1" >T1	
+<OPTION VALUE = "T3" >T3
+</SELECT><BR>
+Below, select all the peripherals you have: 
+<INPUT TYPE = "checkbox" NAME = "chkPeriph" VALUE = "Joystick">Joystick<BR>
+<INPUT TYPE = "checkbox" NAME = "chkPeriph" VALUE= "GraphicsAccel">3D Graphics Card<BR>
+<INPUT TYPE = "checkbox" NAME = "chkPeriph" VALUE = "Printer">Printer<BR>
+<BR>
+Check here if it's ok to send your information: 
+<INPUT TYPE = "checkbox" NAME = "chkSellInfo"><BR>
+
+<INPUT TYPE = "Submit"VALUE = "Submit User Info">
+
+</FORM>
+</BODY>
+</HTML>
+
+
+
+
+
+
+<% 
+
+' The following code example demonstrates the use of
+' the Form collection of the Request object to retrieve
+' the values entered by the client into an HTML form.
+Dim strFirstName
+Dim strLastName
+Dim strZipCode
+Dim strOccupation
+Dim blnSendInfo
+Dim strConnSpeed
+Dim intPeriphCount
+Dim aryPeripherals()
+Dim chkItem
+
+intPeriphCount = 0
+
+' Retrieve the information from the form's text boxes.
+strFirstName 	= Request.Form("txtFirstName")
+strLastName 	= Request.Form("txtLastName")
+strZipCode 	= Request.Form("txtZipCode")
+strOccupation 	= Request.Form("txtOccupation")
+
+' Retrieve the information from the Sell Information
+' checkbox.
+blnSendInfo 	= Request.Form("chkSellInfo")
+
+' Determine the connection speed from the Connection
+' Speed option buttons.
+strConnSpeed 	= Request.Form("optConnSpeed")
+
+' Populate an array with the peripherals the user has.
+For Each SubKey in Request.Form("chkPeriph")
+	ReDim Preserve aryPeripherals(intPeriphCount + 1)
+	intPeriphCount = intPeriphCount + 1
+	aryPeripherals(intPeriphCount) = _
+		Request.Form("chkPeriph")(intPeriphCount)
+
+Next
+%>

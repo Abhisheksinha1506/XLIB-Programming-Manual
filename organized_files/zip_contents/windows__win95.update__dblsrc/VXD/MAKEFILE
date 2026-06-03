@@ -1,0 +1,13 @@
+# DBLSCAN.MAK - makefile for VxD DBLSCAN
+
+DEVICENAME = DBLSCAN
+TARGET = WIN31
+FRAMEWORK = C
+DEBUG = 1
+OBJECTS = DBLSCAN.OBJ
+
+VTOOLSD=C:\VTOOLSD
+!include $(VTOOLSD)\include\vtoolsd.mak
+!include $(VTOOLSD)\include\vxdtarg.mak
+
+DBLSCAN.OBJ:	DBLSCAN.C DBLSCAN.H

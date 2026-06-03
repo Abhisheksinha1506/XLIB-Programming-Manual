@@ -1,0 +1,30 @@
+# Makefile for KD (Kanji Driver) -- designed for use with a generic MSDOS
+#	such as generic MSDOS version of MS-Kermit 2.32/A.
+
+# ########### Change LIB to point to your Turbo C LIB directory ############
+LIB=c:\tc\lib	# Directory for start-up obj, and libraries
+MDL=l		# Must be TC2 large model
+
+# Crappy tlink forces me to use response file 'objlist' which contains list of obj.
+kd.exe: kd.obj kjis.obj ginit.obj scrnctl.obj hercscrl.obj read-ini.obj objlist
+	tlink $(LIB)\c0$(MDL) @objlist,$*,$*,\
+	$(LIB)\emu $(LIB)\math$(MDL) $(LIB)\c$(MDL) $(LIB)\graphics
+
+kd.obj: kd.c kd.h prototyp.h
+	tcc -c -m$(MDL) kd.c
+
+kjis.obj: kjis.c kjis.h prototyp.h
+	tcc -c -m$(MDL) kjis.c
+
+ginit.obj: ginit.c kjis.h prototyp.h
+	tcc -c -m$(MDL) ginit.c
+
+scrnctl.obj: scrnctl.c kjis.h prototyp.h
+	tcc -c -m$(MDL) scrnctl.c
+
+hercscrl.obj: hercscrl.c kjis.h
+	tcc -c -m$(MDL) hercscrl.c
+
+read-ini.obj: read-ini.c kjis.h
+	tcc -c -m$(MDL) read-ini.c
+

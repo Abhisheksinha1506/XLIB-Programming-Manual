@@ -1,0 +1,7808 @@
+%%BoundingBox: (atend)
+%%Pages: (atend)
+%%DocumentFonts: (atend)
+%%EndComments
+%
+%
+/FMversion (3.0) def 
+	/FMPrintInColor systemdict /colorimage known
+		systemdict /currentcolortransfer known or def
+/FrameDict 195 dict def 
+systemdict /errordict known not {/errordict 10 dict def
+		errordict /rangecheck {stop} put} if
+FrameDict /tmprangecheck errordict /rangecheck get put 
+errordict /rangecheck {FrameDict /bug true put} put 
+FrameDict /bug false put 
+mark 
+currentfile 5 string readline
+00
+0000000000
+cleartomark 
+errordict /rangecheck FrameDict /tmprangecheck get put 
+FrameDict /bug get { 
+	/readline {
+		/gstring exch def
+		/gfile exch def
+		/gindex 0 def
+		{
+			gfile read pop 
+			dup 10 eq {exit} if 
+			dup 13 eq {exit} if 
+			gstring exch gindex exch put 
+			/gindex gindex 1 add def 
+		} loop
+		pop 
+		gstring 0 gindex getinterval true 
+		} def
+	} if
+/FMVERSION {
+	FMversion ne {
+		/Times-Roman findfont 18 scalefont setfont
+		100 100 moveto
+		(FrameMaker version does not match postscript_prolog!)
+		dup =
+		show showpage
+		} if
+	} def 
+/FMLOCAL {
+	FrameDict begin
+	0 def 
+	end 
+	} def 
+	/gstring FMLOCAL
+	/gfile FMLOCAL
+	/gindex FMLOCAL
+	/orgxfer FMLOCAL
+	/orgproc FMLOCAL
+	/organgle FMLOCAL
+	/orgfreq FMLOCAL
+	/yscale FMLOCAL
+	/xscale FMLOCAL
+	/manualfeed FMLOCAL
+	/paperheight FMLOCAL
+	/paperwidth FMLOCAL
+/FMDOCUMENT { 
+	array /FMfonts exch def 
+	/#copies exch def
+	FrameDict begin
+	0 ne dup {setmanualfeed} if
+	/manualfeed exch def
+	/paperheight exch def
+	/paperwidth exch def
+	/yscale exch def
+	/xscale exch def
+	currenttransfer cvlit /orgxfer exch def
+	currentscreen cvlit /orgproc exch def
+	/organgle exch def /orgfreq exch def
+	setpapername 
+	manualfeed {true} {papersize} ifelse 
+	{manualpapersize} {false} ifelse 
+	{desperatepapersize} if
+	end 
+	} def 
+	/pagesave FMLOCAL
+	/orgmatrix FMLOCAL
+	/landscape FMLOCAL
+/FMBEGINPAGE { 
+	FrameDict begin 
+	/pagesave save def
+	3.86 setmiterlimit
+	/landscape exch 0 ne def
+	landscape { 
+		90 rotate 0 exch neg translate pop 
+		}
+		{pop pop}
+		ifelse
+	xscale yscale scale
+	/orgmatrix matrix def
+	gsave 
+	} def 
+/FMENDPAGE {
+	grestore 
+	pagesave restore
+	end 
+	showpage
+	} def 
+/FMFONTDEFINE { 
+	FrameDict begin
+	findfont 
+	ReEncode 
+	1 index exch 
+	definefont 
+	FMfonts 3 1 roll 
+	put
+	end 
+	} def 
+/FMFILLS {
+	FrameDict begin
+	array /fillvals exch def
+	end 
+	} def 
+/FMFILL {
+	FrameDict begin
+	 fillvals 3 1 roll put
+	end 
+	} def 
+/FMNORMALIZEGRAPHICS { 
+	newpath
+	0.0 0.0 moveto
+	1 setlinewidth
+	0 setlinecap
+	0 0 0 sethsbcolor
+	0 setgray 
+	} bind def
+	/fx FMLOCAL
+	/fy FMLOCAL
+	/fh FMLOCAL
+	/fw FMLOCAL
+	/llx FMLOCAL
+	/lly FMLOCAL
+	/urx FMLOCAL
+	/ury FMLOCAL
+/FMBEGINEPSF { 
+	end 
+	/FMEPSF save def 
+	/showpage {} def 
+	FMNORMALIZEGRAPHICS 
+	[/fy /fx /fh /fw /ury /urx /lly /llx] {exch def} forall 
+	fx fy translate 
+	rotate
+	fw urx llx sub div fh ury lly sub div scale 
+	llx neg lly neg translate 
+	} bind def
+/FMENDEPSF {
+	FMEPSF restore
+	FrameDict begin 
+	} bind def
+FrameDict begin 
+/setmanualfeed {
+%%BeginFeature *ManualFeed True
+	 statusdict /manualfeed true put
+%%EndFeature
+	} def
+/max {2 copy lt {exch} if pop} bind def
+/min {2 copy gt {exch} if pop} bind def
+/inch {72 mul} def
+/pagedimen { 
+	paperheight sub abs 16 lt exch 
+	paperwidth sub abs 16 lt and
+	{/papername exch def} {pop} ifelse
+	} def
+	/papersizedict FMLOCAL
+/setpapername { 
+	/papersizedict 14 dict def 
+	papersizedict begin
+	/papername /unknown def 
+		/Letter 8.5 inch 11.0 inch pagedimen
+		/LetterSmall 7.68 inch 10.16 inch pagedimen
+		/Tabloid 11.0 inch 17.0 inch pagedimen
+		/Ledger 17.0 inch 11.0 inch pagedimen
+		/Legal 8.5 inch 14.0 inch pagedimen
+		/Statement 5.5 inch 8.5 inch pagedimen
+		/Executive 7.5 inch 10.0 inch pagedimen
+		/A3 11.69 inch 16.5 inch pagedimen
+		/A4 8.26 inch 11.69 inch pagedimen
+		/A4Small 7.47 inch 10.85 inch pagedimen
+		/B4 10.125 inch 14.33 inch pagedimen
+		/B5 7.16 inch 10.125 inch pagedimen
+	end
+	} def
+/papersize {
+	papersizedict begin
+		/Letter {lettertray letter} def
+		/LetterSmall {lettertray lettersmall} def
+		/Tabloid {11x17tray 11x17} def
+		/Ledger {ledgertray ledger} def
+		/Legal {legaltray legal} def
+		/Statement {statementtray statement} def
+		/Executive {executivetray executive} def
+		/A3 {a3tray a3} def
+		/A4 {a4tray a4} def
+		/A4Small {a4tray a4small} def
+		/B4 {b4tray b4} def
+		/B5 {b5tray b5} def
+		/unknown {unknown} def
+	papersizedict dup papername known {papername} {/unknown} ifelse get
+	end
+	/FMdicttop countdictstack 1 add def 
+	statusdict begin stopped end 
+	countdictstack -1 FMdicttop {pop end} for 
+	} def
+/manualpapersize {
+	papersizedict begin
+		/Letter {letter} def
+		/LetterSmall {lettersmall} def
+		/Tabloid {11x17} def
+		/Ledger {ledger} def
+		/Legal {legal} def
+		/Statement {statement} def
+		/Executive {executive} def
+		/A3 {a3} def
+		/A4 {a4} def
+		/A4Small {a4small} def
+		/B4 {b4} def
+		/B5 {b5} def
+		/unknown {unknown} def
+	papersizedict dup papername known {papername} {/unknown} ifelse get
+	end
+	stopped 
+	} def
+/desperatepapersize {
+	statusdict /setpageparams known
+		{
+		paperwidth paperheight 0 1 
+		statusdict begin
+		{setpageparams} stopped pop 
+		end
+		} if
+	} def
+/savematrix {
+	orgmatrix currentmatrix pop
+	} bind def
+/restorematrix {
+	orgmatrix setmatrix
+	} bind def
+/dmatrix matrix def
+/dpi    72 0 dmatrix defaultmatrix dtransform
+    dup mul exch   dup mul add   sqrt def
+/freq dpi 18.75 div 8 div round dup 0 eq {pop 1} if 8 mul dpi exch div def
+/sangle 1 0 dmatrix defaultmatrix dtransform exch atan def
+/DiacriticEncoding [
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /space /exclam /quotedbl
+/numbersign /dollar /percent /ampersand /quotesingle /parenleft
+/parenright /asterisk /plus /comma /hyphen /period /slash /zero /one
+/two /three /four /five /six /seven /eight /nine /colon /semicolon
+/less /equal /greater /question /at /A /B /C /D /E /F /G /H /I /J /K
+/L /M /N /O /P /Q /R /S /T /U /V /W /X /Y /Z /bracketleft /backslash
+/bracketright /asciicircum /underscore /grave /a /b /c /d /e /f /g /h
+/i /j /k /l /m /n /o /p /q /r /s /t /u /v /w /x /y /z /braceleft /bar
+/braceright /asciitilde /.notdef /Adieresis /Aring /Ccedilla /Eacute
+/Ntilde /Odieresis /Udieresis /aacute /agrave /acircumflex /adieresis
+/atilde /aring /ccedilla /eacute /egrave /ecircumflex /edieresis
+/iacute /igrave /icircumflex /idieresis /ntilde /oacute /ograve
+/ocircumflex /odieresis /otilde /uacute /ugrave /ucircumflex
+/udieresis /dagger /.notdef /cent /sterling /section /bullet
+/paragraph /germandbls /registered /copyright /trademark /acute
+/dieresis /.notdef /AE /Oslash /.notdef /.notdef /.notdef /.notdef
+/yen /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/ordfeminine /ordmasculine /.notdef /ae /oslash /questiondown
+/exclamdown /logicalnot /.notdef /florin /.notdef /.notdef
+/guillemotleft /guillemotright /ellipsis /.notdef /Agrave /Atilde
+/Otilde /OE /oe /endash /emdash /quotedblleft /quotedblright
+/quoteleft /quoteright /.notdef /.notdef /ydieresis /Ydieresis
+/fraction /currency /guilsinglleft /guilsinglright /fi /fl /daggerdbl
+/periodcentered /quotesinglbase /quotedblbase /perthousand
+/Acircumflex /Ecircumflex /Aacute /Edieresis /Egrave /Iacute
+/Icircumflex /Idieresis /Igrave /Oacute /Ocircumflex /.notdef /Ograve
+/Uacute /Ucircumflex /Ugrave /dotlessi /circumflex /tilde /macron
+/breve /dotaccent /ring /cedilla /hungarumlaut /ogonek /caron
+] def
+/ReEncode { 
+	dup 
+	length 
+	dict begin 
+	{
+	1 index /FID ne 
+		{def} 
+		{pop pop} ifelse 
+	} forall 
+	0 eq {/Encoding DiacriticEncoding def} if 
+	currentdict 
+	end 
+	} bind def
+/graymode true def
+	/bwidth FMLOCAL
+	/bpside FMLOCAL
+	/bstring FMLOCAL
+	/onbits FMLOCAL
+	/offbits FMLOCAL
+	/xindex FMLOCAL
+	/yindex FMLOCAL
+	/x FMLOCAL
+	/y FMLOCAL
+/setpattern {
+	 /bwidth  exch def
+	 /bpside  exch def
+	 /bstring exch def
+	 /onbits 0 def  /offbits 0 def
+	 freq sangle landscape {90 add} if 
+		{/y exch def
+		 /x exch def
+		 /xindex x 1 add 2 div bpside mul cvi def
+		 /yindex y 1 add 2 div bpside mul cvi def
+		 bstring yindex bwidth mul xindex 8 idiv add get
+		 1 7 xindex 8 mod sub bitshift and 0 ne
+		 {/onbits  onbits  1 add def 1}
+		 {/offbits offbits 1 add def 0}
+		 ifelse
+		}
+		setscreen
+	 {} settransfer
+	 offbits offbits onbits add div FMsetgray
+	/graymode false def
+	} bind def
+/grayness {
+	FMsetgray
+	graymode not {
+		/graymode true def
+		orgxfer cvx settransfer
+		orgfreq organgle orgproc cvx setscreen
+		} if
+	} bind def
+	/HUE FMLOCAL
+	/SAT FMLOCAL
+	/BRIGHT FMLOCAL
+	/Colors FMLOCAL
+FMPrintInColor 
+	
+	{
+	/HUE 0 def
+	/SAT 0 def
+	/BRIGHT 0 def
+	% array of arrays Hue and Sat values for the separations [HUE BRIGHT]
+	/Colors   
+	[[0    0  ]    % black
+	 [0    0  ]    % white
+	 [0.00 1.0]    % red
+	 [0.37 1.0]    % green
+	 [0.60 1.0]    % blue
+	 [0.50 1.0]    % cyan
+	 [0.83 1.0]    % magenta
+	 [0.16 1.0]    % comment / yellow
+	 ] def
+      
+	/BEGINBITMAPCOLOR { 
+		BITMAPCOLOR} def
+	/BEGINBITMAPCOLORc { 
+		BITMAPCOLORc} def
+	/BEGINBITMAPTRUECOLOR { 
+		BITMAPTRUECOLOR } def
+	/BEGINBITMAPCOLORc { 
+		BITMAPTRUECOLORc } def
+	/K { 
+		Colors exch get dup
+		0 get /HUE exch store 
+		1 get /BRIGHT exch store
+		  HUE 0 eq BRIGHT 0 eq and
+			{1.0 SAT sub setgray}
+			{HUE SAT BRIGHT sethsbcolor} 
+		  ifelse
+		} def
+	/FMsetgray { 
+		/SAT exch 1.0 exch sub store 
+		  HUE 0 eq BRIGHT 0 eq and
+			{1.0 SAT sub setgray}
+			{HUE SAT BRIGHT sethsbcolor} 
+		  ifelse
+		} bind def
+	}
+	
+	{
+	/BEGINBITMAPCOLOR { 
+		BITMAPGRAY} def
+	/BEGINBITMAPCOLORc { 
+		BITMAPGRAYc} def
+	/BEGINBITMAPTRUECOLOR { 
+		BITMAPTRUEGRAY } def
+	/BEGINBITMAPTRUECOLORc { 
+		BITMAPTRUEGRAYc } def
+	/FMsetgray {setgray} bind def
+	/K { 
+		pop
+		} def
+	}
+ifelse
+/normalize {
+	transform round exch round exch itransform
+	} bind def
+/dnormalize {
+	dtransform round exch round exch idtransform
+	} bind def
+/lnormalize { 
+	0 dtransform exch cvi 2 idiv 2 mul 1 add exch idtransform pop
+	} bind def
+/H { 
+	lnormalize setlinewidth
+	} bind def
+/Z {
+	setlinecap
+	} bind def
+	/fillvals FMLOCAL
+/X { 
+	fillvals exch get
+	dup type /stringtype eq
+	{8 1 setpattern} 
+	{grayness}
+	ifelse
+	} bind def
+/V { 
+	gsave eofill grestore
+	} bind def
+/N { 
+	stroke
+	} bind def
+/M {newpath moveto} bind def
+/E {lineto} bind def
+/D {curveto} bind def
+/O {closepath} bind def
+	/n FMLOCAL
+/L { 
+ 	/n exch def
+	newpath
+	normalize
+	moveto 
+	2 1 n {pop normalize lineto} for
+	} bind def
+/Y { 
+	L 
+	closepath
+	} bind def
+	/x1 FMLOCAL
+	/x2 FMLOCAL
+	/y1 FMLOCAL
+	/y2 FMLOCAL
+	/rad FMLOCAL
+/R { 
+	/y2 exch def
+	/x2 exch def
+	/y1 exch def
+	/x1 exch def
+	x1 y1
+	x2 y1
+	x2 y2
+	x1 y2
+	4 Y 
+	} bind def
+/RR { 
+	/rad exch def
+	normalize
+	/y2 exch def
+	/x2 exch def
+	normalize
+	/y1 exch def
+	/x1 exch def
+	newpath
+	x1 y1 rad add moveto
+	x1 y2 x2 y2 rad arcto
+	x2 y2 x2 y1 rad arcto
+	x2 y1 x1 y1 rad arcto
+	x1 y1 x1 y2 rad arcto
+	closepath
+	16 {pop} repeat
+	} bind def
+/C { 
+	grestore
+	gsave
+	R 
+	clip
+	} bind def
+	/FMpointsize FMLOCAL
+/F { 
+	FMfonts exch get
+	FMpointsize scalefont
+	setfont
+	} bind def
+/Q { 
+	/FMpointsize exch def
+	F 
+	} bind def
+/T { 
+	moveto show
+	} bind def
+/RF { 
+	rotate
+	0 ne {-1 1 scale} if
+	} bind def
+/TF { 
+	gsave
+	moveto 
+	RF
+	show
+	grestore
+	} bind def
+/P { 
+	moveto
+	0 32 3 2 roll widthshow
+	} bind def
+/PF { 
+	gsave
+	moveto 
+	RF
+	0 32 3 2 roll widthshow
+	grestore
+	} bind def
+/S { 
+	moveto
+	0 exch ashow
+	} bind def
+/SF { 
+	gsave
+	moveto
+	RF
+	0 exch ashow
+	grestore
+	} bind def
+/B { 
+	moveto
+	0 32 4 2 roll 0 exch awidthshow
+	} bind def
+/BF { 
+	gsave
+	moveto
+	RF
+	0 32 4 2 roll 0 exch awidthshow
+	grestore
+	} bind def
+/G { 
+	gsave
+	newpath
+	normalize translate 0.0 0.0 moveto 
+	dnormalize scale 
+	0.0 0.0 1.0 5 3 roll arc 
+	closepath fill
+	grestore
+	} bind def
+/A { 
+	gsave
+	savematrix
+	newpath
+	2 index 2 div add exch 3 index 2 div sub exch 
+	normalize 2 index 2 div sub exch 3 index 2 div add exch 
+	translate 
+	scale 
+	0.0 0.0 1.0 5 3 roll arc 
+	restorematrix
+	stroke
+	grestore
+	} bind def
+	/x FMLOCAL
+	/y FMLOCAL
+	/w FMLOCAL
+	/h FMLOCAL
+	/xx FMLOCAL
+	/yy FMLOCAL
+	/ww FMLOCAL
+	/hh FMLOCAL
+	/FMsaveobject FMLOCAL
+	/FMoptop FMLOCAL
+	/FMdicttop FMLOCAL
+/BEGINPRINTCODE { 
+	/FMdicttop countdictstack 1 add def 
+	/FMoptop count 4 sub def 
+	/FMsaveobject save def
+	userdict begin 
+	/showpage {} def 
+	FMNORMALIZEGRAPHICS 
+	3 index neg 3 index neg translate
+	} bind def
+/ENDPRINTCODE {
+	count -1 FMoptop {pop pop} for 
+	countdictstack -1 FMdicttop {pop end} for 
+	FMsaveobject restore 
+	} bind def
+/gn { 
+	0 
+	{	46 mul 
+		cf read pop 
+		32 sub 
+		dup 46 lt {exit} if 
+		46 sub add 
+		} loop
+	add 
+	} bind def
+	/str FMLOCAL
+/cfs { 
+	/str sl string def 
+	0 1 sl 1 sub {str exch val put} for 
+	str def 
+	} bind def
+/ic [ 
+	0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0223
+	0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0223
+	0
+	{0 hx} {1 hx} {2 hx} {3 hx} {4 hx} {5 hx} {6 hx} {7 hx} {8 hx} {9 hx}
+	{10 hx} {11 hx} {12 hx} {13 hx} {14 hx} {15 hx} {16 hx} {17 hx} {18 hx}
+	{19 hx} {gn hx} {0} {1} {2} {3} {4} {5} {6} {7} {8} {9} {10} {11} {12}
+	{13} {14} {15} {16} {17} {18} {19} {gn} {0 wh} {1 wh} {2 wh} {3 wh}
+	{4 wh} {5 wh} {6 wh} {7 wh} {8 wh} {9 wh} {10 wh} {11 wh} {12 wh}
+	{13 wh} {14 wh} {gn wh} {0 bl} {1 bl} {2 bl} {3 bl} {4 bl} {5 bl} {6 bl}
+	{7 bl} {8 bl} {9 bl} {10 bl} {11 bl} {12 bl} {13 bl} {14 bl} {gn bl}
+	{0 fl} {1 fl} {2 fl} {3 fl} {4 fl} {5 fl} {6 fl} {7 fl} {8 fl} {9 fl}
+	{10 fl} {11 fl} {12 fl} {13 fl} {14 fl} {gn fl}
+	] def
+	/sl FMLOCAL
+	/val FMLOCAL
+	/ws FMLOCAL
+	/im FMLOCAL
+	/bs FMLOCAL
+	/cs FMLOCAL
+	/len FMLOCAL
+	/pos FMLOCAL
+/ms { 
+	/sl exch def 
+	/val 255 def 
+	/ws cfs 
+	/im cfs 
+	/val 0 def 
+	/bs cfs 
+	/cs cfs 
+	} bind def
+400 ms 
+/ip { 
+	is 
+	0 
+	cf cs readline pop 
+	{	ic exch get exec 
+		add 
+		} forall 
+	pop 
+	
+	} bind def
+/wh { 
+	/len exch def 
+	/pos exch def 
+	ws 0 len getinterval im pos len getinterval copy pop
+	pos len 
+	} bind def
+/bl { 
+	/len exch def 
+	/pos exch def 
+	bs 0 len getinterval im pos len getinterval copy pop
+	pos len 
+	} bind def
+/s1 1 string def
+/fl { 
+	/len exch def 
+	/pos exch def 
+	/val cf s1 readhexstring pop 0 get def
+	pos 1 pos len add 1 sub {im exch val put} for
+	pos len 
+	} bind def
+/hx { 
+	3 copy getinterval 
+	cf exch readhexstring pop pop 
+	} bind def
+	/h FMLOCAL
+	/w FMLOCAL
+	/d FMLOCAL
+	/lb FMLOCAL
+	/bitmapsave FMLOCAL
+	/is FMLOCAL
+	/cf FMLOCAL
+/wbytes { 
+	dup 
+	8 eq {pop} {1 eq {7 add 8 idiv} {3 add 4 idiv} ifelse} ifelse
+	} bind def
+/BEGINBITMAPBWc { 
+	1 {} COMMONBITMAPc
+	} bind def
+/BEGINBITMAPGRAYc { 
+	8 {} COMMONBITMAPc
+	} bind def
+/BEGINBITMAP2BITc { 
+	2 {} COMMONBITMAPc
+	} bind def
+/COMMONBITMAPc { 
+	/r exch def
+	/d exch def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/lb w d wbytes def 
+	sl lb lt {lb ms} if 
+	/bitmapsave save def 
+	r                    
+	/is im 0 lb getinterval def 
+	ws 0 lb getinterval is copy pop 
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{ip} image 
+	bitmapsave restore 
+	grestore
+	} bind def
+/BEGINBITMAPBW { 
+	1 {} COMMONBITMAP
+	} bind def
+/BEGINBITMAPGRAY { 
+	8 {} COMMONBITMAP
+	} bind def
+/BEGINBITMAP2BIT { 
+	2 {} COMMONBITMAP
+	} bind def
+/COMMONBITMAP { 
+	/r exch def
+	/d exch def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/bitmapsave save def 
+	r                    
+	/is w d wbytes string def
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{cf is readhexstring pop} image
+	bitmapsave restore 
+	grestore
+	} bind def
+	/proc1 FMLOCAL
+	/proc2 FMLOCAL
+	/newproc FMLOCAL
+/Fmcc {
+    /proc2 exch cvlit def
+    /proc1 exch cvlit def
+    /newproc proc1 length proc2 length add array def
+    newproc 0 proc1 putinterval
+    newproc proc1 length proc2 putinterval
+    newproc cvx
+} bind def
+/ngrayt 256 array def
+/nredt 256 array def
+/nbluet 256 array def
+/ngreent 256 array def
+	/gryt FMLOCAL
+	/blut FMLOCAL
+	/grnt FMLOCAL
+	/redt FMLOCAL
+	/indx FMLOCAL
+	/cynu FMLOCAL
+	/magu FMLOCAL
+	/yelu FMLOCAL
+	/k FMLOCAL
+	/u FMLOCAL
+/colorsetup {
+	currentcolortransfer
+	/gryt exch def
+	/blut exch def
+	/grnt exch def
+	/redt exch def
+	0 1 255 {
+		/indx exch def
+		/cynu 1 red indx get 255 div sub def
+		/magu 1 green indx get 255 div sub def
+		/yelu 1 blue indx get 255 div sub def
+		/k cynu magu min yelu min def
+		/u k currentundercolorremoval exec def
+		nredt indx 1 0 cynu u sub max sub redt exec put
+		ngreent indx 1 0 magu u sub max sub grnt exec put
+		nbluet indx 1 0 yelu u sub max sub blut exec put
+		ngrayt indx 1 k currentblackgeneration exec sub gryt exec put
+	} for
+	{255 mul cvi nredt exch get}
+	{255 mul cvi ngreent exch get}
+	{255 mul cvi nbluet exch get}
+	{255 mul cvi ngrayt exch get}
+	setcolortransfer
+	{pop 0} setundercolorremoval
+	{} setblackgeneration
+	} bind def
+	/tran FMLOCAL
+/fakecolorsetup {
+	/tran 256 string def
+	0 1 255 {/indx exch def 
+		tran indx
+		red indx get 77 mul
+		green indx get 151 mul
+		blue indx get 28 mul
+		add add 256 idiv put} for
+	currenttransfer
+	{255 mul cvi tran exch get 255.0 div}
+	exch Fmcc settransfer
+} bind def
+/BITMAPCOLOR { 
+	/d 8 def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/bitmapsave save def 
+	colorsetup
+	/is w d wbytes string def
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{cf is readhexstring pop} {is} {is} true 3 colorimage 
+	bitmapsave restore 
+	grestore
+	} bind def
+/BITMAPCOLORc { 
+	/d 8 def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/lb w d wbytes def 
+	sl lb lt {lb ms} if 
+	/bitmapsave save def 
+	colorsetup
+	/is im 0 lb getinterval def 
+	ws 0 lb getinterval is copy pop 
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{ip} {is} {is} true 3 colorimage
+	bitmapsave restore 
+	grestore
+	} bind def
+/BITMAPTRUECOLORc { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        
+        /is w string def
+        
+        ws 0 w getinterval is copy pop 
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        {ip} {gip} {bip} true 3 colorimage
+        bitmapsave restore 
+        grestore
+        } bind def
+/BITMAPTRUECOLOR { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        /is w string def
+        /gis w string def
+        /bis w string def
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        { cf is readhexstring pop } 
+        { cf gis readhexstring pop } 
+        { cf bis readhexstring pop } 
+        true 3 colorimage 
+        bitmapsave restore 
+        grestore
+        } bind def
+/BITMAPTRUEGRAYc { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        
+        /is w string def
+        
+        ws 0 w getinterval is copy pop 
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        {ip gip bip w gray} image
+        bitmapsave restore 
+        grestore
+        } bind def
+/ww FMLOCAL
+/r FMLOCAL
+/g FMLOCAL
+/b FMLOCAL
+/i FMLOCAL
+/gray { 
+        /ww exch def
+        /b exch def
+        /g exch def
+        /r exch def
+        0 1 ww 1 sub { /i exch def r i get .299 mul g i get .587 mul
+			b i get .114 mul add add r i 3 -1 roll floor cvi put } for
+        r
+        } bind def
+/BITMAPTRUEGRAY { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        /is w string def
+        /gis w string def
+        /bis w string def
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        { cf is readhexstring pop 
+          cf gis readhexstring pop 
+          cf bis readhexstring pop w gray}  image
+        bitmapsave restore 
+        grestore
+        } bind def
+/BITMAPGRAY { 
+	8 {fakecolorsetup} COMMONBITMAP
+	} bind def
+/BITMAPGRAYc { 
+	8 {fakecolorsetup} COMMONBITMAPc
+	} bind def
+/ENDBITMAP {
+	} bind def
+end 
+	/ALDsave FMLOCAL
+	/ALDmatrix matrix def ALDmatrix currentmatrix pop
+/StartALD {
+	/ALDsave save def
+	 savematrix
+	 ALDmatrix setmatrix
+	} bind def
+/InALD {
+	 restorematrix
+	} bind def
+/DoneALD {
+	 ALDsave restore
+	} bind def
+%%EndProlog
+%%BeginSetup
+(3.0) FMVERSION
+1 1 612 792 0 1 8 FMDOCUMENT
+0 0 /Times-Bold FMFONTDEFINE
+1 0 /Times-Roman FMFONTDEFINE
+2 0 /Courier FMFONTDEFINE
+3 0 /Times-Italic FMFONTDEFINE
+32 FMFILLS
+0 0 FMFILL
+1 0.1 FMFILL
+2 0.3 FMFILL
+3 0.5 FMFILL
+4 0.7 FMFILL
+5 0.9 FMFILL
+6 0.97 FMFILL
+7 1 FMFILL
+8 <0f1e3c78f0e1c387> FMFILL
+9 <0f87c3e1f0783c1e> FMFILL
+10 <cccccccccccccccc> FMFILL
+11 <ffff0000ffff0000> FMFILL
+12 <8142241818244281> FMFILL
+13 <03060c183060c081> FMFILL
+14 <c06030180c060381> FMFILL
+16 1 FMFILL
+17 0.9 FMFILL
+18 0.7 FMFILL
+19 0.5 FMFILL
+20 0.3 FMFILL
+21 0.1 FMFILL
+22 0.03 FMFILL
+23 0 FMFILL
+24 <f0e1c3870f1e3c78> FMFILL
+25 <f0783c1e0f87c3e1> FMFILL
+26 <3333333333333333> FMFILL
+27 <0000ffff0000ffff> FMFILL
+28 <7ebddbe7e7dbbd7e> FMFILL
+29 <fcf9f3e7cf9f3f7e> FMFILL
+30 <3f9fcfe7f3f9fc7e> FMFILL
+%%EndSetup
+%%Page: "510" 1
+%%BeginPaperSize: Letter
+%%EndPaperSize
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(together.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(510) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+1 96 Q
+(Chapter - 26) 161.07 620 T
+(Putting it all) 163.61 512 T
+(together) 243.71 416 T
+FMENDPAGE
+%%EndPage: "510" 2
+%%Page: "511" 2
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(together.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(511) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Requir) 288.36 660 T
+(ements) 395.69 660 T
+1 18 Q
+(\245) 108 624 T
+(The program must be long enough to demonstrate modular programming) 126 624 T
+(\245) 108 599 T
+(Short enough the fit into a chapter) 126 599 T
+(\245) 108 574 T
+(Complex enough to demonstrate advanced C++ features) 126 574 T
+(\245) 108 549 T
+(Simple enough for a student to understand) 126 549 T
+(\245) 108 524 T
+(It must be useful.) 126 524 T
+1.17 (The program selected is designed to read C++ \336les and generate simple statis-) 108 475 P
+(tics.) 108 451 T
+FMENDPAGE
+%%EndPage: "511" 3
+%%Page: "512" 3
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(together.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(512) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Speci\336cation) 208 687 T
+0 14 Q
+(Preliminary Specification for a C++ Statistics Gathering Program) 109.35 653.67 T
+(Steve Oualline) 262.66 630.67 T
+(February 10, 1995) 251.4 607.67 T
+1 18 Q
+2.35 (The program) 81 582 P
+2 F
+5.63 (stat) 183.61 582 P
+1 F
+2.35 ( gathers statistics about C++ source \336les) 226.79 582 P
+(and prints them. The command line is:) 81 558 T
+2 12 Q
+(stat <f) 117 538 T
+(iles..>) 167.37 538 T
+1 18 Q
+3.12 (Where) 81 510 P
+2 F
+7.49 (<f) 136.56 510 P
+7.49 (iles..>) 158.15 510 P
+1 F
+3.12 ( is a list of source \336les. The following) 233.71 510 P
+(shows the output of the program on a short test \336le.) 81 486 T
+2 12 Q
+([File: stat/stat.out]) 81 466 T
+(1) 102.59 452 T
+(\0500) 116.98 452 T
+({0) 145.76 452 T
+(#include) 174.55 452 T
+(<iostream.h>) 239.31 452 T
+(2) 102.59 438 T
+(\0500) 116.98 438 T
+({0) 145.76 438 T
+(/***********************************************) 174.55 438 T
+(3) 102.59 424 T
+(\0500) 116.98 424 T
+({0) 145.76 424 T
+(*) 181.74 424 T
+(calc) 196.14 424 T
+(--) 232.12 424 T
+(a) 253.71 424 T
+(simple) 268.1 424 T
+(4) 318.47 424 T
+(function) 332.86 424 T
+(calculator) 397.63 424 T
+(*) 512.76 424 T
+(4) 102.59 410 T
+(\0500) 116.98 410 T
+({0) 145.76 410 T
+(***********************************************/) 181.74 410 T
+(5) 102.59 396 T
+(\0500) 116.98 396 T
+({0) 145.76 396 T
+(int) 174.55 396 T
+(result;) 217.73 396 T
+(//) 282.49 396 T
+(the) 304.08 396 T
+(result) 332.86 396 T
+(of) 383.23 396 T
+(the) 404.82 396 T
+(calc.) 433.61 396 T
+(6) 102.59 382 T
+(\0500) 116.98 382 T
+({0) 145.76 382 T
+(char) 174.55 382 T
+(oper_char;) 217.73 382 T
+(//) 304.08 382 T
+(operator) 325.67 382 T
+(the) 390.43 382 T
+(user) 419.21 382 T
+(specif) 455.19 382 T
+(ied) 498.37 382 T
+(7) 102.59 368 T
+(\0500) 116.98 368 T
+({0) 145.76 368 T
+(int) 174.55 368 T
+(value;) 217.73 368 T
+(//) 268.1 368 T
+(value) 289.68 368 T
+(specif) 332.86 368 T
+(ied) 376.04 368 T
+(after) 404.82 368 T
+(the) 448 368 T
+(op.) 476.78 368 T
+(8) 102.59 354 T
+(\0500) 116.98 354 T
+({0) 145.76 354 T
+(main\050\051) 174.55 354 T
+(9) 102.59 340 T
+(\0500) 116.98 340 T
+({1) 145.76 340 T
+({) 174.55 340 T
+(10) 95.39 326 T
+(\0500) 116.98 326 T
+({1) 145.76 326 T
+(result) 203.33 326 T
+(=) 253.71 326 T
+(0;) 268.1 326 T
+(//) 347.25 326 T
+(initialize) 368.84 326 T
+(the) 448 326 T
+(result) 476.78 326 T
+(11) 95.39 312 T
+(\0500) 116.98 312 T
+({1) 145.76 312 T
+(12) 95.39 298 T
+(\0500) 116.98 298 T
+({1) 145.76 298 T
+(//) 203.33 298 T
+(loop) 224.92 298 T
+(forever) 260.9 298 T
+(\050or) 318.47 298 T
+(until) 347.25 298 T
+(break) 390.43 298 T
+(reached\051) 433.61 298 T
+(13) 95.39 284 T
+(\0500) 116.98 284 T
+({2) 145.76 284 T
+(while) 203.33 284 T
+(\0501\051) 246.51 284 T
+({) 275.29 284 T
+(..............) 81 270 T
+(44) 95.39 256 T
+(\0500) 116.98 256 T
+({2) 145.76 256 T
+(}) 232.12 256 T
+(45) 95.39 242 T
+(\0500) 116.98 242 T
+({1) 145.76 242 T
+(}) 203.33 242 T
+(46) 95.39 228 T
+(\0500) 116.98 228 T
+({1) 145.76 228 T
+(return) 203.33 228 T
+(\0500\051;) 253.71 228 T
+(47) 95.39 214 T
+(\0500) 116.98 214 T
+({0) 145.76 214 T
+(}) 174.55 214 T
+(Total) 81 200 T
+(number) 124.18 200 T
+(of) 174.55 200 T
+(lines:) 196.14 200 T
+(47) 246.51 200 T
+(Maximum) 81 186 T
+(nesting) 138.57 186 T
+(of) 196.14 186 T
+(\050\051) 217.73 186 T
+(:) 239.31 186 T
+(2) 253.71 186 T
+(Maximum) 81 172 T
+(nesting) 138.57 172 T
+(of) 196.14 172 T
+({}) 217.73 172 T
+(:) 239.31 172 T
+(4) 253.71 172 T
+(Number) 81 158 T
+(of) 131.37 158 T
+(blank) 152.96 158 T
+(lines) 196.14 158 T
+(.................4) 239.31 158 T
+(Number) 81 144 T
+(of) 131.37 144 T
+(comment) 152.96 144 T
+(only) 210.53 144 T
+(lines) 246.51 144 T
+(..........4) 289.68 144 T
+(Number) 81 130 T
+(of) 131.37 130 T
+(code) 152.96 130 T
+(only) 188.94 130 T
+(lines) 224.92 130 T
+(.............35) 268.1 130 T
+(Number) 81 116 T
+(of) 131.37 116 T
+(lines) 152.96 116 T
+(with) 196.14 116 T
+(code) 232.12 116 T
+(and) 268.1 116 T
+(comments) 296.88 116 T
+(4) 361.65 116 T
+(Comment) 81 102 T
+(to) 138.57 102 T
+(code) 160.16 102 T
+(ratio) 196.14 102 T
+(20.5%) 239.31 102 T
+FMENDPAGE
+%%EndPage: "512" 4
+%%Page: "513" 4
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(together.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(513) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Code Design) 299.51 660 T
+3 18 Q
+(T) 108 612 T
+(oken Module) 116.35 612 T
+1 F
+(T) 108 586 T
+(urns input into tokens \050a series of \322words\323\051) 118.36 586 T
+(Example:) 108 538 T
+2 12 Q
+(answer = \050123 + 456\051 / 89;  // Compute some sort of result) 144 518 T
+1 18 Q
+(becomes:) 108 490 T
+2 12 Q
+(T_ID) 108 470 T
+(The word "answer") 198 470 T
+(T_OPERATOR) 108 456 T
+(The character "=") 198 456 T
+(T_L_PAREN) 108 442 T
+(Left Parenthesis) 198 442 T
+(T_NUMBER) 108 428 T
+(The number 123) 198 428 T
+(T_OPERATOR) 108 414 T
+(The character "+") 198 414 T
+(T_NUMBER) 108 400 T
+(The number 456) 198 400 T
+(T_R_PAREN) 108 386 T
+(The right parenthesis) 198 386 T
+(T_OPERATOR) 108 372 T
+(The Divide operator) 198 372 T
+(T_NUMBER) 108 358 T
+(The number 89) 198 358 T
+(T_OPERATOR) 108 344 T
+(The semicolon) 198 344 T
+(T_COMMENT) 108 330 T
+(The // comment) 198 330 T
+(T_NEW_LINE) 108 316 T
+(The end of line character) 198 316 T
+FMENDPAGE
+%%EndPage: "513" 5
+%%Page: "514" 5
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(together.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(514) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Other Modules) 279.52 660 T
+3 18 Q
+(Character type module) 108 612 T
+1 F
+(Determines the type of a character \050letter) 108 586 T
+(, digit, etc.\051) 402.01 586 T
+3 F
+(Statistics class) 108 544 T
+1 F
+(Consumes tokens and outputs statistics.) 108 518 T
+108 288 684 684 C
+135.6 344 656.4 512 C
+0 1 1 361 109 504 151.2 144 352.4 FMBEGINEPSF
+%%BeginDocument: /mount_c/book/cpp/teach.raw/slides/fig/C++.26.01.eps
+%%BoundingBox: 1 1 361 109
+/InitDictCount countdictstack def
+gsave
+save
+mark
+newpath
+/showpage {} def
+%%BoundingBox: 1 1 361 109
+/InitDictCount countdictstack def
+gsave
+save
+mark
+newpath
+/showpage {} def
+%%BoundingBox: 1 1 361 109
+/InitDictCount countdictstack def
+gsave
+save
+mark
+newpath
+/showpage {} def
+%%BoundingBox: 1 1 361 109
+/InitDictCount countdictstack def
+gsave
+save
+mark
+newpath
+/showpage {} def
+%%Title: C++.26.01
+%%Creator: Freehand 5.0
+%%CreationDate: 7/16/95 4:07 PM
+%%BoundingBox: 0 0 361 109
+%%FHPathName:cjr700:Active.Books:Practical.C++:C++.26.01
+%%FHPageNum:1
+%%DocumentSuppliedResources: procset Altsys_header 4 0
+%%ColorUsage: Color
+%%DocumentProcessColors: Cyan Magenta Yellow Black
+%%DocumentNeededResources: font Symbol
+%%+ font Courier-Bold
+%%DocumentFonts: Symbol
+%%+ Courier-Bold
+%%DocumentNeededFonts: Symbol
+%%+ Courier-Bold
+%%EndComments
+%%BeginAGDEmbeddedDoc: version 1.0
+%%EndAGDEmbeddedDoc
+%%BeginResource: procset Altsys_header 4 0
+userdict begin /AltsysDict 245 dict def end
+AltsysDict begin
+/bdf{bind def}bind def
+/xdf{exch def}bdf
+/defed{where{pop true}{false}ifelse}bdf
+/ndf{1 index where{pop pop pop}{dup xcheck{bind}if def}ifelse}bdf
+/d{setdash}bdf
+/h{closepath}bdf
+/H{}bdf
+/J{setlinecap}bdf
+/j{setlinejoin}bdf
+/M{setmiterlimit}bdf
+/n{newpath}bdf
+/N{newpath}bdf
+/q{gsave}bdf
+/Q{grestore}bdf
+/w{setlinewidth}bdf
+/sepdef{
+ dup where not
+ {
+AltsysSepDict
+ }
+ if 
+ 3 1 roll exch put
+}bdf
+/st{settransfer}bdf
+/colorimage defed /_rci xdf
+/_NXLevel2 defed { 
+ _NXLevel2 not {   
+/colorimage where {
+userdict eq {
+/_rci false def 
+} if
+} if
+ } if
+} if
+/md defed{ 
+ md type /dicttype eq {  
+/colorimage where { 
+md eq { 
+/_rci false def 
+}if
+}if
+/settransfer where {
+md eq {
+/st systemdict /settransfer get def
+}if
+}if
+ }if 
+}if
+/setstrokeadjust defed
+{
+ true setstrokeadjust
+ /C{curveto}bdf
+ /L{lineto}bdf
+ /m{moveto}bdf
+}
+{
+ /dr{transform .25 sub round .25 add 
+exch .25 sub round .25 add exch itransform}bdf
+ /C{dr curveto}bdf
+ /L{dr lineto}bdf
+ /m{dr moveto}bdf
+ /setstrokeadjust{pop}bdf 
+}ifelse
+/rectstroke defed /xt xdf
+xt {/yt save def} if
+/privrectpath { 
+ 4 -2 roll m
+ dtransform round exch round exch idtransform 
+ 2 copy 0 lt exch 0 lt xor
+ {dup 0 exch rlineto exch 0 rlineto neg 0 exch rlineto}
+ {exch dup 0 rlineto exch 0 exch rlineto neg 0 rlineto}
+ ifelse
+ closepath
+}bdf
+/rectclip{newpath privrectpath clip newpath}def
+/rectfill{gsave newpath privrectpath fill grestore}def
+/rectstroke{gsave newpath privrectpath stroke grestore}def
+xt {yt restore} if
+/_fonthacksave false def
+/currentpacking defed 
+{
+ /_bfh {/_fonthacksave currentpacking def false setpacking} bdf
+ /_efh {_fonthacksave setpacking} bdf
+}
+{
+ /_bfh {} bdf
+ /_efh {} bdf
+}ifelse
+/packedarray{array astore readonly}ndf
+/` 
+{ 
+ false setoverprint  
+ 
+ 
+ /-save0- save def
+ 5 index concat
+ pop
+ storerect left bottom width height rectclip
+ pop
+ 
+ userdict begin
+ 
+ /showpage {} def
+ 
+ 0 setgray 0 setlinecap 1 setlinewidth
+ 0 setlinejoin 10 setmiterlimit [] 0 setdash newpath
+ 
+} bdf
+/currentpacking defed{true setpacking}if
+/min{2 copy gt{exch}if pop}bdf
+/max{2 copy lt{exch}if pop}bdf
+/xformfont { currentfont exch makefont setfont } bdf
+/fhnumcolors 1 
+ statusdict begin
+/processcolors defed 
+{
+pop processcolors
+}
+{
+/deviceinfo defed {
+deviceinfo /Colors known {
+pop deviceinfo /Colors get
+} if
+} if
+} ifelse
+ end 
+def
+/printerRes 
+ gsave
+ matrix defaultmatrix setmatrix
+ 72 72 dtransform
+ abs exch abs
+ max
+ grestore
+ def
+/graycalcs
+[
+ {Angle Frequency}   
+ {GrayAngle GrayFrequency} 
+ {0 Width Height matrix defaultmatrix idtransform 
+dup mul exch dup mul add sqrt 72 exch div} 
+ {0 GrayWidth GrayHeight matrix defaultmatrix idtransform 
+dup mul exch dup mul add sqrt 72 exch div} 
+] def
+/calcgraysteps {
+ forcemaxsteps
+ {
+maxsteps
+ }
+ {
+/currenthalftone defed
+{currenthalftone /dicttype eq}{false}ifelse
+{
+currenthalftone begin
+HalftoneType 4 le
+{graycalcs HalftoneType 1 sub get exec}
+{
+HalftoneType 5 eq
+{
+Default begin
+{graycalcs HalftoneType 1 sub get exec}
+end
+}
+{0 60} 
+ifelse
+}
+ifelse
+end
+}
+{
+currentscreen pop exch 
+}
+ifelse
+ 
+printerRes 300 max exch div exch 
+2 copy 
+sin mul round dup mul 
+3 1 roll 
+cos mul round dup mul 
+add 1 add 
+dup maxsteps gt {pop maxsteps} if 
+ }
+ ifelse
+} bdf
+/nextrelease defed { 
+ /languagelevel defed not {    
+/framebuffer defed { 
+0 40 string framebuffer 9 1 roll 8 {pop} repeat
+dup 516 eq exch 520 eq or
+{
+/fhnumcolors 3 def
+/currentscreen {60 0 {pop pop 1}}bdf
+/calcgraysteps {maxsteps} bdf
+}if
+}if
+ }if
+}if
+fhnumcolors 1 ne {
+ /calcgraysteps {maxsteps} bdf
+} if
+/currentpagedevice defed {
+ 
+ 
+ currentpagedevice /PreRenderingEnhance known
+ {
+currentpagedevice /PreRenderingEnhance get
+{
+/calcgraysteps 
+{
+forcemaxsteps 
+{maxsteps}
+{256 maxsteps min}
+ifelse
+} def
+} if
+ } if
+} if
+/gradfrequency 144 def
+printerRes 1000 lt {
+ /gradfrequency 72 def
+} if
+/adjnumsteps {
+ 
+ dup dtransform abs exch abs max  
+ 
+ printerRes div       
+ 
+ gradfrequency mul      
+ round        
+ 5 max       
+ min        
+}bdf
+/goodsep {
+ spots exch get 4 get dup sepname eq exch (_vc_Registration) eq or
+}bdf
+/BeginGradation defed
+{/bb{BeginGradation}bdf}
+{/bb{}bdf}
+ifelse
+/EndGradation defed
+{/eb{EndGradation}bdf}
+{/eb{}bdf}
+ifelse
+/bottom -0 def 
+/delta -0 def 
+/frac -0 def 
+/height -0 def 
+/left -0 def 
+/numsteps1 -0 def 
+/radius -0 def 
+/right -0 def 
+/top -0 def 
+/width -0 def 
+/xt -0 def 
+/yt -0 def 
+/df currentflat def 
+/tempstr 1 string def 
+/clipflatness currentflat def 
+/inverted? 
+ 0 currenttransfer exec .5 ge def
+/tc1 [0 0 0 1] def 
+/tc2 [0 0 0 1] def 
+/storerect{/top xdf /right xdf /bottom xdf /left xdf 
+/width right left sub def /height top bottom sub def}bdf
+/concatprocs{
+ systemdict /packedarray known 
+ {dup type /packedarraytype eq 2 index type /packedarraytype eq or}{false}ifelse
+ { 
+/proc2 exch cvlit def /proc1 exch cvlit def
+proc1 aload pop proc2 aload pop
+proc1 length proc2 length add packedarray cvx
+ }
+ { 
+/proc2 exch cvlit def /proc1 exch cvlit def
+/newproc proc1 length proc2 length add array def
+newproc 0 proc1 putinterval newproc proc1 length proc2 putinterval
+newproc cvx
+ }ifelse
+}bdf
+/i{dup 0 eq
+ {pop df dup} 
+ {dup} ifelse 
+ /clipflatness xdf setflat
+}bdf
+version cvr 38.0 le
+{/setrgbcolor{
+currenttransfer exec 3 1 roll
+currenttransfer exec 3 1 roll
+currenttransfer exec 3 1 roll
+setrgbcolor}bdf}if
+/vms {/vmsv save def} bdf
+/vmr {vmsv restore} bdf
+/vmrs{vmsv restore /vmsv save def}bdf
+/eomode{ 
+ {/filler /eofill load def /clipper /eoclip load def}
+ {/filler /fill load def /clipper /clip load def}
+ ifelse
+}bdf
+/normtaper{}bdf
+/logtaper{9 mul 1 add log}bdf
+/CD{
+ /NF exch def 
+ {    
+exch dup 
+/FID ne 1 index/UniqueID ne and
+{exch NF 3 1 roll put}
+{pop pop}
+ifelse
+ }forall 
+ NF
+}bdf
+/MN{
+ 1 index length   
+ /Len exch def 
+ dup length Len add  
+ string dup    
+ Len     
+ 4 -1 roll    
+ putinterval   
+ dup     
+ 0      
+ 4 -1 roll   
+ putinterval   
+}bdf
+/RC{4 -1 roll /ourvec xdf 256 string cvs(|______)anchorsearch
+ {1 index MN cvn/NewN exch def cvn
+ findfont dup maxlength dict CD dup/FontName NewN put dup
+ /Encoding ourvec put NewN exch definefont pop}{pop}ifelse}bdf
+/RF{ 
+ dup      
+ FontDirectory exch   
+ known     
+ {pop 3 -1 roll pop}  
+ {RC}
+ ifelse
+}bdf
+/FF{dup 256 string cvs(|______)exch MN cvn dup FontDirectory exch known
+ {exch pop findfont 3 -1 roll pop}
+ {pop dup findfont dup maxlength dict CD dup dup
+ /Encoding exch /Encoding get 256 array copy 7 -1 roll 
+ {3 -1 roll dup 4 -2 roll put}forall put definefont}
+ ifelse}bdf
+/RFJ{ 
+ dup      
+ FontDirectory exch   
+ known     
+ {pop 3 -1 roll pop  
+ FontDirectory /Ryumin-Light-83pv-RKSJ-H known 
+ {pop pop /Ryumin-Light-83pv-RKSJ-H dup}if  
+ }      
+ {RC}
+ ifelse
+}bdf
+/FFJ{dup 256 string cvs(|______)exch MN cvn dup FontDirectory exch known
+ {exch pop findfont 3 -1 roll pop}
+ {pop
+dup FontDirectory exch known not 
+ {FontDirectory /Ryumin-Light-83pv-RKSJ-H known 
+{pop /Ryumin-Light-83pv-RKSJ-H}if 
+ }if            
+ dup findfont dup maxlength dict CD dup dup
+ /Encoding exch /Encoding get 256 array copy 7 -1 roll 
+ {3 -1 roll dup 4 -2 roll put}forall put definefont}
+ ifelse}bdf
+/fps{
+ currentflat   
+ exch     
+ dup 0 le{pop 1}if 
+ {
+dup setflat 3 index stopped
+{1.3 mul dup 3 index gt{pop setflat pop pop stop}if} 
+{exit} 
+ifelse
+ }loop 
+ pop setflat pop pop
+}bdf
+/fp{100 currentflat fps}bdf
+/clipper{clip}bdf 
+/W{/clipper load 100 clipflatness dup setflat fps}bdf
+userdict begin /BDFontDict 29 dict def end
+BDFontDict begin
+/bu{}def
+/bn{}def
+/setTxMode{av 70 ge{pop}if pop}def
+/gm{m}def
+/show{pop}def
+/gr{pop}def
+/fnt{pop pop pop}def
+/fs{pop}def
+/fz{pop}def
+/lin{pop pop}def
+/:M {pop pop} def
+/sf {pop} def
+/S {pop} def
+/@b {pop pop pop pop pop pop pop pop} def
+/_bdsave /save load def
+/_bdrestore /restore load def
+/save { dup /fontsave eq {null} {_bdsave} ifelse } def
+/restore { dup null eq { pop } { _bdrestore } ifelse } def
+/fontsave null def
+end
+/MacVec 256 array def 
+MacVec 0 /Helvetica findfont
+/Encoding get 0 128 getinterval putinterval
+MacVec 127 /DEL put MacVec 16#27 /quotesingle put MacVec 16#60 /grave put
+/NUL/SOH/STX/ETX/EOT/ENQ/ACK/BEL/BS/HT/LF/VT/FF/CR/SO/SI
+/DLE/DC1/DC2/DC3/DC4/NAK/SYN/ETB/CAN/EM/SUB/ESC/FS/GS/RS/US
+MacVec 0 32 getinterval astore pop
+/Adieresis/Aring/Ccedilla/Eacute/Ntilde/Odieresis/Udieresis/aacute
+/agrave/acircumflex/adieresis/atilde/aring/ccedilla/eacute/egrave
+/ecircumflex/edieresis/iacute/igrave/icircumflex/idieresis/ntilde/oacute
+/ograve/ocircumflex/odieresis/otilde/uacute/ugrave/ucircumflex/udieresis
+/dagger/degree/cent/sterling/section/bullet/paragraph/germandbls
+/registered/copyright/trademark/acute/dieresis/notequal/AE/Oslash
+/infinity/plusminus/lessequal/greaterequal/yen/mu/partialdiff/summation
+/product/pi/integral/ordfeminine/ordmasculine/Omega/ae/oslash 
+/questiondown/exclamdown/logicalnot/radical/florin/approxequal/Delta/guillemotleft
+/guillemotright/ellipsis/nbspace/Agrave/Atilde/Otilde/OE/oe
+/endash/emdash/quotedblleft/quotedblright/quoteleft/quoteright/divide/lozenge
+/ydieresis/Ydieresis/fraction/currency/guilsinglleft/guilsinglright/fi/fl
+/daggerdbl/periodcentered/quotesinglbase/quotedblbase
+/perthousand/Acircumflex/Ecircumflex/Aacute
+/Edieresis/Egrave/Iacute/Icircumflex/Idieresis/Igrave/Oacute/Ocircumflex
+/apple/Ograve/Uacute/Ucircumflex/Ugrave/dotlessi/circumflex/tilde
+/macron/breve/dotaccent/ring/cedilla/hungarumlaut/ogonek/caron
+MacVec 128 128 getinterval astore pop
+end %. AltsysDict
+%%EndResource
+%%EndProlog
+%%BeginSetup
+AltsysDict begin
+_bfh
+%%IncludeResource: font Symbol
+_efh
+0 dict dup begin
+end 
+/f0 /Symbol FF def
+_bfh
+%%IncludeResource: font Courier-Bold
+_efh
+0 dict dup begin
+end 
+/f1 /Courier-Bold FF def
+end %. AltsysDict
+%%EndSetup
+AltsysDict begin 
+/onlyk4{false}ndf
+/ccmyk{dup 5 -1 roll sub 0 max exch}ndf
+/cmyk2gray{
+ 4 -1 roll 0.3 mul 4 -1 roll 0.59 mul 4 -1 roll 0.11 mul
+ add add add 1 min neg 1 add
+}bdf
+/setcmykcolor{1 exch sub ccmyk ccmyk ccmyk pop setrgbcolor}ndf
+/maxcolor { 
+ max max max  
+} ndf
+/maxspot {
+ pop
+} ndf
+/setcmykcoloroverprint{4{dup -1 eq{pop 0}if 4 1 roll}repeat setcmykcolor}ndf
+/findcmykcustomcolor{5 packedarray}ndf
+/setcustomcolor{exch aload pop pop 4{4 index mul 4 1 roll}repeat setcmykcolor pop}ndf
+/setseparationgray{setgray}ndf
+/setoverprint{pop}ndf 
+/currentoverprint false ndf
+/cmykbufs2gray{
+ 0 1 2 index length 1 sub
+ { 
+4 index 1 index get 0.3 mul 
+4 index 2 index get 0.59 mul 
+4 index 3 index get 0.11 mul 
+4 index 4 index get 
+add add add cvi 255 min
+255 exch sub
+2 index 3 1 roll put
+ }for
+ 4 1 roll pop pop pop
+}bdf
+/colorimage{
+ pop pop
+ [
+5 -1 roll/exec cvx 
+6 -1 roll/exec cvx 
+7 -1 roll/exec cvx 
+8 -1 roll/exec cvx
+/cmykbufs2gray cvx
+ ]cvx 
+ image
+}
+version cvr 47.1 le 
+statusdict /product get (Lino) anchorsearch{pop pop true}{pop false}ifelse
+and{userdict begin bdf end}{ndf}ifelse
+fhnumcolors 1 ne {/yt save def} if
+/customcolorimage{
+ aload pop
+ (_vc_Registration) eq 
+ {
+pop pop pop pop separationimage
+ }
+ {
+/ik xdf /iy xdf /im xdf /ic xdf
+ic im iy ik cmyk2gray /xt xdf
+currenttransfer
+{dup 1.0 exch sub xt mul add}concatprocs
+st 
+image
+ }
+ ifelse
+}ndf
+fhnumcolors 1 ne {yt restore} if
+fhnumcolors 3 ne {/yt save def} if
+/customcolorimage{
+ aload pop 
+ (_vc_Registration) eq 
+ {
+pop pop pop pop separationimage
+ }
+ {
+/ik xdf /iy xdf /im xdf /ic xdf
+1.0 dup ic ik add min sub 
+1.0 dup im ik add min sub 
+1.0 dup iy ik add min sub 
+/ic xdf /iy xdf /im xdf
+currentcolortransfer
+4 1 roll 
+{dup 1.0 exch sub ic mul add}concatprocs 4 1 roll 
+{dup 1.0 exch sub iy mul add}concatprocs 4 1 roll 
+{dup 1.0 exch sub im mul add}concatprocs 4 1 roll 
+setcolortransfer
+{/dummy xdf dummy}concatprocs{dummy}{dummy}true 3 colorimage
+ }
+ ifelse
+}ndf
+fhnumcolors 3 ne {yt restore} if
+fhnumcolors 4 ne {/yt save def} if
+/customcolorimage{
+ aload pop
+ (_vc_Registration) eq 
+ {
+pop pop pop pop separationimage
+ }
+ {
+/ik xdf /iy xdf /im xdf /ic xdf
+currentcolortransfer
+{1.0 exch sub ik mul ik sub 1 add}concatprocs 4 1 roll
+{1.0 exch sub iy mul iy sub 1 add}concatprocs 4 1 roll
+{1.0 exch sub im mul im sub 1 add}concatprocs 4 1 roll
+{1.0 exch sub ic mul ic sub 1 add}concatprocs 4 1 roll
+setcolortransfer
+{/dummy xdf dummy}concatprocs{dummy}{dummy}{dummy}
+true 4 colorimage
+ }
+ ifelse
+}ndf
+fhnumcolors 4 ne {yt restore} if
+/separationimage{image}ndf
+/newcmykcustomcolor{6 packedarray}ndf
+/inkoverprint false ndf
+/setinkoverprint{pop}ndf 
+/setspotcolor { 
+ spots exch get
+ dup 4 get (_vc_Registration) eq
+ {pop 1 exch sub setseparationgray}
+ {0 5 getinterval exch setcustomcolor}
+ ifelse
+}ndf
+/currentcolortransfer{currenttransfer dup dup dup}ndf
+/setcolortransfer{st pop pop pop}ndf
+/fas{}ndf
+/sas{}ndf
+/fhsetspreadsize{pop}ndf
+/filler{fill}bdf 
+/F{gsave {filler}fp grestore}bdf
+/f{closepath F}bdf
+/S{gsave {stroke}fp grestore}bdf
+/s{closepath S}bdf
+/bc4 [0 0 0 0] def 
+/_lfp4 {
+ /iosv inkoverprint def
+ /cosv currentoverprint def
+ /yt xdf       
+ /xt xdf       
+ /ang xdf      
+ storerect
+ /taperfcn xdf
+ /k2 xdf /y2 xdf /m2 xdf /c2 xdf
+ /k1 xdf /y1 xdf /m1 xdf /c1 xdf
+ c1 c2 sub abs
+ m1 m2 sub abs
+ y1 y2 sub abs
+ k1 k2 sub abs
+ maxcolor      
+ calcgraysteps mul abs round  
+ height abs adjnumsteps   
+ dup 2 lt {pop 1} if    
+ 1 sub /numsteps1 xdf
+ currentflat mark    
+ currentflat clipflatness  
+ /delta top bottom sub numsteps1 1 add div def 
+ /right right left sub def  
+ /botsv top delta sub def  
+ {
+{
+W
+xt yt translate 
+ang rotate
+xt neg yt neg translate 
+dup setflat 
+/bottom botsv def
+0 1 numsteps1 
+{
+numsteps1 dup 0 eq {pop 0.5 } { div } ifelse 
+taperfcn /frac xdf
+bc4 0 c2 c1 sub frac mul c1 add put
+bc4 1 m2 m1 sub frac mul m1 add put
+bc4 2 y2 y1 sub frac mul y1 add put
+bc4 3 k2 k1 sub frac mul k1 add put
+bc4 vc
+1 index setflat 
+{ 
+mark {newpath left bottom right delta rectfill}stopped
+{cleartomark exch 1.3 mul dup setflat exch 2 copy gt{stop}if}
+{cleartomark exit}ifelse
+}loop
+/bottom bottom delta sub def
+}for
+}
+gsave stopped grestore
+{exch pop 2 index exch 1.3 mul dup 100 gt{cleartomark setflat stop}if}
+{exit}ifelse
+ }loop
+ cleartomark setflat
+ iosv setinkoverprint
+ cosv setoverprint
+}bdf
+/bcs [0 0] def 
+/_lfs4 {
+ /iosv inkoverprint def
+ /cosv currentoverprint def
+ /yt xdf       
+ /xt xdf       
+ /ang xdf      
+ storerect
+ /taperfcn xdf
+ /tint2 xdf      
+ /tint1 xdf      
+ bcs exch 1 exch put    
+ tint1 tint2 sub abs    
+ bcs 1 get maxspot    
+ calcgraysteps mul abs round  
+ height abs adjnumsteps   
+ dup 2 lt {pop 2} if    
+ 1 sub /numsteps1 xdf
+ currentflat mark    
+ currentflat clipflatness  
+ /delta top bottom sub numsteps1 1 add div def 
+ /right right left sub def  
+ /botsv top delta sub def  
+ {
+{
+W
+xt yt translate 
+ang rotate
+xt neg yt neg translate 
+dup setflat 
+/bottom botsv def
+0 1 numsteps1 
+{
+numsteps1 div taperfcn /frac xdf
+bcs 0
+1.0 tint2 tint1 sub frac mul tint1 add sub
+put bcs vc
+1 index setflat 
+{ 
+mark {newpath left bottom right delta rectfill}stopped
+{cleartomark exch 1.3 mul dup setflat exch 2 copy gt{stop}if}
+{cleartomark exit}ifelse
+}loop
+/bottom bottom delta sub def
+}for
+}
+gsave stopped grestore
+{exch pop 2 index exch 1.3 mul dup 100 gt{cleartomark setflat stop}if}
+{exit}ifelse
+ }loop
+ cleartomark setflat
+ iosv setinkoverprint
+ cosv setoverprint
+}bdf
+/_rfs4 {
+ /iosv inkoverprint def
+ /cosv currentoverprint def
+ /tint2 xdf      
+ /tint1 xdf      
+ bcs exch 1 exch put    
+ /radius xdf      
+ /yt xdf       
+ /xt xdf       
+ tint1 tint2 sub abs    
+ bcs 1 get maxspot    
+ calcgraysteps mul abs round  
+ radius abs adjnumsteps   
+ dup 2 lt {pop 2} if    
+ 1 sub /numsteps1 xdf
+ radius numsteps1 div 2 div /halfstep xdf 
+ currentflat mark    
+ currentflat clipflatness  
+ {
+{
+dup setflat 
+W 
+0 1 numsteps1 
+{
+dup /radindex xdf
+numsteps1 div /frac xdf
+bcs 0
+tint2 tint1 sub frac mul tint1 add
+put bcs vc
+1 index setflat 
+{ 
+newpath mark xt yt radius 1 frac sub mul halfstep add 0 360
+{ arc
+radindex numsteps1 ne 
+{
+xt yt 
+radindex 1 add numsteps1 
+div 1 exch sub 
+radius mul halfstep add
+dup xt add yt moveto 
+360 0 arcn 
+} if
+fill
+}stopped
+{cleartomark exch 1.3 mul dup setflat exch 2 copy gt{stop}if}
+{cleartomark exit}ifelse
+}loop
+}for
+}
+gsave stopped grestore
+{exch pop 2 index exch 1.3 mul dup 100 gt{cleartomark setflat stop}if}
+{exit}ifelse
+ }loop
+ cleartomark setflat
+ iosv setinkoverprint
+ cosv setoverprint
+}bdf
+/_rfp4 {
+ /iosv inkoverprint def
+ /cosv currentoverprint def
+ /k2 xdf /y2 xdf /m2 xdf /c2 xdf
+ /k1 xdf /y1 xdf /m1 xdf /c1 xdf
+ /radius xdf      
+ /yt xdf       
+ /xt xdf       
+ c1 c2 sub abs
+ m1 m2 sub abs
+ y1 y2 sub abs
+ k1 k2 sub abs
+ maxcolor      
+ calcgraysteps mul abs round  
+ radius abs adjnumsteps   
+ dup 2 lt {pop 1} if    
+ 1 sub /numsteps1 xdf
+ radius numsteps1 dup 0 eq {pop} {div} ifelse 
+ 2 div /halfstep xdf 
+ currentflat mark    
+ currentflat clipflatness  
+ {
+{
+dup setflat 
+W 
+0 1 numsteps1 
+{
+dup /radindex xdf
+numsteps1 dup 0 eq {pop 0.5 } { div } ifelse 
+/frac xdf
+bc4 0 c2 c1 sub frac mul c1 add put
+bc4 1 m2 m1 sub frac mul m1 add put
+bc4 2 y2 y1 sub frac mul y1 add put
+bc4 3 k2 k1 sub frac mul k1 add put
+bc4 vc
+1 index setflat 
+{ 
+newpath mark xt yt radius 1 frac sub mul halfstep add 0 360
+{ arc
+radindex numsteps1 ne 
+{
+xt yt 
+radindex 1 add 
+numsteps1 dup 0 eq {pop} {div} ifelse 
+1 exch sub 
+radius mul halfstep add
+dup xt add yt moveto 
+360 0 arcn 
+} if
+fill
+}stopped
+{cleartomark exch 1.3 mul dup setflat exch 2 copy gt{stop}if}
+{cleartomark exit}ifelse
+}loop
+}for
+}
+gsave stopped grestore
+{exch pop 2 index exch 1.3 mul dup 100 gt{cleartomark setflat stop}if}
+{exit}ifelse
+ }loop
+ cleartomark setflat
+ iosv setinkoverprint
+ cosv setoverprint
+}bdf
+/lfp4{_lfp4}ndf
+/lfs4{_lfs4}ndf
+/rfs4{_rfs4}ndf
+/rfp4{_rfp4}ndf
+/cvc [0 0 0 1] def 
+/vc{
+ AltsysDict /cvc 2 index put 
+ aload length 4 eq
+ {setcmykcolor}
+ {setspotcolor}
+ ifelse
+}bdf 
+/origmtx matrix currentmatrix def
+/ImMatrix matrix currentmatrix def
+0 setseparationgray
+/imgr {0 0 540 684 } def 
+/bleed 0 def 
+/clpr {0 0 540 684 } def 
+/xs 1 def 
+/ys 1 def 
+/botx 0 def 
+/overlap 0 def 
+/wdist 18 def 
+0 2 mul fhsetspreadsize 
+0 0 ne {/df 0 def /clipflatness 0 def} if 
+/maxsteps 256 def 
+/forcemaxsteps false def 
+-35 -71 translate
+/currentpacking defed{false setpacking}if 
+/spots[
+1 0 0 0 (Process Cyan) false newcmykcustomcolor
+0 1 0 0 (Process Magenta) false newcmykcustomcolor
+0 0 1 0 (Process Yellow) false newcmykcustomcolor
+0 0 0 1 (Process Black) false newcmykcustomcolor
+]def
+/textopf false def
+/curtextmtx{}def
+/otw .25 def
+/msf{dup/curtextmtx xdf makefont setfont}bdf
+/makesetfont/msf load def
+/curtextheight{.707104 .707104 curtextmtx dtransform
+ dup mul exch dup mul add sqrt}bdf
+/ta2{ 
+tempstr 2 index gsave exec grestore 
+cwidth cheight rmoveto 
+4 index eq{5 index 5 index rmoveto}if 
+2 index 2 index rmoveto 
+}bdf
+/ta{exch systemdict/cshow known
+{{/cheight xdf/cwidth xdf tempstr 0 2 index put ta2}exch cshow} 
+{{tempstr 0 2 index put tempstr stringwidth/cheight xdf/cwidth xdf ta2}forall} 
+ifelse 6{pop}repeat}bdf
+/sts{/textopf currentoverprint def vc setoverprint
+/ts{awidthshow}def exec textopf setoverprint}bdf
+/stol{/xt currentlinewidth def 
+ setlinewidth vc newpath 
+ /ts{{false charpath stroke}ta}def exec 
+ xt setlinewidth}bdf 
+ 
+/strk{/textopf currentoverprint def vc setoverprint
+ /ts{{false charpath stroke}ta}def exec 
+ textopf setoverprint
+ }bdf 
+n
+[] 0 d
+3.863708 M
+1 w
+0 j
+0 J
+false setoverprint
+0 i
+false eomode
+[0 0 0 1] vc
+vms
+36 180 m
+396 180 L
+396 72 L
+36 72 L
+36 180 L
+0.5 w
+3.863693 M
+s 
+n
+bb
+248.1198 164.65 m
+178.4794 164.65 L
+178.4794 139.55 L
+248.1198 139.55 L
+248.1198 164.65 L
+[0 0 0 0]  vc
+f 
+n
+247.9813 139.6885 m
+247.9813 164.5115 L
+178.6179 164.5115 L
+178.6179 139.6885 L
+247.9813 139.6885 L
+[0 0 0 0.0154]  vc
+f 
+n
+247.8429 139.8269 m
+247.8429 164.3731 L
+178.7563 164.3731 L
+178.7563 139.8269 L
+247.8429 139.8269 L
+[0 0 0 0.0308]  vc
+f 
+n
+247.7045 139.9653 m
+247.7045 164.2346 L
+178.8947 164.2346 L
+178.8947 139.9653 L
+247.7045 139.9653 L
+[0 0 0 0.0461]  vc
+f 
+n
+247.566 140.1038 m
+247.566 164.0961 L
+179.0332 164.0961 L
+179.0332 140.1038 L
+247.566 140.1038 L
+[0 0 0 0.0615]  vc
+f 
+n
+247.4276 140.2422 m
+247.4276 163.9577 L
+179.1716 163.9577 L
+179.1716 140.2422 L
+247.4276 140.2422 L
+[0 0 0 0.0769]  vc
+f 
+n
+247.2891 140.3807 m
+247.2891 163.8192 L
+179.3101 163.8192 L
+179.3101 140.3807 L
+247.2891 140.3807 L
+[0 0 0 0.0923]  vc
+f 
+n
+247.1506 140.5192 m
+247.1506 163.6808 L
+179.4486 163.6808 L
+179.4486 140.5192 L
+247.1506 140.5192 L
+[0 0 0 0.1077]  vc
+f 
+n
+247.0122 140.6576 m
+247.0122 163.5423 L
+179.5871 163.5423 L
+179.5871 140.6576 L
+247.0122 140.6576 L
+[0 0 0 0.1231]  vc
+f 
+n
+246.8737 140.7961 m
+246.8737 163.4039 L
+179.7255 163.4039 L
+179.7255 140.7961 L
+246.8737 140.7961 L
+[0 0 0 0.1384]  vc
+f 
+n
+246.7352 140.9346 m
+246.7352 163.2654 L
+179.864 163.2654 L
+179.864 140.9346 L
+246.7352 140.9346 L
+[0 0 0 0.1538]  vc
+f 
+n
+246.5968 141.073 m
+246.5968 163.1269 L
+180.0025 163.1269 L
+180.0025 141.073 L
+246.5968 141.073 L
+[0 0 0 0.1692]  vc
+f 
+n
+246.4583 141.2115 m
+246.4583 162.9885 L
+180.1409 162.9885 L
+180.1409 141.2115 L
+246.4583 141.2115 L
+[0 0 0 0.1846]  vc
+f 
+n
+246.3198 141.35 m
+246.3198 162.85 L
+180.2794 162.85 L
+180.2794 141.35 L
+246.3198 141.35 L
+[0 0 0 0.2]  vc
+f 
+n
+246.1814 141.4884 m
+246.1814 162.7115 L
+180.4178 162.7115 L
+180.4178 141.4884 L
+246.1814 141.4884 L
+[0 0 0 0.2154]  vc
+f 
+n
+246.0429 141.6269 m
+246.0429 162.5731 L
+180.5563 162.5731 L
+180.5563 141.6269 L
+246.0429 141.6269 L
+[0 0 0 0.2308]  vc
+f 
+n
+245.9044 141.7654 m
+245.9044 162.4346 L
+180.6948 162.4346 L
+180.6948 141.7654 L
+245.9044 141.7654 L
+[0 0 0 0.2461]  vc
+f 
+n
+245.766 141.9038 m
+245.766 162.2962 L
+180.8333 162.2962 L
+180.8333 141.9038 L
+245.766 141.9038 L
+[0 0 0 0.2615]  vc
+f 
+n
+245.6275 142.0423 m
+245.6275 162.1577 L
+180.9717 162.1577 L
+180.9717 142.0423 L
+245.6275 142.0423 L
+[0 0 0 0.2769]  vc
+f 
+n
+vmrs
+245.489 142.1808 m
+245.489 162.0192 L
+181.1102 162.0192 L
+181.1102 142.1808 L
+245.489 142.1808 L
+[0 0 0 0.2923]  vc
+f 
+n
+245.3506 142.3192 m
+245.3506 161.8808 L
+181.2486 161.8808 L
+181.2486 142.3192 L
+245.3506 142.3192 L
+[0 0 0 0.3077]  vc
+f 
+n
+245.2121 142.4577 m
+245.2121 161.7423 L
+181.3871 161.7423 L
+181.3871 142.4577 L
+245.2121 142.4577 L
+[0 0 0 0.3231]  vc
+f 
+n
+245.0737 142.5962 m
+245.0737 161.6038 L
+181.5256 161.6038 L
+181.5256 142.5962 L
+245.0737 142.5962 L
+[0 0 0 0.3385]  vc
+f 
+n
+244.9352 142.7346 m
+244.9352 161.4654 L
+181.664 161.4654 L
+181.664 142.7346 L
+244.9352 142.7346 L
+[0 0 0 0.3538]  vc
+f 
+n
+244.7967 142.8731 m
+244.7967 161.3269 L
+181.8025 161.3269 L
+181.8025 142.8731 L
+244.7967 142.8731 L
+[0 0 0 0.3692]  vc
+f 
+n
+244.6582 143.0116 m
+244.6582 161.1884 L
+181.941 161.1884 L
+181.941 143.0116 L
+244.6582 143.0116 L
+[0 0 0 0.3846]  vc
+f 
+n
+244.5198 161.05 m
+182.0795 161.05 L
+182.0795 143.15 L
+244.5198 143.15 L
+244.5198 161.05 L
+[0 0 0 0.4]  vc
+f 
+n
+eb
+bb
+132.9202 107.05 m
+63.2798 107.05 L
+63.2798 85.55 L
+132.9202 85.55 L
+132.9202 107.05 L
+[0 0 0 0]  vc
+f 
+n
+132.7817 85.6885 m
+132.7817 106.9115 L
+63.4183 106.9115 L
+63.4183 85.6885 L
+132.7817 85.6885 L
+[0 0 0 0.0154]  vc
+f 
+n
+132.6433 85.8269 m
+132.6433 106.7731 L
+63.5567 106.7731 L
+63.5567 85.8269 L
+132.6433 85.8269 L
+[0 0 0 0.0308]  vc
+f 
+n
+132.5049 85.9654 m
+132.5049 106.6346 L
+63.6951 106.6346 L
+63.6951 85.9654 L
+132.5049 85.9654 L
+[0 0 0 0.0461]  vc
+f 
+n
+132.3664 86.1038 m
+132.3664 106.4962 L
+63.8336 106.4962 L
+63.8336 86.1038 L
+132.3664 86.1038 L
+[0 0 0 0.0615]  vc
+f 
+n
+132.228 86.2423 m
+132.228 106.3577 L
+63.972 106.3577 L
+63.972 86.2423 L
+132.228 86.2423 L
+[0 0 0 0.0769]  vc
+f 
+n
+132.0895 86.3808 m
+132.0895 106.2193 L
+64.1105 106.2193 L
+64.1105 86.3808 L
+132.0895 86.3808 L
+[0 0 0 0.0923]  vc
+f 
+n
+131.951 86.5192 m
+131.951 106.0808 L
+64.249 106.0808 L
+64.249 86.5192 L
+131.951 86.5192 L
+[0 0 0 0.1077]  vc
+f 
+n
+131.8126 86.6577 m
+131.8126 105.9423 L
+64.3874 105.9423 L
+64.3874 86.6577 L
+131.8126 86.6577 L
+[0 0 0 0.1231]  vc
+f 
+n
+131.6741 86.7961 m
+131.6741 105.8039 L
+64.5259 105.8039 L
+64.5259 86.7961 L
+131.6741 86.7961 L
+[0 0 0 0.1384]  vc
+f 
+n
+131.5356 86.9346 m
+131.5356 105.6654 L
+64.6644 105.6654 L
+64.6644 86.9346 L
+131.5356 86.9346 L
+[0 0 0 0.1538]  vc
+f 
+n
+vmrs
+131.3972 87.073 m
+131.3972 105.5269 L
+64.8028 105.5269 L
+64.8028 87.073 L
+131.3972 87.073 L
+[0 0 0 0.1692]  vc
+f 
+n
+131.2587 87.2115 m
+131.2587 105.3885 L
+64.9413 105.3885 L
+64.9413 87.2115 L
+131.2587 87.2115 L
+[0 0 0 0.1846]  vc
+f 
+n
+131.1202 87.35 m
+131.1202 105.25 L
+65.0798 105.25 L
+65.0798 87.35 L
+131.1202 87.35 L
+[0 0 0 0.2]  vc
+f 
+n
+130.9818 87.4884 m
+130.9818 105.1116 L
+65.2182 105.1116 L
+65.2182 87.4884 L
+130.9818 87.4884 L
+[0 0 0 0.2154]  vc
+f 
+n
+130.8433 87.6269 m
+130.8433 104.9731 L
+65.3567 104.9731 L
+65.3567 87.6269 L
+130.8433 87.6269 L
+[0 0 0 0.2308]  vc
+f 
+n
+130.7048 87.7654 m
+130.7048 104.8346 L
+65.4952 104.8346 L
+65.4952 87.7654 L
+130.7048 87.7654 L
+[0 0 0 0.2461]  vc
+f 
+n
+130.5664 87.9038 m
+130.5664 104.6962 L
+65.6336 104.6962 L
+65.6336 87.9038 L
+130.5664 87.9038 L
+[0 0 0 0.2615]  vc
+f 
+n
+130.4279 88.0423 m
+130.4279 104.5577 L
+65.7721 104.5577 L
+65.7721 88.0423 L
+130.4279 88.0423 L
+[0 0 0 0.2769]  vc
+f 
+n
+130.2894 88.1808 m
+130.2894 104.4192 L
+65.9106 104.4192 L
+65.9106 88.1808 L
+130.2894 88.1808 L
+[0 0 0 0.2923]  vc
+f 
+n
+130.151 88.3192 m
+130.151 104.2808 L
+66.049 104.2808 L
+66.049 88.3192 L
+130.151 88.3192 L
+[0 0 0 0.3077]  vc
+f 
+n
+130.0125 88.4577 m
+130.0125 104.1423 L
+66.1875 104.1423 L
+66.1875 88.4577 L
+130.0125 88.4577 L
+[0 0 0 0.3231]  vc
+f 
+n
+129.874 88.5962 m
+129.874 104.0038 L
+66.326 104.0038 L
+66.326 88.5962 L
+129.874 88.5962 L
+[0 0 0 0.3385]  vc
+f 
+n
+129.7356 88.7346 m
+129.7356 103.8654 L
+66.4644 103.8654 L
+66.4644 88.7346 L
+129.7356 88.7346 L
+[0 0 0 0.3538]  vc
+f 
+n
+129.5971 88.8731 m
+129.5971 103.7269 L
+66.6029 103.7269 L
+66.6029 88.8731 L
+129.5971 88.8731 L
+[0 0 0 0.3692]  vc
+f 
+n
+129.4586 89.0116 m
+129.4586 103.5884 L
+66.7414 103.5884 L
+66.7414 89.0116 L
+129.4586 89.0116 L
+[0 0 0 0.3846]  vc
+f 
+n
+129.3202 103.45 m
+66.8798 103.45 L
+66.8798 89.15 L
+129.3202 89.15 L
+129.3202 103.45 L
+[0 0 0 0.4]  vc
+f 
+n
+eb
+bb
+212.1202 107.05 m
+142.4798 107.05 L
+142.4798 85.55 L
+212.1202 85.55 L
+212.1202 107.05 L
+[0 0 0 0]  vc
+f 
+n
+211.9817 85.6885 m
+211.9817 106.9115 L
+142.6183 106.9115 L
+142.6183 85.6885 L
+211.9817 85.6885 L
+[0 0 0 0.0154]  vc
+f 
+n
+211.8433 85.8269 m
+211.8433 106.7731 L
+142.7567 106.7731 L
+142.7567 85.8269 L
+211.8433 85.8269 L
+[0 0 0 0.0308]  vc
+f 
+n
+vmrs
+211.7049 85.9654 m
+211.7049 106.6346 L
+142.8951 106.6346 L
+142.8951 85.9654 L
+211.7049 85.9654 L
+[0 0 0 0.0461]  vc
+f 
+n
+211.5664 86.1038 m
+211.5664 106.4962 L
+143.0336 106.4962 L
+143.0336 86.1038 L
+211.5664 86.1038 L
+[0 0 0 0.0615]  vc
+f 
+n
+211.4279 86.2423 m
+211.4279 106.3577 L
+143.172 106.3577 L
+143.172 86.2423 L
+211.4279 86.2423 L
+[0 0 0 0.0769]  vc
+f 
+n
+211.2895 86.3808 m
+211.2895 106.2193 L
+143.3105 106.2193 L
+143.3105 86.3808 L
+211.2895 86.3808 L
+[0 0 0 0.0923]  vc
+f 
+n
+211.151 86.5192 m
+211.151 106.0808 L
+143.449 106.0808 L
+143.449 86.5192 L
+211.151 86.5192 L
+[0 0 0 0.1077]  vc
+f 
+n
+211.0126 86.6577 m
+211.0126 105.9423 L
+143.5874 105.9423 L
+143.5874 86.6577 L
+211.0126 86.6577 L
+[0 0 0 0.1231]  vc
+f 
+n
+210.8741 86.7961 m
+210.8741 105.8039 L
+143.7259 105.8039 L
+143.7259 86.7961 L
+210.8741 86.7961 L
+[0 0 0 0.1384]  vc
+f 
+n
+210.7356 86.9346 m
+210.7356 105.6654 L
+143.8644 105.6654 L
+143.8644 86.9346 L
+210.7356 86.9346 L
+[0 0 0 0.1538]  vc
+f 
+n
+210.5972 87.073 m
+210.5972 105.5269 L
+144.0028 105.5269 L
+144.0028 87.073 L
+210.5972 87.073 L
+[0 0 0 0.1692]  vc
+f 
+n
+210.4587 87.2115 m
+210.4587 105.3885 L
+144.1413 105.3885 L
+144.1413 87.2115 L
+210.4587 87.2115 L
+[0 0 0 0.1846]  vc
+f 
+n
+210.3202 87.35 m
+210.3202 105.25 L
+144.2798 105.25 L
+144.2798 87.35 L
+210.3202 87.35 L
+[0 0 0 0.2]  vc
+f 
+n
+210.1818 87.4884 m
+210.1818 105.1116 L
+144.4182 105.1116 L
+144.4182 87.4884 L
+210.1818 87.4884 L
+[0 0 0 0.2154]  vc
+f 
+n
+210.0433 87.6269 m
+210.0433 104.9731 L
+144.5567 104.9731 L
+144.5567 87.6269 L
+210.0433 87.6269 L
+[0 0 0 0.2308]  vc
+f 
+n
+209.9048 87.7654 m
+209.9048 104.8346 L
+144.6952 104.8346 L
+144.6952 87.7654 L
+209.9048 87.7654 L
+[0 0 0 0.2461]  vc
+f 
+n
+209.7664 87.9038 m
+209.7664 104.6962 L
+144.8336 104.6962 L
+144.8336 87.9038 L
+209.7664 87.9038 L
+[0 0 0 0.2615]  vc
+f 
+n
+209.6279 88.0423 m
+209.6279 104.5577 L
+144.9721 104.5577 L
+144.9721 88.0423 L
+209.6279 88.0423 L
+[0 0 0 0.2769]  vc
+f 
+n
+209.4894 88.1808 m
+209.4894 104.4192 L
+145.1106 104.4192 L
+145.1106 88.1808 L
+209.4894 88.1808 L
+[0 0 0 0.2923]  vc
+f 
+n
+209.351 88.3192 m
+209.351 104.2808 L
+145.249 104.2808 L
+145.249 88.3192 L
+209.351 88.3192 L
+[0 0 0 0.3077]  vc
+f 
+n
+209.2125 88.4577 m
+209.2125 104.1423 L
+145.3875 104.1423 L
+145.3875 88.4577 L
+209.2125 88.4577 L
+[0 0 0 0.3231]  vc
+f 
+n
+209.074 88.5962 m
+209.074 104.0038 L
+145.526 104.0038 L
+145.526 88.5962 L
+209.074 88.5962 L
+[0 0 0 0.3385]  vc
+f 
+n
+vmrs
+208.9356 88.7346 m
+208.9356 103.8654 L
+145.6644 103.8654 L
+145.6644 88.7346 L
+208.9356 88.7346 L
+[0 0 0 0.3538]  vc
+f 
+n
+208.7971 88.8731 m
+208.7971 103.7269 L
+145.8029 103.7269 L
+145.8029 88.8731 L
+208.7971 88.8731 L
+[0 0 0 0.3692]  vc
+f 
+n
+208.6586 89.0116 m
+208.6586 103.5884 L
+145.9414 103.5884 L
+145.9414 89.0116 L
+208.6586 89.0116 L
+[0 0 0 0.3846]  vc
+f 
+n
+208.5202 103.45 m
+146.0798 103.45 L
+146.0798 89.15 L
+208.5202 89.15 L
+208.5202 103.45 L
+[0 0 0 0.4]  vc
+f 
+n
+eb
+bb
+291.3202 107.05 m
+221.6798 107.05 L
+221.6798 85.55 L
+291.3202 85.55 L
+291.3202 107.05 L
+[0 0 0 0]  vc
+f 
+n
+291.1817 85.6885 m
+291.1817 106.9115 L
+221.8183 106.9115 L
+221.8183 85.6885 L
+291.1817 85.6885 L
+[0 0 0 0.0154]  vc
+f 
+n
+291.0433 85.8269 m
+291.0433 106.7731 L
+221.9567 106.7731 L
+221.9567 85.8269 L
+291.0433 85.8269 L
+[0 0 0 0.0308]  vc
+f 
+n
+290.9049 85.9654 m
+290.9049 106.6346 L
+222.0951 106.6346 L
+222.0951 85.9654 L
+290.9049 85.9654 L
+[0 0 0 0.0461]  vc
+f 
+n
+290.7664 86.1038 m
+290.7664 106.4962 L
+222.2336 106.4962 L
+222.2336 86.1038 L
+290.7664 86.1038 L
+[0 0 0 0.0615]  vc
+f 
+n
+290.6279 86.2423 m
+290.6279 106.3577 L
+222.372 106.3577 L
+222.372 86.2423 L
+290.6279 86.2423 L
+[0 0 0 0.0769]  vc
+f 
+n
+290.4895 86.3808 m
+290.4895 106.2193 L
+222.5105 106.2193 L
+222.5105 86.3808 L
+290.4895 86.3808 L
+[0 0 0 0.0923]  vc
+f 
+n
+290.351 86.5192 m
+290.351 106.0808 L
+222.649 106.0808 L
+222.649 86.5192 L
+290.351 86.5192 L
+[0 0 0 0.1077]  vc
+f 
+n
+290.2126 86.6577 m
+290.2126 105.9423 L
+222.7874 105.9423 L
+222.7874 86.6577 L
+290.2126 86.6577 L
+[0 0 0 0.1231]  vc
+f 
+n
+290.0741 86.7961 m
+290.0741 105.8039 L
+222.9259 105.8039 L
+222.9259 86.7961 L
+290.0741 86.7961 L
+[0 0 0 0.1384]  vc
+f 
+n
+289.9356 86.9346 m
+289.9356 105.6654 L
+223.0644 105.6654 L
+223.0644 86.9346 L
+289.9356 86.9346 L
+[0 0 0 0.1538]  vc
+f 
+n
+289.7972 87.073 m
+289.7972 105.5269 L
+223.2028 105.5269 L
+223.2028 87.073 L
+289.7972 87.073 L
+[0 0 0 0.1692]  vc
+f 
+n
+289.6587 87.2115 m
+289.6587 105.3885 L
+223.3413 105.3885 L
+223.3413 87.2115 L
+289.6587 87.2115 L
+[0 0 0 0.1846]  vc
+f 
+n
+289.5202 87.35 m
+289.5202 105.25 L
+223.4798 105.25 L
+223.4798 87.35 L
+289.5202 87.35 L
+[0 0 0 0.2]  vc
+f 
+n
+289.3818 87.4884 m
+289.3818 105.1116 L
+223.6182 105.1116 L
+223.6182 87.4884 L
+289.3818 87.4884 L
+[0 0 0 0.2154]  vc
+f 
+n
+vmrs
+289.2433 87.6269 m
+289.2433 104.9731 L
+223.7567 104.9731 L
+223.7567 87.6269 L
+289.2433 87.6269 L
+[0 0 0 0.2308]  vc
+f 
+n
+289.1048 87.7654 m
+289.1048 104.8346 L
+223.8952 104.8346 L
+223.8952 87.7654 L
+289.1048 87.7654 L
+[0 0 0 0.2461]  vc
+f 
+n
+288.9664 87.9038 m
+288.9664 104.6962 L
+224.0336 104.6962 L
+224.0336 87.9038 L
+288.9664 87.9038 L
+[0 0 0 0.2615]  vc
+f 
+n
+288.8279 88.0423 m
+288.8279 104.5577 L
+224.1721 104.5577 L
+224.1721 88.0423 L
+288.8279 88.0423 L
+[0 0 0 0.2769]  vc
+f 
+n
+288.6894 88.1808 m
+288.6894 104.4192 L
+224.3106 104.4192 L
+224.3106 88.1808 L
+288.6894 88.1808 L
+[0 0 0 0.2923]  vc
+f 
+n
+288.551 88.3192 m
+288.551 104.2808 L
+224.449 104.2808 L
+224.449 88.3192 L
+288.551 88.3192 L
+[0 0 0 0.3077]  vc
+f 
+n
+288.4125 88.4577 m
+288.4125 104.1423 L
+224.5875 104.1423 L
+224.5875 88.4577 L
+288.4125 88.4577 L
+[0 0 0 0.3231]  vc
+f 
+n
+288.274 88.5962 m
+288.274 104.0038 L
+224.726 104.0038 L
+224.726 88.5962 L
+288.274 88.5962 L
+[0 0 0 0.3385]  vc
+f 
+n
+288.1356 88.7346 m
+288.1356 103.8654 L
+224.8644 103.8654 L
+224.8644 88.7346 L
+288.1356 88.7346 L
+[0 0 0 0.3538]  vc
+f 
+n
+287.9971 88.8731 m
+287.9971 103.7269 L
+225.0029 103.7269 L
+225.0029 88.8731 L
+287.9971 88.8731 L
+[0 0 0 0.3692]  vc
+f 
+n
+287.8586 89.0116 m
+287.8586 103.5884 L
+225.1414 103.5884 L
+225.1414 89.0116 L
+287.8586 89.0116 L
+[0 0 0 0.3846]  vc
+f 
+n
+287.7202 103.45 m
+225.2798 103.45 L
+225.2798 89.15 L
+287.7202 89.15 L
+287.7202 103.45 L
+[0 0 0 0.4]  vc
+f 
+n
+eb
+bb
+370.5202 107.05 m
+300.8798 107.05 L
+300.8798 85.55 L
+370.5202 85.55 L
+370.5202 107.05 L
+[0 0 0 0]  vc
+f 
+n
+370.3817 85.6885 m
+370.3817 106.9115 L
+301.0182 106.9115 L
+301.0182 85.6885 L
+370.3817 85.6885 L
+[0 0 0 0.0154]  vc
+f 
+n
+370.2433 85.8269 m
+370.2433 106.7731 L
+301.1567 106.7731 L
+301.1567 85.8269 L
+370.2433 85.8269 L
+[0 0 0 0.0308]  vc
+f 
+n
+370.1049 85.9654 m
+370.1049 106.6346 L
+301.2951 106.6346 L
+301.2951 85.9654 L
+370.1049 85.9654 L
+[0 0 0 0.0461]  vc
+f 
+n
+369.9664 86.1038 m
+369.9664 106.4962 L
+301.4336 106.4962 L
+301.4336 86.1038 L
+369.9664 86.1038 L
+[0 0 0 0.0615]  vc
+f 
+n
+369.8279 86.2423 m
+369.8279 106.3577 L
+301.572 106.3577 L
+301.572 86.2423 L
+369.8279 86.2423 L
+[0 0 0 0.0769]  vc
+f 
+n
+369.6895 86.3808 m
+369.6895 106.2193 L
+301.7105 106.2193 L
+301.7105 86.3808 L
+369.6895 86.3808 L
+[0 0 0 0.0923]  vc
+f 
+n
+vmrs
+369.551 86.5192 m
+369.551 106.0808 L
+301.849 106.0808 L
+301.849 86.5192 L
+369.551 86.5192 L
+[0 0 0 0.1077]  vc
+f 
+n
+369.4126 86.6577 m
+369.4126 105.9423 L
+301.9874 105.9423 L
+301.9874 86.6577 L
+369.4126 86.6577 L
+[0 0 0 0.1231]  vc
+f 
+n
+369.2741 86.7961 m
+369.2741 105.8039 L
+302.1259 105.8039 L
+302.1259 86.7961 L
+369.2741 86.7961 L
+[0 0 0 0.1384]  vc
+f 
+n
+369.1356 86.9346 m
+369.1356 105.6654 L
+302.2644 105.6654 L
+302.2644 86.9346 L
+369.1356 86.9346 L
+[0 0 0 0.1538]  vc
+f 
+n
+368.9972 87.073 m
+368.9972 105.5269 L
+302.4028 105.5269 L
+302.4028 87.073 L
+368.9972 87.073 L
+[0 0 0 0.1692]  vc
+f 
+n
+368.8587 87.2115 m
+368.8587 105.3885 L
+302.5413 105.3885 L
+302.5413 87.2115 L
+368.8587 87.2115 L
+[0 0 0 0.1846]  vc
+f 
+n
+368.7202 87.35 m
+368.7202 105.25 L
+302.6798 105.25 L
+302.6798 87.35 L
+368.7202 87.35 L
+[0 0 0 0.2]  vc
+f 
+n
+368.5818 87.4884 m
+368.5818 105.1116 L
+302.8182 105.1116 L
+302.8182 87.4884 L
+368.5818 87.4884 L
+[0 0 0 0.2154]  vc
+f 
+n
+368.4433 87.6269 m
+368.4433 104.9731 L
+302.9567 104.9731 L
+302.9567 87.6269 L
+368.4433 87.6269 L
+[0 0 0 0.2308]  vc
+f 
+n
+368.3048 87.7654 m
+368.3048 104.8346 L
+303.0952 104.8346 L
+303.0952 87.7654 L
+368.3048 87.7654 L
+[0 0 0 0.2461]  vc
+f 
+n
+368.1664 87.9038 m
+368.1664 104.6962 L
+303.2336 104.6962 L
+303.2336 87.9038 L
+368.1664 87.9038 L
+[0 0 0 0.2615]  vc
+f 
+n
+368.0279 88.0423 m
+368.0279 104.5577 L
+303.3721 104.5577 L
+303.3721 88.0423 L
+368.0279 88.0423 L
+[0 0 0 0.2769]  vc
+f 
+n
+367.8894 88.1808 m
+367.8894 104.4192 L
+303.5106 104.4192 L
+303.5106 88.1808 L
+367.8894 88.1808 L
+[0 0 0 0.2923]  vc
+f 
+n
+367.751 88.3192 m
+367.751 104.2808 L
+303.649 104.2808 L
+303.649 88.3192 L
+367.751 88.3192 L
+[0 0 0 0.3077]  vc
+f 
+n
+367.6125 88.4577 m
+367.6125 104.1423 L
+303.7875 104.1423 L
+303.7875 88.4577 L
+367.6125 88.4577 L
+[0 0 0 0.3231]  vc
+f 
+n
+367.474 88.5962 m
+367.474 104.0038 L
+303.926 104.0038 L
+303.926 88.5962 L
+367.474 88.5962 L
+[0 0 0 0.3385]  vc
+f 
+n
+367.3356 88.7346 m
+367.3356 103.8654 L
+304.0644 103.8654 L
+304.0644 88.7346 L
+367.3356 88.7346 L
+[0 0 0 0.3538]  vc
+f 
+n
+367.1971 88.8731 m
+367.1971 103.7269 L
+304.2029 103.7269 L
+304.2029 88.8731 L
+367.1971 88.8731 L
+[0 0 0 0.3692]  vc
+f 
+n
+367.0586 89.0116 m
+367.0586 103.5884 L
+304.3414 103.5884 L
+304.3414 89.0116 L
+367.0586 89.0116 L
+[0 0 0 0.3846]  vc
+f 
+n
+366.9202 103.45 m
+304.4798 103.45 L
+304.4798 89.15 L
+366.9202 89.15 L
+366.9202 103.45 L
+[0 0 0 0.4]  vc
+f 
+n
+vmrs
+eb
+94.5459 105.25 m
+94.5 123.25 L
+331.6893 123.25 L
+331.6893 105.8923 L
+2 w
+3.863693 M
+[0 0 0 0.6]  vc
+S 
+n
+209.0798 123.25 m
+209.0798 148.4467 L
+S 
+n
+173.7 105.25 m
+173.7 123.25 L
+S 
+n
+252.9 105.25 m
+252.9 123.25 L
+S 
+n
+176.6794 166.45 m
+242.7198 166.45 L
+242.7198 144.95 L
+176.6794 144.95 L
+176.6794 166.45 L
+[0 0 0 0]  vc
+f 
+1 w
+3.863708 M
+[0 0 0 1]  vc
+S 
+n
+61.4798 108.85 m
+127.5202 108.85 L
+127.5202 90.95 L
+61.4798 90.95 L
+61.4798 108.85 L
+[0 0 0 0]  vc
+f 
+[0 0 0 1]  vc
+S 
+n
+140.6798 108.85 m
+206.7202 108.85 L
+206.7202 90.95 L
+140.6798 90.95 L
+140.6798 108.85 L
+[0 0 0 0]  vc
+f 
+[0 0 0 1]  vc
+S 
+n
+219.8798 108.85 m
+285.9202 108.85 L
+285.9202 90.95 L
+219.8798 90.95 L
+219.8798 108.85 L
+[0 0 0 0]  vc
+f 
+[0 0 0 1]  vc
+S 
+n
+298.6691 108.85 m
+364.7095 108.85 L
+364.7095 90.95 L
+298.6691 90.95 L
+298.6691 108.85 L
+[0 0 0 0]  vc
+f 
+[0 0 0 1]  vc
+S 
+n
+116.0843 104.2668 m
+72.9157 104.2668 L
+72.9157 95.5332 L
+116.0843 95.5332 L
+116.0843 104.2668 L
+n
+q
+_bfh
+%%IncludeResource: font Courier-Bold
+_efh
+{
+f1 [6 0 0 8 0 0] makesetfont
+72.915695 97.866928 m
+0 0 32 0 0 (line_counter) ts
+}
+true
+[0 0 0 1]sts
+Q
+false setoverprint
+S 
+n
+197.083 104.2668 m
+150.317 104.2668 L
+150.317 95.5332 L
+197.083 95.5332 L
+197.083 104.2668 L
+n
+q
+_bfh
+%%IncludeResource: font Courier-Bold
+_efh
+{
+f1 [6 0 0 8 0 0] makesetfont
+150.317001 97.866928 m
+0 0 32 0 0 (paren_counter) ts
+}
+true
+[0 0 0 1]sts
+Q
+false setoverprint
+S 
+n
+276.283 104.2668 m
+229.517 104.2668 L
+229.517 95.5332 L
+276.283 95.5332 L
+276.283 104.2668 L
+n
+q
+_bfh
+%%IncludeResource: font Courier-Bold
+_efh
+{
+f1 [6 0 0 8 0 0] makesetfont
+229.516998 97.866928 m
+0 0 32 0 0 (brace_counter) ts
+}
+true
+[0 0 0 1]sts
+Q
+false setoverprint
+S 
+n
+358.6697 104.2668 m
+304.7089 104.2668 L
+304.7089 95.5332 L
+358.6697 95.5332 L
+358.6697 104.2668 L
+n
+q
+_bfh
+%%IncludeResource: font Courier-Bold
+_efh
+{
+f1 [6 0 0 8 0 0] makesetfont
+304.708939 97.866928 m
+0 0 32 0 0 (comment_counter) ts
+}
+true
+[0 0 0 1]sts
+Q
+false setoverprint
+S 
+n
+216.8944 160.0668 m
+202.5048 160.0668 L
+202.5048 151.3332 L
+216.8944 151.3332 L
+216.8944 160.0668 L
+n
+q
+_bfh
+%%IncludeResource: font Courier-Bold
+_efh
+{
+f1 [6 0 0 8 0 0] makesetfont
+202.504837 153.666916 m
+0 0 32 0 0 (stat) ts
+}
+true
+[0 0 0 1]sts
+Q
+false setoverprint
+S 
+n
+vmrs
+vmr
+end
+%%Trailer
+%%DocumentNeededResources: font Symbol
+%%+ font Courier-Bold
+%%DocumentFonts: Symbol
+%%+ Courier-Bold
+%%DocumentNeededFonts: Symbol
+%%+ Courier-Bold
+countdictstack InitDictCount sub { end } repeat
+cleartomark
+restore
+grestore
+countdictstack InitDictCount sub { end } repeat
+cleartomark
+restore
+grestore
+countdictstack InitDictCount sub { end } repeat
+cleartomark
+restore
+grestore
+countdictstack InitDictCount sub { end } repeat
+cleartomark
+restore
+grestore
+
+%%EndDocument
+FMENDEPSF
+108 288 684 684 C
+0 180 792 792 C
+FMENDPAGE
+%%EndPage: "514" 6
+%%Page: "515" 6
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(together.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(515) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Functional Description) 219.51 660 T
+3 18 Q
+(char_type class.) 108 612 T
+1 F
+(Basically a big table indexed by character type.) 108 586 T
+(Some extra code thrown in for specials like) 108 562 T
+2 F
+(C_ALPHA_NUMRIC) 424.77 562 T
+1 F
+(.) 575.89 562 T
+3 F
+(input_\336le) 108 496 T
+1 F
+(An) 108 470 T
+2 F
+(ifstream) 134.48 470 T
+1 F
+( with line buf) 220.83 470 T
+(fering that copies each line to the output.) 316.95 470 T
+3 F
+(token class) 108 404 T
+1 F
+(Reads characters, outputs tokens.) 108 378 T
+(There is one trick in the coding, the use of the) 108 354 T
+2 F
+(TOKEN_LIST) 442.76 354 T
+1 F
+( macro.) 550.7 354 T
+FMENDPAGE
+%%EndPage: "515" 7
+%%Page: "516" 7
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(together.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(516) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(T) 191.3 687 T
+(OKEN_LIST) 214.66 687 T
+2 12 Q
+(#def) 81 655 T
+(ine) 109.78 655 T
+(TOKEN_LIST) 138.57 655 T
+(\134) 217.73 655 T
+(T\050T_NUMBER\051,) 102.59 641 T
+(/*) 253.71 641 T
+(Simple) 275.29 641 T
+(number) 325.67 641 T
+(\050f) 376.04 641 T
+(loat or int) 390.43 641 T
+(\051) 483.98 641 T
+(*/) 498.37 641 T
+(\134) 519.96 641 T
+(T\050T_STRING\051,) 102.59 627 T
+(/*) 253.71 627 T
+(String) 275.29 627 T
+(or) 325.67 627 T
+(character) 347.25 627 T
+(constant) 419.21 627 T
+(*/) 483.98 627 T
+(\134) 519.96 627 T
+(T\050T_COMMENT\051,) 102.59 613 T
+(/*) 253.71 613 T
+(Comment) 275.29 613 T
+(*/) 332.86 613 T
+(\134) 519.96 613 T
+(T\050T_NEWLINE\051,) 102.59 599 T
+(/*) 253.71 599 T
+(Newline) 275.29 599 T
+(character) 332.86 599 T
+(*/) 404.82 599 T
+(\134) 519.96 599 T
+(T\050T_OPERATOR\051,) 102.59 585 T
+(/*) 253.71 585 T
+(Arithmetic) 275.29 585 T
+(operator) 354.45 585 T
+(*/) 419.21 585 T
+(\134) 519.96 585 T
+(T\050T_L_PAREN\051,) 102.59 571 T
+(/*) 253.71 571 T
+(Character) 275.29 571 T
+("\050") 347.25 571 T
+(*/) 376.04 571 T
+(\134) 519.96 571 T
+(T\050T_R_PAREN\051,) 102.59 557 T
+(/*) 253.71 557 T
+(Character) 275.29 557 T
+("\051") 347.25 557 T
+(*/) 376.04 557 T
+(\134) 519.96 557 T
+(T\050T_L_CURLY\051,) 102.59 543 T
+(/*) 253.71 543 T
+(Character) 275.29 543 T
+("{") 347.25 543 T
+(*/) 376.04 543 T
+(\134) 519.96 543 T
+(T\050T_R_CURLY\051,) 102.59 529 T
+(/*) 253.71 529 T
+(Character) 275.29 529 T
+("}") 347.25 529 T
+(*/) 376.04 529 T
+(\134) 519.96 529 T
+(T\050T_ID\051,) 102.59 515 T
+(/*) 253.71 515 T
+(Identif) 275.29 515 T
+(ier) 325.67 515 T
+(*/) 354.45 515 T
+(\134) 519.96 515 T
+(T\050T_EOF\051) 102.59 501 T
+(/*) 253.71 501 T
+(End) 275.29 501 T
+(of) 304.08 501 T
+(File) 325.67 501 T
+(*/) 361.65 501 T
+1 18 Q
+(Usage:) 81 459 T
+2 12 Q
+(#def) 81 439 T
+(ine) 109.78 439 T
+(T\050x\051) 138.57 439 T
+(x) 174.55 439 T
+(//) 253.71 439 T
+(Def) 275.29 439 T
+(ine) 296.88 439 T
+(T\050\051) 325.67 439 T
+(as) 354.45 439 T
+(the) 376.04 439 T
+(name) 404.82 439 T
+(enum) 81 425 T
+(TOKEN_TYPE) 116.98 425 T
+({) 196.14 425 T
+(TOKEN_LIST) 102.59 411 T
+(};) 81 397 T
+(#undef) 81 383 T
+(T) 131.37 383 T
+(//) 253.71 383 T
+(Remove) 275.29 383 T
+(old) 325.67 383 T
+(temporary) 354.45 383 T
+(macro) 426.41 383 T
+(#def) 81 355 T
+(ine) 109.78 355 T
+(T\050x\051) 138.57 355 T
+(#x) 174.55 355 T
+(//) 253.71 355 T
+(Def) 275.29 355 T
+(ine) 296.88 355 T
+(x) 325.67 355 T
+(as) 340.06 355 T
+(a) 361.65 355 T
+(string) 376.04 355 T
+(const) 81 341 T
+(char) 124.18 341 T
+(*const) 160.16 341 T
+(TOKEN_NAMES[]) 210.53 341 T
+(=) 311.27 341 T
+({) 325.67 341 T
+(TOKEN_LIST) 102.59 327 T
+(};) 81 313 T
+(#undef) 81 299 T
+(T) 131.37 299 T
+(//) 253.71 299 T
+(Remove) 275.29 299 T
+(old) 325.67 299 T
+(temporary) 354.45 299 T
+(macro) 426.41 299 T
+FMENDPAGE
+%%EndPage: "516" 8
+%%Page: "517" 8
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(together.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(517) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Functional description \050cont.\051) 168.53 660 T
+3 18 Q
+(stat class) 108 612 T
+2 12 Q
+(s) 108 590 T
+(stat) 122.39 590 T
+({) 158.37 590 T
+(public:) 136.78 576 T
+(virtual) 165.57 562 T
+(void) 223.14 562 T
+(take_token\050TOKEN_TYPE) 259.12 562 T
+(token\051) 417.43 562 T
+(=) 467.8 562 T
+(0;) 482.19 562 T
+(virtual) 165.57 548 T
+(void) 223.14 548 T
+(line_start\050void\051) 259.12 548 T
+({};) 381.45 548 T
+(virtual) 165.57 534 T
+(void) 223.14 534 T
+(eof\050void\051) 259.12 534 T
+({};) 331.08 534 T
+(};) 108 520 T
+3 18 Q
+(line_countr class) 108 484 T
+1 F
+(Counts the number of) 108 458 T
+2 F
+(T_NEW_LINE) 268.9 458 T
+1 F
+( tokens.) 376.84 458 T
+FMENDPAGE
+%%EndPage: "517" 9
+%%Page: "518" 9
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(together.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(518) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Functional Description) 129.51 687 T
+(\050cont.\051) 256.52 645 T
+3 18 Q
+(brace_counter class) 81 597 T
+2 12 Q
+(//) 138.57 575 T
+(Consume) 160.16 575 T
+(tokens,) 217.73 575 T
+(count) 282.49 575 T
+(the) 325.67 575 T
+(nesting) 354.45 575 T
+(of) 412.02 575 T
+({}) 433.61 575 T
+(void) 138.57 561 T
+(brace_counter::take_token\050TOKEN_TYPE) 174.55 561 T
+(token\051) 440.8 561 T
+({) 491.17 561 T
+(switch) 167.35 547 T
+(\050token\051) 217.73 547 T
+({) 275.29 547 T
+(case) 196.14 533 T
+(T_L_CURLY:) 232.12 533 T
+(++cur_level;) 224.92 519 T
+(if) 224.92 505 T
+(\050cur_level) 246.51 505 T
+(>) 325.67 505 T
+(max_level\051) 340.06 505 T
+(max_level) 253.71 491 T
+(=) 325.67 491 T
+(cur_level;) 340.06 491 T
+(break;) 224.92 477 T
+(case) 196.14 463 T
+(T_R_CURLY:) 232.12 463 T
+( --cur_level;) 217.73 449 T
+(break;) 224.92 435 T
+(default:) 196.14 421 T
+(//) 224.92 407 T
+(Ignore) 246.51 407 T
+(break;) 224.92 393 T
+(}) 167.35 379 T
+(}) 138.57 365 T
+(//) 138.57 351 T
+(Output) 160.16 351 T
+(start) 210.53 351 T
+(of) 253.71 351 T
+(line) 275.29 351 T
+(statistics) 311.27 351 T
+(//) 138.57 337 T
+(namely) 160.16 337 T
+(the) 210.53 337 T
+(current) 239.31 337 T
+(line) 296.88 337 T
+(number) 332.86 337 T
+(void) 138.57 323 T
+(brace_counter::line_start\050void\051) 174.55 323 T
+({) 404.82 323 T
+(cout.setf\050ios::left\051;) 160.16 309 T
+(cout.width\0502\051;) 160.16 295 T
+(cout) 160.16 267 T
+(<<) 196.14 267 T
+('{') 217.73 267 T
+(<<) 246.51 267 T
+(cur_level) 275.29 267 T
+(<<) 347.25 267 T
+(') 368.84 267 T
+(';) 383.23 267 T
+(cout.unsetf\050ios::left\051;) 160.16 239 T
+(cout.width\050\051;) 160.16 225 T
+(}) 138.57 211 T
+(//) 138.57 183 T
+(Output) 160.16 183 T
+(eof) 210.53 183 T
+(statistics) 239.31 183 T
+(//) 138.57 169 T
+(namely) 160.16 169 T
+(the) 210.53 169 T
+(total) 239.31 169 T
+(number) 282.49 169 T
+(of) 332.86 169 T
+(lines) 354.45 169 T
+(void) 138.57 155 T
+(brace_counter::eof\050void\051) 174.55 155 T
+({) 354.45 155 T
+(cout) 160.16 141 T
+(<<) 196.14 141 T
+("Maximum) 217.73 141 T
+(nesting) 282.49 141 T
+(of) 340.06 141 T
+({}) 361.65 141 T
+(:) 383.23 141 T
+(") 397.63 141 T
+(<<) 412.02 141 T
+(max_level) 217.73 127 T
+(<<) 289.68 127 T
+('\134n';) 311.27 127 T
+(}) 138.57 113 T
+FMENDPAGE
+%%EndPage: "518" 10
+%%Page: "519" 10
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(together.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(519) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Functional Description) 219.51 660 T
+3 18 Q
+(par) 108 612 T
+(en_counter class) 132.32 612 T
+1 F
+(Almost the same as brace counter) 108 586 T
+(.) 349.32 586 T
+3 F
+(comment_counter class) 108 544 T
+1 F
+-0.09 (Keeps track of lines with comments, lines of code, lines with both comment and) 108 518 P
+(code and blank lines.) 108 494 T
+FMENDPAGE
+%%EndPage: "519" 11
+%%Page: "520" 11
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(together.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(520) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(do_\336le pr) 262.17 660 T
+(ocedur) 408.53 660 T
+(e) 513.85 660 T
+1 18 Q
+(Reads tokens and stuf) 108 624 T
+(fs them into the statistics classes.) 265.07 624 T
+(Uses the statistics list for stuf) 108 576 T
+(\336ng:) 319.06 576 T
+2 12 Q
+(static) 108 556 T
+(line_counter) 158.37 556 T
+(line_count;) 251.92 556 T
+(//) 395.84 556 T
+(Counter) 417.43 556 T
+(of) 475 556 T
+(lines) 496.59 556 T
+(static) 108 542 T
+(paren_counter) 158.37 542 T
+(paren_count;) 259.12 542 T
+(//) 395.84 542 T
+(Counter) 417.43 542 T
+(of) 475 542 T
+(\050\051) 496.59 542 T
+(levels) 518.17 542 T
+(static) 108 528 T
+(brace_counter) 158.37 528 T
+(brace_count;) 259.12 528 T
+(//) 395.84 528 T
+(Counter) 417.43 528 T
+(of) 475 528 T
+({}) 496.59 528 T
+(levels) 518.17 528 T
+(static) 108 514 T
+(comment_counter) 158.37 514 T
+(comment_count;) 273.51 514 T
+(//) 395.84 514 T
+(Counter) 417.43 514 T
+(of) 475 514 T
+(comment) 496.59 514 T
+(info) 554.16 514 T
+(//) 108 486 T
+(A) 129.59 486 T
+(list) 143.98 486 T
+(of) 179.96 486 T
+(the) 201.55 486 T
+(statistics) 230.33 486 T
+(we) 309.49 486 T
+(are) 331.08 486 T
+(collecting) 359.86 486 T
+(static) 108 472 T
+(stat) 158.37 472 T
+(*stat_list[]) 194.35 472 T
+(=) 287.9 472 T
+({) 302.29 472 T
+(&line_count,) 136.78 458 T
+(&paren_count,) 136.78 444 T
+(&brace_count,) 136.78 430 T
+(&comment_count,) 136.78 416 T
+(NULL) 136.78 402 T
+(};) 108 388 T
+FMENDPAGE
+%%EndPage: "520" 12
+%%Page: "521" 12
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(together.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(521) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(T) 340.66 660 T
+(esting) 361.35 660 T
+1 18 Q
+(This program has everything:) 108 624 T
+2 12 Q
+([File: stat/test.cc]) 108 604 T
+(/********************************************************) 108 590 T
+(*) 115.2 576 T
+(This) 129.59 576 T
+(is) 165.57 576 T
+(a) 187.16 576 T
+(mult-line) 201.55 576 T
+(comment) 273.51 576 T
+(*) 510.98 576 T
+(*) 115.2 562 T
+(T_COMMENT,) 165.57 562 T
+(T_NEWLINE) 244.73 562 T
+(*) 510.98 562 T
+(********************************************************/) 115.2 548 T
+(const) 108 534 T
+(int) 151.18 534 T
+(LINE_MAX) 179.96 534 T
+(=) 244.73 534 T
+(500;) 259.12 534 T
+(//) 338.27 534 T
+(T_ID,) 359.86 534 T
+(T_OPERATOR,) 403.04 534 T
+(T_NUMBER) 489.39 534 T
+(//) 108 506 T
+(T_L_PAREN,) 129.59 506 T
+(T_R_PAREN) 208.74 506 T
+(static) 108 492 T
+(void) 158.37 492 T
+(do_f) 194.35 492 T
+(ile\050) 223.14 492 T
+(const) 259.12 492 T
+(char) 302.29 492 T
+(*const) 338.27 492 T
+(name\051) 388.65 492 T
+({) 108 478 T
+(//) 136.78 464 T
+(T_L_CURLY) 158.37 464 T
+(char) 136.78 450 T
+(*name) 172.76 450 T
+(=) 215.94 450 T
+("Test") 230.33 450 T
+(//) 338.27 450 T
+(T_STRING) 359.86 450 T
+(//) 136.78 422 T
+(T_R_CURLY) 158.37 422 T
+(}) 108 408 T
+(//) 108 394 T
+(T_EOF) 129.59 394 T
+FMENDPAGE
+%%EndPage: "521" 13
+%%Page: "522" 13
+612 792 1 FMBEGINPAGE
+0 14 Q
+0 X
+0 K
+(Practical C++ Programming) 310.7 746.67 T
+1 10 Q
+(together.doc) 72 216.03 T
+(Copyright 1995 O\325Reilly and Associates) 314.66 216.03 T
+(522) 705.01 216.03 T
+63 243 729 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Revisions) 323 660 T
+1 18 Q
+(There are many more statistics that can be generated.) 108 624 T
+(What would be good?) 108 576 T
+3 F
+(A \336nal warning) 108 486 T
+1 F
+(Just because you can generate a statistic doesn\325) 108 460 T
+(t mean that it\325) 447.9 460 T
+(s useful.) 547.35 460 T
+FMENDPAGE
+%%EndPage: "522" 14
+%%Page: "523" 14
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(together.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(523) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(The Pr) 202.85 687 T
+(ogram) 309.19 687 T
+3 18 Q
+(The ch_type.h \336le) 81 639 T
+2 12 Q
+([File: stat/ch_type.h]) 81 617 T
+(/********************************************************) 81 603 T
+(*) 88.2 589 T
+(char_type) 102.59 589 T
+(--) 174.55 589 T
+(Character) 196.14 589 T
+(type) 268.1 589 T
+(class) 304.08 589 T
+(*) 483.98 589 T
+(*) 88.2 575 T
+(*) 483.98 575 T
+(*) 88.2 561 T
+(Member) 102.59 561 T
+(functions:) 152.96 561 T
+(*) 483.98 561 T
+(*) 88.2 547 T
+(type) 138.57 547 T
+(--) 174.55 547 T
+(returns) 196.14 547 T
+(the) 253.71 547 T
+(type) 282.49 547 T
+(of) 318.47 547 T
+(a) 340.06 547 T
+(character.) 354.45 547 T
+(*) 483.98 547 T
+(*) 88.2 533 T
+(\050Limited) 196.14 533 T
+(to) 260.9 533 T
+(simple) 282.49 533 T
+(types\051) 332.86 533 T
+(*) 483.98 533 T
+(*) 88.2 519 T
+(is\050ch,) 138.57 519 T
+(char_type\051) 188.94 519 T
+(--) 268.1 519 T
+(check) 289.68 519 T
+(to) 332.86 519 T
+(see) 354.45 519 T
+(if) 383.23 519 T
+(ch) 404.82 519 T
+(is) 426.41 519 T
+(*) 483.98 519 T
+(*) 88.2 505 T
+(a) 196.14 505 T
+(member) 210.53 505 T
+(of) 260.9 505 T
+(the) 282.49 505 T
+(given) 311.27 505 T
+(type.) 354.45 505 T
+(*) 483.98 505 T
+(*) 88.2 491 T
+(\050Works) 196.14 491 T
+(for) 246.51 491 T
+(derived) 275.29 491 T
+(types) 332.86 491 T
+(as) 376.04 491 T
+(well.\051) 397.63 491 T
+(*) 483.98 491 T
+(********************************************************/) 88.2 477 T
+(class) 81 463 T
+(char_type) 124.18 463 T
+({) 196.14 463 T
+(public:) 109.78 449 T
+(enum) 138.57 435 T
+(CHAR_TYPE) 174.55 435 T
+({) 246.51 435 T
+(C_EOF,) 167.35 421 T
+(//) 311.27 421 T
+(End) 332.86 421 T
+(of) 361.65 421 T
+(f) 383.23 421 T
+(ile) 390.43 421 T
+(character) 419.21 421 T
+(C_WHITE,) 167.35 407 T
+(//) 253.71 407 T
+(Whitespace) 275.29 407 T
+(or) 354.45 407 T
+(control) 376.04 407 T
+(character) 433.61 407 T
+(C_NEWLINE,) 167.35 393 T
+(//) 253.71 393 T
+(A) 275.29 393 T
+(newline) 289.68 393 T
+(character) 347.25 393 T
+(C_ALPHA,) 167.35 379 T
+(//) 253.71 379 T
+(A) 275.29 379 T
+(Letter) 289.68 379 T
+(\050includes) 340.06 379 T
+(_\051) 412.02 379 T
+(C_DIGIT,) 167.35 365 T
+(//) 253.71 365 T
+(A) 275.29 365 T
+(Number) 289.68 365 T
+(C_OPERATOR,) 167.35 351 T
+(//) 253.71 351 T
+(Random) 275.29 351 T
+(operator) 325.67 351 T
+(C_SLASH,) 167.35 337 T
+(//) 253.71 337 T
+(The) 275.29 337 T
+(character) 304.08 337 T
+('/') 376.04 337 T
+(C_L_PAREN,) 167.35 323 T
+(//) 253.71 323 T
+(The) 275.29 323 T
+(character) 304.08 323 T
+('\050') 376.04 323 T
+(C_R_PAREN,) 167.35 309 T
+(//) 253.71 309 T
+(The) 275.29 309 T
+(character) 304.08 309 T
+('\051') 376.04 309 T
+(C_L_CURLY,) 167.35 295 T
+(//) 253.71 295 T
+(The) 275.29 295 T
+(character) 304.08 295 T
+('{') 376.04 295 T
+(C_R_CURLY,) 167.35 281 T
+(//) 253.71 281 T
+(The) 275.29 281 T
+(character) 304.08 281 T
+('}') 376.04 281 T
+(C_SINGLE,) 167.35 267 T
+(//) 253.71 267 T
+(The) 275.29 267 T
+(character) 304.08 267 T
+('\134'') 376.04 267 T
+(C_DOUBLE,) 167.35 253 T
+(//) 253.71 253 T
+(The) 275.29 253 T
+(character) 304.08 253 T
+('"') 376.04 253 T
+(//) 167.35 239 T
+(End) 188.94 239 T
+(of) 217.73 239 T
+(simple) 239.31 239 T
+(types,) 289.68 239 T
+(//) 167.35 225 T
+(more) 188.94 225 T
+(complex,) 224.92 225 T
+(derived) 289.68 225 T
+(types) 347.25 225 T
+(follow) 390.43 225 T
+(C_HEX_DIGIT,//) 167.35 211 T
+(Hexadecimal) 275.29 211 T
+(digit) 361.65 211 T
+(C_ALPHA_NUMERIC) 167.35 197 T
+(//) 311.27 197 T
+(Alpha) 332.86 197 T
+(numeric) 376.04 197 T
+(};) 138.57 183 T
+(private:) 109.78 169 T
+(//) 138.57 155 T
+(Info) 160.16 155 T
+(on) 196.14 155 T
+(each) 217.73 155 T
+(character) 253.71 155 T
+(static) 138.57 141 T
+(enum) 188.94 141 T
+(CHAR_TYPE) 224.92 141 T
+(type_info[256];) 296.88 141 T
+(//) 138.57 113 T
+(Fill) 160.16 113 T
+(in) 196.14 113 T
+(a) 217.73 113 T
+(range) 232.12 113 T
+(of) 275.29 113 T
+(type) 296.88 113 T
+(info) 332.86 113 T
+(stuff) 368.84 113 T
+(void) 138.57 99 T
+(f) 174.55 99 T
+(ill_range\050int) 181.74 99 T
+(start,) 282.49 99 T
+(int) 332.86 99 T
+(end,) 361.65 99 T
+(CHAR_TYPE) 397.63 99 T
+(type\051;) 469.59 99 T
+(public:) 109.78 85 T
+FMENDPAGE
+%%EndPage: "523" 15
+%%Page: "524" 15
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(together.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(524) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+2 12 Q
+(char_type\050\051;) 138.57 703 T
+(//) 253.71 703 T
+(Initialize) 275.29 703 T
+(the) 354.45 703 T
+(data) 383.23 703 T
+(//) 138.57 689 T
+(~char_type) 160.16 689 T
+(--) 253.71 689 T
+(default) 275.29 689 T
+(destructor) 332.86 689 T
+(//) 138.57 661 T
+(Returns) 160.16 661 T
+(true) 217.73 661 T
+(if) 253.71 661 T
+(character) 275.29 661 T
+(is) 347.25 661 T
+(a) 368.84 661 T
+(given) 383.23 661 T
+(type) 426.41 661 T
+(int) 138.57 647 T
+(is\050int) 167.35 647 T
+(ch,) 217.73 647 T
+(CHAR_TYPE) 246.51 647 T
+(kind\051;) 318.47 647 T
+(CHAR_TYPE) 138.57 619 T
+(type\050int) 210.53 619 T
+(ch\051;) 275.29 619 T
+(};) 81 605 T
+(The ch_type.cc f) 81 591 T
+(ile) 196.14 591 T
+([File: stat/ch_type.cc]) 81 577 T
+(/********************************************************) 81 563 T
+(*) 88.2 549 T
+(ch_type) 102.59 549 T
+(package) 160.16 549 T
+(*) 483.98 549 T
+(*) 88.2 535 T
+(*) 483.98 535 T
+(*) 88.2 521 T
+(The) 102.59 521 T
+(class) 131.37 521 T
+(ch_type) 174.55 521 T
+(is) 232.12 521 T
+(used) 253.71 521 T
+(to) 289.68 521 T
+(tell) 311.27 521 T
+(the) 347.25 521 T
+(type) 376.04 521 T
+(of) 412.02 521 T
+(*) 483.98 521 T
+(*) 88.2 507 T
+(various) 102.59 507 T
+(characters.) 160.16 507 T
+(*) 483.98 507 T
+(*) 88.2 493 T
+(*) 483.98 493 T
+(*) 88.2 479 T
+(The) 102.59 479 T
+(main) 131.37 479 T
+(member) 167.35 479 T
+(functions) 217.73 479 T
+(are:) 289.68 479 T
+(*) 483.98 479 T
+(*) 88.2 465 T
+(is) 138.57 465 T
+(--) 160.16 465 T
+(True) 181.74 465 T
+(if) 217.73 465 T
+(the) 239.31 465 T
+(character) 268.1 465 T
+(is) 340.06 465 T
+(the) 361.65 465 T
+(indicated) 390.43 465 T
+(*) 483.98 465 T
+(*) 88.2 451 T
+(type.) 196.14 451 T
+(*) 483.98 451 T
+(*) 88.2 437 T
+(type) 138.57 437 T
+(--) 174.55 437 T
+(Return) 196.14 437 T
+(type) 246.51 437 T
+(of) 282.49 437 T
+(character.) 304.08 437 T
+(*) 483.98 437 T
+(********************************************************/) 88.2 423 T
+(#include) 81 409 T
+(<iostream.h>) 145.76 409 T
+(#include) 81 381 T
+("ch_type.h") 145.76 381 T
+(//) 81 353 T
+(Def) 102.59 353 T
+(ine) 124.18 353 T
+(the) 152.96 353 T
+(type) 181.74 353 T
+(information) 217.73 353 T
+(array) 304.08 353 T
+(char_type::CHAR_TYPE) 81 339 T
+(char_type::type_info[256];) 232.12 339 T
+(/********************************************************) 81 325 T
+(*) 88.2 311 T
+(f) 102.59 311 T
+(ill_range) 109.78 311 T
+(--) 181.74 311 T
+(f) 203.33 311 T
+(ill) 210.53 311 T
+(in) 239.31 311 T
+(a) 260.9 311 T
+(range) 275.29 311 T
+(of) 318.47 311 T
+(types) 340.06 311 T
+(for) 383.23 311 T
+(the) 412.02 311 T
+(*) 483.98 311 T
+(*) 88.2 297 T
+(character) 138.57 297 T
+(type) 210.53 297 T
+(class) 246.51 297 T
+(*) 483.98 297 T
+(*) 88.2 283 T
+(*) 483.98 283 T
+(*) 88.2 269 T
+(Parameters) 102.59 269 T
+(*) 483.98 269 T
+(*) 88.2 255 T
+(start,) 138.57 255 T
+(end) 188.94 255 T
+(--) 217.73 255 T
+(range) 239.31 255 T
+(of) 282.49 255 T
+(items) 304.08 255 T
+(to) 347.25 255 T
+(f) 368.84 255 T
+(ill) 376.04 255 T
+(in) 404.82 255 T
+(*) 483.98 255 T
+(*) 88.2 241 T
+(type) 138.57 241 T
+(--) 174.55 241 T
+(type) 196.14 241 T
+(to) 232.12 241 T
+(use) 253.71 241 T
+(for) 282.49 241 T
+(f) 311.27 241 T
+(illing) 318.47 241 T
+(*) 483.98 241 T
+(********************************************************/) 88.2 227 T
+(void) 81 213 T
+(char_type::f) 116.98 213 T
+(ill_range\050int) 203.33 213 T
+(start,) 304.08 213 T
+(int) 354.45 213 T
+(end,) 383.23 213 T
+(CHAR_TYPE) 419.21 213 T
+(type\051) 491.17 213 T
+({) 81 199 T
+(int) 109.78 185 T
+(cur_ch;) 138.57 185 T
+(for) 109.78 157 T
+(\050cur_ch) 138.57 157 T
+(=) 196.14 157 T
+(start;) 210.53 157 T
+(cur_ch) 260.9 157 T
+(<=) 311.27 157 T
+(end;) 332.86 157 T
+(++cur_ch\051) 368.84 157 T
+({) 440.8 157 T
+(type_info[cur_ch]) 138.57 143 T
+(=) 268.1 143 T
+(type;) 282.49 143 T
+(}) 109.78 129 T
+(}) 81 115 T
+(/*********************************************************) 81 87 T
+FMENDPAGE
+%%EndPage: "524" 16
+%%Page: "525" 16
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(together.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(525) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+2 12 Q
+(*) 88.2 703 T
+(char_type::char_type) 102.59 703 T
+(--) 253.71 703 T
+(initialize) 275.29 703 T
+(the) 354.45 703 T
+(char) 383.23 703 T
+(type) 419.21 703 T
+(table*) 455.19 703 T
+(*********************************************************/) 88.2 689 T
+(char_type::char_type\050\051) 81 675 T
+({) 81 661 T
+(f) 109.78 647 T
+(ill_range\0500,) 116.98 647 T
+(255,) 210.53 647 T
+(C_WHITE\051;) 246.51 647 T
+(f) 109.78 619 T
+(ill_range\050'A',) 116.98 619 T
+('Z',) 224.92 619 T
+(C_ALPHA\051;) 260.9 619 T
+(f) 109.78 605 T
+(ill_range\050'a',) 116.98 605 T
+('z',) 224.92 605 T
+(C_ALPHA\051;) 260.9 605 T
+(type_info['_']) 109.78 591 T
+(=) 217.73 591 T
+(C_ALPHA;) 232.12 591 T
+(f) 109.78 563 T
+(ill_range\050'0',) 116.98 563 T
+('9',) 224.92 563 T
+(C_DIGIT\051;) 260.9 563 T
+(type_info['!']) 109.78 535 T
+(=) 217.73 535 T
+(C_OPERATOR;) 232.12 535 T
+(type_info['#']) 109.78 521 T
+(=) 217.73 521 T
+(C_OPERATOR;) 232.12 521 T
+(type_info['$']) 109.78 507 T
+(=) 217.73 507 T
+(C_OPERATOR;) 232.12 507 T
+(type_info['%']) 109.78 493 T
+(=) 217.73 493 T
+(C_OPERATOR;) 232.12 493 T
+(type_info['^']) 109.78 479 T
+(=) 217.73 479 T
+(C_OPERATOR;) 232.12 479 T
+(type_info['&']) 109.78 465 T
+(=) 217.73 465 T
+(C_OPERATOR;) 232.12 465 T
+(type_info['*']) 109.78 451 T
+(=) 217.73 451 T
+(C_OPERATOR;) 232.12 451 T
+(type_info['-']) 109.78 437 T
+(=) 217.73 437 T
+(C_OPERATOR;) 232.12 437 T
+(type_info['+']) 109.78 423 T
+(=) 217.73 423 T
+(C_OPERATOR;) 232.12 423 T
+(type_info['=']) 109.78 409 T
+(=) 217.73 409 T
+(C_OPERATOR;) 232.12 409 T
+(type_info['|']) 109.78 395 T
+(=) 217.73 395 T
+(C_OPERATOR;) 232.12 395 T
+(type_info['~']) 109.78 381 T
+(=) 217.73 381 T
+(C_OPERATOR;) 232.12 381 T
+(type_info[',']) 109.78 367 T
+(=) 217.73 367 T
+(C_OPERATOR;) 232.12 367 T
+(type_info[':']) 109.78 353 T
+(=) 217.73 353 T
+(C_OPERATOR;) 232.12 353 T
+(type_info['?']) 109.78 339 T
+(=) 217.73 339 T
+(C_OPERATOR;) 232.12 339 T
+(type_info['.']) 109.78 325 T
+(=) 217.73 325 T
+(C_OPERATOR;) 232.12 325 T
+(type_info['<']) 109.78 311 T
+(=) 217.73 311 T
+(C_OPERATOR;) 232.12 311 T
+(type_info['>']) 109.78 297 T
+(=) 217.73 297 T
+(C_OPERATOR;) 232.12 297 T
+(type_info['/']) 109.78 269 T
+(=) 217.73 269 T
+(C_SLASH;) 232.12 269 T
+(type_info['\134n']) 109.78 255 T
+(=) 224.92 255 T
+(C_NEWLINE;) 239.31 255 T
+(type_info['\050']) 109.78 227 T
+(=) 217.73 227 T
+(C_L_PAREN;) 232.12 227 T
+(type_info['\051']) 109.78 213 T
+(=) 217.73 213 T
+(C_R_PAREN;) 232.12 213 T
+(type_info['{']) 109.78 185 T
+(=) 217.73 185 T
+(C_L_CURLY;) 232.12 185 T
+(type_info['}']) 109.78 171 T
+(=) 217.73 171 T
+(C_R_CURLY;) 232.12 171 T
+(type_info['"']) 109.78 143 T
+(=) 217.73 143 T
+(C_DOUBLE;) 232.12 143 T
+(type_info['\134'']) 109.78 129 T
+(=) 224.92 129 T
+(C_SINGLE;) 239.31 129 T
+(}) 81 115 T
+(int) 81 87 T
+(char_type::is\050int) 109.78 87 T
+(ch,) 239.31 87 T
+(CHAR_TYPE) 268.1 87 T
+(kind\051) 340.06 87 T
+FMENDPAGE
+%%EndPage: "525" 17
+%%Page: "526" 17
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(together.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(526) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+2 12 Q
+({) 81 703 T
+(if) 109.78 689 T
+(\050ch) 131.37 689 T
+(==) 160.16 689 T
+(EOF\051) 181.74 689 T
+(return) 217.73 689 T
+(\050kind) 268.1 689 T
+(==) 311.27 689 T
+(C_EOF\051;) 332.86 689 T
+(switch) 109.78 661 T
+(\050kind\051) 160.16 661 T
+({) 210.53 661 T
+(case) 138.57 647 T
+(C_HEX_DIGIT:) 174.55 647 T
+(if) 167.35 633 T
+(\050type_info[ch]) 188.94 633 T
+(==) 296.88 633 T
+(C_DIGIT\051) 318.47 633 T
+(return) 196.14 619 T
+(\0501\051;) 246.51 619 T
+(if) 167.35 605 T
+(\050\050ch) 188.94 605 T
+(>=) 224.92 605 T
+('A'\051) 246.51 605 T
+(&&) 282.49 605 T
+(\050ch) 304.08 605 T
+(<=) 332.86 605 T
+('F'\051\051) 354.45 605 T
+(return) 196.14 591 T
+(\0501\051;) 246.51 591 T
+(if) 167.35 577 T
+(\050\050ch) 188.94 577 T
+(>=) 224.92 577 T
+('a'\051) 246.51 577 T
+(&&) 282.49 577 T
+(\050ch) 304.08 577 T
+(<=) 332.86 577 T
+('f'\051\051) 354.45 577 T
+(return) 196.14 563 T
+(\0501\051;) 246.51 563 T
+(return) 167.35 549 T
+(\0500\051;) 217.73 549 T
+(case) 138.57 535 T
+(C_ALPHA_NUMERIC:) 174.55 535 T
+(return) 167.35 521 T
+(\050\050type_info[ch]) 217.73 521 T
+(==) 332.86 521 T
+(C_ALPHA\051) 354.45 521 T
+(||) 419.21 521 T
+(\050type_info[ch]) 224.92 507 T
+(==) 332.86 507 T
+(C_DIGIT\051\051;) 354.45 507 T
+(default:) 138.57 493 T
+(return) 167.35 479 T
+(\050type_info[ch]) 217.73 479 T
+(==) 325.67 479 T
+(kind\051;) 347.25 479 T
+(}) 109.78 465 T
+(};) 81 451 T
+(char_type::CHAR_TYPE) 81 423 T
+(char_type::type\050int) 232.12 423 T
+(ch\051) 376.04 423 T
+({) 404.82 423 T
+(if) 102.59 409 T
+(\050ch) 124.18 409 T
+(==) 152.96 409 T
+(EOF\051) 174.55 409 T
+(return) 210.53 409 T
+(\050C_EOF\051;) 260.9 409 T
+(return) 102.59 395 T
+(\050type_info[ch]\051;) 152.96 395 T
+(}) 81 381 T
+3 18 Q
+(The token.h \336le) 81 345 T
+2 12 Q
+([File: stat/token.h]) 81 323 T
+(/********************************************************) 81 309 T
+(*) 88.2 295 T
+(token) 102.59 295 T
+(--) 145.76 295 T
+(token) 167.35 295 T
+(handling) 210.53 295 T
+(module) 275.29 295 T
+(*) 483.98 295 T
+(*) 88.2 281 T
+(*) 483.98 281 T
+(*) 88.2 267 T
+(Functions:) 102.59 267 T
+(*) 483.98 267 T
+(*) 88.2 253 T
+(next_token) 138.57 253 T
+(--) 217.73 253 T
+(get) 239.31 253 T
+(the) 268.1 253 T
+(next) 296.88 253 T
+(token) 332.86 253 T
+(from) 376.04 253 T
+(the) 412.02 253 T
+(input) 440.8 253 T
+(*) 483.98 253 T
+(********************************************************/) 88.2 239 T
+(/*) 81 211 T
+(*) 88.2 197 T
+(A) 102.59 197 T
+(list) 116.98 197 T
+(of) 152.96 197 T
+(tokens) 174.55 197 T
+(*) 88.2 183 T
+(Note,) 145.76 183 T
+(how) 188.94 183 T
+(this) 217.73 183 T
+(list) 253.71 183 T
+(is) 289.68 183 T
+(used) 311.27 183 T
+(depends) 347.25 183 T
+(on) 404.82 183 T
+(*) 88.2 169 T
+(def) 138.57 169 T
+(ining) 160.16 169 T
+(the) 203.33 169 T
+(macro) 232.12 169 T
+(T.) 275.29 169 T
+(*) 88.2 155 T
+(This) 138.57 155 T
+(macro) 174.55 155 T
+(is) 217.73 155 T
+(used) 239.31 155 T
+(for) 275.29 155 T
+(def) 304.08 155 T
+(ining) 325.67 155 T
+(the) 368.84 155 T
+(*) 88.2 141 T
+(tokens) 138.57 141 T
+(types) 188.94 141 T
+(themselves) 232.12 141 T
+(*) 88.2 127 T
+(as) 138.57 127 T
+(well) 160.16 127 T
+(as) 196.14 127 T
+(the) 217.73 127 T
+(string) 246.51 127 T
+(version) 296.88 127 T
+(of) 354.45 127 T
+(the) 376.04 127 T
+(tokens.) 404.82 127 T
+(*/) 88.2 113 T
+(#def) 81 99 T
+(ine) 109.78 99 T
+(TOKEN_LIST) 138.57 99 T
+(\134) 217.73 99 T
+(T\050T_NUMBER\051,) 102.59 85 T
+(/*) 253.71 85 T
+(Simple) 275.29 85 T
+(number) 325.67 85 T
+(\050f) 376.04 85 T
+(loat) 390.43 85 T
+(integer\051) 426.41 85 T
+(*/) 491.17 85 T
+(\134) 512.76 85 T
+FMENDPAGE
+%%EndPage: "526" 18
+%%Page: "527" 18
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(together.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(527) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+2 12 Q
+(T\050T_STRING\051,) 102.59 703 T
+(/*) 253.71 703 T
+(String) 275.29 703 T
+(or) 325.67 703 T
+(character) 347.25 703 T
+(constant) 419.21 703 T
+(*/) 483.98 703 T
+(\134) 519.96 703 T
+(T\050T_COMMENT\051,) 102.59 689 T
+(/*) 253.71 689 T
+(Comment) 275.29 689 T
+(*/) 332.86 689 T
+(\134) 519.96 689 T
+(T\050T_NEWLINE\051,) 102.59 675 T
+(/*) 253.71 675 T
+(Newline) 275.29 675 T
+(character) 332.86 675 T
+(*/) 404.82 675 T
+(\134) 519.96 675 T
+(T\050T_OPERATOR\051,) 102.59 661 T
+(/*) 253.71 661 T
+(Arithmetic) 275.29 661 T
+(operator) 354.45 661 T
+(*/) 419.21 661 T
+(\134) 519.96 661 T
+(T\050T_L_PAREN\051,) 102.59 647 T
+(/*) 253.71 647 T
+(Character) 275.29 647 T
+("\050") 347.25 647 T
+(*/) 376.04 647 T
+(\134) 519.96 647 T
+(T\050T_R_PAREN\051,) 102.59 633 T
+(/*) 253.71 633 T
+(Character) 275.29 633 T
+("\051") 347.25 633 T
+(*/) 376.04 633 T
+(\134) 519.96 633 T
+(T\050T_L_CURLY\051,) 102.59 619 T
+(/*) 253.71 619 T
+(Character) 275.29 619 T
+("{") 347.25 619 T
+(*/) 376.04 619 T
+(\134) 519.96 619 T
+(T\050T_R_CURLY\051,) 102.59 605 T
+(/*) 253.71 605 T
+(Character) 275.29 605 T
+("}") 347.25 605 T
+(*/) 376.04 605 T
+(\134) 519.96 605 T
+(T\050T_ID\051,) 102.59 591 T
+(/*) 253.71 591 T
+(Identif) 275.29 591 T
+(ier) 325.67 591 T
+(*/) 354.45 591 T
+(\134) 519.96 591 T
+(T\050T_EOF\051) 102.59 577 T
+(/*) 253.71 577 T
+(End) 275.29 577 T
+(of) 304.08 577 T
+(File) 325.67 577 T
+(*/) 361.65 577 T
+(/*) 81 549 T
+(*) 88.2 535 T
+(Def) 102.59 535 T
+(ine) 124.18 535 T
+(the) 152.96 535 T
+(enumerated) 181.74 535 T
+(list) 260.9 535 T
+(of) 296.88 535 T
+(tokens.) 318.47 535 T
+(*) 88.2 521 T
+(This) 138.57 521 T
+(makes) 174.55 521 T
+(use) 217.73 521 T
+(of) 246.51 521 T
+(a) 268.1 521 T
+(trick) 282.49 521 T
+(using) 325.67 521 T
+(the) 368.84 521 T
+(T) 397.63 521 T
+(macro) 412.02 521 T
+(*) 88.2 507 T
+(and) 138.57 507 T
+(our) 167.35 507 T
+(TOKEN_LIST) 196.14 507 T
+(*/) 88.2 493 T
+(#def) 81 479 T
+(ine) 109.78 479 T
+(T\050x\051) 138.57 479 T
+(x) 174.55 479 T
+(//) 253.71 479 T
+(Def) 275.29 479 T
+(ine) 296.88 479 T
+(T\050\051) 325.67 479 T
+(as) 354.45 479 T
+(the) 376.04 479 T
+(name) 404.82 479 T
+(enum) 81 465 T
+(TOKEN_TYPE) 116.98 465 T
+({) 196.14 465 T
+(TOKEN_LIST) 102.59 451 T
+(};) 81 437 T
+(#undef) 81 423 T
+(T) 131.37 423 T
+(//) 253.71 423 T
+(Remove) 275.29 423 T
+(old) 325.67 423 T
+(temporary) 354.45 423 T
+(macro) 426.41 423 T
+(//) 81 395 T
+(A) 102.59 395 T
+(list) 116.98 395 T
+(of) 152.96 395 T
+(the) 174.55 395 T
+(names) 203.33 395 T
+(of) 246.51 395 T
+(the) 268.1 395 T
+(tokens) 296.88 395 T
+(extern) 81 381 T
+(const) 131.37 381 T
+(char) 174.55 381 T
+(*const) 210.53 381 T
+(TOKEN_NAMES[];) 260.9 381 T
+(const) 81 353 T
+(int) 124.18 353 T
+(LINE_MAX) 152.96 353 T
+(=) 217.73 353 T
+(500;) 232.12 353 T
+(//) 311.27 353 T
+(Longest) 332.86 353 T
+(possible) 390.43 353 T
+(line) 455.19 353 T
+(/********************************************************) 81 325 T
+(*) 88.2 311 T
+(input_f) 102.59 311 T
+(ile) 152.96 311 T
+(--) 181.74 311 T
+(data) 203.33 311 T
+(from) 239.31 311 T
+(the) 275.29 311 T
+(input) 304.08 311 T
+(f) 347.25 311 T
+(ile) 354.45 311 T
+(*) 483.98 311 T
+(*) 88.2 297 T
+(*) 483.98 297 T
+(*) 88.2 283 T
+(The) 102.59 283 T
+(current) 131.37 283 T
+(two) 188.94 283 T
+(characters) 217.73 283 T
+(are) 296.88 283 T
+(store) 325.67 283 T
+(in) 368.84 283 T
+(*) 483.98 283 T
+(*) 88.2 269 T
+(cur_char) 138.57 269 T
+(and) 203.33 269 T
+(next_char) 232.12 269 T
+(*) 483.98 269 T
+(*) 88.2 255 T
+(*) 483.98 255 T
+(*) 88.2 241 T
+(The) 102.59 241 T
+(member) 131.37 241 T
+(function) 181.74 241 T
+(read_char) 246.51 241 T
+(moves) 318.47 241 T
+(everyone) 361.65 241 T
+(up) 426.41 241 T
+(*) 483.98 241 T
+(*) 88.2 227 T
+(one) 102.59 227 T
+(character.) 131.37 227 T
+(*) 483.98 227 T
+(*) 88.2 213 T
+(*) 483.98 213 T
+(*) 88.2 199 T
+(The) 102.59 199 T
+(line) 131.37 199 T
+(is) 167.35 199 T
+(buffered) 188.94 199 T
+(and) 253.71 199 T
+(output) 282.49 199 T
+(every) 332.86 199 T
+(time) 376.04 199 T
+(a) 412.02 199 T
+(newline) 426.41 199 T
+(*) 483.98 199 T
+(*) 88.2 185 T
+(is) 102.59 185 T
+(passed.) 124.18 185 T
+(*) 483.98 185 T
+(********************************************************/) 88.2 171 T
+(class) 81 157 T
+(input_f) 124.18 157 T
+(ile:) 174.55 157 T
+(public) 210.53 157 T
+(ifstream) 260.9 157 T
+({) 325.67 157 T
+(private:) 109.78 143 T
+(char) 138.57 129 T
+(line[LINE_MAX];) 174.55 129 T
+(//) 311.27 129 T
+(Current) 332.86 129 T
+(line) 390.43 129 T
+(char) 138.57 115 T
+(*char_ptr;) 174.55 115 T
+(//) 311.27 115 T
+(Current) 332.86 115 T
+(char) 390.43 115 T
+(on) 426.41 115 T
+(the) 448 115 T
+(line) 476.78 115 T
+(public:) 109.78 101 T
+(int) 138.57 87 T
+(cur_char;) 167.35 87 T
+(//) 253.71 87 T
+(Current) 275.29 87 T
+(character) 332.86 87 T
+(\050can) 404.82 87 T
+(be) 440.8 87 T
+(EOF\051) 462.39 87 T
+FMENDPAGE
+%%EndPage: "527" 19
+%%Page: "528" 19
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(together.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(528) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+2 12 Q
+(int) 138.57 703 T
+(next_char;) 167.35 703 T
+(//) 253.71 703 T
+(Next) 275.29 703 T
+(character) 311.27 703 T
+(\050can) 383.23 703 T
+(be) 419.21 703 T
+(EOF\051) 440.8 703 T
+(/*) 138.57 675 T
+(*) 145.76 661 T
+(Initialize) 160.16 661 T
+(the) 239.31 661 T
+(input) 268.1 661 T
+(f) 311.27 661 T
+(ile) 318.47 661 T
+(and) 347.25 661 T
+(read) 376.04 661 T
+(the) 412.02 661 T
+(f) 440.8 661 T
+(irst) 448 661 T
+(2) 483.98 661 T
+(*) 145.76 647 T
+(characters.) 160.16 647 T
+(*/) 145.76 633 T
+(input_f) 138.57 619 T
+(ile\050const) 188.94 619 T
+(char) 260.9 619 T
+(*const) 296.88 619 T
+(name\051) 347.25 619 T
+(:) 390.43 619 T
+(ifstream\050name\051) 404.82 619 T
+({) 512.76 619 T
+(if) 167.35 605 T
+(\050bad\050\051\051) 188.94 605 T
+(return;) 196.14 591 T
+(cur_char) 167.35 577 T
+(=) 232.12 577 T
+(get\050\051;) 246.51 577 T
+(next_char) 167.35 563 T
+(=) 239.31 563 T
+(get\050\051;) 253.71 563 T
+(char_ptr) 167.35 549 T
+(=) 232.12 549 T
+(line;) 246.51 549 T
+(}) 138.57 535 T
+(/*) 138.57 507 T
+(*) 145.76 493 T
+(Write) 160.16 493 T
+(the) 203.33 493 T
+(line) 232.12 493 T
+(to) 268.1 493 T
+(the) 289.68 493 T
+(screen) 318.47 493 T
+(*/) 145.76 479 T
+(void) 138.57 465 T
+(f) 174.55 465 T
+(lush_line\050\051) 181.74 465 T
+({) 268.1 465 T
+(*char_ptr) 160.16 451 T
+(=) 232.12 451 T
+('\1340';) 246.51 451 T
+(cout) 160.16 437 T
+(<<) 196.14 437 T
+(line;) 217.73 437 T
+(cout.f) 160.16 423 T
+(lush\050\051;) 203.33 423 T
+(char_ptr) 160.16 409 T
+(=) 224.92 409 T
+(line;) 239.31 409 T
+(}) 138.57 395 T
+(/*) 138.57 381 T
+(*) 145.76 367 T
+(Advance) 160.16 367 T
+(one) 217.73 367 T
+(character) 246.51 367 T
+(*/) 145.76 353 T
+(void) 138.57 339 T
+(read_char\050void\051) 174.55 339 T
+({) 289.68 339 T
+(*char_ptr) 160.16 325 T
+(=) 232.12 325 T
+(cur_char;) 246.51 325 T
+(++char_ptr;) 160.16 311 T
+(cur_char) 160.16 283 T
+(=) 224.92 283 T
+(next_char;) 239.31 283 T
+(next_char) 160.16 269 T
+(=) 232.12 269 T
+(get\050\051;) 246.51 269 T
+(}) 138.57 255 T
+(};) 81 241 T
+(#ifndef) 81 213 T
+(TRUE) 138.57 213 T
+(#def) 81 199 T
+(ine) 109.78 199 T
+(TRUE) 138.57 199 T
+(1) 174.55 199 T
+(//) 253.71 199 T
+(Def) 275.29 199 T
+(ine) 296.88 199 T
+(a) 325.67 199 T
+(simple) 340.06 199 T
+(TRUE/FALSE) 390.43 199 T
+(values) 469.59 199 T
+(#def) 81 185 T
+(ine) 109.78 185 T
+(FALSE) 138.57 185 T
+(0) 181.74 185 T
+(#endif) 81 171 T
+(/*) 131.37 171 T
+(TRUE) 152.96 171 T
+(*/) 188.94 171 T
+(/********************************************************) 81 143 T
+(*) 88.2 129 T
+(token) 102.59 129 T
+(class) 145.76 129 T
+(*) 483.98 129 T
+(*) 88.2 115 T
+(*) 483.98 115 T
+(*) 88.2 101 T
+(Reads) 138.57 101 T
+(the) 181.74 101 T
+(next) 210.53 101 T
+(token) 246.51 101 T
+(in) 289.68 101 T
+(the) 311.27 101 T
+(input) 340.06 101 T
+(stream) 383.23 101 T
+(*) 483.98 101 T
+(*) 88.2 87 T
+(and) 138.57 87 T
+(returns) 167.35 87 T
+(its) 224.92 87 T
+(type.) 253.71 87 T
+(*) 483.98 87 T
+FMENDPAGE
+%%EndPage: "528" 20
+%%Page: "529" 20
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(together.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(529) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+2 12 Q
+(********************************************************/) 88.2 703 T
+(class) 81 689 T
+(token) 124.18 689 T
+({) 167.35 689 T
+(private:) 109.78 675 T
+(//) 138.57 661 T
+(True) 160.16 661 T
+(if) 196.14 661 T
+(we) 217.73 661 T
+(are) 239.31 661 T
+(in) 268.1 661 T
+(the) 289.68 661 T
+(middle) 318.47 661 T
+(of) 368.84 661 T
+(a) 390.43 661 T
+(comment) 404.82 661 T
+(int) 138.57 647 T
+(in_comment;) 167.35 647 T
+(//) 138.57 619 T
+(True) 160.16 619 T
+(if) 196.14 619 T
+(we) 217.73 619 T
+(need) 239.31 619 T
+(to) 275.29 619 T
+(read) 296.88 619 T
+(a) 332.86 619 T
+(character) 347.25 619 T
+(//) 138.57 605 T
+(\050This) 160.16 605 T
+(hack) 203.33 605 T
+(is) 239.31 605 T
+(designed) 260.9 605 T
+(to) 325.67 605 T
+(get) 347.25 605 T
+(the) 376.04 605 T
+(new) 404.82 605 T
+(lines) 433.61 605 T
+(right\051) 476.78 605 T
+(int) 138.57 591 T
+(need_to_read_one;) 167.35 591 T
+(//) 138.57 563 T
+(Read) 160.16 563 T
+(a) 196.14 563 T
+(/*) 210.53 563 T
+(*/) 232.12 563 T
+(style) 253.71 563 T
+(comment) 296.88 563 T
+(TOKEN_TYPE) 138.57 549 T
+(read_comment\050input_f) 217.73 549 T
+(ile) 361.65 549 T
+(&in_f) 390.43 549 T
+(ile\051;) 426.41 549 T
+(public:) 109.78 535 T
+(token\050void\051) 138.57 521 T
+({) 224.92 521 T
+(in_comment) 167.35 507 T
+(=) 246.51 507 T
+(FALSE;) 260.9 507 T
+(need_to_read_one) 167.35 493 T
+(=) 289.68 493 T
+(0;) 304.08 493 T
+(}) 138.57 479 T
+(//) 138.57 451 T
+(Return) 160.16 451 T
+(the) 210.53 451 T
+(next) 239.31 451 T
+(token) 275.29 451 T
+(in) 318.47 451 T
+(the) 340.06 451 T
+(stream) 368.84 451 T
+(TOKEN_TYPE) 138.57 437 T
+(next_token\050input_f) 217.73 437 T
+(ile) 347.25 437 T
+(&in_f) 376.04 437 T
+(ile\051;) 412.02 437 T
+(};) 81 423 T
+3 18 Q
+(The token.cc \336le) 81 387 T
+2 12 Q
+([File: stat/token.cc]) 81 365 T
+(/********************************************************) 81 351 T
+(*) 88.2 337 T
+(token) 102.59 337 T
+(--) 145.76 337 T
+(token) 167.35 337 T
+(handling) 210.53 337 T
+(module) 275.29 337 T
+(*) 483.98 337 T
+(*) 88.2 323 T
+(*) 483.98 323 T
+(*) 88.2 309 T
+(Functions:) 102.59 309 T
+(*) 483.98 309 T
+(*) 88.2 295 T
+(next_token) 138.57 295 T
+(--) 217.73 295 T
+(get) 239.31 295 T
+(the) 268.1 295 T
+(next) 296.88 295 T
+(token) 332.86 295 T
+(from) 376.04 295 T
+(the) 412.02 295 T
+(input) 440.8 295 T
+(*) 483.98 295 T
+(********************************************************/) 88.2 281 T
+(#include) 81 267 T
+(<fstream.h>) 145.76 267 T
+(#include) 81 253 T
+(<stdlib.h>) 145.76 253 T
+(#include) 81 225 T
+("ch_type.h") 145.76 225 T
+(#include) 81 211 T
+("token.h") 145.76 211 T
+(/*) 81 183 T
+(*) 88.2 169 T
+(Def) 102.59 169 T
+(ine) 124.18 169 T
+(the) 152.96 169 T
+(token) 181.74 169 T
+(name) 224.92 169 T
+(list) 260.9 169 T
+(*) 88.2 155 T
+(This) 138.57 155 T
+(makes) 174.55 155 T
+(use) 217.73 155 T
+(of) 246.51 155 T
+(a) 268.1 155 T
+(trick) 282.49 155 T
+(using) 325.67 155 T
+(the) 368.84 155 T
+(T) 397.63 155 T
+(macro) 412.02 155 T
+(*) 88.2 141 T
+(and) 138.57 141 T
+(our) 167.35 141 T
+(TOKEN_LIST) 196.14 141 T
+(*/) 88.2 127 T
+(#def) 81 113 T
+(ine) 109.78 113 T
+(T\050x\051) 138.57 113 T
+(#x) 174.55 113 T
+(//) 253.71 113 T
+(Def) 275.29 113 T
+(ine) 296.88 113 T
+(x) 325.67 113 T
+(as) 340.06 113 T
+(a) 361.65 113 T
+(string) 376.04 113 T
+(const) 81 99 T
+(char) 124.18 99 T
+(*const) 160.16 99 T
+(TOKEN_NAMES[]) 210.53 99 T
+(=) 311.27 99 T
+({) 325.67 99 T
+(TOKEN_LIST) 102.59 85 T
+FMENDPAGE
+%%EndPage: "529" 21
+%%Page: "530" 21
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(together.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(530) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+2 12 Q
+(};) 81 703 T
+(#undef) 81 689 T
+(T) 131.37 689 T
+(//) 253.71 689 T
+(Remove) 275.29 689 T
+(old) 325.67 689 T
+(temporary) 354.45 689 T
+(macro) 426.41 689 T
+(static) 81 661 T
+(char_type) 131.37 661 T
+(char_type;) 203.33 661 T
+(//) 311.27 661 T
+(Character) 332.86 661 T
+(type) 404.82 661 T
+(information) 440.8 661 T
+(/********************************************************) 81 647 T
+(*) 88.2 633 T
+(read_comment) 102.59 633 T
+(--) 196.14 633 T
+(read) 217.73 633 T
+(in) 253.71 633 T
+(a) 275.29 633 T
+(comment) 289.68 633 T
+(*) 483.98 633 T
+(*) 88.2 619 T
+(*) 483.98 619 T
+(*) 88.2 605 T
+(Parameters) 102.59 605 T
+(*) 483.98 605 T
+(*) 88.2 591 T
+(in_f) 138.57 591 T
+(ile) 167.35 591 T
+(--) 196.14 591 T
+(f) 217.73 591 T
+(ile) 224.92 591 T
+(to) 253.71 591 T
+(read) 275.29 591 T
+(*) 483.98 591 T
+(*) 88.2 577 T
+(*) 483.98 577 T
+(*) 88.2 563 T
+(Returns) 102.59 563 T
+(*) 483.98 563 T
+(*) 88.2 549 T
+(Token) 138.57 549 T
+(read.) 181.74 549 T
+(Can) 232.12 549 T
+(be) 260.9 549 T
+(a) 282.49 549 T
+(T_COMMENT) 296.88 549 T
+(or) 368.84 549 T
+(T_NEW_LINE) 390.43 549 T
+(*) 483.98 549 T
+(*) 88.2 535 T
+(depending) 138.57 535 T
+(on) 210.53 535 T
+(what) 232.12 535 T
+(we) 268.1 535 T
+(read.) 289.68 535 T
+(*) 483.98 535 T
+(*) 88.2 521 T
+(*) 483.98 521 T
+(*) 88.2 507 T
+(Multi-line) 138.57 507 T
+(comments) 217.73 507 T
+(are) 282.49 507 T
+(split) 311.27 507 T
+(into) 354.45 507 T
+(multiple) 390.43 507 T
+(*) 483.98 507 T
+(*) 88.2 493 T
+(tokens.) 138.57 493 T
+(*) 483.98 493 T
+(********************************************************/) 88.2 479 T
+(TOKEN_TYPE) 81 465 T
+(token::read_comment\050input_f) 160.16 465 T
+(ile) 354.45 465 T
+(&in_f) 383.23 465 T
+(ile\051) 419.21 465 T
+({) 81 451 T
+(if) 109.78 437 T
+(\050in_f) 131.37 437 T
+(ile.cur_char) 167.35 437 T
+(==) 260.9 437 T
+('\134n'\051) 282.49 437 T
+({) 325.67 437 T
+(in_f) 138.57 423 T
+(ile.read_char\050\051;) 167.35 423 T
+(return) 138.57 409 T
+(\050T_NEWLINE\051;) 188.94 409 T
+(}) 109.78 395 T
+(while) 109.78 381 T
+(\0501\051) 152.96 381 T
+({) 181.74 381 T
+(in_comment) 138.57 367 T
+(=) 217.73 367 T
+(TRUE;) 232.12 367 T
+(if) 138.57 353 T
+(\050in_f) 160.16 353 T
+(ile.cur_char) 196.14 353 T
+(==) 289.68 353 T
+(EOF\051) 311.27 353 T
+({) 347.25 353 T
+(cerr) 167.35 339 T
+(<<) 203.33 339 T
+("Error:) 224.92 339 T
+(EOF) 282.49 339 T
+(inside) 311.27 339 T
+(comment\134n";) 361.65 339 T
+(return) 167.35 325 T
+(\050T_EOF\051;) 217.73 325 T
+(}) 138.57 311 T
+(if) 138.57 297 T
+(\050in_f) 160.16 297 T
+(ile.cur_char) 196.14 297 T
+(==) 289.68 297 T
+('\134n'\051) 311.27 297 T
+(return) 167.35 283 T
+(\050T_COMMENT\051;) 217.73 283 T
+(if) 138.57 269 T
+(\050\050in_f) 160.16 269 T
+(ile.cur_char) 203.33 269 T
+(==) 296.88 269 T
+('*'\051) 318.47 269 T
+(&&) 354.45 269 T
+(\050in_f) 167.35 255 T
+(ile.next_char) 203.33 255 T
+(==) 304.08 255 T
+('/'\051\051) 325.67 255 T
+({) 368.84 255 T
+(in_comment) 167.35 241 T
+(=) 246.51 241 T
+(FALSE;) 260.9 241 T
+(//) 167.35 227 T
+(Skip) 188.94 227 T
+(past) 224.92 227 T
+(the) 260.9 227 T
+(ending) 289.68 227 T
+(*/) 340.06 227 T
+(in_f) 167.35 213 T
+(ile.read_char\050\051;) 196.14 213 T
+(in_f) 167.35 199 T
+(ile.read_char\050\051;) 196.14 199 T
+(return) 167.35 185 T
+(\050T_COMMENT\051;) 217.73 185 T
+(}) 138.57 171 T
+(in_f) 138.57 157 T
+(ile.read_char\050\051;) 167.35 157 T
+(}) 109.78 143 T
+(}) 81 129 T
+(/********************************************************) 81 115 T
+(*) 88.2 101 T
+(next_token) 102.59 101 T
+(--) 181.74 101 T
+(read) 203.33 101 T
+(the) 239.31 101 T
+(next) 268.1 101 T
+(token) 304.08 101 T
+(in) 347.25 101 T
+(an) 368.84 101 T
+(input) 390.43 101 T
+(stream) 433.61 101 T
+(*) 483.98 101 T
+(*) 88.2 87 T
+(*) 483.98 87 T
+FMENDPAGE
+%%EndPage: "530" 22
+%%Page: "531" 22
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(together.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(531) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+2 12 Q
+(*) 88.2 703 T
+(Parameters) 102.59 703 T
+(*) 483.98 703 T
+(*) 88.2 689 T
+(in_f) 138.57 689 T
+(ile) 167.35 689 T
+(--) 196.14 689 T
+(f) 217.73 689 T
+(ile) 224.92 689 T
+(to) 253.71 689 T
+(read) 275.29 689 T
+(*) 483.98 689 T
+(*) 88.2 675 T
+(*) 483.98 675 T
+(*) 88.2 661 T
+(Returns) 102.59 661 T
+(*) 483.98 661 T
+(*) 88.2 647 T
+(next) 138.57 647 T
+(token) 174.55 647 T
+(*) 483.98 647 T
+(********************************************************/) 88.2 633 T
+(TOKEN_TYPE) 81 619 T
+(token::next_token\050input_f) 160.16 619 T
+(ile) 340.06 619 T
+(&in_f) 368.84 619 T
+(ile\051) 404.82 619 T
+({) 81 605 T
+(if) 109.78 577 T
+(\050need_to_read_one\051) 131.37 577 T
+(in_f) 138.57 563 T
+(ile.read_char\050\051;) 167.35 563 T
+(need_to_read_one) 109.78 535 T
+(=) 232.12 535 T
+(0;) 246.51 535 T
+(if) 109.78 507 T
+(\050in_comment\051) 131.37 507 T
+(return) 138.57 493 T
+(\050read_comment\050in_f) 188.94 493 T
+(ile\051\051;) 318.47 493 T
+(while) 109.78 465 T
+(\050char_type.is\050) 152.96 465 T
+(in_f) 232.12 451 T
+(ile.cur_char,) 260.9 451 T
+(char_type::C_WHITE\051\051) 361.65 451 T
+({) 512.76 451 T
+(in_f) 138.57 437 T
+(ile.read_char\050\051;) 167.35 437 T
+(}) 109.78 423 T
+(if) 109.78 409 T
+(\050in_f) 131.37 409 T
+(ile.cur_char) 167.35 409 T
+(==) 260.9 409 T
+(EOF\051) 282.49 409 T
+(return) 138.57 395 T
+(\050T_EOF\051;) 188.94 395 T
+(switch) 109.78 367 T
+(\050char_type.type\050in_f) 160.16 367 T
+(ile.cur_char\051\051) 304.08 367 T
+({) 412.02 367 T
+(case) 138.57 353 T
+(char_type::C_NEWLINE:) 174.55 353 T
+(in_f) 167.35 339 T
+(ile.read_char\050\051;) 196.14 339 T
+(return) 167.35 325 T
+(\050T_NEWLINE\051;) 217.73 325 T
+(case) 138.57 311 T
+(char_type::C_ALPHA:) 174.55 311 T
+(while) 167.35 297 T
+(\050char_type.is\050in_f) 210.53 297 T
+(ile.cur_char,) 340.06 297 T
+(char_type::C_ALPHA_NUMERIC\051\051) 311.27 283 T
+(in_f) 196.14 269 T
+(ile.read_char\050\051;) 224.92 269 T
+(return) 167.35 255 T
+(\050T_ID\051;) 217.73 255 T
+(case) 138.57 241 T
+(char_type::C_DIGIT:) 174.55 241 T
+(in_f) 167.35 227 T
+(ile.read_char\050\051;) 196.14 227 T
+(if) 167.35 213 T
+(\050\050in_f) 188.94 213 T
+(ile.cur_char) 232.12 213 T
+(==) 325.67 213 T
+('X'\051) 347.25 213 T
+(||) 383.23 213 T
+(\050in_f) 196.14 199 T
+(ile.cur_char) 232.12 199 T
+(==) 325.67 199 T
+('x'\051\051) 347.25 199 T
+({) 390.43 199 T
+(in_f) 196.14 185 T
+(ile.read_char\050\051;) 224.92 185 T
+(while) 196.14 171 T
+(\050char_type.is\050) 239.31 171 T
+(in_f) 210.53 157 T
+(ile.cur_char,) 239.31 157 T
+(char_type::C_HEX_DIGIT\051\051) 340.06 157 T
+(in_f) 224.92 143 T
+(ile.read_char\050\051;) 253.71 143 T
+(return) 196.14 129 T
+(\050T_NUMBER\051;) 246.51 129 T
+(}) 167.35 115 T
+(while) 167.35 101 T
+(\050char_type.is\050) 210.53 101 T
+(in_f) 253.71 87 T
+(ile.cur_char,) 282.49 87 T
+(char_type::C_DIGIT\051\051) 383.23 87 T
+FMENDPAGE
+%%EndPage: "531" 23
+%%Page: "532" 23
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(together.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(532) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+2 12 Q
+(in_f) 196.14 703 T
+(ile.read_char\050\051;) 224.92 703 T
+(return) 167.35 689 T
+(\050T_NUMBER\051;) 217.73 689 T
+(case) 138.57 675 T
+(char_type::C_SLASH:) 174.55 675 T
+(//) 167.35 661 T
+(Check) 188.94 661 T
+(for) 232.12 661 T
+(/*) 268.1 661 T
+(characters) 289.68 661 T
+(if) 167.35 647 T
+(\050in_f) 188.94 647 T
+(ile.next_char) 224.92 647 T
+(==) 325.67 647 T
+('*'\051) 347.25 647 T
+({) 383.23 647 T
+(return) 196.14 633 T
+(\050read_comment\050in_f) 246.51 633 T
+(ile\051\051;) 376.04 633 T
+(}) 167.35 619 T
+(//) 167.35 605 T
+(Now) 188.94 605 T
+(check) 217.73 605 T
+(for) 260.9 605 T
+(double) 289.68 605 T
+(slash) 340.06 605 T
+(comments) 383.23 605 T
+(if) 167.35 591 T
+(\050in_f) 188.94 591 T
+(ile.next_char) 224.92 591 T
+(==) 325.67 591 T
+('/'\051) 347.25 591 T
+({) 383.23 591 T
+(while) 196.14 577 T
+(\0501\051) 239.31 577 T
+({) 268.1 577 T
+(//) 224.92 563 T
+(Comment) 246.51 563 T
+(starting) 304.08 563 T
+(with) 368.84 563 T
+(//) 404.82 563 T
+(//) 224.92 549 T
+(and) 246.51 549 T
+(ending) 275.29 549 T
+(with) 325.67 549 T
+(EOF) 361.65 549 T
+(is) 390.43 549 T
+(legal) 412.02 549 T
+(if) 224.92 535 T
+(\050in_f) 246.51 535 T
+(ile.cur_char) 282.49 535 T
+(==) 376.04 535 T
+(EOF\051) 397.63 535 T
+(return) 253.71 521 T
+(\050T_COMMENT\051;) 304.08 521 T
+(if) 224.92 507 T
+(\050in_f) 246.51 507 T
+(ile.cur_char) 282.49 507 T
+(==) 376.04 507 T
+('\134n'\051) 397.63 507 T
+(return) 253.71 493 T
+(\050T_COMMENT\051;) 304.08 493 T
+(in_f) 224.92 479 T
+(ile.read_char\050\051;) 253.71 479 T
+(}) 196.14 465 T
+(}) 167.35 451 T
+(//) 167.35 437 T
+(Fall) 188.94 437 T
+(through) 224.92 437 T
+(case) 138.57 423 T
+(char_type::C_OPERATOR:) 174.55 423 T
+(in_f) 167.35 409 T
+(ile.read_char\050\051;) 196.14 409 T
+(return) 167.35 395 T
+(\050T_OPERATOR\051;) 217.73 395 T
+(case) 138.57 381 T
+(char_type::C_L_PAREN:) 174.55 381 T
+(in_f) 167.35 367 T
+(ile.read_char\050\051;) 196.14 367 T
+(return) 167.35 353 T
+(\050T_L_PAREN\051;) 217.73 353 T
+(case) 138.57 339 T
+(char_type::C_R_PAREN:) 174.55 339 T
+(in_f) 167.35 325 T
+(ile.read_char\050\051;) 196.14 325 T
+(return) 167.35 311 T
+(\050T_R_PAREN\051;) 217.73 311 T
+(case) 138.57 297 T
+(char_type::C_L_CURLY:) 174.55 297 T
+(in_f) 167.35 283 T
+(ile.read_char\050\051;) 196.14 283 T
+(return) 167.35 269 T
+(\050T_L_CURLY\051;) 217.73 269 T
+(case) 138.57 255 T
+(char_type::C_R_CURLY:) 174.55 255 T
+(in_f) 167.35 241 T
+(ile.read_char\050\051;) 196.14 241 T
+(return) 167.35 227 T
+(\050T_R_CURLY\051;) 217.73 227 T
+(case) 138.57 213 T
+(char_type::C_DOUBLE:) 174.55 213 T
+(while) 167.35 199 T
+(\0501\051) 210.53 199 T
+({) 239.31 199 T
+(in_f) 196.14 185 T
+(ile.read_char\050\051;) 224.92 185 T
+(//) 196.14 171 T
+(Check) 217.73 171 T
+(for) 260.9 171 T
+(end) 289.68 171 T
+(of) 318.47 171 T
+(string) 340.06 171 T
+(if) 196.14 157 T
+(\050in_f) 217.73 157 T
+(ile.cur_char) 253.71 157 T
+(==) 347.25 157 T
+('"'\051) 368.84 157 T
+(break;) 224.92 143 T
+(//) 196.14 115 T
+(Escape) 217.73 115 T
+(char.,) 268.1 115 T
+(then) 318.47 115 T
+(skip) 354.45 115 T
+(the) 390.43 115 T
+(next) 419.21 115 T
+(character) 455.19 115 T
+(if) 196.14 101 T
+(\050in_f) 217.73 101 T
+(ile.cur_char) 253.71 101 T
+(==) 347.25 101 T
+('\134\134'\051) 368.84 101 T
+(in_f) 224.92 87 T
+(ile.read_char\050\051;) 253.71 87 T
+FMENDPAGE
+%%EndPage: "532" 24
+%%Page: "533" 24
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(together.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(533) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+2 12 Q
+(}) 167.35 703 T
+(in_f) 167.35 689 T
+(ile.read_char\050\051;) 196.14 689 T
+(return) 167.35 675 T
+(\050T_STRING\051;) 217.73 675 T
+(case) 138.57 661 T
+(char_type::C_SINGLE:) 174.55 661 T
+(while) 167.35 647 T
+(\0501\051) 210.53 647 T
+({) 239.31 647 T
+(in_f) 196.14 633 T
+(ile.read_char\050\051;) 224.92 633 T
+(//) 196.14 619 T
+(Check) 217.73 619 T
+(for) 260.9 619 T
+(end) 289.68 619 T
+(of) 318.47 619 T
+(character) 340.06 619 T
+(if) 196.14 605 T
+(\050in_f) 217.73 605 T
+(ile.cur_char) 253.71 605 T
+(==) 347.25 605 T
+('\134''\051) 368.84 605 T
+(break;) 224.92 591 T
+(//) 196.14 563 T
+(Escape) 217.73 563 T
+(char.,) 268.1 563 T
+(then) 318.47 563 T
+(skip) 354.45 563 T
+(the) 390.43 563 T
+(next) 419.21 563 T
+(character) 455.19 563 T
+(if) 196.14 549 T
+(\050in_f) 217.73 549 T
+(ile.cur_char) 253.71 549 T
+(==) 347.25 549 T
+('\134\134'\051) 368.84 549 T
+(in_f) 224.92 535 T
+(ile.read_char\050\051;) 253.71 535 T
+(}) 167.35 521 T
+(in_f) 167.35 507 T
+(ile.read_char\050\051;) 196.14 507 T
+(return) 167.35 493 T
+(\050T_STRING\051;) 217.73 493 T
+(default:) 138.57 479 T
+(cerr) 167.35 465 T
+(<<) 203.33 465 T
+("Internal) 217.73 451 T
+(error:) 289.68 451 T
+(Very) 340.06 451 T
+(strange) 376.04 451 T
+(character\134n";) 433.61 451 T
+(abort\050\051;) 167.35 437 T
+(}) 109.78 423 T
+(cerr) 109.78 409 T
+(<<) 145.76 409 T
+("Internal) 167.35 409 T
+(error:) 239.31 409 T
+(We) 289.68 409 T
+(should) 311.27 409 T
+(never) 361.65 409 T
+(get) 404.82 409 T
+(here\134n";) 433.61 409 T
+(abort\050\051;) 109.78 395 T
+(return) 109.78 381 T
+(\050T_EOF\051;) 160.16 381 T
+(//) 253.71 381 T
+(Should) 275.29 381 T
+(never) 325.67 381 T
+(get) 368.84 381 T
+(here) 397.63 381 T
+(either) 433.61 381 T
+(}) 81 367 T
+3 18 Q
+(The stat.cc \336le) 81 331 T
+2 12 Q
+([File: stat/stat.cc]) 81 309 T
+(/********************************************************) 81 295 T
+(*) 88.2 281 T
+(stat) 102.59 281 T
+(*) 483.98 281 T
+(*) 88.2 267 T
+(Produce) 138.57 267 T
+(statistics) 196.14 267 T
+(about) 275.29 267 T
+(a) 318.47 267 T
+(program) 332.86 267 T
+(*) 483.98 267 T
+(*) 88.2 253 T
+(*) 483.98 253 T
+(*) 88.2 239 T
+(Usage:) 102.59 239 T
+(*) 483.98 239 T
+(*) 88.2 225 T
+(stat) 138.57 225 T
+([options]) 174.55 225 T
+(<f) 246.51 225 T
+(ile-list>) 260.9 225 T
+(*) 483.98 225 T
+(*) 88.2 211 T
+(*) 483.98 211 T
+(********************************************************/) 88.2 197 T
+(#include) 81 183 T
+(<iostream.h>) 145.76 183 T
+(#include) 81 169 T
+(<fstream.h>) 145.76 169 T
+(#include) 81 155 T
+(<iomanip.h>) 145.76 155 T
+(#include) 81 141 T
+(<stdlib.h>) 145.76 141 T
+(#include) 81 127 T
+(<memory.h>) 145.76 127 T
+(#include) 81 99 T
+("ch_type.h") 145.76 99 T
+(#include) 81 85 T
+("token.h") 145.76 85 T
+FMENDPAGE
+%%EndPage: "533" 25
+%%Page: "534" 25
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(together.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(534) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+2 12 Q
+(/********************************************************) 81 689 T
+(*) 88.2 675 T
+(stat) 102.59 675 T
+(--) 138.57 675 T
+(general) 160.16 675 T
+(purpose) 217.73 675 T
+(statistic) 275.29 675 T
+(*) 483.98 675 T
+(*) 88.2 661 T
+(*) 483.98 661 T
+(*) 88.2 647 T
+(Member) 102.59 647 T
+(functions:) 152.96 647 T
+(*) 483.98 647 T
+(*) 88.2 633 T
+(take_token) 138.57 633 T
+(--) 217.73 633 T
+(receives) 239.31 633 T
+(token) 304.08 633 T
+(and) 347.25 633 T
+(uses) 376.04 633 T
+(it) 412.02 633 T
+(to) 433.61 633 T
+(*) 483.98 633 T
+(*) 88.2 619 T
+(compute) 253.71 619 T
+(statistic) 311.27 619 T
+(*) 483.98 619 T
+(*) 88.2 605 T
+(line_start) 138.57 605 T
+(--) 217.73 605 T
+(output) 239.31 605 T
+(stat) 289.68 605 T
+(at) 325.67 605 T
+(the) 347.25 605 T
+(beginning) 376.04 605 T
+(of) 448 605 T
+(*) 483.98 605 T
+(*) 88.2 591 T
+(a) 253.71 591 T
+(line.) 268.1 591 T
+(*) 483.98 591 T
+(*) 88.2 577 T
+(eof) 138.57 577 T
+(--) 196.14 577 T
+(output) 217.73 577 T
+(stat) 268.1 577 T
+(at) 304.08 577 T
+(the) 325.67 577 T
+(end) 354.45 577 T
+(of) 383.23 577 T
+(the) 404.82 577 T
+(f) 433.61 577 T
+(ile) 440.8 577 T
+(*) 483.98 577 T
+(********************************************************/) 88.2 563 T
+(class) 81 549 T
+(stat) 124.18 549 T
+({) 160.16 549 T
+(public:) 109.78 535 T
+(virtual) 138.57 521 T
+(void) 196.14 521 T
+(take_token\050TOKEN_TYPE) 232.12 521 T
+(token\051) 390.43 521 T
+(=) 440.8 521 T
+(0;) 455.19 521 T
+(virtual) 138.57 507 T
+(void) 196.14 507 T
+(line_start\050void\051) 232.12 507 T
+({};) 354.45 507 T
+(virtual) 138.57 493 T
+(void) 196.14 493 T
+(eof\050void\051) 232.12 493 T
+({};) 304.08 493 T
+(//) 138.57 479 T
+(Default) 160.16 479 T
+(constructor) 217.73 479 T
+(//) 138.57 465 T
+(Default) 160.16 465 T
+(destructor) 217.73 465 T
+(//) 138.57 451 T
+(Copy) 160.16 451 T
+(cont.) 196.14 451 T
+(defaults) 239.31 451 T
+(as) 304.08 451 T
+(well) 325.67 451 T
+(\050probably) 361.65 451 T
+(not) 433.61 451 T
+(used\051) 462.39 451 T
+(};) 81 437 T
+(/********************************************************) 81 409 T
+(*) 88.2 395 T
+(line_counter) 102.59 395 T
+(--) 196.14 395 T
+(handle) 217.73 395 T
+(line) 268.1 395 T
+(number) 304.08 395 T
+(/) 354.45 395 T
+(line) 368.84 395 T
+(count) 404.82 395 T
+(*) 483.98 395 T
+(*) 88.2 381 T
+(stat.) 196.14 381 T
+(*) 483.98 381 T
+(*) 88.2 367 T
+(*) 483.98 367 T
+(*) 88.2 353 T
+(Counts) 102.59 353 T
+(the) 152.96 353 T
+(number) 181.74 353 T
+(of) 232.12 353 T
+(T_NEW_LINE) 253.71 353 T
+(tokens) 332.86 353 T
+(seen) 383.23 353 T
+(and) 419.21 353 T
+(*) 483.98 353 T
+(*) 88.2 339 T
+(output) 102.59 339 T
+(the) 152.96 339 T
+(current) 181.74 339 T
+(line) 239.31 339 T
+(number) 275.29 339 T
+(at) 325.67 339 T
+(the) 347.25 339 T
+(beginning) 376.04 339 T
+(*) 483.98 339 T
+(*) 88.2 325 T
+(of) 102.59 325 T
+(the) 124.18 325 T
+(line.) 152.96 325 T
+(*) 483.98 325 T
+(*) 88.2 311 T
+(*) 483.98 311 T
+(*) 88.2 297 T
+(At) 102.59 297 T
+(EOF) 124.18 297 T
+(it) 152.96 297 T
+(will) 174.55 297 T
+(output) 210.53 297 T
+(the) 260.9 297 T
+(total) 289.68 297 T
+(number) 332.86 297 T
+(of) 383.23 297 T
+(lines) 404.82 297 T
+(*) 483.98 297 T
+(********************************************************/) 88.2 283 T
+(class) 81 269 T
+(line_counter:) 124.18 269 T
+(public) 224.92 269 T
+(stat) 275.29 269 T
+({) 311.27 269 T
+(private:) 109.78 255 T
+(int) 138.57 241 T
+(cur_line;) 167.35 241 T
+(//) 253.71 241 T
+(Line) 275.29 241 T
+(number) 311.27 241 T
+(for) 361.65 241 T
+(the) 390.43 241 T
+(current) 419.21 241 T
+(line) 476.78 241 T
+(public:) 109.78 227 T
+(//) 138.57 213 T
+(Initialize) 160.16 213 T
+(the) 239.31 213 T
+(line) 268.1 213 T
+(counter) 304.08 213 T
+(--) 361.65 213 T
+(to) 383.23 213 T
+(zero) 404.82 213 T
+(line_counter\050void\051) 138.57 199 T
+({) 275.29 199 T
+(cur_line) 167.35 185 T
+(=) 232.12 185 T
+(0;) 246.51 185 T
+(};) 138.57 171 T
+(//) 138.57 157 T
+(Default) 160.16 157 T
+(destrctor) 217.73 157 T
+(//) 138.57 143 T
+(Default) 160.16 143 T
+(copy) 217.73 143 T
+(constructor) 253.71 143 T
+(\050probably) 340.06 143 T
+(never) 412.02 143 T
+(called\051) 455.19 143 T
+(//) 138.57 115 T
+(Consume) 160.16 115 T
+(tokens,) 217.73 115 T
+(//) 138.57 101 T
+(count) 174.55 101 T
+(the) 217.73 101 T
+(number) 246.51 101 T
+(of) 296.88 101 T
+(new) 318.47 101 T
+(line) 347.25 101 T
+(tokens) 383.23 101 T
+(void) 138.57 87 T
+(take_token\050TOKEN_TYPE) 174.55 87 T
+(token\051) 332.86 87 T
+({) 383.23 87 T
+FMENDPAGE
+%%EndPage: "534" 26
+%%Page: "535" 26
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(together.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(535) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+2 12 Q
+(if) 167.35 703 T
+(\050token) 188.94 703 T
+(==) 239.31 703 T
+(T_NEWLINE\051) 260.9 703 T
+(++cur_line;) 196.14 689 T
+(}) 138.57 675 T
+(//) 138.57 647 T
+(Output) 160.16 647 T
+(start) 210.53 647 T
+(of) 253.71 647 T
+(line) 275.29 647 T
+(statistics) 311.27 647 T
+(//) 138.57 633 T
+(namely) 160.16 633 T
+(the) 210.53 633 T
+(current) 239.31 633 T
+(line) 296.88 633 T
+(number) 332.86 633 T
+(void) 138.57 619 T
+(line_start\050void\051) 174.55 619 T
+({) 296.88 619 T
+(cout) 160.16 605 T
+(<<) 196.14 605 T
+(setw\0504\051) 217.73 605 T
+(<<) 275.29 605 T
+(cur_line) 296.88 605 T
+(<<) 361.65 605 T
+(') 383.23 605 T
+(') 397.63 605 T
+(<<) 412.02 605 T
+(setw\0500\051;) 433.61 605 T
+(}) 138.57 591 T
+(//) 138.57 563 T
+(Output) 160.16 563 T
+(eof) 210.53 563 T
+(statistics) 239.31 563 T
+(//) 138.57 549 T
+(namely) 160.16 549 T
+(the) 210.53 549 T
+(total) 239.31 549 T
+(number) 282.49 549 T
+(of) 332.86 549 T
+(lines) 354.45 549 T
+(void) 138.57 535 T
+(eof\050void\051) 174.55 535 T
+({) 246.51 535 T
+(cout) 160.16 521 T
+(<<) 196.14 521 T
+("Total) 217.73 521 T
+(number) 268.1 521 T
+(of) 318.47 521 T
+(lines:) 340.06 521 T
+(") 390.43 521 T
+(<<) 404.82 521 T
+(cur_line) 217.73 507 T
+(<<) 282.49 507 T
+('\134n';) 304.08 507 T
+(}) 138.57 493 T
+(};) 81 479 T
+(/********************************************************) 81 451 T
+(*) 88.2 437 T
+(paren_count) 102.59 437 T
+(--) 188.94 437 T
+(count) 210.53 437 T
+(the) 253.71 437 T
+(nesting) 282.49 437 T
+(level) 340.06 437 T
+(of) 383.23 437 T
+(\050\051) 404.82 437 T
+(*) 483.98 437 T
+(*) 88.2 423 T
+(*) 483.98 423 T
+(*) 88.2 409 T
+(Counts) 102.59 409 T
+(the) 152.96 409 T
+(number) 181.74 409 T
+(of) 232.12 409 T
+(T_L_PAREN) 253.71 409 T
+(vs.) 325.67 409 T
+(T_R_PAREN) 354.45 409 T
+(tokens) 426.41 409 T
+(*) 483.98 409 T
+(*) 88.2 395 T
+(and) 102.59 395 T
+(writes) 131.37 395 T
+(the) 181.74 395 T
+(current) 210.53 395 T
+(nesting) 268.1 395 T
+(level) 325.67 395 T
+(at) 368.84 395 T
+(the) 390.43 395 T
+(beginning*) 419.21 395 T
+(*) 88.2 381 T
+(of) 102.59 381 T
+(each) 124.18 381 T
+(line.) 160.16 381 T
+(*) 483.98 381 T
+(*) 88.2 367 T
+(*) 483.98 367 T
+(*) 88.2 353 T
+(Also) 102.59 353 T
+(keeps) 138.57 353 T
+(track) 181.74 353 T
+(of) 224.92 353 T
+(the) 246.51 353 T
+(maximum) 275.29 353 T
+(nesting) 332.86 353 T
+(level.) 390.43 353 T
+(*) 483.98 353 T
+(********************************************************/) 88.2 339 T
+(class) 81 325 T
+(paren_counter:) 124.18 325 T
+(public) 232.12 325 T
+(stat) 282.49 325 T
+({) 318.47 325 T
+(private:) 109.78 311 T
+(int) 138.57 297 T
+(cur_level;) 167.35 297 T
+(//) 311.27 297 T
+(Current) 332.86 297 T
+(nesting) 390.43 297 T
+(level) 448 297 T
+(int) 138.57 283 T
+(max_level;) 167.35 283 T
+(//) 311.27 283 T
+(Maximum) 332.86 283 T
+(nesting) 390.43 283 T
+(level) 448 283 T
+(public:) 109.78 269 T
+(//) 138.57 255 T
+(Initialize) 160.16 255 T
+(the) 239.31 255 T
+(counter) 268.1 255 T
+(paren_counter\050void\051) 138.57 241 T
+({) 282.49 241 T
+(cur_level) 167.35 227 T
+(=) 239.31 227 T
+(0;) 253.71 227 T
+(max_level) 167.35 213 T
+(=) 239.31 213 T
+(0;) 253.71 213 T
+(};) 138.57 199 T
+(//) 138.57 185 T
+(Default) 160.16 185 T
+(destructor) 217.73 185 T
+(//) 138.57 171 T
+(Default) 160.16 171 T
+(copy) 217.73 171 T
+(constructor) 253.71 171 T
+(\050probably) 340.06 171 T
+(never) 412.02 171 T
+(called\051) 455.19 171 T
+(//) 138.57 143 T
+(Consume) 160.16 143 T
+(tokens,) 217.73 143 T
+(count) 282.49 143 T
+(the) 325.67 143 T
+(nesting) 354.45 143 T
+(of) 412.02 143 T
+(\050\051) 433.61 143 T
+(void) 138.57 129 T
+(take_token\050TOKEN_TYPE) 174.55 129 T
+(token\051) 332.86 129 T
+({) 383.23 129 T
+(switch) 167.35 115 T
+(\050token\051) 217.73 115 T
+({) 275.29 115 T
+(case) 196.14 101 T
+(T_L_PAREN:) 232.12 101 T
+(++cur_level;) 224.92 87 T
+FMENDPAGE
+%%EndPage: "535" 27
+%%Page: "536" 27
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(together.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(536) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+2 12 Q
+(if) 224.92 703 T
+(\050cur_level) 246.51 703 T
+(>) 325.67 703 T
+(max_level\051) 340.06 703 T
+(max_level) 253.71 689 T
+(=) 325.67 689 T
+(cur_level;) 340.06 689 T
+(break;) 224.92 675 T
+(case) 196.14 661 T
+(T_R_PAREN:) 232.12 661 T
+(--cur_level;) 224.92 647 T
+(break;) 224.92 633 T
+(default:) 196.14 619 T
+(//) 224.92 605 T
+(Ignore) 246.51 605 T
+(break;) 224.92 591 T
+(}) 167.35 577 T
+(}) 138.57 563 T
+(//) 138.57 535 T
+(Output) 160.16 535 T
+(start) 210.53 535 T
+(of) 253.71 535 T
+(line) 275.29 535 T
+(statistics) 311.27 535 T
+(//) 138.57 521 T
+(namely) 160.16 521 T
+(the) 210.53 521 T
+(current) 239.31 521 T
+(line) 296.88 521 T
+(number) 332.86 521 T
+(void) 138.57 507 T
+(line_start\050void\051) 174.55 507 T
+({) 296.88 507 T
+(cout.setf\050ios::left\051;) 160.16 493 T
+(cout.width\0502\051;) 160.16 479 T
+(cout) 160.16 451 T
+(<<) 196.14 451 T
+('\050') 217.73 451 T
+(<<) 246.51 451 T
+(cur_level) 275.29 451 T
+(<<) 347.25 451 T
+(') 368.84 451 T
+(';) 383.23 451 T
+(cout.unsetf\050ios::left\051;) 160.16 423 T
+(cout.width\050\051;) 160.16 409 T
+(}) 138.57 395 T
+(//) 138.57 367 T
+(Output) 160.16 367 T
+(eof) 210.53 367 T
+(statistics) 239.31 367 T
+(//) 138.57 353 T
+(namely) 160.16 353 T
+(the) 210.53 353 T
+(total) 239.31 353 T
+(number) 282.49 353 T
+(of) 332.86 353 T
+(lines) 354.45 353 T
+(void) 138.57 339 T
+(eof\050void\051) 174.55 339 T
+({) 246.51 339 T
+(cout) 160.16 325 T
+(<<) 196.14 325 T
+("Maximum) 217.73 325 T
+(nesting) 282.49 325 T
+(of) 340.06 325 T
+(\050\051) 361.65 325 T
+(:) 383.23 325 T
+(") 397.63 325 T
+(<<) 412.02 325 T
+(max_level) 217.73 311 T
+(<<) 289.68 311 T
+('\134n';) 311.27 311 T
+(}) 138.57 297 T
+(};) 81 283 T
+(/********************************************************) 81 255 T
+(*) 88.2 241 T
+(brace_counter) 102.59 241 T
+(--) 203.33 241 T
+(count) 224.92 241 T
+(the) 268.1 241 T
+(nesting) 296.88 241 T
+(level) 354.45 241 T
+(of) 397.63 241 T
+({}) 419.21 241 T
+(*) 483.98 241 T
+(*) 88.2 227 T
+(*) 483.98 227 T
+(*) 88.2 213 T
+(Counts) 102.59 213 T
+(the) 152.96 213 T
+(number) 181.74 213 T
+(of) 232.12 213 T
+(T_L_CURLY) 253.71 213 T
+(vs.) 325.67 213 T
+(T_R_CURLY) 354.45 213 T
+(tokens) 426.41 213 T
+(*) 483.98 213 T
+(*) 88.2 199 T
+(and) 102.59 199 T
+(writes) 131.37 199 T
+(the) 181.74 199 T
+(current) 210.53 199 T
+(nesting) 268.1 199 T
+(level) 325.67 199 T
+(at) 368.84 199 T
+(the) 390.43 199 T
+(beginning*) 419.21 199 T
+(*) 88.2 185 T
+(of) 102.59 185 T
+(each) 124.18 185 T
+(line.) 160.16 185 T
+(*) 483.98 185 T
+(*) 88.2 171 T
+(*) 483.98 171 T
+(*) 88.2 157 T
+(Also) 102.59 157 T
+(keeps) 138.57 157 T
+(track) 181.74 157 T
+(of) 224.92 157 T
+(the) 246.51 157 T
+(maximum) 275.29 157 T
+(nesting) 332.86 157 T
+(level.) 390.43 157 T
+(*) 483.98 157 T
+(*) 88.2 143 T
+(*) 483.98 143 T
+(*) 88.2 129 T
+(Note:) 102.59 129 T
+(brace_counter) 145.76 129 T
+(and) 246.51 129 T
+(paren_counter) 275.29 129 T
+(should) 376.04 129 T
+(*) 483.98 129 T
+(*) 88.2 115 T
+(probably) 102.59 115 T
+(be) 167.35 115 T
+(combined.) 188.94 115 T
+(*) 483.98 115 T
+(********************************************************/) 88.2 101 T
+(class) 81 87 T
+(brace_counter:) 124.18 87 T
+(public) 232.12 87 T
+(stat) 282.49 87 T
+({) 318.47 87 T
+FMENDPAGE
+%%EndPage: "536" 28
+%%Page: "537" 28
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(together.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(537) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+2 12 Q
+(private:) 109.78 703 T
+(int) 138.57 689 T
+(cur_level;) 167.35 689 T
+(//) 311.27 689 T
+(Current) 332.86 689 T
+(nesting) 390.43 689 T
+(level) 448 689 T
+(int) 138.57 675 T
+(max_level;) 167.35 675 T
+(//) 311.27 675 T
+(Maximum) 332.86 675 T
+(nesting) 390.43 675 T
+(level) 448 675 T
+(public:) 109.78 661 T
+(//) 138.57 647 T
+(Initialize) 160.16 647 T
+(the) 239.31 647 T
+(counter) 268.1 647 T
+(brace_counter\050void\051) 138.57 633 T
+({) 282.49 633 T
+(cur_level) 167.35 619 T
+(=) 239.31 619 T
+(0;) 253.71 619 T
+(max_level) 167.35 605 T
+(=) 239.31 605 T
+(0;) 253.71 605 T
+(};) 138.57 591 T
+(//) 138.57 577 T
+(Default) 160.16 577 T
+(destructor) 217.73 577 T
+(//) 138.57 563 T
+(Default) 160.16 563 T
+(copy) 217.73 563 T
+(constructor) 253.71 563 T
+(\050probably) 340.06 563 T
+(never) 412.02 563 T
+(called\051) 455.19 563 T
+(//) 138.57 535 T
+(Consume) 160.16 535 T
+(tokens,) 217.73 535 T
+(count) 282.49 535 T
+(the) 325.67 535 T
+(nesting) 354.45 535 T
+(of) 412.02 535 T
+(\050\051) 433.61 535 T
+(void) 138.57 521 T
+(take_token\050TOKEN_TYPE) 174.55 521 T
+(token\051) 332.86 521 T
+({) 383.23 521 T
+(switch) 167.35 507 T
+(\050token\051) 217.73 507 T
+({) 275.29 507 T
+(case) 196.14 493 T
+(T_L_CURLY:) 232.12 493 T
+(++cur_level;) 224.92 479 T
+(if) 224.92 465 T
+(\050cur_level) 246.51 465 T
+(>) 325.67 465 T
+(max_level\051) 340.06 465 T
+(max_level) 253.71 451 T
+(=) 325.67 451 T
+(cur_level;) 340.06 451 T
+(break;) 224.92 437 T
+(case) 196.14 423 T
+(T_R_CURLY:) 232.12 423 T
+(--cur_level;) 224.92 409 T
+(break;) 224.92 395 T
+(default:) 196.14 381 T
+(//) 224.92 367 T
+(Ignore) 246.51 367 T
+(break;) 224.92 353 T
+(}) 167.35 339 T
+(}) 138.57 325 T
+(//) 138.57 297 T
+(Output) 160.16 297 T
+(start) 210.53 297 T
+(of) 253.71 297 T
+(line) 275.29 297 T
+(statistics) 311.27 297 T
+(//) 138.57 283 T
+(namely) 160.16 283 T
+(the) 210.53 283 T
+(current) 239.31 283 T
+(line) 296.88 283 T
+(number) 332.86 283 T
+(void) 138.57 269 T
+(line_start\050void\051) 174.55 269 T
+({) 296.88 269 T
+(cout.setf\050ios::left\051;) 160.16 255 T
+(cout.width\0502\051;) 160.16 241 T
+(cout) 160.16 213 T
+(<<) 196.14 213 T
+('{') 217.73 213 T
+(<<) 246.51 213 T
+(cur_level) 275.29 213 T
+(<<) 347.25 213 T
+(') 368.84 213 T
+(';) 383.23 213 T
+(cout.unsetf\050ios::left\051;) 160.16 185 T
+(cout.width\050\051;) 160.16 171 T
+(}) 138.57 157 T
+(//) 138.57 129 T
+(Output) 160.16 129 T
+(eof) 210.53 129 T
+(statistics) 239.31 129 T
+(//) 138.57 115 T
+(namely) 160.16 115 T
+(the) 210.53 115 T
+(total) 239.31 115 T
+(number) 282.49 115 T
+(of) 332.86 115 T
+(lines) 354.45 115 T
+(void) 138.57 101 T
+(eof\050void\051) 174.55 101 T
+({) 246.51 101 T
+(cout) 160.16 87 T
+(<<) 196.14 87 T
+("Maximum) 217.73 87 T
+(nesting) 282.49 87 T
+(of) 340.06 87 T
+({}) 361.65 87 T
+(:) 383.23 87 T
+(") 397.63 87 T
+(<<) 412.02 87 T
+FMENDPAGE
+%%EndPage: "537" 29
+%%Page: "538" 29
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(together.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(538) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+2 12 Q
+(max_level) 188.94 703 T
+(<<) 260.9 703 T
+('\134n';) 282.49 703 T
+(}) 138.57 689 T
+(};) 81 675 T
+(/********************************************************) 81 647 T
+(*) 88.2 633 T
+(comment_counter) 102.59 633 T
+(--) 217.73 633 T
+(count) 239.31 633 T
+(the) 282.49 633 T
+(number) 311.27 633 T
+(of) 361.65 633 T
+(lines) 383.23 633 T
+(*) 483.98 633 T
+(*) 88.2 619 T
+(with) 138.57 619 T
+(and) 174.55 619 T
+(without) 203.33 619 T
+(comments.) 260.9 619 T
+(*) 483.98 619 T
+(*) 88.2 605 T
+(*) 483.98 605 T
+(*) 88.2 591 T
+(Outputs) 102.59 591 T
+(nothing) 160.16 591 T
+(at) 217.73 591 T
+(the) 239.31 591 T
+(beginning) 268.1 591 T
+(of) 340.06 591 T
+(each) 361.65 591 T
+(line,) 397.63 591 T
+(but) 440.8 591 T
+(*) 483.98 591 T
+(*) 88.2 577 T
+(will) 102.59 577 T
+(output) 138.57 577 T
+(a) 188.94 577 T
+(ratio) 203.33 577 T
+(at) 246.51 577 T
+(the) 268.1 577 T
+(end) 296.88 577 T
+(of) 325.67 577 T
+(f) 347.25 577 T
+(ile) 354.45 577 T
+(*) 483.98 577 T
+(*) 88.2 563 T
+(*) 483.98 563 T
+(*) 88.2 549 T
+(Note:) 102.59 549 T
+(This) 145.76 549 T
+(class) 181.74 549 T
+(makes) 224.92 549 T
+(use) 268.1 549 T
+(of) 296.88 549 T
+(two) 318.47 549 T
+(bits:) 347.25 549 T
+(*) 483.98 549 T
+(*) 88.2 535 T
+(CF_COMMENT) 138.57 535 T
+(--) 224.92 535 T
+(a) 246.51 535 T
+(comment) 260.9 535 T
+(was) 318.47 535 T
+(seen) 347.25 535 T
+(*) 483.98 535 T
+(*) 88.2 521 T
+(CF_CODE) 138.57 521 T
+(--) 224.92 521 T
+(code) 246.51 521 T
+(was) 282.49 521 T
+(seen) 311.27 521 T
+(*) 483.98 521 T
+(*) 88.2 507 T
+(to) 102.59 507 T
+(collect) 124.18 507 T
+(statistics.) 181.74 507 T
+(*) 483.98 507 T
+(*) 88.2 493 T
+(*) 483.98 493 T
+(*) 88.2 479 T
+(These) 102.59 479 T
+(are) 145.76 479 T
+(combined) 174.55 479 T
+(to) 239.31 479 T
+(form) 260.9 479 T
+(an) 296.88 479 T
+(index) 318.47 479 T
+(into) 361.65 479 T
+(the) 397.63 479 T
+(counter) 426.41 479 T
+(*) 483.98 479 T
+(*) 88.2 465 T
+(array) 102.59 465 T
+(so) 145.76 465 T
+(the) 167.35 465 T
+(value) 196.14 465 T
+(of) 239.31 465 T
+(these) 260.9 465 T
+(two) 304.08 465 T
+(bits) 332.86 465 T
+(is) 368.84 465 T
+(very) 390.43 465 T
+(*) 483.98 465 T
+(*) 88.2 451 T
+(important.) 102.59 451 T
+(*) 483.98 451 T
+(********************************************************/) 88.2 437 T
+(//) 102.59 423 T
+(Line) 124.18 423 T
+(contains) 160.16 423 T
+(comment) 224.92 423 T
+(static) 81 409 T
+(const) 131.37 409 T
+(int) 174.55 409 T
+(CF_COMMENT) 203.33 409 T
+(=) 282.49 409 T
+(\0501<<0\051;) 296.88 409 T
+(//) 102.59 381 T
+(Line) 124.18 381 T
+(contains) 160.16 381 T
+(code) 224.92 381 T
+(static) 81 367 T
+(const) 131.37 367 T
+(int) 174.55 367 T
+(CF_CODE) 203.33 367 T
+(=) 282.49 367 T
+(\0501<<1\051;) 296.88 367 T
+(//) 81 353 T
+(These) 102.59 353 T
+(bits) 145.76 353 T
+(are) 181.74 353 T
+(combined) 210.53 353 T
+(to) 275.29 353 T
+(form) 296.88 353 T
+(the) 332.86 353 T
+(statistics) 361.65 353 T
+(//) 81 339 T
+(//) 81 325 T
+(0) 138.57 325 T
+(--) 275.29 325 T
+([0]) 296.88 325 T
+(Blank) 325.67 325 T
+(line) 368.84 325 T
+(//) 81 311 T
+(CF_COMMENT) 138.57 311 T
+(--) 275.29 311 T
+([1]) 296.88 311 T
+(Comment) 325.67 311 T
+(only) 383.23 311 T
+(line) 419.21 311 T
+(//) 81 297 T
+(CF_CODE) 138.57 297 T
+(--) 275.29 297 T
+([2]) 296.88 297 T
+(Code) 325.67 297 T
+(only) 361.65 297 T
+(line) 397.63 297 T
+(//) 81 283 T
+(CF_COMMENT|CF_CODE) 138.57 283 T
+(--) 275.29 283 T
+([3]) 296.88 283 T
+(Comments) 325.67 283 T
+(and) 390.43 283 T
+(code) 419.21 283 T
+(class) 81 255 T
+(comment_counter:) 124.18 255 T
+(public) 246.51 255 T
+(stat) 296.88 255 T
+({) 332.86 255 T
+(private:) 109.78 241 T
+(int) 138.57 227 T
+(counters[4];) 167.35 227 T
+(//) 275.29 227 T
+(Count) 296.88 227 T
+(of) 340.06 227 T
+(various) 361.65 227 T
+(types) 419.21 227 T
+(of) 462.39 227 T
+(stats.) 483.98 227 T
+(int) 138.57 213 T
+(f) 167.35 213 T
+(lags;) 174.55 213 T
+(//) 275.29 213 T
+(Flags) 296.88 213 T
+(for) 340.06 213 T
+(the) 368.84 213 T
+(current) 397.63 213 T
+(line) 455.19 213 T
+(public:) 109.78 199 T
+(//) 138.57 185 T
+(Initialize) 160.16 185 T
+(the) 239.31 185 T
+(counters) 268.1 185 T
+(comment_counter\050void\051) 138.57 171 T
+({) 296.88 171 T
+(memset\050counters,) 167.35 157 T
+('\1340',) 289.68 157 T
+(sizeof\050counters\051\051;) 332.86 157 T
+(f) 167.35 143 T
+(lags) 174.55 143 T
+(=) 210.53 143 T
+(0;) 224.92 143 T
+(};) 138.57 129 T
+(//) 138.57 115 T
+(Default) 160.16 115 T
+(destructor) 217.73 115 T
+(//) 138.57 101 T
+(Default) 160.16 101 T
+(copy) 217.73 101 T
+(constructor) 253.71 101 T
+(\050probably) 340.06 101 T
+(never) 412.02 101 T
+(called\051) 455.19 101 T
+FMENDPAGE
+%%EndPage: "538" 30
+%%Page: "539" 30
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(together.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(539) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+2 12 Q
+(//) 138.57 703 T
+(Consume) 160.16 703 T
+(tokens,) 217.73 703 T
+(count) 282.49 703 T
+(the) 325.67 703 T
+(nesting) 354.45 703 T
+(of) 412.02 703 T
+(\050\051) 433.61 703 T
+(void) 138.57 689 T
+(take_token\050TOKEN_TYPE) 174.55 689 T
+(token\051) 332.86 689 T
+({) 383.23 689 T
+(switch) 167.35 675 T
+(\050token\051) 217.73 675 T
+({) 275.29 675 T
+(case) 196.14 661 T
+(T_COMMENT:) 232.12 661 T
+(f) 224.92 647 T
+(lags) 232.12 647 T
+(|=) 268.1 647 T
+(CF_COMMENT;) 289.68 647 T
+(break;) 224.92 633 T
+(default:) 196.14 619 T
+(f) 224.92 605 T
+(lags) 232.12 605 T
+(|=) 268.1 605 T
+(CF_CODE;) 289.68 605 T
+(break;) 224.92 591 T
+(case) 196.14 577 T
+(T_NEWLINE:) 232.12 577 T
+(++counters[f) 224.92 563 T
+(lags];) 311.27 563 T
+(f) 224.92 549 T
+(lags) 232.12 549 T
+(=) 268.1 549 T
+(0;) 282.49 549 T
+(break;) 224.92 535 T
+(}) 167.35 521 T
+(}) 138.57 507 T
+(//) 138.57 479 T
+(void) 160.16 479 T
+(line_start\050void\051) 196.14 479 T
+(--) 318.47 479 T
+(defaults) 340.06 479 T
+(to) 404.82 479 T
+(base) 426.41 479 T
+(//) 138.57 451 T
+(Output) 160.16 451 T
+(eof) 210.53 451 T
+(statistics) 239.31 451 T
+(//) 138.57 437 T
+(namely) 160.16 437 T
+(the) 210.53 437 T
+(total) 239.31 437 T
+(number) 282.49 437 T
+(of) 332.86 437 T
+(lines) 354.45 437 T
+(void) 138.57 423 T
+(eof\050void\051) 174.55 423 T
+({) 246.51 423 T
+(cout) 167.35 409 T
+(<<) 203.33 409 T
+("Number) 196.14 395 T
+(of) 253.71 395 T
+(blank) 275.29 395 T
+(lines) 318.47 395 T
+(.................") 361.65 395 T
+(<<) 498.37 395 T
+(counters[0]) 224.92 381 T
+(<<) 311.27 381 T
+('\134n';) 332.86 381 T
+(cout) 167.35 367 T
+(<<) 203.33 367 T
+("Number) 196.14 353 T
+(of) 253.71 353 T
+(comment) 275.29 353 T
+(only) 332.86 353 T
+(lines) 368.84 353 T
+(..........") 412.02 353 T
+(<<) 498.37 353 T
+(counters[1]) 224.92 339 T
+(<<) 311.27 339 T
+('\134n';) 332.86 339 T
+(cout) 167.35 325 T
+(<<) 203.33 325 T
+("Number) 196.14 311 T
+(of) 253.71 311 T
+(code) 275.29 311 T
+(only) 311.27 311 T
+(lines) 347.25 311 T
+(.............") 390.43 311 T
+(<<) 498.37 311 T
+(counters[2]) 224.92 297 T
+(<<) 311.27 297 T
+('\134n';) 332.86 297 T
+(cout) 167.35 283 T
+(<<) 203.33 283 T
+("Number) 196.14 269 T
+(of) 253.71 269 T
+(lines) 275.29 269 T
+(with) 318.47 269 T
+(code) 354.45 269 T
+(and) 390.43 269 T
+(comments) 419.21 269 T
+(") 483.98 269 T
+(<<) 498.37 269 T
+(counters[3]) 224.92 255 T
+(<<) 311.27 255 T
+('\134n';) 332.86 255 T
+(cout.setf\050ios::f) 167.35 241 T
+(ixed\051;) 282.49 241 T
+(cout.precision\0501\051;) 167.35 227 T
+(cout) 167.35 213 T
+(<<) 203.33 213 T
+("Comment) 224.92 213 T
+(to) 289.68 213 T
+(code) 311.27 213 T
+(ratio) 347.25 213 T
+(") 390.43 213 T
+(<<) 404.82 213 T
+(f) 188.94 199 T
+(loat\050counters[1]) 196.14 199 T
+(+) 318.47 199 T
+(counters[3]\051) 332.86 199 T
+(/) 426.41 199 T
+(f) 188.94 185 T
+(loat\050counters[2]) 196.14 185 T
+(+) 318.47 185 T
+(counters[3]\051) 332.86 185 T
+(*) 426.41 185 T
+(100.0) 440.8 185 T
+(<<) 483.98 185 T
+("%\134n";) 188.94 171 T
+(}) 138.57 157 T
+(};) 81 143 T
+(static) 81 101 T
+(line_counter) 131.37 101 T
+(line_count;) 224.92 101 T
+(//) 354.45 101 T
+(Counter) 376.04 101 T
+(of) 433.61 101 T
+(lines) 455.19 101 T
+(static) 81 87 T
+(paren_counter) 131.37 87 T
+(paren_count;) 232.12 87 T
+(//) 354.45 87 T
+(Counter) 376.04 87 T
+(of) 433.61 87 T
+(\050\051) 455.19 87 T
+(levels) 476.78 87 T
+FMENDPAGE
+%%EndPage: "539" 31
+%%Page: "540" 31
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(together.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(540) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+2 12 Q
+(static) 81 703 T
+(brace_counter) 131.37 703 T
+(brace_count;) 232.12 703 T
+(//) 347.25 703 T
+(Counter) 368.84 703 T
+(of) 426.41 703 T
+({}) 448 703 T
+(levels) 469.59 703 T
+(static) 81 689 T
+(comment_counter) 131.37 689 T
+(comment_count;//) 246.51 689 T
+(Cnt.) 368.84 689 T
+(of) 404.82 689 T
+(comment) 426.41 689 T
+(info) 483.98 689 T
+(//) 81 661 T
+(A) 102.59 661 T
+(list) 116.98 661 T
+(of) 152.96 661 T
+(the) 174.55 661 T
+(statistics) 203.33 661 T
+(we) 282.49 661 T
+(are) 304.08 661 T
+(collecting) 332.86 661 T
+(static) 81 647 T
+(stat) 131.37 647 T
+(*stat_list[]) 167.35 647 T
+(=) 260.9 647 T
+({) 275.29 647 T
+(&line_count,) 109.78 633 T
+(&paren_count,) 109.78 619 T
+(&brace_count,) 109.78 605 T
+(&comment_count,) 109.78 591 T
+(NULL) 109.78 577 T
+(};) 81 563 T
+(/********************************************************) 81 521 T
+(*) 88.2 507 T
+(do_f) 102.59 507 T
+(ile) 131.37 507 T
+(--) 160.16 507 T
+(process) 181.74 507 T
+(a) 239.31 507 T
+(single) 253.71 507 T
+(f) 304.08 507 T
+(ile) 311.27 507 T
+(*) 483.98 507 T
+(*) 88.2 493 T
+(*) 483.98 493 T
+(*) 88.2 479 T
+(Parameters) 102.59 479 T
+(*) 483.98 479 T
+(*) 88.2 465 T
+(name) 138.57 465 T
+(--) 174.55 465 T
+(the) 196.14 465 T
+(name) 224.92 465 T
+(of) 260.9 465 T
+(the) 282.49 465 T
+(f) 311.27 465 T
+(ile) 318.47 465 T
+(to) 347.25 465 T
+(process) 368.84 465 T
+(*) 483.98 465 T
+(********************************************************/) 88.2 451 T
+(static) 81 437 T
+(void) 131.37 437 T
+(do_f) 167.35 437 T
+(ile\050const) 196.14 437 T
+(char) 268.1 437 T
+(*const) 304.08 437 T
+(name\051) 354.45 437 T
+({) 81 423 T
+(input_f) 109.78 409 T
+(ile) 160.16 409 T
+(in_f) 188.94 409 T
+(ile\050name\051;) 217.73 409 T
+(//) 311.27 409 T
+(File) 332.86 409 T
+(to) 368.84 409 T
+(read) 390.43 409 T
+(token) 109.78 395 T
+(token;) 152.96 395 T
+(//) 311.27 395 T
+(Token) 332.86 395 T
+(reader/parser) 376.04 395 T
+(TOKEN_TYPE) 109.78 381 T
+(cur_token;) 188.94 381 T
+(//) 311.27 381 T
+(Current) 332.86 381 T
+(token) 390.43 381 T
+(type) 433.61 381 T
+(//) 124.18 367 T
+(Pointer) 145.76 367 T
+(to) 203.33 367 T
+(stat) 224.92 367 T
+(for) 260.9 367 T
+(collection/writing) 289.68 367 T
+(class) 109.78 353 T
+(stat) 152.96 353 T
+(**cur_stat;) 188.94 353 T
+(if) 109.78 325 T
+(\050in_f) 131.37 325 T
+(ile.bad\050\051\051) 167.35 325 T
+({) 246.51 325 T
+(cerr) 138.57 311 T
+(<<) 174.55 311 T
+("Error:) 196.14 311 T
+(Could) 253.71 311 T
+(not) 296.88 311 T
+(open) 325.67 311 T
+(f) 361.65 311 T
+(ile) 368.84 311 T
+(") 397.63 311 T
+(<<) 412.02 311 T
+(name) 433.61 311 T
+(<<) 469.59 311 T
+(") 196.14 297 T
+(for) 210.53 297 T
+(reading\134n";) 239.31 297 T
+(return;) 138.57 283 T
+(}) 109.78 269 T
+(while) 109.78 255 T
+(\0501\051) 152.96 255 T
+({) 181.74 255 T
+(cur_token) 138.57 241 T
+(=) 210.53 241 T
+(token.next_token\050in_f) 224.92 241 T
+(ile\051;) 376.04 241 T
+(for) 138.57 227 T
+(\050cur_stat) 167.35 227 T
+(=) 239.31 227 T
+(stat_list;) 253.71 227 T
+(*cur_stat) 174.55 213 T
+(!=) 246.51 213 T
+(NULL;) 268.1 213 T
+(++cur_stat\051) 311.27 213 T
+(\050*cur_stat\051->take_token\050cur_token\051;) 160.16 199 T
+(#ifdef) 81 185 T
+(DEBUG) 131.37 185 T
+(cout) 138.57 171 T
+(<<) 174.55 171 T
+(") 196.14 171 T
+(") 224.92 171 T
+(<<) 239.31 171 T
+(TOKEN_NAMES[cur_token]) 260.9 171 T
+(<<) 426.41 171 T
+('\134n';) 448 171 T
+(#endif) 81 157 T
+(/*) 131.37 157 T
+(DEBUG) 152.96 157 T
+(*/) 196.14 157 T
+(switch) 138.57 129 T
+(\050cur_token\051) 188.94 129 T
+({) 275.29 129 T
+(case) 167.35 115 T
+(T_NEWLINE:) 203.33 115 T
+(for) 196.14 101 T
+(\050cur_stat) 224.92 101 T
+(=) 296.88 101 T
+(stat_list;) 311.27 101 T
+(*cur_stat) 232.12 87 T
+(!=) 304.08 87 T
+(NULL;) 325.67 87 T
+(++cur_stat\051) 368.84 87 T
+FMENDPAGE
+%%EndPage: "540" 32
+%%Page: "541" 32
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(together.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(541) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+2 12 Q
+(\050*cur_stat\051->line_start\050\051;) 224.92 703 T
+(in_f) 196.14 689 T
+(ile.f) 224.92 689 T
+(lush_line\050\051;) 260.9 689 T
+(break;) 196.14 675 T
+(case) 167.35 661 T
+(T_EOF:) 203.33 661 T
+(for) 196.14 647 T
+(\050cur_stat) 224.92 647 T
+(=) 296.88 647 T
+(stat_list;) 311.27 647 T
+(*cur_stat) 232.12 633 T
+(!=) 304.08 633 T
+(NULL;) 325.67 633 T
+(++cur_stat\051) 368.84 633 T
+(\050*cur_stat\051->eof\050\051;) 217.73 619 T
+(return;) 196.14 605 T
+(default:) 167.35 591 T
+(//) 196.14 577 T
+(Do) 217.73 577 T
+(nothing) 239.31 577 T
+(break;) 196.14 563 T
+(}) 138.57 549 T
+(}) 109.78 535 T
+(}) 81 521 T
+(main\050int) 81 493 T
+(argc,) 145.76 493 T
+(char) 188.94 493 T
+(*argv[]\051) 224.92 493 T
+({) 81 479 T
+(char) 109.78 465 T
+(*prog_name) 145.76 465 T
+(=) 224.92 465 T
+(argv[0];) 239.31 465 T
+(//) 311.27 465 T
+(Name) 332.86 465 T
+(of) 368.84 465 T
+(the) 390.43 465 T
+(program) 419.21 465 T
+(if) 109.78 437 T
+(\050argc) 131.37 437 T
+(==) 174.55 437 T
+(1\051) 196.14 437 T
+({) 217.73 437 T
+(cerr) 138.57 423 T
+(<<) 174.55 423 T
+("Usage) 196.14 423 T
+(is) 246.51 423 T
+(") 268.1 423 T
+(<<) 282.49 423 T
+(prog_name) 304.08 423 T
+(<<) 376.04 423 T
+("[options]) 196.14 409 T
+(<f) 275.29 409 T
+(ile-list>\134n";) 289.68 409 T
+(exit) 138.57 395 T
+(\0508\051;) 174.55 395 T
+(}) 109.78 381 T
+(for) 109.78 353 T
+(\050/*) 138.57 353 T
+(argc) 167.35 353 T
+(set) 203.33 353 T
+(*/;) 232.12 353 T
+(argc) 260.9 353 T
+(>) 296.88 353 T
+(1;) 311.27 353 T
+(--argc\051) 332.86 353 T
+({) 390.43 353 T
+(do_f) 131.37 339 T
+(ile\050argv[1]\051;) 160.16 339 T
+(++argv;) 131.37 325 T
+(}) 109.78 311 T
+(return) 109.78 297 T
+(\0500\051;) 160.16 297 T
+(}) 81 283 T
+FMENDPAGE
+%%EndPage: "541" 33
+%%Page: "542" 33
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(together.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(542) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(UNIX Make\336le for CC) 130.56 687 T
+(\050Generic Unix\051) 191.53 645 T
+2 12 Q
+([File: stat/makef) 81 613 T
+(ile.unx]) 203.33 613 T
+(#) 81 599 T
+(#) 81 585 T
+(Makef) 95.39 585 T
+(ile) 131.37 585 T
+(for) 160.16 585 T
+(many) 188.94 585 T
+(UNIX) 224.92 585 T
+(compilers) 260.9 585 T
+(using) 332.86 585 T
+(the) 376.04 585 T
+(#) 81 571 T
+("standard") 95.39 571 T
+(command) 174.55 571 T
+(name) 232.12 571 T
+(CC) 268.1 571 T
+(#) 81 557 T
+(CC=CC) 81 543 T
+(CFLAGS=-g) 81 529 T
+(OBJS=) 81 515 T
+(stat.o) 124.18 515 T
+(ch_type.o) 174.55 515 T
+(token.o) 246.51 515 T
+(all:) 81 487 T
+(stat.out) 116.98 487 T
+(stat) 181.74 487 T
+(stat.out:) 81 459 T
+(stat) 152.96 459 T
+(stat) 138.57 445 T
+(../calc3/calc3.cc) 174.55 445 T
+(>stat.out) 304.08 445 T
+(stat:) 81 417 T
+($\050OBJS\051) 124.18 417 T
+($\050CC\051) 138.57 403 T
+($\050CCFLAGS\051) 181.74 403 T
+(-o) 260.9 403 T
+(stat) 282.49 403 T
+($\050OBJS\051) 318.47 403 T
+(stat.o:) 81 375 T
+(stat.cc) 138.57 375 T
+(token.h) 196.14 375 T
+($\050CC\051) 138.57 361 T
+($\050CCFLAGS\051) 181.74 361 T
+(-c) 260.9 361 T
+(stat.cc) 282.49 361 T
+(ch_type.o:) 81 333 T
+(ch_type.cc) 160.16 333 T
+(ch_type.h) 239.31 333 T
+($\050CC\051) 138.57 319 T
+($\050CCFLAGS\051) 181.74 319 T
+(-c) 260.9 319 T
+(ch_type.cc) 282.49 319 T
+(token.o:) 81 291 T
+(token.cc) 145.76 291 T
+(token.h) 210.53 291 T
+(ch_type.h) 268.1 291 T
+($\050CC\051) 138.57 277 T
+($\050CCFLAGS\051) 181.74 277 T
+(-c) 260.9 277 T
+(token.cc) 282.49 277 T
+(clean:) 81 235 T
+(rm) 138.57 221 T
+(stat) 160.16 221 T
+(stat.o) 196.14 221 T
+(ch_type.o) 246.51 221 T
+(token.o) 318.47 221 T
+FMENDPAGE
+%%EndPage: "542" 34
+%%Page: "543" 34
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(together.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(543) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(UNIX Make\336le for g++) 127.03 687 T
+2 12 Q
+([File: stat/makef) 81 655 T
+(ile.gnu]) 203.33 655 T
+(#) 81 641 T
+(#) 81 627 T
+(Makef) 95.39 627 T
+(ile) 131.37 627 T
+(for) 160.16 627 T
+(the) 188.94 627 T
+(Free) 217.73 627 T
+(Software) 253.71 627 T
+(Foundations) 318.47 627 T
+(g++) 404.82 627 T
+(compiler) 433.61 627 T
+(#) 81 613 T
+(CC=g++) 81 599 T
+(CFLAGS=-g) 81 585 T
+(-Wall) 152.96 585 T
+(OBJS=) 81 571 T
+(stat.o) 124.18 571 T
+(ch_type.o) 174.55 571 T
+(token.o) 246.51 571 T
+(all:) 81 543 T
+(stat.out) 116.98 543 T
+(stat) 181.74 543 T
+(stat.out:) 81 515 T
+(stat) 152.96 515 T
+(stat) 138.57 501 T
+(../calc3/calc3.cc) 174.55 501 T
+(>stat.out) 304.08 501 T
+(stat:) 81 473 T
+($\050OBJS\051) 124.18 473 T
+($\050CC\051) 138.57 459 T
+($\050CCFLAGS\051) 181.74 459 T
+(-o) 260.9 459 T
+(stat) 282.49 459 T
+($\050OBJS\051) 318.47 459 T
+(stat.o:) 81 431 T
+(stat.cc) 138.57 431 T
+(token.h) 196.14 431 T
+($\050CC\051) 138.57 417 T
+($\050CCFLAGS\051) 181.74 417 T
+(-c) 260.9 417 T
+(stat.cc) 282.49 417 T
+(ch_type.o:) 81 389 T
+(ch_type.cc) 160.16 389 T
+(ch_type.h) 239.31 389 T
+($\050CC\051) 138.57 375 T
+($\050CCFLAGS\051) 181.74 375 T
+(-c) 260.9 375 T
+(ch_type.cc) 282.49 375 T
+(token.o:) 81 347 T
+(token.cc) 145.76 347 T
+(token.h) 210.53 347 T
+(ch_type.h) 268.1 347 T
+($\050CC\051) 138.57 333 T
+($\050CCFLAGS\051) 181.74 333 T
+(-c) 260.9 333 T
+(token.cc) 282.49 333 T
+(clean:) 81 291 T
+(rm) 138.57 277 T
+(stat) 160.16 277 T
+(stat.o) 196.14 277 T
+(ch_type.o) 246.51 277 T
+(token.o) 318.47 277 T
+FMENDPAGE
+%%EndPage: "543" 35
+%%Page: "544" 35
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(together.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(544) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(T) 147.66 687 T
+(urbo-C++ Make\336le) 168.35 687 T
+2 12 Q
+([File: stat/makef) 81 655 T
+(ile.tcc]) 203.33 655 T
+(#) 81 641 T
+(#) 81 627 T
+(Makef) 95.39 627 T
+(ile) 131.37 627 T
+(for) 160.16 627 T
+(Borland's) 188.94 627 T
+(Turbo-C++) 260.9 627 T
+(compiler) 332.86 627 T
+(#) 81 613 T
+(CC=tcc) 81 599 T
+(#) 81 585 T
+(#) 81 571 T
+(Flags) 95.39 571 T
+(#) 81 557 T
+(-N) 138.57 557 T
+(--) 167.35 557 T
+(Check) 188.94 557 T
+(for) 232.12 557 T
+(stack) 260.9 557 T
+(overf) 304.08 557 T
+(low) 340.06 557 T
+(#) 81 543 T
+(-v) 138.57 543 T
+(--) 167.35 543 T
+(Enable) 188.94 543 T
+(debugging) 239.31 543 T
+(#) 81 529 T
+(-w) 138.57 529 T
+(--) 167.35 529 T
+(Turn) 188.94 529 T
+(on) 224.92 529 T
+(all) 246.51 529 T
+(warnings) 275.29 529 T
+(#) 81 515 T
+(-ml) 138.57 515 T
+(--) 167.35 515 T
+(Large) 188.94 515 T
+(model) 232.12 515 T
+(#) 81 501 T
+(CFLAGS=-N) 81 487 T
+(-v) 152.96 487 T
+(-w) 174.55 487 T
+(-ml) 196.14 487 T
+(OBJS=) 81 473 T
+(stat.obj) 124.18 473 T
+(ch_type.obj) 188.94 473 T
+(token.obj) 275.29 473 T
+(all:) 81 445 T
+(stat.out) 116.98 445 T
+(stat.exe) 181.74 445 T
+(stat.out:) 81 417 T
+(stat.exe) 152.96 417 T
+(stat) 138.57 403 T
+(..\134calc3\134calc3.cpp) 174.55 403 T
+(>stat.out) 311.27 403 T
+(stat.exe:) 81 375 T
+($\050OBJS\051) 152.96 375 T
+($\050CC\051) 138.57 361 T
+($\050CCFLAGS\051) 181.74 361 T
+(-estat) 260.9 361 T
+($\050OBJS\051) 311.27 361 T
+(stat.obj:) 81 333 T
+(stat.cpp) 152.96 333 T
+(token.h) 217.73 333 T
+($\050CC\051) 138.57 319 T
+($\050CCFLAGS\051) 181.74 319 T
+(-c) 260.9 319 T
+(stat.cpp) 282.49 319 T
+(ch_type.obj:) 81 291 T
+(ch_type.cpp) 174.55 291 T
+(ch_type.h) 260.9 291 T
+($\050CC\051) 138.57 277 T
+($\050CCFLAGS\051) 181.74 277 T
+(-c) 260.9 277 T
+(ch_type.cpp) 282.49 277 T
+(token.obj:) 81 249 T
+(token.cpp) 160.16 249 T
+(token.h) 232.12 249 T
+(ch_type.h) 289.68 249 T
+($\050CC\051) 138.57 235 T
+($\050CCFLAGS\051) 181.74 235 T
+(-c) 260.9 235 T
+(token.cpp) 282.49 235 T
+(clean:) 81 193 T
+(erase) 138.57 179 T
+(stat.exe) 181.74 179 T
+(stat.obj) 246.51 179 T
+(ch_type.obj) 311.27 179 T
+(token.obj) 397.63 179 T
+FMENDPAGE
+%%EndPage: "544" 36
+%%Page: "545" 36
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(together.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(545) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Borland-C++ Make\336le) 132 687 T
+2 12 Q
+([File: stat/makef) 81 655 T
+(ile.bcc]) 203.33 655 T
+(#) 81 641 T
+(#) 81 627 T
+(Makef) 95.39 627 T
+(ile) 131.37 627 T
+(for) 160.16 627 T
+(Borland's) 188.94 627 T
+(Borland-C++) 260.9 627 T
+(compiler) 347.25 627 T
+(#) 81 613 T
+(CC=bcc) 81 599 T
+(#) 81 585 T
+(#) 81 571 T
+(Flags) 95.39 571 T
+(#) 81 557 T
+(-N) 138.57 557 T
+(--) 167.35 557 T
+(Check) 188.94 557 T
+(for) 232.12 557 T
+(stack) 260.9 557 T
+(overf) 304.08 557 T
+(low) 340.06 557 T
+(#) 81 543 T
+(-v) 138.57 543 T
+(--) 167.35 543 T
+(Enable) 188.94 543 T
+(debugging) 239.31 543 T
+(#) 81 529 T
+(-w) 138.57 529 T
+(--) 167.35 529 T
+(Turn) 188.94 529 T
+(on) 224.92 529 T
+(all) 246.51 529 T
+(warnings) 275.29 529 T
+(#) 81 515 T
+(-ml) 138.57 515 T
+(--) 167.35 515 T
+(Large) 188.94 515 T
+(model) 232.12 515 T
+(#) 81 501 T
+(CFLAGS=-N) 81 487 T
+(-v) 152.96 487 T
+(-w) 174.55 487 T
+(-ml) 196.14 487 T
+(OBJS=) 81 473 T
+(stat.obj) 124.18 473 T
+(ch_type.obj) 188.94 473 T
+(token.obj) 275.29 473 T
+(all:) 81 445 T
+(stat.out) 116.98 445 T
+(stat.exe) 181.74 445 T
+(stat.out:) 81 417 T
+(stat.exe) 152.96 417 T
+(stat) 138.57 403 T
+(..\134calc3\134calc3.cpp) 174.55 403 T
+(>stat.out) 311.27 403 T
+(stat.exe:) 81 375 T
+($\050OBJS\051) 152.96 375 T
+($\050CC\051) 138.57 361 T
+($\050CCFLAGS\051) 181.74 361 T
+(-estat) 260.9 361 T
+($\050OBJS\051) 311.27 361 T
+(stat.obj:) 81 333 T
+(stat.cpp) 152.96 333 T
+(token.h) 217.73 333 T
+($\050CC\051) 138.57 319 T
+($\050CCFLAGS\051) 181.74 319 T
+(-c) 260.9 319 T
+(stat.cpp) 282.49 319 T
+(ch_type.obj:) 81 291 T
+(ch_type.cpp) 174.55 291 T
+(ch_type.h) 260.9 291 T
+($\050CC\051) 138.57 277 T
+($\050CCFLAGS\051) 181.74 277 T
+(-c) 260.9 277 T
+(ch_type.cpp) 282.49 277 T
+(token.obj:) 81 249 T
+(token.cpp) 160.16 249 T
+(token.h) 232.12 249 T
+(ch_type.h) 289.68 249 T
+($\050CC\051) 138.57 235 T
+($\050CCFLAGS\051) 181.74 235 T
+(-c) 260.9 235 T
+(token.cpp) 282.49 235 T
+(clean:) 81 193 T
+(erase) 138.57 179 T
+(stat.exe) 181.74 179 T
+(stat.obj) 246.51 179 T
+(ch_type.obj) 311.27 179 T
+(token.obj) 397.63 179 T
+FMENDPAGE
+%%EndPage: "545" 37
+%%Page: "546" 37
+612 792 0 FMBEGINPAGE
+1 10 Q
+0 X
+0 K
+(Practical C++ Programming) 249.56 749.33 T
+(together.doc) 72 36.66 T
+(Copyright 1995 O\325Reilly and Associates) 224.66 36.66 T
+(546) 525.01 36.66 T
+63 63 549 729 18 RR
+4 H
+2 Z
+N
+0 36 Q
+(Micr) 140.51 687 T
+(osoft V) 215.81 687 T
+(isual C++) 323.44 687 T
+(Make\336le) 239.01 645 T
+2 12 Q
+([File: stat/makef) 81 613 T
+(ile.msc]) 203.33 613 T
+(#) 81 599 T
+(#) 81 585 T
+(Makef) 95.39 585 T
+(ile) 131.37 585 T
+(for) 160.16 585 T
+(Microsoft) 188.94 585 T
+(Visual) 260.9 585 T
+(C++) 311.27 585 T
+(#) 81 571 T
+(CC=cl) 81 557 T
+(#) 81 543 T
+(#) 81 529 T
+(Flags) 95.39 529 T
+(#) 81 515 T
+(AL) 138.57 515 T
+(--) 160.16 515 T
+(Compile) 181.74 515 T
+(for) 239.31 515 T
+(large) 268.1 515 T
+(model) 311.27 515 T
+(#) 81 501 T
+(Zi) 138.57 501 T
+(--) 160.16 501 T
+(Enable) 181.74 501 T
+(debugging) 232.12 501 T
+(#) 81 487 T
+(W1) 138.57 487 T
+(--) 160.16 487 T
+(Turn) 181.74 487 T
+(on) 217.73 487 T
+(warnings) 239.31 487 T
+(#) 81 473 T
+(CFLAGS=/AL) 81 459 T
+(/Zi) 160.16 459 T
+(/W1) 188.94 459 T
+(OBJS=) 81 445 T
+(stat.obj) 124.18 445 T
+(ch_type.obj) 188.94 445 T
+(token.obj) 275.29 445 T
+(all:) 81 417 T
+(stat.out) 116.98 417 T
+(stat.exe) 181.74 417 T
+(stat.out:) 81 389 T
+(stat.exe) 152.96 389 T
+(stat) 138.57 375 T
+(..\134calc3\134calc3.cpp) 174.55 375 T
+(>stat.out) 311.27 375 T
+(stat.exe:) 81 347 T
+($\050OBJS\051) 152.96 347 T
+($\050CC\051) 138.57 333 T
+($\050CCFLAGS\051) 181.74 333 T
+($\050OBJS\051) 268.1 333 T
+(stat.obj:) 81 305 T
+(stat.cpp) 152.96 305 T
+(token.h) 217.73 305 T
+($\050CC\051) 138.57 291 T
+($\050CCFLAGS\051) 181.74 291 T
+(-c) 260.9 291 T
+(stat.cpp) 282.49 291 T
+(ch_type.obj:) 81 263 T
+(ch_type.cpp) 174.55 263 T
+(ch_type.h) 260.9 263 T
+($\050CC\051) 138.57 249 T
+($\050CCFLAGS\051) 181.74 249 T
+(-c) 260.9 249 T
+(ch_type.cpp) 282.49 249 T
+(token.obj:) 81 221 T
+(token.cpp) 160.16 221 T
+(token.h) 232.12 221 T
+(ch_type.h) 289.68 221 T
+($\050CC\051) 138.57 207 T
+($\050CCFLAGS\051) 181.74 207 T
+(-c) 260.9 207 T
+(token.cpp) 282.49 207 T
+(clean:) 81 165 T
+(erase) 138.57 151 T
+(stat.exe) 181.74 151 T
+(stat.obj) 246.51 151 T
+(ch_type.obj) 311.27 151 T
+(token.obj) 397.63 151 T
+FMENDPAGE
+%%EndPage: "546" 38
+%%Trailer
+%%BoundingBox: 0 0 612 792
+%%Pages: 37 1
+%%DocumentFonts: Times-Bold
+%%+ Times-Roman
+%%+ Courier
+%%+ Times-Italic

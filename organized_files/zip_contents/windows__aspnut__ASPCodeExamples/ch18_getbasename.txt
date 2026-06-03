@@ -1,0 +1,22 @@
+<%
+
+' Dimension local variables. 
+Dim fsoObject	' FileSystemObject
+' Instantiate the FileSystemObject variable.
+Set fsoObject = Server.CreateObject("Scripting.FileSystemObject")
+' Using the GetBaseName method, retrieve the base names of several
+' path strings: 
+' This example would return "searchstart" as the base name. 
+fsoObject.GetBaseName("/apps/search/searchstart.asp")
+' This example would return "search" as the base name. 
+fsoObject.GetBaseName("/apps/search/")
+' This example would return "search" as the base name. 
+fsoObject.GetBaseName("/apps/search")
+' This example would return "nofile" as the base name - even
+' though the nofile.txt file does not exist. 
+fsoObject.GetBaseName("/apps/search/nofile.txt")
+.
+.
+.
+
+%>

@@ -1,0 +1,27 @@
+<HTML>
+<HEAD>
+<TITLE>Document List</TITLE>
+<BODY>
+<%
+
+ ' Dimension local variables.
+Dim objContentRotr
+Dim strAllHTMLContent
+
+' Create an instance of the NextLink Content Rotator object.
+Set objContentRotr = Server.CreateObject("IISSample.ContentRotator") 
+
+' Retrieve all the quotes from the Quote content schedule file for
+' December. The call to GetAllContent will separate each HTML
+' snippet from the Content Schedule file with a <HR> tag.
+strAllHTMLContent = _
+	objContentRotr.GetAllContent("/SchedFiles/DecemberQuotes.txt")
+
+' Now you can add the content thus retrieved to the HTML sent to
+' the client:
+%>
+All quotes:<BR>
+<%= strAllHTMLContent %>
+.
+.
+.

@@ -1,0 +1,23 @@
+HKCR
+{
+	ChatServer.ChatServerObj.1 = s 'ChatServerObj Class'
+	{
+		CLSID = s '{3284B60D-6893-11D2-87CE-006008CDD9AE}'
+	}
+	ChatServer.ChatServerObj = s 'ChatServerObj Class'
+	{
+		CLSID = s '{3284B60D-6893-11D2-87CE-006008CDD9AE}'
+		CurVer = s 'ChatServer.ChatServerObj.1'
+	}
+	NoRemove CLSID
+	{
+		ForceRemove {3284B60D-6893-11D2-87CE-006008CDD9AE} = s 'ChatServerObj Class'
+		{
+			ProgID = s 'ChatServer.ChatServerObj.1'
+			VersionIndependentProgID = s 'ChatServer.ChatServerObj'
+			LocalServer32 = s '%MODULE%'
+			val AppID = s '{3284B601-6893-11D2-87CE-006008CDD9AE}'
+			'TypeLib' = s '{3284B600-6893-11D2-87CE-006008CDD9AE}'
+		}
+	}
+}

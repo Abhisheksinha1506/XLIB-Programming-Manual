@@ -1,0 +1,40 @@
+// This example is from the book Developing Java Beans by Robert Englander. 
+// Copyright (c) 1997 O'Reilly & Associates.
+// You may study, use, modify, and distribute this example for any purpose.
+// This example is provided WITHOUT WARRANTY either expressed or implied.
+
+// Chapter 2 -- The second version of class UpdatingButton
+
+import java.awt.*;
+import java.awt.event.*;
+
+class UpdatingButton extends Button
+{
+   // number of times pressed
+   protected int count = 0;
+
+   // constructors
+   UpdatingButton()
+   {
+      this("");
+   }
+
+   UpdatingButton(String str)
+   {
+      super(str);
+
+      // enable action events
+      enableEvents(AWTEvent.ACTION_EVENT_MASK);   
+   }
+
+
+   protected void processActionEvent(ActionEvent e)
+   {
+      // make sure listeners are notified
+      super.processActionEvent(e);
+
+      // bump the count and update the label
+      count++;
+      setLabel(new Integer(count).toString());
+   }
+}

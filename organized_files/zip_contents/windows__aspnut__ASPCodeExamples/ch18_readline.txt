@@ -1,0 +1,27 @@
+<%
+
+' Dimension local variables. 
+Dim fsoObject	' FileSystemObject
+Dim filObject	' File Object
+Dim strBuffer	' Holding buffer.
+
+' Declare file access constants.
+Const ForReading = 1
+Const TristateFalse = 0
+
+' Instantiate the FileSystemObject variable.
+Set fsoObject = Server.CreateObject("Scripting.FileSystemObject")
+' Using the GetFile method of fsoObject, initialize the File object.
+Set filObject = _
+fsoObject.GetFile("d:\docs\test.txt")
+
+' Use the OpenAsTextStream method to open the file for reading and
+' in ASCII format.
+filObject.OpenAsTextStream(ForReading, TristateFalse)
+' Use the ReadLine method to read in the next line of text from the text file into the strBuffer variable.
+strBuffer = filObject.ReadLine
+.
+.
+.
+
+%>

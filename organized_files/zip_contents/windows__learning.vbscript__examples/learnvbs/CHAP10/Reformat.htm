@@ -1,0 +1,28 @@
+<HTML>
+<HEAD>
+<TITLE>Reformating the Date</TITLE>
+<SCRIPT LANGUAGE="vbscript">
+<!--
+Sub cmdButton1_OnClick
+ If Not IsDate(Document.frmForm1.inputdate.Value) Then
+   Alert "Not A Valid Date" 
+   Exit Sub
+ End If
+
+ dv = DateValue(Document.frmForm1.inputdate.Value)
+ Alert  Month(dv) & "-" & Year(dv) & "-" & Day(dv)
+
+End Sub
+-->
+</SCRIPT>
+</HEAD>
+ <BODY BGCOLOR="white">
+  <CENTER>
+   <FORM NAME="frmForm1">
+    Enter a valid date
+    <INPUT TYPE="text" NAME="inputdate"><P>
+    <INPUT TYPE="button" NAME="cmdButton1" VALUE="Reformat">
+   </FORM>
+  </CENTER>
+ </BODY>
+</HTML>

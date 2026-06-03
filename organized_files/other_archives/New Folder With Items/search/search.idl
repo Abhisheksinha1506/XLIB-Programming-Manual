@@ -1,0 +1,60 @@
+/*
+** Interface Definition File for Search program
+*/
+[
+ uuid(2450F730-5170-101A-9A93-08002B2BC829),
+ version(1.0),
+ pointer_default(ref)]
+interface search
+{
+/*
+** Constant for maximum line size
+*/
+const long LINESIZE = 100;
+
+/*
+** Constant for file name length
+*/
+const long FILENAME_SIZE = 100;
+
+/*
+** Constant for host name size
+*/ 
+const long BINDING_SIZE = 32;
+
+/*
+** Status for search file error 
+*/
+const short FILE_ERROR = -1;
+
+/*
+** Status for no match found
+*/
+const short NO_MATCH = 0;
+
+/*
+** Customized binding handle definition -- it
+**    contains the file name and the string
+**    binding to use.
+*/
+typedef [handle] struct
+                       {
+                        unsigned char binding[BINDING_SIZE];
+                        unsigned char filename[FILENAME_SIZE];
+                       } search_spec;
+
+/*
+** Search for a string match on the file specified
+**    in the customized binding handle above.
+*/ 
+short 
+searchit 
+        (
+         [in]         search_spec     custom_handle,
+         [in,string]  char            search_string[LINESIZE],
+         [out,string] char            return_string[LINESIZE],
+         [out]        error_status_t *error
+        );
+}
+
+

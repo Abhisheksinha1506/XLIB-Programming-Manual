@@ -1,0 +1,72 @@
+<HTML>
+ <HEAD>
+  <SCRIPT LANGUAGE="vbscript">
+   Dim blnTrackFocus
+   blnTrackFocus = True
+ 	
+   Sub cmdTest_OnClick
+    Dim strProperties
+    Dim CRLF
+    CRLF = Chr(13) & Chr(10)
+    
+    Set objSelect = Document.frmMyForm.selTestSelect 
+    strProperties = "Name: "
+    strProperties = strProperties & objSelect.Name & CRLF
+    strProperties = strProperties & "Length: "
+    strProperties = strProperties & objSelect.Length & CRLF
+    strProperties = strProperties & "Selected: "
+    strProperties = strProperties & objSelect.selectedIndex & CRLF
+    strProperties = strProperties & CRLF & "Options:- " & CRLF
+    strProperties = strProperties & "Total Number of Options: "
+    strProperties = strProperties & objSelect.Options.Length & CRLF
+    strProperties = strProperties & "Option No Selected: "
+    strProperties = strProperties & objSelect.Options.selectedIndex & CRLF
+    
+    For i = 0 to objSelect.Options.Length - 1
+        strProperties = strProperties & "Properties for Option No."
+        strProperties = strProperties & i & ", "
+        strProperties = strProperties & "Am I Selected: "
+        strProperties = strProperties & objSelect.Options(i).Selected & ", "
+        strProperties = strProperties & "defaultSelected: "
+        strProperties = strProperties & objSelect.Options(i).defaultSelected & ", "
+        strProperties = strProperties & "Text: "
+        strProperties = strProperties & objSelect.Options(i).Text & CRLF
+    Next
+
+    x = MsgBox(strProperties,0,"Test Select Properties")
+   End Sub 
+  
+   Sub selTestSelect_OnChange
+    Alert "I've Changed"
+   End Sub
+
+   Sub selTestSelect_OnFocus
+      If blnTrackFocus Then
+         If InStr(1,navigator.useragent,"MSIE 3") = 0 Then
+            blnTrackFocus = False
+         End If
+         Alert "I've got the focus"
+      End If
+   End Sub
+
+  </SCRIPT>
+ </HEAD>
+
+ <BODY BGCOLOR="white">
+  <FORM NAME="frmMyForm">
+   <SELECT NAME="selTestSelect">
+    <OPTION SELECTED>Option No 1
+    <OPTION>Option No 2
+    <OPTION>Option No 3
+    <OPTION>Option No 4
+    <OPTION>Option No 5
+    <OPTION>Option No 6
+   </SELECT>
+   <P>
+   <INPUT TYPE="button" NAME="cmdTest" VALUE="Show Select Properties"><P>
+  </FORM>
+ </BODY>
+</HTML>
+
+
+

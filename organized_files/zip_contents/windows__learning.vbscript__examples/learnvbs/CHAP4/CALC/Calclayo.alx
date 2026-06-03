@@ -1,0 +1,348 @@
+
+<SCRIPT LANGUAGE="vbscript">
+   OPTION EXPLICIT
+
+   Dim dblLastTotal
+   Dim strPreviousOp
+   Dim blnNewNumber, blnCalcTot 
+   Dim intListNdx
+   Dim strCalcList()
+   Dim strOpList()
+
+   intListNdx = 0
+   blnNewNumber = True
+   blnCalcTot = False
+
+   Sub DoNumber(intNumber)
+       If blnNewNumber Then
+           txtText1.Value = CStr(intNumber)
+           blnNewNumber = False    
+       Else
+           txtText1.Value = txtText1.Value & CStr(intNumber)
+       End If
+       blnCalcTot = True
+   End Sub
+
+   Sub Clear()
+       txtText1.Value = ""
+       dblLastTotal = 0
+       intListNdx = 0
+       strPreviousOp = ""
+       blnNewNumber = True
+       Redim strCalcList(intListNdx)
+       Redim strOpList(intListNdx) 
+       Call DoAddList(False)  
+   End Sub
+ 
+   Sub DoCalcList()
+       intListNdx = intListNdx + 1
+       Redim Preserve strCalcList(intListNdx)
+       Redim Preserve strOpList(intListNdx)
+       strOpList(intListNdx) = strPreviousOp
+       strCalcList(intListNdx) = CDbl(txtText1.Value)
+       Call DoAddList(False)
+   End Sub
+ 
+   Sub DoOperator(strOperator)
+       If txtText1.Value > "" Then
+           If blnCalcTot Then
+               Call DoCalcList()
+               If intListNdx > 1 then
+                   Select Case strPreviousOp
+                   Case "+" 
+                       txtText1.Value = dblLastTotal + CDbl(txtText1.Value)
+                   Case "-"
+                       txtText1.Value = dblLastTotal - CDbl(txtText1.Value)       
+                   Case "*"
+                       txtText1.Value = dblLastTotal * CDbl(txtText1.Value)
+                   Case "/"
+                       txtText1.Value = dblLastTotal / CDbl(txtText1.Value)
+                   End Select
+               End If
+
+           End If
+           dblLastTotal = CDbl(txtText1.Value)
+           strPreviousOp = strOperator
+           blnNewNumber = True
+        End If
+
+        If txtText1.Value = "" And strOperator = "-" Then
+            txtText1.Value = "-"
+            blnNewNumber = False
+        End If
+ 
+   End Sub
+
+   Sub DoEquals()
+        Call DoOperator(strPreviousOp)
+        blnCalcTot = False
+        DoAddlist(True)
+   End Sub
+
+   Sub DoAddlist(blnShowTotal)
+       Dim x 
+       Top.ListFrame.Document.Open
+       Top.ListFrame.Document.Write "<HTML>"
+       Top.ListFrame.Document.Write "<BODY BACKGROUND='notebook.gif'>"
+       Top.ListFrame.Document.Write "<FONT FACE='arial' SIZE=3><B>"
+       Top.ListFrame.Document.Write "<CENTER><TABLE>"
+
+       For x = 1 to intListNdx
+           Top.ListFrame.Document.Write "<TD>" & strOpList(x)
+           Top.ListFrame.Document.Write "<TD ALIGN=RIGHT>" & strCalcList(x)  & "<TR>"
+       Next
+
+       If blnShowTotal = True Then
+           Top.ListFrame.Document.Write "<TD><TD ALIGN=RIGHT><B>" 
+           Top.ListFrame.Document.Write  txtText1.Value
+           Top.ListFrame.Document.Write "<TR>"
+       End If
+
+       Top.ListFrame.Document.Write "</TABLE></B></BODY>"
+       Top.ListFrame.Document.Write "</HTML>"
+       Top.ListFrame.Document.Close
+   
+   End Sub
+
+
+   Sub Imageplus_MouseDown(Button, Shift, X, Y)
+       Call DoOperator("+")
+   End Sub
+
+   Sub ImageMinus_MouseDown(Button, Shift, X, Y)
+       Call DoOperator("-")
+   End Sub
+
+   Sub ImageEquals_MouseDown(Button, Shift, X, Y)
+       Call DoEquals()
+   End Sub
+
+   Sub ImageDot_MouseDown(Button, Shift, X, Y)
+       Call DoNumber(".")
+   End Sub
+
+   Sub ImageDivide_MouseDown(Button, Shift, X, Y)
+       Call DoOperator("/")
+   End Sub
+
+   Sub ImageC_MouseDown(Button, Shift, X, Y)
+       Call Clear()
+   End Sub
+
+   Sub Image9_MouseDown(Button, Shift, X, Y)
+       Call DoNumber(9)
+   End Sub
+
+   Sub Image8_MouseDown(Button, Shift, X, Y)
+       Call DoNumber(8)
+   End Sub
+
+   Sub Image7_MouseDown(Button, Shift, X, Y)
+       Call DoNumber(7)
+   End Sub
+
+   Sub Image6_MouseDown(Button, Shift, X, Y)
+       Call DoNumber(6)
+   End Sub
+
+   Sub Image5_MouseDown(Button, Shift, X, Y)
+       Call DoNumber(5)
+   End Sub
+
+   Sub Image4_MouseDown(Button, Shift, X, Y)
+       Call DoNumber(4)
+   End Sub
+
+   Sub Image3_MouseDown(Button, Shift, X, Y)
+       Call DoNumber(3)
+   End Sub
+
+   Sub Image2_MouseDown(Button, Shift, X, Y)
+       Call DoNumber(2)
+   End Sub
+
+   Sub Image1_MouseDown(Button, Shift, X, Y)
+       Call DoNumber(1)
+   End Sub
+
+   Sub Image0_MouseDown(Button, Shift, X, Y)
+       Call DoNumber(0)
+   End Sub
+
+   Sub ImageTimes_MouseDown(Button, Shift, X, Y)
+       Call DoOperator("*")
+   End Sub
+
+</SCRIPT>
+
+
+<DIV BACKGROUND="#c0c0c0" ID="Layout2" STYLE="LAYOUT:FIXED;WIDTH:190pt;HEIGHT:253pt;">
+    <OBJECT ID="Image1"
+     CLASSID="CLSID:D4A97620-8E8F-11CF-93CD-00AA00C08FDF" STYLE="TOP:123pt;LEFT:17pt;WIDTH:38pt;HEIGHT:38pt;ZINDEX:0;">
+        <PARAM NAME="PicturePath" VALUE="1.gif">
+        <PARAM NAME="AutoSize" VALUE="-1">
+        <PARAM NAME="BorderStyle" VALUE="0">
+        <PARAM NAME="SizeMode" VALUE="3">
+        <PARAM NAME="Size" VALUE="1323;1323">
+        <PARAM NAME="PictureAlignment" VALUE="0">
+    </OBJECT>
+    <OBJECT ID="Image2"
+     CLASSID="CLSID:D4A97620-8E8F-11CF-93CD-00AA00C08FDF" STYLE="TOP:123pt;LEFT:58pt;WIDTH:38pt;HEIGHT:38pt;ZINDEX:1;">
+        <PARAM NAME="PicturePath" VALUE="2.gif">
+        <PARAM NAME="AutoSize" VALUE="-1">
+        <PARAM NAME="BorderStyle" VALUE="0">
+        <PARAM NAME="SizeMode" VALUE="3">
+        <PARAM NAME="Size" VALUE="1323;1323">
+        <PARAM NAME="PictureAlignment" VALUE="0">
+    </OBJECT>
+    <OBJECT ID="Image3"
+     CLASSID="CLSID:D4A97620-8E8F-11CF-93CD-00AA00C08FDF" STYLE="TOP:123pt;LEFT:98pt;WIDTH:38pt;HEIGHT:38pt;ZINDEX:2;">
+        <PARAM NAME="PicturePath" VALUE="3.gif">
+        <PARAM NAME="AutoSize" VALUE="-1">
+        <PARAM NAME="BorderStyle" VALUE="0">
+        <PARAM NAME="SizeMode" VALUE="3">
+        <PARAM NAME="Size" VALUE="1323;1323">
+        <PARAM NAME="PictureAlignment" VALUE="0">
+    </OBJECT>
+    <OBJECT ID="Image4"
+     CLASSID="CLSID:D4A97620-8E8F-11CF-93CD-00AA00C08FDF" STYLE="TOP:83pt;LEFT:17pt;WIDTH:38pt;HEIGHT:38pt;ZINDEX:3;">
+        <PARAM NAME="PicturePath" VALUE="4.gif">
+        <PARAM NAME="AutoSize" VALUE="-1">
+        <PARAM NAME="BorderStyle" VALUE="0">
+        <PARAM NAME="SizeMode" VALUE="3">
+        <PARAM NAME="Size" VALUE="1323;1323">
+        <PARAM NAME="PictureAlignment" VALUE="0">
+    </OBJECT>
+    <OBJECT ID="Image5"
+     CLASSID="CLSID:D4A97620-8E8F-11CF-93CD-00AA00C08FDF" STYLE="TOP:83pt;LEFT:58pt;WIDTH:38pt;HEIGHT:38pt;ZINDEX:4;">
+        <PARAM NAME="PicturePath" VALUE="5.gif">
+        <PARAM NAME="AutoSize" VALUE="-1">
+        <PARAM NAME="BorderStyle" VALUE="0">
+        <PARAM NAME="SizeMode" VALUE="3">
+        <PARAM NAME="Size" VALUE="1323;1323">
+        <PARAM NAME="PictureAlignment" VALUE="0">
+    </OBJECT>
+    <OBJECT ID="Image6"
+     CLASSID="CLSID:D4A97620-8E8F-11CF-93CD-00AA00C08FDF" STYLE="TOP:83pt;LEFT:98pt;WIDTH:38pt;HEIGHT:38pt;ZINDEX:5;">
+        <PARAM NAME="PicturePath" VALUE="6.gif">
+        <PARAM NAME="AutoSize" VALUE="-1">
+        <PARAM NAME="BorderStyle" VALUE="0">
+        <PARAM NAME="SizeMode" VALUE="3">
+        <PARAM NAME="Size" VALUE="1323;1323">
+        <PARAM NAME="PictureAlignment" VALUE="0">
+    </OBJECT>
+    <OBJECT ID="Image7"
+     CLASSID="CLSID:D4A97620-8E8F-11CF-93CD-00AA00C08FDF" STYLE="TOP:41pt;LEFT:17pt;WIDTH:38pt;HEIGHT:38pt;ZINDEX:6;">
+        <PARAM NAME="PicturePath" VALUE="7.gif">
+        <PARAM NAME="AutoSize" VALUE="-1">
+        <PARAM NAME="BorderStyle" VALUE="0">
+        <PARAM NAME="SizeMode" VALUE="3">
+        <PARAM NAME="Size" VALUE="1323;1323">
+        <PARAM NAME="PictureAlignment" VALUE="0">
+    </OBJECT>
+    <OBJECT ID="Image8"
+     CLASSID="CLSID:D4A97620-8E8F-11CF-93CD-00AA00C08FDF" STYLE="TOP:41pt;LEFT:58pt;WIDTH:38pt;HEIGHT:38pt;ZINDEX:7;">
+        <PARAM NAME="PicturePath" VALUE="8.gif">
+        <PARAM NAME="AutoSize" VALUE="-1">
+        <PARAM NAME="BorderStyle" VALUE="0">
+        <PARAM NAME="SizeMode" VALUE="3">
+        <PARAM NAME="Size" VALUE="1323;1323">
+        <PARAM NAME="PictureAlignment" VALUE="0">
+    </OBJECT>
+    <OBJECT ID="Image9"
+     CLASSID="CLSID:D4A97620-8E8F-11CF-93CD-00AA00C08FDF" STYLE="TOP:41pt;LEFT:98pt;WIDTH:38pt;HEIGHT:38pt;ZINDEX:8;">
+        <PARAM NAME="PicturePath" VALUE="9.gif">
+        <PARAM NAME="AutoSize" VALUE="-1">
+        <PARAM NAME="BorderStyle" VALUE="0">
+        <PARAM NAME="SizeMode" VALUE="3">
+        <PARAM NAME="Size" VALUE="1323;1323">
+        <PARAM NAME="PictureAlignment" VALUE="0">
+    </OBJECT>
+    <OBJECT ID="Imageplus"
+     CLASSID="CLSID:D4A97620-8E8F-11CF-93CD-00AA00C08FDF" STYLE="TOP:41pt;LEFT:140pt;WIDTH:38pt;HEIGHT:38pt;ZINDEX:9;">
+        <PARAM NAME="PicturePath" VALUE="plus.gif">
+        <PARAM NAME="AutoSize" VALUE="-1">
+        <PARAM NAME="BorderStyle" VALUE="0">
+        <PARAM NAME="SizeMode" VALUE="3">
+        <PARAM NAME="Size" VALUE="1323;1323">
+        <PARAM NAME="PictureAlignment" VALUE="0">
+    </OBJECT>
+    <OBJECT ID="ImageMinus"
+     CLASSID="CLSID:D4A97620-8E8F-11CF-93CD-00AA00C08FDF" STYLE="TOP:83pt;LEFT:140pt;WIDTH:38pt;HEIGHT:38pt;ZINDEX:10;">
+        <PARAM NAME="PicturePath" VALUE="minus.gif">
+        <PARAM NAME="AutoSize" VALUE="-1">
+        <PARAM NAME="BorderStyle" VALUE="0">
+        <PARAM NAME="SizeMode" VALUE="3">
+        <PARAM NAME="Size" VALUE="1323;1323">
+        <PARAM NAME="PictureAlignment" VALUE="0">
+    </OBJECT>
+    <OBJECT ID="ImageDivide"
+     CLASSID="CLSID:D4A97620-8E8F-11CF-93CD-00AA00C08FDF" STYLE="TOP:123pt;LEFT:140pt;WIDTH:38pt;HEIGHT:38pt;ZINDEX:11;">
+        <PARAM NAME="PicturePath" VALUE="divide.gif">
+        <PARAM NAME="AutoSize" VALUE="-1">
+        <PARAM NAME="BorderStyle" VALUE="0">
+        <PARAM NAME="SizeMode" VALUE="3">
+        <PARAM NAME="Size" VALUE="1323;1323">
+        <PARAM NAME="PictureAlignment" VALUE="0">
+    </OBJECT>
+    <OBJECT ID="ImageDot"
+     CLASSID="CLSID:D4A97620-8E8F-11CF-93CD-00AA00C08FDF" STYLE="TOP:164pt;LEFT:17pt;WIDTH:38pt;HEIGHT:38pt;ZINDEX:12;">
+        <PARAM NAME="PicturePath" VALUE="point.gif">
+        <PARAM NAME="AutoSize" VALUE="-1">
+        <PARAM NAME="BorderStyle" VALUE="0">
+        <PARAM NAME="SizeMode" VALUE="3">
+        <PARAM NAME="Size" VALUE="1323;1323">
+        <PARAM NAME="PictureAlignment" VALUE="0">
+    </OBJECT>
+    <OBJECT ID="Image0"
+     CLASSID="CLSID:D4A97620-8E8F-11CF-93CD-00AA00C08FDF" STYLE="TOP:164pt;LEFT:58pt;WIDTH:38pt;HEIGHT:38pt;ZINDEX:13;">
+        <PARAM NAME="PicturePath" VALUE="0.gif">
+        <PARAM NAME="AutoSize" VALUE="-1">
+        <PARAM NAME="BorderStyle" VALUE="0">
+        <PARAM NAME="SizeMode" VALUE="3">
+        <PARAM NAME="Size" VALUE="1323;1323">
+        <PARAM NAME="PictureAlignment" VALUE="0">
+    </OBJECT>
+    <OBJECT ID="ImageC"
+     CLASSID="CLSID:D4A97620-8E8F-11CF-93CD-00AA00C08FDF" STYLE="TOP:164pt;LEFT:98pt;WIDTH:38pt;HEIGHT:38pt;ZINDEX:14;">
+        <PARAM NAME="PicturePath" VALUE="c.gif">
+        <PARAM NAME="AutoSize" VALUE="-1">
+        <PARAM NAME="BorderStyle" VALUE="0">
+        <PARAM NAME="SizeMode" VALUE="3">
+        <PARAM NAME="Size" VALUE="1323;1323">
+        <PARAM NAME="PictureAlignment" VALUE="0">
+    </OBJECT>
+    <OBJECT ID="ImageTimes"
+     CLASSID="CLSID:D4A97620-8E8F-11CF-93CD-00AA00C08FDF" STYLE="TOP:164pt;LEFT:140pt;WIDTH:38pt;HEIGHT:38pt;ZINDEX:15;">
+        <PARAM NAME="PicturePath" VALUE="times.gif">
+        <PARAM NAME="AutoSize" VALUE="-1">
+        <PARAM NAME="BorderStyle" VALUE="0">
+        <PARAM NAME="SizeMode" VALUE="3">
+        <PARAM NAME="Size" VALUE="1323;1323">
+        <PARAM NAME="PictureAlignment" VALUE="0">
+    </OBJECT>
+    <OBJECT ID="ImageEquals"
+     CLASSID="CLSID:D4A97620-8E8F-11CF-93CD-00AA00C08FDF" STYLE="TOP:206pt;LEFT:74pt;WIDTH:38pt;HEIGHT:38pt;ZINDEX:16;">
+        <PARAM NAME="PicturePath" VALUE="equals.gif">
+        <PARAM NAME="AutoSize" VALUE="-1">
+        <PARAM NAME="BorderStyle" VALUE="0">
+        <PARAM NAME="SizeMode" VALUE="3">
+        <PARAM NAME="Size" VALUE="1323;1323">
+        <PARAM NAME="PictureAlignment" VALUE="0">
+    </OBJECT>
+    <OBJECT ID="txtText1"
+     CLASSID="CLSID:8BD21D10-EC42-11CE-9E0D-00AA006002F3" STYLE="TOP:11pt;LEFT:17pt;WIDTH:160pt;HEIGHT:23pt;TABINDEX:0;ZINDEX:17;">
+        <PARAM NAME="VariousPropertyBits" VALUE="612386843">
+        <PARAM NAME="BackColor" VALUE="0">
+        <PARAM NAME="ForeColor" VALUE="65280">
+        <PARAM NAME="Size" VALUE="5644;811">
+        <PARAM NAME="FontName" VALUE="Times New Roman">
+        <PARAM NAME="FontEffects" VALUE="1073741825">
+        <PARAM NAME="FontHeight" VALUE="280">
+        <PARAM NAME="FontCharSet" VALUE="0">
+        <PARAM NAME="FontPitchAndFamily" VALUE="2">
+        <PARAM NAME="FontWeight" VALUE="700">
+    </OBJECT>
+</DIV>
+<SCRIPT LANGUAGE="vbscript">
+</SCRIPT>

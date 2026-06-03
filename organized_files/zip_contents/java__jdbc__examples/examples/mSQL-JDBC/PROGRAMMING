@@ -1,0 +1,28 @@
+This file is intended to give you a couple of tips on programming to
+the mSQL-JDBC driver.  For a full discussion of the JDBC API, I
+certainly would like to take the time to plug my book 'Database
+Programming with JDBC and Java' from O'Reilly and Associates.  You can
+purchase it online today from both the O'Reilly web page and www.amazon.com.
+
+The mSQL-JDBC reads data from the database in separate threads.  When
+you make a database query, the query will return immediately with an
+empty ResultSet object.  Another thread will populate that ResultSet
+with data while allowing you to do any other processing you need.  If
+you ask for a row that has not yet been read, then that call will
+block until that row gets read (but only until that row is read).
+
+* Whenever possible, retrieve columns using the column number.  mSQL
+does not provide column names until after all rows have been
+retrieved.  This means that for a large query, you will have to wait
+until the last row is read from mSQL before the first row may be
+retrieved from the result set if you query by name.
+
+* mSQL-JDBC performs as little synchronization as is possible to keep
+it internall consistent in a multi-threaded environment.  It relies on
+you to provide any extra synchronization where it is needed.
+
+* There is no performance hit for accessing result set meta-data once
+all rows have been read from mSQL.  This means it is best not to read it
+*until* you really need it.  If you call getMetaData() before the
+driver is done reading the rows from mSQL, your processing will hold
+until the rows have been read.

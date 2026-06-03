@@ -1,0 +1,95 @@
+<HTML>
+<HEAD>
+<TITLE>Plumbers Web Resource</TITLE>
+<SCRIPT LANGUAGE="vbscript">
+Dim lastX, lastY
+
+Sub link1_MouseMove(s,b,x,y)
+  lastX = x
+  lastY = y
+  If (OverIcon(x, y,  0, 0, 140, 130)=true) Then 
+      DisplayLink "Back to Home Page"
+  ElseIf (OverIcon(x, y, 220, 60, 350, 173)=true) Then 
+      DisplayLink "Join in this year's Plumber of the Year Awards"
+  ElseIf (OverIcon(x, y,  0, 130, 214, 277)=true) Then 
+      DisplayLink "Discounted Plumbing Supplies"
+  ElseIf (OverIcon(x, y,  250, 185, 357, 277)=true) Then 
+      DisplayLink "Join in our International Plumbers Forum"
+  ElseIf (OverIcon(x, y,  360, 50, 500, 277)=true) Then 
+      DisplayLink "Links to Tool Manufacturers and Suppliers"
+  Else 
+      DisplayLink ""
+  End If
+End Sub
+
+Sub link1_onMouseMove(s,b,x,y)
+  lastX = x
+  lastY = y
+  If (OverIcon(x, y,  0, 0, 140, 130)=true) Then 
+      DisplayLink "Back to Home Page"
+  ElseIf (OverIcon(x, y, 220, 60, 350, 173)=true) Then 
+      DisplayLink "Join in this year's Plumber of the Year Awards"
+  ElseIf (OverIcon(x, y,  0, 130, 214, 277)=true) Then 
+      DisplayLink "Discounted Plumbing Supplies"
+  ElseIf (OverIcon(x, y,  250, 185, 357, 277)=true) Then 
+      DisplayLink "Join in our International Plumbers Forum"
+  ElseIf (OverIcon(x, y,  360, 50, 500, 277)=true) Then 
+      DisplayLink "Links to Tool Manufacturers and Suppliers"
+  Else 
+      DisplayLink ""
+  End If
+End Sub
+
+Sub link1_OnClick()
+ If OverIcon(lastX, lastY,  0, 0, 140, 130) Then 
+     location.href = "plumber.html"
+ ElseIf OverIcon(lastX, lastY,  220, 60, 350, 173) then 
+     location.href = "plumb1.html"
+ ElseIf OverIcon(lastX, lastY, 0, 130, 214, 277) then 
+     location.href = "plumb2.html"
+ ElseIf OverIcon(lastX, lastY,  250, 185, 357, 277) then 
+     location.href = "plumb3.html"
+ ElseIf OverIcon(lastX, lastY,  360, 50, 500, 277) then 
+     location.href = "plumb4.html"
+ End If
+End Sub
+
+
+Function OverIcon(x, y, rx1, ry1, rx2, ry2)
+	OverIcon =  x>=rx1 AND x<=rx2 AND y>=ry1 AND y<=ry2
+End Function
+
+Sub DisplayLink(text)
+	Label1.Caption = text
+        Status = text
+        tID = SetTimeout("ClearLink()", 8000)
+End Sub
+
+Sub ClearLink()
+    Label1.Caption = ""
+    Status = ""
+End Sub
+</SCRIPT>
+
+<BODY BGCOLOR="white">
+<CENTER>
+<A ID="link1" HREF="">
+<IMG SRC="plumber.gif" BORDER=0>
+</A><BR>
+
+<OBJECT ID="Label1" WIDTH=484 HEIGHT=24
+ CLASSID="CLSID:978C9E23-D4B0-11CE-BF2D-00AA003F40D0">
+    <PARAM NAME="ForeColor" VALUE="16711680">
+    <PARAM NAME="BackColor" VALUE="16777215">
+    <PARAM NAME="VariousPropertyBits" VALUE="27">
+    <PARAM NAME="Size" VALUE="12801;630">
+    <PARAM NAME="FontEffects" VALUE="1073741827">
+    <PARAM NAME="FontHeight" VALUE="240">
+    <PARAM NAME="FontCharSet" VALUE="0">
+    <PARAM NAME="FontPitchAndFamily" VALUE="2">
+    <PARAM NAME="ParagraphAlign" VALUE="3">
+    <PARAM NAME="FontWeight" VALUE="700">
+</OBJECT>
+</CENTER>
+</BODY>
+</HTML>

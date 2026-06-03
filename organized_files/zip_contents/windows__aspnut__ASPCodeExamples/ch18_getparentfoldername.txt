@@ -1,0 +1,22 @@
+<%
+
+' Dimension local variables. 
+Dim fsoObject	' FileSystemObject
+' Instantiate the FileSystemObject variable.
+Set fsoObject = Server.CreateObject("Scripting.FileSystemObject")
+' Using the GetParentFolderName method, retrieve the parent folder
+' names of several path strings: 
+' This example would return "search" as the parent folder
+' name. 
+fsoObject.GetParentFolderName("/apps/search/searchstart.asp")
+' This example would return "apps" as the parent folder name. 
+fsoObject.GetParentFolderName ("/apps/search/")
+' This example would also return "apps" as the parent folder name. 
+fsoObject.GetParentFolderName ("/apps/search")
+' This example would return "nofile" as the parent folder name -
+' even though the nofile.txt file does not exist. 
+fsoObject.GetParentFolderName ("/apps/search/nofile.txt")
+.
+.
+.
+%>

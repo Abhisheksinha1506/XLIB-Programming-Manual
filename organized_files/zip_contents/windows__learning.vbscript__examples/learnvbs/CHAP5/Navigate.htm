@@ -1,0 +1,26 @@
+<HTML>
+ <HEAD>
+  <SCRIPT LANGUAGE="vbscript">
+   Dim intCounter
+   intCounter=1
+
+   Sub cmdNav1_OnClick
+    intCounter = intCounter + 1
+     If intCounter > 2 Then
+      intCounter = 1
+     End If
+     
+     strNewDocName = "Nav" & CStr(intCounter) & ".htm"
+     
+     Top.RightFrame.Navigate strNewDocName
+
+   End Sub
+
+  </SCRIPT>
+ </HEAD>
+
+
+ <BODY BGCOLOR="white">
+   <INPUT TYPE="button" NAME="cmdNav1" VALUE="Load New Page">
+ </BODY>
+</HTML>

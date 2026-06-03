@@ -1,0 +1,36 @@
+<HTML>
+ <HEAD>
+  <SCRIPT LANGUAGE="vbscript">
+  <!--
+   Sub cmdMakeADecision_OnClick()
+    Dim strSelected, intIndex
+
+    intIndex = frmForm1.selUserSelection.SelectedIndex
+    strSelected = frmForm1.selUserSelection.Options(intIndex).Text
+
+     Select Case strSelected
+     Case "This"
+       Alert "You have chosen this"
+     Case "That"
+       Alert "I see you want that, huh?" 
+     Case Else
+       Alert "So you don't want this or that"
+     End Select
+
+   End Sub
+  -->
+  </SCRIPT>
+ </HEAD>
+
+
+ <BODY BGCOLOR="white">
+  <FORM NAME="frmForm1">
+   <SELECT NAME="selUserSelection">
+    <OPTION>This
+    <OPTION>That
+    <OPTION>The Other
+   </SELECT>
+   <INPUT TYPE="button" NAME="cmdMakeADecision" VALUE="Click Me">  
+  </FORM>
+ </BODY>
+</HTML>

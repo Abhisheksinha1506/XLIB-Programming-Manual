@@ -1,0 +1,23 @@
+% python
+>>> def seuss(letter, repeat):
+...     line = '=>'
+...     while 1:
+...         next = raw_input('Word? ')            # read from stdin
+...         if not next:
+...             break
+...         else:
+...             line = line + ' ' + next          # concatenation
+...     print line + (', ' + letter) * repeat     # write to stdout
+... 
+>>>
+>>> seuss('Z', 3)
+Word? Zizzer
+Word? Zazzer
+Word? Zuzz
+Word? 
+=> Zizzer Zazzer Zuzz, Z, Z, Z
+>>> 
+>>> import redirect
+>>> output = redirect.redirect("Zizzer\nZazzer\nZuzz\n\n", seuss, ("Z!", 3))
+>>> output
+'Word? Word? Word? Word? => Zizzer Zazzer Zuzz, Z!, Z!, Z!\012'

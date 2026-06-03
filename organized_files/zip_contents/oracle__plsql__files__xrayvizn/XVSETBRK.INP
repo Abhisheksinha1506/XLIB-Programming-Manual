@@ -1,0 +1,1647 @@
+
+/* Copyright (c) 1988 by the Oracle Corporation */
+
+
+SQL*FORMS_VERSION = 03.00.16.12.02
+TERSE = ON
+
+DEFINE FORM
+
+   NAME = XVSETBRK
+   TITLE = XRay Vision Set Active Breaks Screen
+
+   DEFINE PROCEDURE
+
+      NAME = xray_break
+      DEFINITION = <<<
+      PROCEDURE xray_break (cmd_in IN VARCHAR2,
+                            bp_in IN VARCHAR2 := NULL)
+      IS
+           num1 NUMBER; num2 NUMBER; loc1 number;
+           bp_int VARCHAR2(60) := UPPER(bp_in);
+      BEGIN
+         IF cmd_in = 'RANGE'
+         THEN
+            IF bp_int IS NULL
+            THEN
+               ERASE ('GLOBAL.xray_bp_lo');
+               ERASE ('GLOBAL.xray_bp_hi');
+            ELSE
+               loc1 := INSTR (bp_int, '-');
+               IF loc1 = 0
+               THEN
+                  :GLOBAL.xray_bp_lo :=
+                       GREATEST (TO_NUMBER(:GLOBAL.xray_bp_min),
+                                 TO_NUMBER(bp_int));
+                  :GLOBAL.xray_bp_hi :=
+                       LEAST (TO_NUMBER(:GLOBAL.xray_bp_max),
+                              TO_NUMBER(bp_int));
+               ELSE
+                  num1 := LENGTH (bp_int);
+                  IF loc1 = 1 -- -N
+                  THEN
+                     :GLOBAL.xray_bp_lo := :GLOBAL.xray_bp_min;
+                     :GLOBAL.xray_bp_hi :=
+                       LEAST (TO_NUMBER(:GLOBAL.xray_bp_max),
+                              TO_NUMBER(SUBSTR(bp_int,2)));
+                  ELSIF loc1 = num1 -- N-
+                  THEN
+                     :GLOBAL.xray_bp_hi := :GLOBAL.xray_bp_max;
+                     :GLOBAL.xray_bp_lo :=
+                       GREATEST (TO_NUMBER(:GLOBAL.xray_bp_min),
+                                 TO_NUMBER(SUBSTR(bp_int,num1-1)));
+                  ELSE -- a true N-M
+                     :GLOBAL.xray_bp_lo :=
+                       GREATEST (TO_NUMBER(:GLOBAL.xray_bp_min),
+                                 TO_NUMBER(SUBSTR(bp_int,1,loc1-1)));
+                     :GLOBAL.xray_bp_hi :=
+                       LEAST (TO_NUMBER(:GLOBAL.xray_bp_max),
+                              TO_NUMBER(SUBSTR(bp_int,loc1+1)));
+                  END IF;
+               END IF;
+            END IF;
+         END IF;
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = old_range_split
+      DEFINITION = <<<
+      PROCEDURE old_range_split(range_in IN VARCHAR2,
+                            start_out IN OUT VARCHAR2,
+                            end_out IN OUT VARCHAR2,
+                            delim_in IN VARCHAR2 := '-')
+      IS
+              loc1 NUMBER := INSTR (range_in,delim_in);
+              num1 NUMBER := LENGTH (range_in);
+      /*
+      || Simplify matters: format MUST be N-M.
+      */
+      BEGIN
+      IF range_in IS NOT NULL
+      THEN
+         IF loc1 = 0
+         THEN
+            start_out := range_in;
+            end_out   := range_in;
+         --
+         ELSIF loc1 = 1 OR loc1 = num1
+         THEN
+            MESSAGE (' Please enter fully defined range in form N-M.');
+            RAISE FORM_TRIGGER_FAILURE;
+         --
+         ELSE
+            start_out := SUBSTR(range_in,1,loc1-1);
+            end_out   := SUBSTR(range_in,loc1+1);
+         END IF;
+         BEGIN
+            loc1 := TO_NUMBER (start_out);
+            num1 := TO_NUMBER (end_out);
+         EXCEPTION WHEN OTHERS THEN
+            MESSAGE (' Please enter numeric values for range.');
+            RAISE FORM_TRIGGER_FAILURE;
+         END;
+         IF loc1 < TO_NUMBER (:GLOBAL.xray_bp_min) OR
+            num1 > TO_NUMBER (:GLOBAL.xray_bp_max)
+         THEN
+            MESSAGE (' Please enter range between 1 and 99999.');
+            RAISE FORM_TRIGGER_FAILURE;
+         --
+         ELSIF loc1 > num1
+         THEN
+            MESSAGE (' Start of range must be less than end of range.');
+            RAISE FORM_TRIGGER_FAILURE;
+         ELSE
+            start_out := TO_CHAR(loc1);
+            end_out   := TO_CHAR(num1);
+         END IF;
+      END IF;
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = validate_block
+      DEFINITION = <<<
+      PROCEDURE validate_block (form_in IN CHAR, block_in IN OUT CHAR)
+      IS
+      CURSOR block_cur IS
+      SELECT UPPER(blkname) blkname FROM form_blk
+       WHERE (blkapname = LOWER(form_in) OR blkapname = UPPER(form_in))
+         AND (blkname LIKE UPPER(block_in) || '%' OR
+              blkname LIKE LOWER(block_in) || '%')
+      ORDER BY UPPER(blkname);
+      block_name VARCHAR2(100);
+      BEGIN
+      IF block_in IS NOT NULL
+      THEN
+         OPEN block_cur; FETCH block_cur INTO block_name;
+         IF block_cur%FOUND THEN block_in := block_name;
+         ELSE MESSAGE
+              (' Warning: this block is not found in the specified form!');
+         END IF;
+         CLOSE block_cur;
+      END IF;
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = validate_field
+      DEFINITION = <<<
+      PROCEDURE validate_field (form_in IN CHAR, block_in IN CHAR,
+                                field_in IN OUT CHAR)
+      IS
+      CURSOR field_cur IS
+      SELECT UPPER(fldname) fldname FROM form_fld
+       WHERE (fldapname = LOWER(form_in) OR fldapname = UPPER(form_in))
+         AND (fldblk = LOWER(block_in) OR fldblk = UPPER(block_in))
+         AND (fldname LIKE UPPER(field_in) || '%' OR
+              fldname LIKE LOWER(field_in) || '%')
+      ORDER BY UPPER(fldname);
+      field_name VARCHAR2(100);
+      BEGIN
+      IF field_in IS NOT NULL
+      THEN
+         OPEN field_cur; FETCH field_cur INTO field_name;
+         IF field_cur%FOUND THEN field_in := field_name;
+         ELSE
+            MESSAGE (' Warning: this field is not found' ||
+                     ' in the specified form/block!');
+         END IF;
+         CLOSE field_cur;
+      END IF;
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = validate_form
+      DEFINITION = <<<
+      PROCEDURE validate_form (form_in IN OUT CHAR)
+      IS
+      CURSOR form_cur IS
+      SELECT appname FROM form_app
+       WHERE (appname LIKE form_in || '%' OR
+              appname LIKE UPPER(form_in) || '%' OR
+              appname LIKE LOWER(form_in) || '%')
+      ORDER BY UPPER(appname);
+      form_name VARCHAR2(100);
+      BEGIN
+      IF form_in IS NOT NULL
+      THEN
+         OPEN form_cur; FETCH form_cur INTO form_name;
+         IF form_cur%FOUND THEN form_in := form_name;
+         ELSE
+            MESSAGE (' Warning: this form is not found in the database!');
+         END IF;
+         CLOSE form_cur;
+      END IF;
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = ff_bp
+      DEFINITION = <<<
+      PROCEDURE ff_bp (fld_in IN VARCHAR2,
+                       name_out IN OUT VARCHAR2,
+                       desc_out IN OUT VARCHAR2,
+                       range_out IN OUT VARCHAR2,
+                       parent_out IN OUT VARCHAR2,
+                       object_out IN OUT VARCHAR2)
+      is
+         msg VARCHAR2(80);
+         nogo exception;
+         value_in VARCHAR2(255) := NAME_IN(fld_in);
+      begin
+         IF value_in IS NOT NULL
+         then
+         declare
+            cursor bp_cur is
+               select bp_abbrev, bp_desc, bp_range, bp_parent, bp_name
+                 from xv_breakpoints
+                where bp_abbrev like value_in || '%';
+            bp_rec bp_cur%rowtype;
+            temp_rec bp_cur%rowtype;
+         begin
+            open bp_cur; fetch bp_cur into bp_rec;
+            IF bp_cur%notfound
+            then
+               close bp_cur;
+               msg :=
+       ' No match for BreakPoint. Press LOV to see registered values.';
+               raise nogo;
+            else
+               fetch bp_cur into temp_rec;
+               IF bp_cur%notfound
+               THEN
+                  name_out   := bp_rec.bp_abbrev;
+                  range_out  := bp_rec.bp_range;
+                  parent_out := bp_rec.bp_parent;
+                  desc_out   := bp_rec.bp_desc;
+                  object_out := bp_rec.bp_name;
+               else
+                  close bp_cur;
+                  msg :=
+      ' More than one BreakPoint matches criteria. Use LOV to see choice';
+                  raise nogo;
+               END IF;
+            END IF;
+            close bp_cur;
+         end;
+         END IF;
+      exception
+         when nogo then
+            MESSAGE (msg);
+            raise form_trigger_failure;
+      end;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = range_paste
+      DEFINITION = <<<
+      PROCEDURE range_paste (start_in IN VARCHAR2,
+                           end_in IN VARCHAR2,
+                           range_out IN OUT VARCHAR2,
+                           use_limits_in IN BOOLEAN := FALSE)
+      IS
+      BEGIN
+         IF   start_in IS NULL and end_in IS NULL AND
+              NOT use_limits_in
+         THEN range_out := '-';
+         --
+         ELSIF start_in IS NULL and end_in IS NULL AND
+               use_limits_in
+         THEN range_out := :GLOBAL.xray_bp_min||'-'||:GLOBAL.xray_bp_max;
+         --
+         ELSIF start_in IS NULL AND NOT use_limits_in
+         THEN  range_out := '-'||end_in;
+         --
+         ELSIF start_in IS NULL AND use_limits_in
+         THEN  range_out := :GLOBAL.xray_bp_min||'-'||end_in;
+         --
+         ELSIF end_in IS NULL AND NOT use_limits_in
+         THEN  range_out := start_in||'-';
+         --
+         ELSIF end_in IS NULL AND use_limits_in
+         THEN  range_out := start_in||'-'||:GLOBAL.xray_bp_max;
+         --
+         ELSE  range_out := start_in||'-'||end_in;
+         END IF;
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = range_split
+      DEFINITION = <<<
+      PROCEDURE range_split(range_in IN VARCHAR2,
+                            start_out IN OUT VARCHAR2,
+                            end_out IN OUT VARCHAR2,
+                            delim_in IN VARCHAR2 := '-')
+      IS
+              loc1 NUMBER := INSTR (range_in,delim_in);
+              num1 NUMBER := LENGTH (range_in);
+      /*
+      || Simplify matters: format MUST be N-M.
+      */
+      BEGIN
+      IF range_in IS NOT NULL
+      THEN
+         IF loc1 = 0
+         THEN
+            start_out := range_in;
+            end_out   := range_in;
+         --
+         ELSIF loc1 = 1 OR loc1 = num1
+         THEN
+            MESSAGE (' Please enter fully defined range in form N-M.');
+            RAISE FORM_TRIGGER_FAILURE;
+         --
+         ELSE
+            start_out := SUBSTR(range_in,1,loc1-1);
+            end_out   := SUBSTR(range_in,loc1+1);
+         END IF;
+         BEGIN
+            loc1 := TO_NUMBER (start_out);
+            num1 := TO_NUMBER (end_out);
+         EXCEPTION WHEN OTHERS THEN
+            MESSAGE (' Please enter numeric values for range.');
+            RAISE FORM_TRIGGER_FAILURE;
+         END;
+         IF loc1 < TO_NUMBER (:GLOBAL.xray_bp_min) OR
+            num1 > TO_NUMBER (:GLOBAL.xray_bp_max)
+         THEN
+            MESSAGE (' Please enter range between 1 and 99999.');
+            RAISE FORM_TRIGGER_FAILURE;
+         --
+         ELSIF loc1 > num1
+         THEN
+            MESSAGE (' Start of range must be less than end of range.');
+            RAISE FORM_TRIGGER_FAILURE;
+         ELSE
+            start_out := TO_CHAR(loc1);
+            end_out   := TO_CHAR(num1);
+         END IF;
+      END IF;
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = set_breakpoints
+      DEFINITION = <<<
+      PROCEDURE set_breakpoints (action_in IN VARCHAR2,
+                                 range_start_in in NUMBER := NULL,
+                                 range_end_in in NUMBER := NULL)
+      IS
+         ctr NUMBER := 1; loc1 NUMBER; loc2 NUMBER;
+         bp_list VARCHAR2(255);
+         starting_field VARCHAR2(80) := 'SET_BREAKS.XRAY_BP_ALL';
+         fname VARCHAR2(80);
+         --
+         FUNCTION combined_location RETURN CHAR
+         IS
+         BEGIN
+            RETURN (:active_locations.form_name || '.' ||
+                    :active_locations.block_name || '.' ||
+                    :active_locations.field_name);
+         END;
+         --
+      BEGIN
+      fname := starting_field;
+      IF action_in = 'SET'
+      THEN
+         -- The user-named levels.
+         xv_list_mgr ('xray_bp_abbrevs', 'CLR');
+         GO_BLOCK ('active_levels');
+         IF :active_levels.bp_abbrev IS NOT NULL OR :SYSTEM.TRIGGER_RECORD > 1
+         THEN
+            :GLOBAL.xray_break := 'ON';
+            GO_RECORD (1);
+            WHILE :active_levels.bp_abbrev IS NOT NULL
+            LOOP
+               xv_list_mgr ('xray_bp_abbrevs', 'ADD',
+                           :active_levels.bp_abbrev || '|' ||
+                           :active_levels.bp_parent || '|' ||
+                           :active_levels.bp_range);
+               DOWN;
+            END LOOP;
+         END IF;
+         -- The objects
+         xv_list_mgr ('xray_bp_objects', 'CLR');
+         GO_BLOCK ('active_objects');
+         IF :active_objects.object_name IS NOT NULL OR
+            :SYSTEM.TRIGGER_RECORD > 1
+         THEN
+            :GLOBAL.xray_break := 'ON';
+            GO_RECORD (1);
+            WHILE :active_objects.object_name IS NOT NULL
+            LOOP
+               xv_list_mgr ('xray_bp_objects', 'ADD',
+                            :active_objects.object_name);
+               DOWN;
+            END LOOP;
+         END IF;
+         -- The locations
+         xv_list_mgr ('xray_bp_locations', 'CLR');
+         GO_BLOCK ('active_locations');
+         IF combined_location != '..' OR :SYSTEM.TRIGGER_RECORD > 1
+         THEN
+            :GLOBAL.xray_break := 'ON';
+            GO_RECORD (1);
+            WHILE combined_location != '..'
+            LOOP
+               xv_list_mgr ('xray_bp_locations', 'ADD', combined_location);
+               DOWN;
+            END LOOP;
+         END IF;
+         -- The quickset values.
+         WHILE fname IS NOT NULL AND fname != 'SET_BREAKS.'
+         LOOP
+            IF NAME_IN (fname) = 'X'
+            THEN COPY ('ON', 'GLOBAL.'||SUBSTR(fname, 12));
+                 :GLOBAL.xray_break := 'ON';
+            ELSE COPY ('OFF', 'GLOBAL.'||SUBSTR(fname, 12));
+            END IF;
+            fname := 'SET_BREAKS.' || FIELD_CHARACTERISTIC (fname, NEXTFIELD);
+         END LOOP;
+         -- The numeric range
+         xray_break ('RANGE', :active_range.breakrange);
+      --
+      ELSIF action_in = 'DISPLAY'
+      THEN
+         -- The user-named levels
+         GO_BLOCK ('active_levels'); CLEAR_BLOCK (NO_VALIDATE);
+         xv_list_mgr ('xray_bp_abbrevs', 'DEFVAL');
+         ctr := 1;
+         xv_list_get ('xray_bp_abbrevs', ctr, bp_list);
+         WHILE bp_list IS NOT NULL
+         LOOP
+            loc1 := INSTR(bp_list,'|',1,1);
+            :active_levels.bp_abbrev := SUBSTR (bp_list,1,loc1-1);
+            loc1 := INSTR(bp_list,'|',1,2);
+            :active_levels.bp_parent := SUBSTR (bp_list,loc1+1,loc2-loc1-1);
+            :active_levels.bp_range := SUBSTR (bp_list,loc2+1);
+            DOWN;
+            ctr := ctr + 1;
+            xv_list_get ('xray_bp_abbrevs', ctr, bp_list);
+         END LOOP;
+         IF ctr > 1 THEN GO_RECORD (1); END IF;
+         -- The locations
+         GO_BLOCK ('active_locations'); CLEAR_BLOCK (NO_VALIDATE);
+         xv_list_mgr ('xray_bp_locations', 'DEFVAL');
+         ctr := 1;
+         xv_list_get ('xray_bp_locations', ctr, bp_list);
+         WHILE bp_list IS NOT NULL
+         LOOP
+            loc1 := INSTR (bp_list, '.', 1, 1);
+            loc2 := INSTR (bp_list, '.', 1, 2);
+            :active_locations.form_name := SUBSTR (bp_list, 1, loc1-1);
+            :active_locations.block_name :=
+                  SUBSTR (bp_list, loc1+1, loc2-loc1-1);
+            :active_locations.field_name := SUBSTR (bp_list, loc2+1);
+            DOWN;
+            ctr := ctr + 1;
+            xv_list_get ('xray_bp_locations', ctr, bp_list);
+         END LOOP;
+         IF ctr > 1 THEN GO_RECORD (1); END IF;
+         -- The objects
+         GO_BLOCK ('active_objects'); CLEAR_BLOCK (NO_VALIDATE);
+         xv_list_mgr ('xray_bp_objects', 'DEFVAL');
+         ctr := 1;
+         xv_list_get ('xray_bp_objects', ctr, bp_list);
+         WHILE bp_list IS NOT NULL
+         LOOP
+            loc1 := INSTR (bp_list, '-');
+            IF loc1 > 0
+            THEN :active_objects.object_type := 'T';
+            ELSE :active_objects.object_type := 'P';
+            END IF;
+            :active_objects.object_name := bp_list;
+            DOWN;
+            ctr := ctr + 1;
+            xv_list_get ('xray_bp_objects', ctr, bp_list);
+         END LOOP;
+         IF ctr > 1 THEN GO_RECORD (1); END IF;
+      --
+         WHILE fname IS NOT NULL AND fname != 'SET_BREAKS.'
+         LOOP
+            xray_default (SUBSTR(fname,12));
+            IF NAME_IN ('GLOBAL.'||SUBSTR(fname,12)) = 'OFF'
+            THEN COPY (NULL, fname);
+            ELSE COPY ('X', fname);
+            END IF;
+            fname := 'SET_BREAKS.' || FIELD_CHARACTERISTIC (fname, NEXTFIELD);
+         END LOOP;
+         -- The numeric range.
+         xray_default ('xray_bp_lo');
+         xray_default ('xray_bp_hi');
+         IF :GLOBAL.xray_bp_lo IS NOT NULL
+         THEN :active_range.breakrange :=
+                  :GLOBAL.xray_bp_lo || '-' || :GLOBAL.xray_bp_hi;
+         END IF;
+         GO_FIELD (starting_field);
+      END IF;
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = xray_default
+      DEFINITION = <<<
+      PROCEDURE xray_default (global_in IN VARCHAR2)
+      IS
+         defval VARCHAR2(255) := 'OFF';
+         global_int VARCHAR2(80) := UPPER (global_in);
+      BEGIN
+         IF    global_int = 'XRAY_LOCATION' THEN  defval := '';
+         --
+         ELSIF global_int = 'XRAY_BP_LO' THEN  defval := NULL;
+         --
+         ELSIF global_int = 'XRAY_BP_HI' THEN  defval := NULL;
+         --
+         ELSIF global_int = 'XRAY_BREAKSKIP' THEN  defval := '0';
+         --
+         ELSIF global_int = 'XRAY_NUMSKIPS' THEN  defval := '0';
+         --
+         ELSIF global_int = 'XRAY_BREAKCONFIRM' THEN  defval := '10';
+         --
+         ELSIF global_int = 'XRAY_NUMCONFIRMS' THEN  defval := '0';
+         --
+         ELSIF global_int = 'XRAY_BP_MIN' THEN  defval := '1';
+         --
+         ELSIF global_int = 'XRAY_BP_MAX' THEN  defval := '99999';
+         --
+         ELSIF global_int = 'XRAY_CNDTL_BOX' THEN  defval := 'ON';
+         --
+         ELSIF global_int = 'XRAY_MATCHACTIVE' THEN  defval := 'ON';
+         END IF;
+         DEFAULT_VALUE (defval, 'GLOBAL.'||global_in);
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = xv_list_get
+      DEFINITION = <<<
+      PROCEDURE xv_list_get (list_in IN CHAR,
+                          count_out IN OUT NUMBER,
+                          value_out IN OUT CHAR)
+      IS
+         list_int VARCHAR2(80) := 'GLOBAL.xvl_'||list_in;
+         value_int VARCHAR2(260) := UPPER (value_out);
+         list_cur VARCHAR2(80) := NULL;
+         --
+         get_count BOOLEAN := value_out IS NOT NULL;
+         get_value BOOLEAN := count_out IS NOT NULL;
+         --
+         put_value BOOLEAN := count_out < 0;
+         count_int NUMBER  := ABS (count_out);
+         lm_length NUMBER := 0;
+         num1 NUMBER := 0;
+         char1 VARCHAR2(255) := NULL;
+         still_no_match BOOLEAN := TRUE;
+         xv_defval VARCHAR2(20) := '*X*V*UNDEFINED*V*X*';
+         --
+      BEGIN
+      DEFAULT_VALUE ('255', 'GLOBAL.lm_list_length');
+      lm_length := TO_NUMBER(:GLOBAL.lm_list_length);
+      IF NOT get_count AND NOT get_value
+      THEN
+         NULL;
+      --
+      ELSIF get_value AND count_out = 0
+      THEN
+         value_out := NULL;
+      --
+      ELSIF get_value
+      THEN
+         list_cur := list_int || '_' || TO_CHAR(count_int);
+         DEFAULT_VALUE (xv_defval, list_cur);
+         IF NAME_IN (list_cur) = xv_defval
+         THEN
+            ERASE (list_cur);
+            value_out := NULL;
+         --
+         ELSIF put_value
+         THEN
+            COPY (value_out, list_cur);
+         --
+         ELSE
+            value_out := NAME_IN (list_cur);
+         END IF;
+      --
+      ELSIF get_count
+      THEN
+         /*
+         || Loop through the list and find a match.
+         */
+         WHILE still_no_match
+         LOOP
+            num1 := num1 + 1;
+            list_cur := list_int||'_'||TO_CHAR(num1);
+            DEFAULT_VALUE (xv_defval, list_cur);
+            char1 := NAME_IN (list_cur);
+            EXIT WHEN char1 = xv_defval;
+            still_no_match := char1 != value_int;
+         END LOOP;
+         IF still_no_match
+         THEN
+            ERASE (list_cur);
+            count_out := 0;
+         ELSE
+            count_out := num1;
+         END IF;
+      END IF;
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = xv_list_mgr
+      DEFINITION = <<<
+      PROCEDURE xv_list_mgr (list_in IN CHAR,
+                          cmd_in IN CHAR,
+                          value_in IN CHAR := NULL,
+                          dup_element_in IN CHAR := 'DUP')
+         IS
+         cmd_int VARCHAR2(20) := UPPER(cmd_in);
+         list_int VARCHAR2(80) := 'GLOBAL.xvl_'||list_in;
+         list_len VARCHAR2(80) := 'GLOBAL.xvll_'||list_in;
+         list_cur VARCHAR2(80) := NULL;
+         list_prev VARCHAR2(80) := NULL;
+         --
+         lm_length NUMBER;
+         num1 NUMBER(5);
+         char1 VARCHAR2(255);
+         shift_down BOOLEAN := FALSE;
+         --
+         BEGIN
+         DEFAULT_VALUE ('0', list_len);
+         num1 := TO_NUMBER (NAME_IN (list_len));
+         IF cmd_int = 'ADD'
+         THEN
+            IF num1 = 0
+            THEN
+               COPY ('1', list_len);
+               COPY (value_in, list_int||'_1');
+            ELSE
+               COPY (TO_CHAR (num1 + 1), list_len);
+               COPY (value_in, list_int || '_' || TO_CHAR (num1 + 1));
+            END IF;
+         --
+         ELSIF cmd_int IN ('REML', 'REMF', 'REMALL')
+         THEN
+            ERASE (list_len);
+            MESSAGE (' List Mgr action '||cmd_int||
+                     ' not currently supported.');
+         --
+         ELSIF cmd_int = 'REM'
+         THEN
+            IF num1 = 0
+            THEN
+               ERASE (list_len);
+            ELSE
+               /*
+               || Loop through all elements of the list. When a match
+               || is found shift down all the other elements of the list.
+               */
+               FOR i IN 1..num1
+               LOOP
+                  list_cur := list_int || '_' || TO_CHAR(i);
+                  char1 := NAME_IN (list_cur);
+                  IF shift_down
+                  THEN
+                     COPY (char1, list_prev);
+                  ELSE
+                     shift_down := char1 = value_in;
+                  END IF;
+                  list_prev := list_cur;
+               END LOOP;
+            END IF;
+         --
+         ELSIF cmd_int = 'CLR'
+         THEN
+            IF num1 > 0
+            THEN
+               FOR i IN 1..num1
+               LOOP
+                  ERASE (list_int||'_'||TO_CHAR(i));
+               END LOOP;
+            END IF;
+            ERASE (list_len);
+         --
+         ELSIF cmd_int = 'INIT'
+         THEN
+            xv_list_mgr (list_int, 'CLR');
+            xv_list_mgr (list_int, 'ADD', value_in);
+         --
+         ELSIF cmd_int = 'DEFVAL'
+         THEN
+            DEFAULT_VALUE (NULL, list_int||'_1');
+         END IF;
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE TRIGGER
+
+      NAME = KEY-COMMIT
+      TRIGGER_TYPE = V3
+      DESCRIPTION = Set Breakpoints
+      TEXT = <<<
+      set_breakpoints ('SET');
+      EXIT_FORM;
+      >>>
+
+   ENDDEFINE TRIGGER
+
+   DEFINE TRIGGER
+
+      NAME = KEY-EXIT
+      TRIGGER_TYPE = V3
+      DESCRIPTION = Cancel Set Breaks
+      TEXT = <<<
+      EXIT_FORM;
+      >>>
+
+   ENDDEFINE TRIGGER
+
+   DEFINE TRIGGER
+
+      NAME = KEY-LISTVAL
+      TRIGGER_TYPE = V3
+      DESCRIPTION = List of Values
+      TEXT = <<<
+      DECLARE currval VARCHAR2(80) := :SYSTEM.CURSOR_VALUE;
+              currfld VARCHAR2(80) := :SYSTEM.CURSOR_FIELD;
+              newval  VARCHAR2(80);
+      BEGIN
+         LIST_VALUES;
+         newval := :SYSTEM.CURSOR_VALUE;
+         IF currval != newval OR
+            (currval IS NULL AND newval IS NOT NULL) OR
+            (currval IS NOT NULL AND newval IS NULL)
+         THEN
+            IF currfld IN ('ACTIVE_LOCATIONS.FORM_NAME',
+                           'ACTIVE_LOCATIONS.BLOCK_NAME')
+            THEN NEXT_FIELD;
+            ELSE DOWN;
+            END IF;
+         END IF;
+      END;
+      >>>
+
+   ENDDEFINE TRIGGER
+
+   DEFINE TRIGGER
+
+      NAME = KEY-NXTBLK
+      TRIGGER_TYPE = V3
+      DESCRIPTION = Next Screen
+      TEXT = <<<
+      NEXT_BLOCK;
+      >>>
+
+   ENDDEFINE TRIGGER
+
+   DEFINE TRIGGER
+
+      NAME = KEY-PRVBLK
+      TRIGGER_TYPE = V3
+      DESCRIPTION = Previous Screen
+      TEXT = <<<
+      PREVIOUS_BLOCK;
+      >>>
+
+   ENDDEFINE TRIGGER
+
+   DEFINE TRIGGER
+
+      NAME = KEY-STARTUP
+      TRIGGER_TYPE = V3
+      TEXT = <<<
+      set_breakpoints ('DISPLAY');
+      GO_BLOCK ('set_breaks');
+      >>>
+
+   ENDDEFINE TRIGGER
+
+   DEFINE BLOCK
+
+      NAME = set_breaks
+      ROWS_DISPLAYED = 1
+      BASE_LINE = 1
+      LINES_PER_ROW = 0
+      ARRAY_SIZE = 0
+
+      DEFINE TRIGGER
+
+         NAME = POST-FIELD
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         DECLARE
+            currfld VARCHAR2(80) := :SYSTEM.CURSOR_FIELD;
+            currval VARCHAR2(10) := :SYSTEM.CURSOR_VALUE;
+            starting_field VARCHAR2(80) := 'SET_BREAKS.XRAY_BP_ALL';
+            fname VARCHAR2(80);
+         BEGIN
+         IF currval IS NOT NULL AND
+            currfld LIKE 'SET_BREAKS.XRAY_%'
+         THEN
+            COPY ('X', currfld);
+         END IF;
+         END;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-DOWN
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Down
+         TEXT = <<<
+         NEXT_FIELD;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-NXTFLD
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Down
+         TEXT = <<<
+         NEXT_FIELD;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-PRVFLD
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Up
+         TEXT = <<<
+         PREVIOUS_FIELD;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-UP
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Up
+         TEXT = <<<
+         PREVIOUS_FIELD;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE FIELD
+
+         NAME = xray_bp_all
+         DATATYPE = CHAR
+         LENGTH = 1
+         DISPLAY_LENGTH = 1
+         QUERY_LENGTH = 1
+         PAGE = 1
+         LINE = 5
+         COLUMN = 6
+         HELP = % Mark to activate ALL breakpoints; blank activates only specified break levels.
+         FIXED_LENGTH = ON
+         AUTOSKIP = ON
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+         DEFINE TRIGGER
+
+            NAME = ON-NEW-FIELD-INSTANCE
+            TRIGGER_TYPE = V3
+            TEXT = <<<
+            :set_breaks.last_value := :SYSTEM.CURSOR_VALUE;
+            >>>
+
+         ENDDEFINE TRIGGER
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = xray_break_on_procs
+         DATATYPE = CHAR
+         LENGTH = 1
+         DISPLAY_LENGTH = 1
+         QUERY_LENGTH = 1
+         PAGE = 1
+         LINE = 6
+         COLUMN = 6
+         HELP = % Mark to activate the PROC break level, which will break after each BEGIN.
+         FIXED_LENGTH = ON
+         AUTOSKIP = ON
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+         DEFINE TRIGGER
+
+            NAME = ON-NEW-FIELD-INSTANCE
+            TRIGGER_TYPE = V3
+            TEXT = <<<
+            DECLARE
+               currfld VARCHAR2(80) := :SYSTEM.CURSOR_FIELD;
+               currval VARCHAR2(10) := :SYSTEM.CURSOR_VALUE;
+               fname VARCHAR2(80);
+            BEGIN
+            IF :set_breaks.last_value IS NULL AND :set_breaks.xray_bp_all = 'X'
+            THEN
+               fname := currfld;
+               WHILE fname IS NOT NULL AND fname LIKE 'SET_BREAKS.XRAY_%'
+               LOOP
+                  COPY ('X', fname);
+                  fname := 'SET_BREAKS.' ||
+                                 FIELD_CHARACTERISTIC (fname, NEXTFIELD);
+               END LOOP;
+            END IF;
+            END;
+            >>>
+
+         ENDDEFINE TRIGGER
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = xray_break_on_trigs
+         DATATYPE = CHAR
+         LENGTH = 1
+         DISPLAY_LENGTH = 1
+         QUERY_LENGTH = 1
+         PAGE = 1
+         LINE = 7
+         COLUMN = 6
+         HELP = % Mark to activate the TRIG break level, located at the first line of triggers.
+         FIXED_LENGTH = ON
+         AUTOSKIP = ON
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = xray_break_on_copy
+         DATATYPE = CHAR
+         LENGTH = 1
+         DISPLAY_LENGTH = 1
+         QUERY_LENGTH = 1
+         PAGE = 1
+         LINE = 8
+         COLUMN = 6
+         HELP = % Mark to activate calls to COPY as breakpoints; blank to deactivate COPY break.
+         FIXED_LENGTH = ON
+         AUTOSKIP = ON
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = xray_break_on_defval
+         DATATYPE = CHAR
+         LENGTH = 1
+         DISPLAY_LENGTH = 1
+         QUERY_LENGTH = 1
+         PAGE = 1
+         LINE = 9
+         COLUMN = 6
+         HELP = % Mark to activate calls to DEFAULT_VALUES as breakpoints; blank to deactivate.
+         FIXED_LENGTH = ON
+         AUTOSKIP = ON
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = xray_break_on_start
+         DATATYPE = CHAR
+         LENGTH = 1
+         DISPLAY_LENGTH = 1
+         QUERY_LENGTH = 1
+         PAGE = 1
+         LINE = 10
+         COLUMN = 6
+         HELP = % Mark to activate the START break level; blank de-activates START.
+         FIXED_LENGTH = ON
+         AUTOSKIP = ON
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = xray_break_on_end
+         DATATYPE = CHAR
+         LENGTH = 1
+         DISPLAY_LENGTH = 1
+         QUERY_LENGTH = 1
+         PAGE = 1
+         LINE = 11
+         COLUMN = 6
+         HELP = % Mark to activate the END break level; blank de-activates END.
+         FIXED_LENGTH = ON
+         AUTOSKIP = ON
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = last_value
+         DATATYPE = CHAR
+         LENGTH = 20
+         DISPLAY_LENGTH = 1
+         QUERY_LENGTH = 0
+         DISPLAYED = OFF
+         PAGE = 0
+         LINE = 1
+         COLUMN = 1
+         EDIT_WORD_WRAP = OFF
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+   ENDDEFINE BLOCK
+
+   DEFINE BLOCK
+
+      NAME = active_locations
+      ROWS_DISPLAYED = 6
+      BASE_LINE = 6
+      LINES_PER_ROW = 1
+      ARRAY_SIZE = 0
+      ORDERING = <<<
+      form_name, block_name, field_name
+      >>>
+
+      DEFINE TRIGGER
+
+         NAME = KEY-NXTFLD
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Next Field
+         TEXT = <<<
+         IF :SYSTEM.TRIGGER_FIELD = 'ACTIVE_LOCATIONS.FIELD_NAME'
+         THEN DOWN;
+         ELSE NEXT_FIELD;
+         END IF;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-NXTSET
+         TRIGGER_TYPE = V3
+         DESCRIPTION = Current Location
+         TEXT = <<<
+         :active_locations.form_name := :GLOBAL.system_current_form;
+         :active_locations.block_name := :GLOBAL.system_cursor_block;
+         :active_locations.field_name :=
+                SUBSTR (:GLOBAL.system_cursor_field,
+                        INSTR (:GLOBAL.system_cursor_field, '.')+1);
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE FIELD
+
+         NAME = form_name
+         DATATYPE = CHAR
+         LENGTH = 30
+         DISPLAY_LENGTH = 13
+         QUERY_LENGTH = 0
+         PAGE = 1
+         LINE = 1
+         COLUMN = 38
+         HELP = % Enter name of form. Press [List] to select from forms in database.
+         LOV_TEXT = <<<
+         SELECT UPPER(appname)
+           INTO :active_locations.form_name
+           FROM form_app
+         ORDER BY appname
+         >>>
+         LOV_TITLE = Select Form
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+         DEFINE TRIGGER
+
+            NAME = ON-VALIDATE-FIELD
+            TRIGGER_TYPE = V3
+            TEXT = <<<
+            validate_form (:active_locations.form_name);
+            >>>
+
+         ENDDEFINE TRIGGER
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = block_name
+         DATATYPE = CHAR
+         LENGTH = 30
+         DISPLAY_LENGTH = 13
+         QUERY_LENGTH = 0
+         PAGE = 1
+         LINE = 1
+         COLUMN = 52
+         HELP = % Enter name of block. Press [List] to select from blocks in database.
+         LOV_TEXT = <<<
+         SELECT UPPER(blkname), UPPER(blkapname)
+           INTO :active_locations.block_name, :active_locations.form_name
+           FROM form_blk
+          WHERE (UPPER(blkapname) = :active_locations.form_name OR
+                 :active_locations.form_name IS NULL)
+         ORDER BY blkname, blkapname
+         >>>
+         LOV_TITLE = Select Block
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+         DEFINE TRIGGER
+
+            NAME = ON-VALIDATE-FIELD
+            TRIGGER_TYPE = V3
+            TEXT = <<<
+            validate_block (:active_locations.form_name,
+                            :active_locations.block_name);
+            >>>
+
+         ENDDEFINE TRIGGER
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = field_name
+         DATATYPE = CHAR
+         LENGTH = 30
+         DISPLAY_LENGTH = 13
+         QUERY_LENGTH = 0
+         PAGE = 1
+         LINE = 1
+         COLUMN = 66
+         HELP = % Enter name of field. Press [List] to select from fields in database.
+         LOV_TEXT = <<<
+         SELECT UPPER(fldname), UPPER(fldblk)
+           INTO :active_locations.field_name, :active_locations.block_name
+           FROM form_fld
+          WHERE  UPPER(fldapname) = :active_locations.form_name
+            AND (UPPER(fldblk) = :active_locations.block_name OR
+                :active_locations.block_name IS NULL)
+         ORDER BY fldname, fldblk
+         >>>
+         LOV_TITLE = Select Field
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+         DEFINE TRIGGER
+
+            NAME = ON-VALIDATE-FIELD
+            TRIGGER_TYPE = V3
+            TEXT = <<<
+            validate_field (:active_locations.form_name,
+                            :active_locations.block_name,
+                            :active_locations.field_name);
+            >>>
+
+         ENDDEFINE TRIGGER
+
+      ENDDEFINE FIELD
+
+   ENDDEFINE BLOCK
+
+   DEFINE BLOCK
+
+      NAME = active_objects
+      ROWS_DISPLAYED = 5
+      BASE_LINE = 15
+      LINES_PER_ROW = 1
+      ARRAY_SIZE = 0
+      ORDERING = <<<
+      object_name, block_name, field_name
+      >>>
+
+      DEFINE FIELD
+
+         NAME = object_type
+         DATATYPE = CHAR
+         LENGTH = 1
+         DISPLAY_LENGTH = 1
+         QUERY_LENGTH = 1
+         PAGE = 1
+         LINE = 1
+         COLUMN = 41
+         HELP = % Enter P for Procedure, T for Trigger.
+         AUTOSKIP = ON
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+         DEFINE TRIGGER
+
+            NAME = ON-VALIDATE-FIELD
+            TRIGGER_TYPE = V3
+            TEXT = <<<
+            IF :SYSTEM.CURSOR_VALUE NOT IN ('P', 'T')
+            THEN
+               MESSAGE (' Please enter "P" for Procedure or "T" for Trigger.');
+               RAISE FORM_TRIGGER_FAILURE;
+            END IF;
+            >>>
+
+         ENDDEFINE TRIGGER
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = object_name
+         DATATYPE = CHAR
+         LENGTH = 100
+         DISPLAY_LENGTH = 36
+         QUERY_LENGTH = 0
+         PAGE = 1
+         LINE = 1
+         COLUMN = 43
+         HELP = % Enter the name of the trigger or procedure, or press [List] to select object.
+         LOV_TEXT = <<<
+         SELECT DISTINCT UPPER(procname)
+           INTO :active_objects.object_name
+           FROM form_procedure
+          WHERE :active_objects.object_type = 'P'
+         UNION
+         SELECT DISTINCT UPPER(trgtype)
+           FROM form_trg
+          WHERE :active_objects.object_type = 'T'
+         >>>
+         LOV_TITLE = Select Object
+         AUTOHELP = ON
+         UPPERCASE = ON
+
+      ENDDEFINE FIELD
+
+   ENDDEFINE BLOCK
+
+   DEFINE BLOCK
+
+      NAME = active_levels
+      ROWS_DISPLAYED = 4
+      BASE_LINE = 14
+      LINES_PER_ROW = 1
+      ARRAY_SIZE = 0
+
+      DEFINE TRIGGER
+
+         NAME = KEY-NXTFLD
+         TRIGGER_TYPE = V3
+         DESCRIPTION = NEXT LINE
+         TEXT = <<<
+         DOWN;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-PRVFLD
+         TRIGGER_TYPE = V3
+         DESCRIPTION = PREVIOUS LINE
+         TEXT = <<<
+         UP;
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE FIELD
+
+         NAME = range_start
+         DATATYPE = CHAR
+         LENGTH = 30
+         DISPLAY_LENGTH = 1
+         QUERY_LENGTH = 0
+         DISPLAYED = OFF
+         PAGE = 0
+         LINE = 251
+         COLUMN = 1
+         EDIT_WORD_WRAP = OFF
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = range_end
+         DATATYPE = CHAR
+         LENGTH = 30
+         DISPLAY_LENGTH = 1
+         QUERY_LENGTH = 0
+         DISPLAYED = OFF
+         PAGE = 0
+         LINE = 251
+         COLUMN = 1
+         EDIT_WORD_WRAP = OFF
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = BP_RANGE
+         DATATYPE = CHAR
+         LENGTH = 20
+         DISPLAY_LENGTH = 9
+         QUERY_LENGTH = 0
+         BASE_TABLE = OFF
+         DISPLAYED = OFF
+         PAGE = 0
+         LINE = 249
+         COLUMN = 19
+         EDIT_WORD_WRAP = OFF
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = BP_PARENT
+         DATATYPE = CHAR
+         LENGTH = 10
+         DISPLAY_LENGTH = 10
+         QUERY_LENGTH = 10
+         BASE_TABLE = OFF
+         DISPLAYED = OFF
+         PAGE = 0
+         LINE = 249
+         COLUMN = 29
+         EDIT_WORD_WRAP = OFF
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = bp_desc
+         DATATYPE = CHAR
+         LENGTH = 100
+         DISPLAY_LENGTH = 20
+         QUERY_LENGTH = 0
+         DISPLAYED = OFF
+         PAGE = 0
+         LINE = 249
+         COLUMN = 40
+         EDIT_WORD_WRAP = OFF
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = BP_NAME
+         DATATYPE = CHAR
+         LENGTH = 100
+         DISPLAY_LENGTH = 20
+         QUERY_LENGTH = 0
+         DISPLAYED = OFF
+         PAGE = 0
+         LINE = 249
+         COLUMN = 40
+         EDIT_WORD_WRAP = OFF
+         ECHO = OFF
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = bp_abbrev
+         DATATYPE = CHAR
+         LENGTH = 10
+         DISPLAY_LENGTH = 10
+         QUERY_LENGTH = 0
+         PAGE = 1
+         LINE = 1
+         COLUMN = 3
+         HELP = % Enter break level you wish to add to the active list.
+         LOV_TEXT = <<<
+         SELECT bp_abbrev, bp_name || ' ' ||
+                         bp_range || ' ' || bp_desc
+           INTO :active_levels.bp_abbrev
+           FROM xv_breakpoints
+          ORDER BY bp_abbrev
+         >>>
+         LOV_TITLE = Select Named Break Level
+         LOV_X = 27
+         LOV_Y = 9
+         UPPERCASE = ON
+
+         DEFINE TRIGGER
+
+            NAME = ON-VALIDATE-FIELD
+            TRIGGER_TYPE = V3
+            TEXT = <<<
+            ff_bp ('active_levels.bp_abbrev', :active_levels.bp_abbrev,
+                   :active_levels.bp_desc,
+                   :active_levels.bp_range, :active_levels.bp_parent,
+                   :active_levels.bp_name);
+            :active_levels.display_info :=
+                NVL (:active_levels.bp_desc, :active_levels.bp_name);
+            >>>
+
+         ENDDEFINE TRIGGER
+
+      ENDDEFINE FIELD
+
+      DEFINE FIELD
+
+         NAME = display_info
+         DATATYPE = CHAR
+         LENGTH = 100
+         DISPLAY_LENGTH = 21
+         QUERY_LENGTH = 0
+         BASE_TABLE = OFF
+         PAGE = 1
+         LINE = 1
+         COLUMN = 14
+         INPUT = OFF
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+   ENDDEFINE BLOCK
+
+   DEFINE BLOCK
+
+      NAME = active_range
+      ROWS_DISPLAYED = 1
+      BASE_LINE = 1
+      LINES_PER_ROW = 0
+      ARRAY_SIZE = 0
+
+      DEFINE TRIGGER
+
+         NAME = KEY-DOWN
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         go_block ('set_breaks');
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-NXTFLD
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         GO_BLOCK ('set_breaks');
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-PRVFLD
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         GO_BLOCK ('active_levels');
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE TRIGGER
+
+         NAME = KEY-UP
+         TRIGGER_TYPE = V3
+         TEXT = <<<
+         go_block ('active_levels');
+         >>>
+
+      ENDDEFINE TRIGGER
+
+      DEFINE FIELD
+
+         NAME = breakrange
+         DATATYPE = CHAR
+         LENGTH = 18
+         DISPLAY_LENGTH = 18
+         QUERY_LENGTH = 18
+         PAGE = 1
+         LINE = 19
+         COLUMN = 17
+         HELP = % Enter the range in format 99999-99999 of active numeric break levels.
+
+         DEFINE TRIGGER
+
+            NAME = ON-VALIDATE-FIELD
+            TRIGGER_TYPE = V3
+            TEXT = <<<
+            DECLARE
+               lo CHAR(10); hi CHAR(10);
+            BEGIN
+               range_split (:active_range.breakrange, lo, hi);
+               IF lo = hi THEN
+                  :active_range.breakrange := lo || '-' || hi;
+               END IF;
+            END;
+            >>>
+
+         ENDDEFINE TRIGGER
+
+      ENDDEFINE FIELD
+
+   ENDDEFINE BLOCK
+
+
+   DEFINE SCREEN
+
+      DEFINE PAGE
+
+         PAGE = 1
+         POPUP = ON
+         DISSOLVE = ON
+         PAGE_XS = 0
+         PAGE_YS = 0
+         PAGE_PX0 = 0
+         PAGE_PY0 = 0
+         PAGE_PXS = 80
+         PAGE_PYS = 22
+         PAGE_SX0 = 1
+         PAGE_SY0 = 1
+         MODE = TEXT
+         LINE = 2
+         BOILER = <<<
+                             Activate Breakpoints for Testing
+         >>>
+         LINE = 4
+         BOILER = <<<
+            Quick Activation for:                    Breakpoints by Location
+                All Breakpoints.              Form          Block         Field
+                All Procedure BEGINs.
+                First line of all triggers.
+                All COPY packages.
+                All DEFAULT_VALUE packages.
+                Zap START calls.
+                Zap END calls.
+         >>>
+         LINE = 13
+         BOILER = <<<
+                User-Named Break Levels               Breakpoints by Object
+                                              Type Object
+         >>>
+         LINE = 19
+         BOILER = <<<
+           Numeric Range
+         >>>
+         LINE = 21
+         BOILER = <<<
+            [ACCEPT] = Activate                                       [EXIT] = Cancel
+         >>>
+         MODE = BOX
+         BOILER = <<<
+         p------------------------------------------------------------------------------q
+         |                                                                              |
+         (----------------------------------n-------------------------------------------)
+         |                                  |                                           |
+         |                                  |                                           |
+         |                                  |                                           |
+         |                                  |                                           |
+         |                                  |                                           |
+         |                                  |                                           |
+         |                                  |                                           |
+         |                                  |                                           |
+         (----------------------------------+-------------------------------------------)
+         |                                  |                                           |
+         |                                  |                                           |
+         |                                  |                                           |
+         |                                  |                                           |
+         |                                  |                                           |
+         (----------------------------------)                                           |
+         |                                  |                                           |
+         (----------------------------------u-------------------------------------------)
+         |                                                                              |
+         b------------------------------------------------------------------------------d
+         >>>
+
+      ENDDEFINE PAGE
+
+   ENDDEFINE SCREEN
+
+ENDDEFINE FORM

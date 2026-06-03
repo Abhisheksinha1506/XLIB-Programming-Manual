@@ -1,0 +1,80 @@
+// This example is from the book _Java Threads_ by Scott Oaks and Henry Wong. 
+// Written by Scott Oaks and Henry Wong.
+// Copyright (c) 1997 O'Reilly & Associates.
+// You may study, use, modify, and distribute this example for any purpose.
+// This example is provided WITHOUT WARRANTY either expressed or implied.
+
+// Sample CPUScheduler -- Chapter 6, p. 149.  This CPUScheduler is fully
+// functional and is the most commonly used CPUScheduler; see also
+// CPUScheduler.java.1 and CPUScheduler.java.3
+
+public class CPUScheduler extends Thread {
+    private CircularList threads;
+    private Thread current;
+    private int timeslice;
+    private static boolean initialized = false;
+    private boolean needThreads;
+
+    private static synchronized boolean isInitialized() {
+        if (initialized)
+            return true;
+        initialized = true;
+        return false;
+    }
+
+    public CPUScheduler(int t) {
+        if (isInitialized())
+            throw new SecurityException("Already initialized");
+        threads = new CircularList();
+        timeslice = t;
+        setDaemon(true);
+    }
+
+    public synchronized void addThread(Thread t) {
+        t.setPriority(2);
+        threads.insert(t);
+        if (needThreads) {
+            needThreads = false;
+            notify();
+        }
+    }
+
+    public void removeThread(Thread t) {
+        threads.delete(t);
+        synchronized(this) {
+            if (t == current)
+                current = null;
+        }
+    }
+
+    public synchronized void run() {
+        setPriority(6);
+        while (true) {
+            current = (Thread) threads.getNext();
+            while (current == null) {
+                needThreads = true;
+                try {
+                    wait();
+                } catch (Exception e) {}
+                current = (Thread) threads.getNext();
+            }
+            try {
+                current.setPriority(4);
+            } catch (Exception e) {
+                removeThread(current);
+                continue;
+            }
+            try {
+                sleep(timeslice);
+            } catch (InterruptedException ie) {};
+            if (current != null) {
+                try {
+                    current.setPriority(2);
+                } catch (Exception e) {
+                    removeThread(current);
+                }
+            }
+        }
+    }
+}
+

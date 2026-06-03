@@ -1,0 +1,43 @@
+// This example is from the book _Java Threads_ by Scott Oaks and Henry Wong. 
+// Written by Scott Oaks and Henry Wong.
+// Copyright (c) 1997 O'Reilly & Associates.
+// You may study, use, modify, and distribute this example for any purpose.
+// This example is provided WITHOUT WARRANTY either expressed or implied.
+
+// Sample CPUScheduler -- Chapter 6, p. 142.  This CPUScheduler is mostly
+// functional; see also CPUScheduler.java.2 and CPUScheduler.java.3
+
+public class CPUScheduler extends Thread {
+    private int timeslice;        // # of millis thread should run
+    private CircularList threads; // All the threads we're scheduling
+
+    public CPUScheduler(int t) {
+        threads = new CircularList();
+        timeslice = t;
+    }
+
+    public void addThread(Thread t) {
+        threads.insert(t);
+        t.setPriority(2);
+    }
+
+    public void removeThread(Thread t) {
+        t.setPriority(5);
+        threads.delete(t);
+    }
+
+    public void run() {
+        Thread current;
+        setPriority(6);
+        while (true) {
+            current = (Thread) threads.getNext();
+            if (current == null)
+                return;
+            current.setPriority(4);
+            try {
+                Thread.sleep(timeslice);
+            } catch (InterruptedException ie) {};
+            current.setPriority(2);
+        }
+    }
+}

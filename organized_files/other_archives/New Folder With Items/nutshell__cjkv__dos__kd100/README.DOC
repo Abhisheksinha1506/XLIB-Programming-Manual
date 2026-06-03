@@ -1,0 +1,592 @@
+*** KD (Kanji Driver) Version 1.00 ***
+
+PD Japanese Kanji Terminal Emulator for IBM PC, (KD + MS-Kermit)
+
+	Izumi Ohzawa     [ 大沢五住 ]
+	University of California, Berkeley
+	izumi@violet.berkeley.edu or ...!ucbvax!violet!izumi
+
+KD (for Kanji Driver), in conjunction with the standard
+unmodified IBM PC MS-Kermit, turns your PC (or XT, AT, 386...) into a
+Japanese Kanji terminal with support for the JIS level-1 & 2 fonts.
+
+I have written this to read E-mail and JUNET (Japanese part of
+USENET) messages directly without having to download Kanji text
+to a PC.  Previously, you could have no idea if messages are of
+any importance while you are logged in on a larger machine.
+
+To use Kanji browser programs such as
+READER by Seiichi Nomura and Seke Wei, or VIEW program by
+Mark Edwards, saved files must be downloaded for viewing.
+Now, you can read them on-line using programs like 'rn' or 'mail'.
+
+*********************************************************************
+NEW FEATURES of the updated version (V1.00): 
+
+* JIS level-1 and level-2 font support.
+	The previous version (0.9) supported only JIS level-1 font(3489 chars).
+	Now KD can display 6877 chars, all of JIS level-1 and level-2 fonts.
+
+* Colors, line spacing, font access method, can now be customized without
+	recompilation.  These parameters can be specified in an
+	initialization file "kd.ini", much like MS-Kermit can be configured
+	similarly.
+
+* Bug Fixes.
+	[1] Clear screen on CGA did not work.  Now it does.
+	[2] Back space does not delete the char to the left.
+		(Host does this)
+	[3] VT100 emulation is improved to the point where 'vi' is usable.
+
+
+*** System Requirements:
+
+IBM PC, XT, AT, 386... (PS/2 maybe?) running DOS 3.1 and above.
+RAM: 340 kbytes as reported free by CHKDSK.
+Graphics adapter: CGA, EGA, VGA, Hercules.
+
+Each line can contain 80 ASCII chars, or 40 Kanjis.
+# of text lines for each adapter:
+	CGA:      12
+	EGA:      20 \____ Customizable via "kd.ini" file.
+	VGA:	  28 /
+	Hercules: 21
+
+Because of this you must specify the line count to your shell.
+A shell script for 4.3BSD Unix/SunOS 4.0 is included for this purpose.
+
+*** Speed:
+
+You will get frustrated if your machine is a 4.7 MHz PC, or XT.
+Remeber 330 baud?  That's what you get with those machines.
+Bottle-neck is not the modem speed, but all the drawing that
+must be done in graphics mode.
+6-8 MHz AT feels like you are running at 1200 baud.
+On higher speed machines, you get 2400+ baud feel.
+
+
+*** How to get it:
+
+The program is available via Anonymous FTP from "mindseye.berkeley.edu",
+[128.32.232.19] in directory /pub/kanji.   The archive file is "kd100.arc".
+The file must be "gotten" in BINARY mode FTP, and transferred to your
+PC in BINARY mode too.  See below for instructions for Unix transfer
+sessions.
+
+MS-Kermit itself is not included in the "kd100.arc" file, since I believe
+it is widely available.
+No modification is needed for the MS-Kermit executable.  I did customize
+the *.INI file which is contained in "kd100.arc".
+
+The file contains full sources, EXE file, and font files, i.e., evrything
+needed to rebuild the entire program.  The sources are written for
+Turbo C 2.0 (or presulabely later).
+
+If you do not have FTP access to the Internet and want the program,
+send me E-mail at izumi@violet.berkeley.edu, or
+...!ucbvax!violet!izumi (uucp).  I can mail you the arc file as
+multi-part uuencoded segments.
+
+This program is hereby placed in the public domain, and there is no
+restrictions on its distribution or use in any form, commercial or
+otherwise.  Use it at your own risk.
+
+
+*** Example FTP session:
+
+% ftp mindseye.berkeley.edu (or ftp 128.32.232.19)
+Blah..Blah FTP Server......
+xxxxxx Name: (....:yourlogin): anonymous
+Password: yourmachinename
+FTP> cd /pub/kanji
+FTP> binary
+FTP> get kd100.arc
+.....
+FTP> bye
+%
+
+Downloading to your PC from Unix using MS-Kermit:
+(Obviously you must have MSKERMIT to do this.)
+% kermit -is kd100.arc	(on Unix)
+Control-] and then 'c'	(MSkermit escape)
+Kermit-MS>receive
+ .... receive screen ....
+Kermit-MS>connect	(to reconnect to Unix)
+...
+
+Unpacking ARC file:
+On PC, use one of these programs: PKUNPAK, PKXARC, ARC521, ARCE, etc.
+These programs display instructions when invoked without arguments.
+
+
+*** How it works:
+
+The program KD works like a "debugger" program.
+MS-Kermit runs in an environment provided by KD, where all (well most)
+screen output requests are intercepted by KD and interpreted
+for Kanji escape sequences as well as normal screen control codes.
+It also tries to emulate VT100 in normal ASCII mode.
+
+
+*** Installation:
+
+[1] Unpack the archive file "kd100.arc" using archive extraction programs
+	such as PKUNPAK on your PC.
+
+	C:\KD> pkunpak kd100 <--
+
+	should do it.
+
+[2] Copy the following files to one of the directories in your PATH.
+
+	KD.EXE, KD.INI, DMORE.EXE, K16JIS?.FNT, *.BGI
+
+    Keep these files together in one directory.  The program KD will
+    look for the font files K16JIS1.FNT, K16JIS2.FNT, initialization
+    file KD.INI and the BGI (Borland Graphics driver) files
+    in the directory from which KD is loaded (by looking at argv[0]).
+
+[3] Install MSKERMIT.EXE, and MSKERMIT.INI file to one of the directories
+    in your PATH.  This directory does not have to be the same directory
+    as that for KD (of course it can be).
+    Although the MSKERMIT.EXE is the original unmodified version,
+    there are a few customizations in MSKERMIT.INI.  If you are already
+    using MSKERMIT, merge in the necessary commands (see below) into
+    your *.INI file.
+
+[4] Modify MSKERMIT.INI file (initialization file) for MS-Kermit to
+    suit your need and taste.  Shown below are a list of commands
+    you should put into your *.INI file.  Some are optional, others
+    are required.
+
+; Required commands
+
+	set term none			;required to use DOS screen output
+	set display serial		;for sane file transfer screen
+
+; Optional but recommended comands
+	set key \270 \8			;for back space key
+	set key \315 w |more -f\13	;assign "w |more -f" to F1.  For 'rn'.
+	set key \316 s |more -f\13	;assing "s |more -f" to F2.  For 'rn'.
+	set key \4435 \8		;Del key to back space
+	set key \4424 \27OA		;up arrow key --- For AT 101 Extended KB
+	set key \4432 \27OB		;down arrow
+	set key \4429 \27OC		;right arrow
+	set key \4427 \27OD		;left arrow
+	set key \328 \27OA		;up arrow key --- For PC, XT, AT keypad
+	set key \336 \27OB		;down arrow
+	set key \333 \27OC		;right arrow
+	set key \331 \27OD		;left arrow
+
+; Of course you will need the following for your communication port.
+; Adjust baud rate and appropriate communication port number.
+; I have tried with a network connection using 'set port UB-Net1', and
+; it works with that too if you have an apropriate network installed.
+
+	set baud 2400			;baud rate
+	set port 1			;for COM1
+
+    You can assign any string to any key in MS-Kermit as shown above.
+    You can find the "scan code" of any key by using the command "show key"
+    at Kermit-MS> prompt.  See the MS-Kermit manual for details.
+
+[5] Edit shell script file "kdset", and upload it to your (Unix) system.
+
+    This shell script is used to let your host computer know how
+    many text lines your PC can display.  Although KD emulates VT100,
+    the number of text lines (rows) is not 24 (see above), and depends
+    on the type of graphics adapter your PC has.
+
+    "Kdset" contains lines:
+        ......
+	#         VV------ Edit this to reflect # of text lines.
+	set Nrows=28
+	#
+        ......
+    The number (28), as distributed, is set for use with VGA display.
+    If you have any other display, you must change the number to an
+    appropriate value indicated in the file (kdset).
+
+    Without using KD yet, Upload 'kdset' to your host computer into
+    a directory in "path".  Add the executable bit by command:
+
+	chmod a+x kdset
+	source ~/.login		(to make the shell find the file)
+
+    It is also a good idea to upload another shell script file "ksane"
+    also into a direcotry in 'path'.  Also add the executable bit.
+    This shell script is used to reset KD's Kanji-in mode, which could
+    happen if you do "Control-C" while Kanji text file is being "cat"
+    (see below).
+
+    "Kdset" has been tested only on 4.3BSD and SunOS 4.0.  You may
+    need to tweak it if are using other flavers of Unix.
+    If you are on a SYSV Unix system, the shell script "kdset" will
+    not work.  Please rewrite the script so that it does equivalent
+    things.  If you have done so, please send the script to me
+    (izumi@violet.berkeley.edu) so that I can include it in future
+    releases.
+
+[6] ##OPTIONAL## Initialization file "KD.INI" customization
+
+    You do not need to do this, if text colors, line spacings are
+    acceptable.  It should be fairly obvious what each command does
+    if you look at KD.INI file.  Modify each line to suit your taste.
+    Colors, and Line spacing options will only work if you have EGA,
+    or VGA adapter.
+    Just a little note on "Level2Font" option:
+     ......
+     # JIS level-2 Font access options.
+     # None -- Only level-1 is used.  Level-2 font file is not used at all.
+     # File -- Level-2 font file is accessed as needed.
+     #		RAM requirement is essentially the same as "None".
+     # RAM  -- Load both level-1 and level-2 into RAM.
+     #		Needs 108kbytes more free RAM than "File",
+     #		but faster and safer than "File" option.
+     Level2Font File		;(default)
+     ......
+
+    Option "None" is useful if you don't have enough disk space for
+       JIS level-2 font file (108k), like when you are running KD on a
+       floppy-only laptop computer.  Level-2 characters are displayed
+       as a square with open and filled triangles in it (the square is
+       diagonally divided and a half-triangle filled).  An invalid JIS code
+       is displayed the same way.
+
+    Option "File" is the default, and allows the use of complete JIS level-2
+       font.  In this mode, only level-1 font is loaded into RAM, and level-2
+       characters are read in from a disk file as needed.  Since level-2
+       characters are quite rare in normal text, there is not much speed
+       penalty for doing disk accesses.  In addition, there is a 16-char
+       RAM cache which eliminates repeated disk reads if the same level-2
+       character is needed again.  The cache retains the 16 most recently
+       READ chars from the level-2 file (Note, it's not the 16 most recently
+       USED characters, if you care.).  This whole thing of reading chars
+       from a disk file is somewhat a tricky business (see below in
+       Caveats, bugs .. [6]).  If you have problems with this mode, try
+       "Level2Font RAM" instead.
+
+    Option "RAM" is fast and safe if you have enough RAM free.  You must
+       have at least 450kbyte of free memory as reported by "CHKDSK" to
+       use this option.  In this mode, the entire JIS level-2 font is
+       loaded into RAM when KD starts up.  Therefore, there will not be
+       any disk reads during a terminal operation.
+
+
+*** How to use it:
+
+[1] To see if KD works, try it out before you log on by:
+
+	C:\xxxx>kd dmore fonttest.jis [numlines]
+
+	Optionally, replace [numlines] with number of lines for a screenful.
+	Default is 20.
+	This let you view JIS Kanji text files using a special version of
+	"more" on your PC.  You can specify any JIS Kanji file instead of
+	"fonttest.jis".
+
+[2] To start the program, from any directory:
+
+	C:\ANYDIR>kd mskermit
+	..... messages ....
+	Kermit-MS>connect
+	atdt#######			;call your host
+	.... do login ....
+	....
+	% source kdset		(set tty characteristics for use with KD)
+
+	Then, use it just like the ordinary MSKERMIT.
+
+[3] The USENET news reader 'rn' may convert escape char into "^[".
+	If your 'rn' does this, you must type "w |more -f"
+	after the news header is displayed.  This routes the
+	body of the message containing JIS sequence to the
+	external 'more' program which passes escape chars intact.
+	(See below in *** Caveats....[2])
+
+[4] Your 'mail' program may do the same as the 'rn' program.
+	Here, you might try saving it to your terminal device
+	if you are on a Unix machine by:
+
+	& s 1 /dev/tty			(1 is the message #, in this case)
+
+	Unfortunately, since this involves a message number, it
+	is not possible to assign the string to a Function key
+	using the MS-Kermit "set key" capability.
+
+[5] Use of KD with 'nemacs' or 'jstevie'.
+	Apparently, KD + MS-Kermit can be used to edit Japanese text
+	using editor programs such as 'nemacs' or 'jstevie'.  To use
+	these programs, however, you will also need to install a
+	Japanese Kana-Kanji conversion server and dictionary in the
+	host system.  I am told that 'Wnn' distributed as part of X11R4
+	(user contributed software, in directory 'XJ') will serve such
+	functions.  I am not familiar with these systems (still in the
+	process of setting up, and I don't like X).  If someone can
+        write-up a blow-by-blow account of steps involved in
+	installing such software on, say, a Sun, it would be
+	very nice.  If you do this, please also explain what each
+	named software module does.  I often get very frustrated when
+	I hear names like (SKK, uum, Wnn, ..) fly around.
+	
+
+**** Kanji Font Files:
+
+Font files "K16JIS1.FNT" and "K16JIS2.FNT" contain 16x16 bitmaps of
+JIS level-1 and level-2 characters, respectively.  The files contain
+bitmaps only and no encoding information (which bitmap is for what JIS code,
+etc.) is embedded.  Only 16x16 bitmaps are contained, e.g., no "hankaku"
+(half-size) Kana's are included.  To view all characters in the font files,
+use "KALLSHOW" (Just compile kallshow.c and link with the graphics library).
+This program will display all characters contained in a Kanji font file,
+and should be useful to find where (offset into font file) a particular
+character is stored.
+
+Font bitmaps are extracted from Public Domain Kanji Fonts from JIS, 
+originally encoded according to JISC6226 standard.
+
+
+*** Caveats, Bugs, and Workarounds (Unix specific):
+
+[1] USENET news reader program 'rn' has a built-in 'more' function.
+	Unfortunately, it seems turn escape char into printable "^["
+	combination (At least, ours does.)
+	A workaround is to type "w |more -f" at the first "more"
+	prompt after the news header is displayed.  This routes
+	the body of the message through the external "more" program
+	which passes the escape char unmodified.
+	I have assigned this sequence to the function key F1 as
+	shown in the above description of MSKERMIT.INI file.
+	So, with this, press "F1" key after header is displayed
+	to read Kanji text.
+	The news system seems to pass the escape code OK.
+	At least at UC Berkeley, I get all currently available
+	"fj.*" groups with intact escapes.  Regular e-mail never had any
+	problems.
+
+[2] If you do Control-C to break out a Unix program while
+	the KD is in the Kanji mode, the terminal stays in the
+	Kanji mode.  This makes things quite bad.
+	I have a shell script command file "ksane" which
+	may be used to break out of this situation.
+	If this mess happens, from your shell, type "ksane",
+	and the terminal will be reset.
+	Upload the file "ksane" to your Unix system into a directory
+	in the "path".  Add the executable bit by:
+
+		chmod a+x ksane
+		source .login
+	or	source .cshrc	(to make the new file recognized)
+
+	(Is "source" called "run" on SysV ?)
+
+	Eventually, it would be nice to have this function
+	within the KD program itself, such that you can
+	cause the reset by a "hot key" combination.
+	I didn't want to spend time to implement this.
+
+[3] Managing cursor in software really takes a toll on the speed
+	of the program.  Removing the cursor will probably increase
+	the speed by a factor of 2 in ASCII mode.  In Kanji mode,
+	no cursor is displayed, thus there will be not much improvement
+	by the cursor removal.  If you want to remove cursor,
+	you can edit "scrnctl.c", function "Toggle_Cursor()", and
+	comment out putimage() functions there.
+
+[4] Some device dependent coding is done to implement scrolling.
+	Therefore, although this program uses BGI graphics, it
+	also accesses BIOS data area and has a specialized scroll
+	module for Hercules adapter.  These things have made the
+	program non-functional with ATT PC, and ohter PC, graphics
+	adapters.  It can be made to work, I am sure, but I did not
+	have technical info. on BIOS of these hardware components.
+
+[5] Screen display in MS-Kermit command mode (when you have
+	"Kermit-MS>" prompt) has problems.  The "status" command will
+        put extreneous vertical lines into upper half of the display.
+        Other commands may also	do similar things.
+        These appear to be due to direct VRAM writes which
+	bypasses BIOS or DOS.  This cannot be fixed unless Kermit
+	program itself is reworked.
+
+        The file tranfer screen is also messed up, UNLESS
+        "set display serial" is used in MSKERMIT.INI file.
+
+[6] DOS Re-entry problem with "Level2Font File" option in "kd.ini".
+	I have tested KD + MS-Kermit for some time now without problems,
+	but am not totally sure if "Level2Font File" option is safe.
+	The potential problem arises from a "DOS call re-entry" which
+	happens when this option is used.  KD works by intercepting
+	DOS calls via an "interrupt" function in "kd.c".  When "File"
+	option is used and a level-2 character is needed, the character
+	bitmap must be read in by going through DOS calls again
+	(specifically via "fseek()" and "fread()").  MS-DOS is not
+	re-entrant, and I don't know how to get around this problem
+	in KD (The undocumented "DOS-busy" flag doesn't seem useful here).
+	For this reason, you will be asking for trouble if you try to use
+	KD with programs other than MS-Kermit with "Level2Font File" option
+	set.  You can probably see the program malfunction if you do
+	the following.  BUT DON'T BLAME ME IF ANYTHING HAPPENS.
+
+	C:> kd command		(invoke command.com under KD)
+	C:> type level2.txt	(type a file which contains level-2 chars)
+	.... (Press Hardware Reset button)....
+
+[6] Where to go from here?
+	Further speed improvement seems difficult unless we start writing
+	part of code in assembly language.  K. Mori pointed out to me
+	that MS-Kermit's Tektronix graphics terminal emulation module
+	has a lot of useful code which we can borrow.  Well, I might do
+	that.  On the other hand, if I go into assembler at all, it seems
+	that the whole thing can be done in assembler, making Kanji support
+	built-in in MS-Kermit itself.  It certainly can be done.  The
+	benefit of this, other than speed, is that whole mess of caputuring
+	DOS calls and associated DOS reentry problem will go away.  The
+	Kermit's command mode screen will not be messed up.  I am
+	not sure if I want to go that far though.  Any volunteers?
+
+
+*** Other useful Kanji-related programs for IBM PC available elsewhere:
+
+NOTE:
+Much of this section is excerpted from DOC files in Mark Edwards' MOKE
+distribution.  Therefore, "I" in this section refers to Mark.
+
+Most of the programs and documents listed here are available
+for anonymous ftp at 128.104.30.31 and after hours on my [Mark Edwards']
+machine 128.104.30.62. 
+
+
+[1] MOKE 1.0   - Mark's Own Kanji Editor
+
+  [Izumi's note:  If you want a PD Kanji text editor (not a word processor)
+   to edit/compose Japanese text on a PC, MOKE is the way to go.  If you
+   use editors such as 'nemacs' or 'jstevie' on the host you log in,
+   it is possible to do Japanese text editing on the host using
+   KD+MSKermit as a Kanji terminal.]
+
+   Written by:
+	 Mark Edwards  [ マーク。エドワズ ]
+	 Systems Programmer
+	 University of Wisconsin - Madison (MACC)
+	 1210 W. Dayton St.
+	 Madison, Wi. 53706 (USA)
+	 Phone: (608) 262-7585 
+
+	 edwards@macc.wisc.edu
+	 edwards@wiscmacc.bitnet
+
+   mk10src.zoo 	  	- contains all the source files (not ready yet)
+   mk10exe.zoo		- executable files (moke, stufftab, revtab, makelist) 
+			  and readme.mk
+   mkdata.zoo		- the data files associated with the program
+			  (See below)
+   mk10doc.zoo		- documentation file for moke (Text version and
+			  a postscript version). There is JIS text in 
+			  this doc.
+
+[2] Reader -- Junet Reader Program by Seiichi Nomura and Seke Wei
+
+    This is the program where Izumi Ohzawa and I got our inspiration.
+    In that respect this is probably the most important program of the
+    group. It is mainly aimed at reading News from Junet. It does have
+    some capabilities of printing Japanese on a Dot Matrix printer which
+    of have not explored. 
+    Available on "russell.stanford.edu" for anonymous FTP.
+ 
+    [See below for addresses of Seiichi Nomura and Seke Wei]
+
+
+[3] View -- JIS viewer by me [Mark Edwards] 
+ 
+   I first translated the Junet Reader program into TC 2.0 and then
+   further enhanced it to my liking. I improved the speed at which the
+   bitmaped fonts were displayed probably over 50% by converting the
+   kjfont16.ver file into the form that it is displayed in. This 
+   program serves as the basis to all my other programs. I also have
+   added support for the k14.bdf file that is distributed by X11R4.
+
+
+[4] Kanjips -- Programs to print Kanji text to a PostScript printer
+
+   As stated in [2] the 'Reader' program has some facilities for printing
+   to Epson dot-matrix printers.  However, the best program is
+   Kanjips - JIS to Postscript translater by Toshiyuki Masui.
+   His development platform is a Unix machine capable of running PERL.
+   PERL isn't available on the PC so I did a quick hack
+   to make it work on the PC.  It is still buggy, and I plan to work on
+   it in the future to make it more usable.
+
+   [This program is for printing on PostScript printers without built-in
+   Kanji outline fonts.  Because Japanese characters are sent to the
+   printer as bitmaps, characters cannot be enlarged without exposing
+   'jaggies'.  There are PostScript printers with internal outline fonts
+   with all the benefits of arbitrary scaling.  Apple LaserWriter II NTXJ
+   is one example. -- IO]
+
+   [Original Kanjips by]
+     Toshiyuki Masui
+     toshiyuki.masui@a.nl.cs.cmu.edu. 
+
+[5] JIS.PAS -- Kanji code converter (Pascal) by Ken Lunde
+
+    Ken has written a pascal program for the VAX running VMS to 
+    convert between the various JIS coding techniques.
+    klunde@vms.macc.wisc.edu
+
+[6] NKF - Network Kanji code conversion Filter
+
+     Nkf is a yet another kanji code converter among networks,
+     hosts and terminals.  It converts input kanji code to desig-
+     nated kanji code such as 7-bit JIS, shifted-JIS or EUC.
+     One of the most unique facility of nkf is the guess of the
+     input kanji code.  It currently recognizes 7-bit JIS,
+     shifted-JIS and EUC.  So users need not specify the input kanji
+     code.
+
+     Itaru Ichikawa      ichikawa@fujitsu.co.jp
+
+     This program [source+doc only] is available for anonymous FTP from
+     mindseye.berkeley.edu [128.32.232.19] in "/pub/kanji" as "nkf.arc".
+
+[7] Document "Electronic Transfer of Japanese" by Ken Lunde
+
+    This is a good introduction for sending and receiving mail from
+    Japan and how to do it in Japanese. (See above for mail address)
+
+
+*** Acknowledgements:
+
+Koichi Mori at Caltech fixed many bugs, sped up screen writes, and
+	 made many other usefull suggestions.  Thanks!
+
+The modules "kd.c" & "kd.h" are based on "intercep.c" written 7/31/1987 by:
+	 Ned Konz
+	 210 Oleeta St.
+	 Ormond Bch, FL 32074 (904)672-2431
+	 BIX:nkonz  CIS:76046,223
+	 Program INTERCEP was released into the public domain by Ned Konz.
+
+The modules "kjis.c"/"kjis.h" are ported from JIS.PAS (Pascal) which is
+	a module in a program called READER (JIS Kanji file browser).
+	JIS.PAS is by (6-11-1989):
+		Seiichi Nomura, Associate Professor of Mechanical Engineering
+		University of Texas, Arlington
+		Arlington, Texas 76019
+		B470SSN@UTARLVM1.BITNET, B460NOM@UTARLG.ARL.UTEXAS.EDU
+
+ 	        and by (12-24-1989)
+		Seke Wei
+		Institute of Computer Science
+		TsingHua University
+		HsinChu, Taiwan 30043, ROC
+		TH774339@TWNCTU01.BITNET
+
+Function OutKanji() is taken from "sjis.c" which is
+	part of a Kanji file browser VIEW.  This program is by:
+ 		Mark Edwards, [Jan. 1990]
+		University of Wisconsin-Madison.
+
+Thanks to Ruben Zelwer of Central Computing Services, UC Berkeley, for
+suggestions on ways to set tty characteristics.
+-----------------------------------------------------------------------------

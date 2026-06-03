@@ -1,0 +1,28 @@
+<%
+' This script exists on the second page of a 
+' multi-page ASP application, so that users may
+' or may not visit it. The example shows how you could
+' see how many visitors the page has had.
+' Assume that TotalNumPage2 starts at 0.
+
+' Lock the Application object.
+Application.Lock
+
+intNumVisits = Application.Contents("TotalNumPage2")
+intNumVisits = intNumVisits + 1
+Application.Contents("TotalNumPage2") = intNumVisits
+
+' Explicitly unlock the Application object.
+Application.Unlock
+
+' NOTE: Using the PageCnt.DLL would be a more
+' efficient manner for doing this.
+
+%>
+<HTML>
+<HEAD><TITLE>Home Page</TITLE></HEAD>
+<BODY BGCOLOR = #ffffcc>
+Welcome to our homepage. You are client number 
+<%= Application.Contents("TotalNumPage2")%> to our site. Thank you for your patronage.
+</BODY>
+</HTML>

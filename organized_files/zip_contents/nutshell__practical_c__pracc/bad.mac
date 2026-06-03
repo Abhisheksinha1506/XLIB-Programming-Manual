@@ -1,0 +1,4 @@
+#
+# This contains a bad macro definition
+#
+ba q    # Q is not a legal name

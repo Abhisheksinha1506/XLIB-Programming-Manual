@@ -1,0 +1,76 @@
+PACKAGE tz 
+IS
+	/* Return the client timezone */
+	FUNCTION client RETURN VARCHAR2;
+
+	/* Return the server timezone */
+	FUNCTION server RETURN VARCHAR2;
+	/* 
+	|| Retrieve system date. Can ask to refresh the value
+	|| from the database and also over-ride the default
+	|| time zones, just as you would with NEW_TIME.
+	*/
+	FUNCTION system_date 
+		(refresh_in IN VARCHAR2 := 'NOREFRESH',
+		 server_time_zone IN VARCHAR2 := server,
+		 client_time_zone IN VARCHAR2 := client)
+		RETURN DATE;
+
+	/* Change the client timezone */
+	PROCEDURE set_client (tz_in IN VARCHAR2);
+
+	/* Change the server timezone */
+	PROCEDURE set_server (tz_in IN VARCHAR2);
+END tz;
+ 
+PACKAGE BODY tz 
+IS
+	/* The actual "global" variables stored in the package */
+	system_date_global DATE := SYSDATE;
+	client_tz 			 VARCHAR2(3) := 'AST';
+	server_tz 			 VARCHAR2(3) := 'PST';
+	
+	FUNCTION client RETURN VARCHAR2
+	IS
+	BEGIN
+		RETURN client_tz;
+	END;
+
+	FUNCTION server RETURN VARCHAR2
+	IS
+	BEGIN
+		RETURN server_tz;
+	END;
+
+	FUNCTION system_date 
+		(refresh_in IN VARCHAR2 := 'NOREFRESH',
+		 server_time_zone IN VARCHAR2 := tz.server,
+		 client_time_zone IN VARCHAR2 := tz.client)
+		RETURN DATE
+	IS
+	BEGIN
+		/* Update the system date global if requested */
+		IF UPPER (refresh_in) = 'REFRESH'
+		THEN
+			tz.system_date_global := SYSDATE;
+		END IF;
+
+		/* Use NEW_TIME to shift the date/time */
+		RETURN NEW_TIME (system_date_global, 
+							  server_time_zone, 
+							  client_time_zone);
+	END;
+
+	PROCEDURE set_client (tz_in IN VARCHAR2)
+	IS
+	BEGIN
+		client_tz := tz_in;
+	END;
+
+	PROCEDURE set_server (tz_in IN VARCHAR2)
+	IS
+	BEGIN
+		server_tz := tz_in;
+	END;
+
+END tz;

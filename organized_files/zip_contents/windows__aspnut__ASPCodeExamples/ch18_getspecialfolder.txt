@@ -1,0 +1,26 @@
+<%
+
+' Dimension local variables. 
+Dim fsoObject	' FileSystemObject
+' Declare file constants
+Const WindowsFolder	= 0
+Const SystemFolder 	= 1
+Const TemporaryFolder 	= 2
+
+' Instantiate the FileSystemObject variable.
+Set fsoObject = Server.CreateObject("Scripting.FileSystemObject")
+' Using the GetSpecialFolder method, retrieve the physical path for the Windows, System, and Temp directories: 
+' This example would return something similar to "C:\WINNT." 
+fsoObject.GetSpecialFolder(WindowsFolder)
+' This example would return something similar to
+' "C:\WINNT\SYSTEM32." 
+fsoObject.GetSpecialFolder(SystemFolder)
+
+' This example would return something similar to "C:\WINNT\TEMP." 
+fsoObject.GetSpecialFolder(TemporaryFolder)
+
+.
+.
+.
+
+%>

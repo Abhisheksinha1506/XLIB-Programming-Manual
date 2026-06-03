@@ -1,0 +1,56 @@
+<HTML>
+<HEAD>
+<TITLE>Using the Err Object</TITLE>
+<SCRIPT LANGUAGE="vbscript">
+
+Function DoErrMsg()
+
+ Dim Msg, MsgBoxType
+ Dim CRLF
+ CRLF = Chr(13) & Chr(10)
+ Msg = "A serious error - "
+ Msg = Msg & Err.Description & CRLF
+ Msg = Msg & "has occured in " 
+ Msg = Msg & Err.Source & CRLF
+ 
+ If Err.Number = 11 Then
+  Msg = Msg & "Halting Execution"
+  MsgBoxType = 16 
+  DoErrMsg = "Fatal" 
+ Else
+  Msg = Msg & "Continuing Execution"
+  MsgBoxType = 48
+  DoErrMsg = "OK" 
+ End If
+ 
+ MsgBox Msg, 48, "My Script Error"
+ Err.Clear
+
+End Function
+
+Sub cmdButton1_OnClick
+Dim x, y ,z
+On Error Resume Next
+x = 10
+y = 0
+z = x / y
+If Err.Number <> 0 Then
+ If DoErrMsg() = "Fatal" Then
+   Exit Sub
+ End IF
+End If
+
+Alert z
+
+End Sub
+
+</SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white">
+<CENTER>
+<H2>An Error Handler</H2>
+<P>
+<INPUT TYPE="button" NAME="cmdButton1" VALUE="OK">
+</CENTER>
+</BODY>
+</HTML>

@@ -1,0 +1,40 @@
+README
+
+There are 66 examples from the Learning Perl on Win32 Systems
+book provided here, stored in the examples.zip file:
+
+ex_hello.plx      ex_last.plx       ex_lstr.plx                       
+
+ex_02-1.plx       ex_02-2.plx       ex_02-3.plx       ex_02-4.plx     
+ex_03-1a.plx      ex_03-1b.plx      ex_03-2.plx       ex_03-3.plx     
+ex_04-1.plx       ex_04-2.plx       ex_04-3.plx       ex_04-4.plx     
+ex_04-5a.plx      ex_04-5b.plx      ex_05-1.plx       ex_05-2.plx     
+ex_06-1.plx       ex_06-2.plx       ex_06-3.plx       ex_06-4.plx     
+ex_07-1a.plx      ex_07-1b.plx      ex_07-1c.plx      ex_07-1d.plx    
+ex_07-1e.plx      ex_07-2a.plx      ex_07-2b.plx      ex_07-2c.plx    
+ex_08-1.plx       ex_08-2.plx       ex_08-3.plx       ex_09-1.plx     
+ex_09-2.plx       ex_10-1.plx       ex_10-2.plx       ex_10-3.plx     
+ex_10-4.plx       ex_11-1.plx       ex_11-2.plx       ex_11-3.plx     
+ex_12-1.plx       ex_12-2a.plx      ex_12-2b.plx      ex_13-1.plx     
+ex_13-2.plx       ex_14-1.plx       ex_14-2.plx       ex_15-1.plx     
+ex_15-2.plx       ex_15-3a.plx      ex_15-3b.plx      ex_16-1.plx     
+ex_16-2.plx       ex_16-3.plx       ex_16-4.plx       ex_17-1a.plx    
+ex_17-1b.plx      ex_18-1.plx       ex_18-2.plx       ex_19-1a.plx    
+ex_19-1b.plx      ex_19-2a.plx      ex_19-2b.plx                      
+
+The examples are:
+
+ex_hello.plx     The "say hello" program from Chapter 1
+ex_last.plx      The program to list the words in the database from Chapter 1
+ex_lstr.plx      The secret word lister from Chapter 1
+ex_"nn"-"m".plx  Appendix A: chapter nn, exercise m
+
+
+To extract the files, please use any pkzip compatible extraction utility.  
+If you're using pkzip, the following will work:
+
+> mkdir examples
+> cd examples
+> pkunzip examples.zip
+
+If you have any questions, please send email to: bookquestions@ora.com.

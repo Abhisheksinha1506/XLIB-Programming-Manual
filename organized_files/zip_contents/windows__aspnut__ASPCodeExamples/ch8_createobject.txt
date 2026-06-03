@@ -1,0 +1,9 @@
+<% 
+
+' The following code uses the CreateObject method of the
+' Server object to instantiate an Ad Rotator object on the server.
+Dim objAdRotator
+
+Set objAdRotator = Server.CreateObject("MSWC.AdRotator")
+
+%>

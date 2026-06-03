@@ -1,0 +1,36 @@
+<HTML>
+<HEAD>
+<TITLE>Using the Err Object</TITLE>
+<SCRIPT LANGUAGE="vbscript">
+
+Sub cmdButton1_OnClick
+Dim x, y ,z
+On Error Resume Next
+x = 10
+y = 0
+z = x / y
+If Err.Number <> 0 Then
+ Alert "There's been an error #1"
+Else
+ Alert z
+End IF
+
+z = x * y
+If Err.Number <> 0 Then
+ Alert "There's been an error #2"
+Else
+ Alert z
+End If
+End Sub
+
+
+</SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white">
+<CENTER>
+<H2>Using the Err Object</H2>
+<P>
+<INPUT TYPE="button" NAME="cmdButton1" VALUE="OK">
+</CENTER>
+</BODY>
+</HTML>

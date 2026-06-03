@@ -1,0 +1,58 @@
+PACKAGE BODY company_access 
+IS
+	/* Table type and table to hold the company names */
+	TYPE company_table_type IS TABLE OF company.name%TYPE 
+		INDEX BY BINARY_INTEGER;
+	company_table company_table_type;
+
+	FUNCTION name 
+		(id_in IN company.company_id%TYPE,
+		 access_type_in IN VARCHAR2 := 'REUSE')
+	RETURN company.name%TYPE
+	IS
+		return_value company.name%TYPE;
+
+		/*-------------------- Local Module -----------------------*/
+
+		FUNCTION name_from_database RETURN company.name%TYPE
+		/*
+		|| Obtains name from the database table. I separate this
+		|| out because I call it in two different places below.
+		*/
+		IS
+			CURSOR comp_cur IS
+				SELECT dname FROM dept WHERE deptno = id_in;
+			return_value company.name%TYPE := NULL;
+		BEGIN
+			OPEN comp_cur;
+			FETCH comp_cur INTO return_value;
+			CLOSE comp_cur;
+			RETURN return_value;
+		END;
+	BEGIN
+		/* If REUSE (default), then try to get name from PL/SQL table */
+		IF UPPER (access_type_in) = 'REUSE'
+		THEN
+			RETURN company_table (id_in);
+		ELSE
+			/* Just get the name from the database table. */
+			RETURN name_from_database;
+		END IF;
+	EXCEPTION
+		/* If REUSE and PL/SQL table does not yet have value ... */
+		WHEN NO_DATA_FOUND
+		THEN
+			/* Get the name from the database */
+			return_value := name_from_database;
+
+			/* If name was found, save to PL/SQL table for next time. */
+			IF return_value IS NOT NULL
+			THEN
+				company_table (id_in) := return_value;
+			END IF;
+
+			/* Return the company name */
+			RETURN return_value;
+	END;
+
+END company_access;

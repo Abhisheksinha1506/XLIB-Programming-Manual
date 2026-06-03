@@ -1,0 +1,17 @@
+Organized O'Reilly mirror files
+Source: /Users/abhisheksinha/Desktop/Scrape/ftp.st.ryukoku.ac.jp/pub/published/oreilly
+Output: /Users/abhisheksinha/Desktop/Scrape/ftp.st.ryukoku.ac.jp/pub/published/oreilly/organized_files
+
+Copied file categories:
+- binaries_build_artifacts: 226
+- code_scripts_markup: 1403
+- documents_text_help: 325
+- images_fonts: 70
+- misc_no_extension: 295
+- misc_other_files: 1147
+- other_archives: 603
+- pdfs: 21
+
+ZIP extraction:
+- extracted files: 11762
+- extraction errors: 0

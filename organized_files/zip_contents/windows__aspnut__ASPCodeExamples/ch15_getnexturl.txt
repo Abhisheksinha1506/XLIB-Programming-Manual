@@ -1,0 +1,32 @@
+<%
+
+ ' Dimension local variables.
+Dim objNextLink
+Dim strNextDesc
+Dim strNextURL
+
+' Create an instance of the NextLink object.
+Set objNextLink = Server.CreateObject("MSWC.NextLink") 
+
+' Retrieve a description text for the next item in the Content
+' Linking list file.
+strNextDesc = _
+	objNextLink.GetNextDescription("/MyContentLinkList.txt")
+
+' Retrieve a URL for the next item in the Content Linking list 
+' file.
+strNextURL = _
+	objNextLink.GetNextURL("/MyContentLinkList.txt")
+
+' Use strNextURL to create a link to the item whose description you
+' retrieved using GetNextDescription. 
+%>
+
+<A HREF = "<%= strNextURL %>"><%= strNextDesc%></A>
+
+<%
+' Free the memory consumed by the NextLink object.
+Set objNextLink = Nothing
+
+%>
+.

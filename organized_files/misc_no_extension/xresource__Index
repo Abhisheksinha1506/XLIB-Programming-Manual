@@ -1,0 +1,61 @@
+In this directory resides examples from the The X Resource (A
+Practical Journal of the X Window System).
+
+This file describes the current contents of this archive.  There
+may be later versions of some of this software on other archive
+servers, such as export.lcs.mit.edu.
+
+
+Archive contents:
+
+Description:                                Filename:
+----------------------------------------------------------------------
+
+Issue 0:
+
+Free Widget Foundation widgets              fwf.shar.Z
+Cornell University widgets                  xcu.v1.6.tar.Z
+TekColor editor                             xtici.tar.Z
+
+(Wcl Table widget is in the Wcl distribution under Issue 3)
+
+Issue 1:
+
+MIT conference proceedings (no files for ftp).
+
+Issue 2:
+
+Motif/C++ Class Library                      GINA++1.4.tar.Z    
+Widget Creation Library                      Wcl-2.2.tar.Z
+
+Issue 3:
+
+MultiUser Xt Application Demo                MultiUserVote.tar.Z
+XamineYourZerver extension                   XYZext.tar.Z     
+Font Server Extensions                       hp_xlfd_enhancements/
+       patches                                    hp_xlfd_patches.public.tar.Z
+       demo programs                              hp_xlfd_demo.tar.Z
+       utility functions                          hp_xlfd_utils.tar.Z
+RichText widget                              XcRichText-1.2.tar.Z
+
+Issue 4:
+
+RPC in X application demos                   rpc.tar.Z
+xgen GUI scripting language                  xgen.tar.Z
+Finding Auxiliary Files                      XmtFindFile.tar.Z
+Cmap and Hdial widget                        cwikwidget.tar.Z
+X Input Extension                            cube.c
+
+Issue 6:
+
+Motif Subclassing                            Subclassing.tar.Z
+Interprocess Communication in Xt programs    ipc.tar.Z
+Context Help in Motif                        helpdemo.tar.Z
+Xhelp help system                            xhelp.tar.Z
+Font Handler Package                         Font_Hand_1.0.tar.Z
+DASH and Xj toolkit                          DASH.1.1.tar.Z
+Xhyper help system                           xhyper-1.2.tar.Z
+
+Issue 7:
+
+Widget Method Statistics Package             wms-1.0.tar.Z

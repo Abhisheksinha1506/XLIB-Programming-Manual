@@ -1,0 +1,74 @@
+<HTML>
+ <HEAD>
+  <SCRIPT LANGUAGE="vbscript">
+   Sub cmdButton2_OnClick
+    Dim CRLF
+    Dim strProperties
+    CRLF = Chr(13) & Chr(10)
+     strProperties = "Name: "
+     strProperties = strProperties & Document.frmMyForm.elements(0).Name & CRLF
+     strProperties = strProperties & "Form Elements: "
+     If InStr(1,navigator.useragent,"MSIE 3") > 0 Then
+        strProperties = strProperties & Document.frmMyForm.elements(0).Form.Elements.Count & CRLF
+     Else
+        strProperties = strProperties & Document.frmMyForm.elements(0).Form.Elements.Length & CRLF
+     End If
+     strProperties = strProperties & "Value: "
+     strProperties = strProperties & Document.frmMyForm.elements(0).Value & CRLF
+     strProperties = strProperties & "Checked: "
+     strProperties = strProperties & Document.frmMyForm.elements(0).Checked & CRLF
+
+     x = MsgBox(strProperties,0,"Test Radio Button 1 Properties")
+   End Sub 
+
+   Sub cmdButton3_OnClick
+     Document.frmMyForm.elements(0).Value = Document.frmMyForm.txtButtonCaption.Value
+   End Sub 
+
+   Sub cmdButton4_OnClick
+     Document.frmMyForm.elements(0).Click
+   End Sub 
+
+   Sub ClickRadio(intButtonNo)
+     Alert "Radio Button No." & CStr(intButtonNo) & " has just been clicked"
+   End Sub 
+
+   Sub cmdButton5_OnClick
+     Document.frmMyForm.elements(0).Checked = True
+   End Sub 
+
+   Sub cmdButton6_OnClick
+     Document.frmMyForm.elements(1).Checked = True
+   End Sub 
+
+   Sub cmdButton7_OnClick
+     dim x
+      For x = 0 to Document.frmMyForm.Elements.Count-1
+       If Left(Document.frmMyForm.Elements(x).Name,3) = "rdo" Then
+        If Document.frmMyForm.elements(x).Checked Then
+         Alert "Selected Value = " & Document.frmMyForm.elements(x).Value
+         Exit For
+        End If
+       End If
+      Next
+   End Sub 
+
+
+  </SCRIPT>
+ </HEAD>
+
+
+ <BODY BGCOLOR="white">
+  <FORM NAME="frmMyForm">
+   Test Radio Button 1<INPUT NAME="rdoButton" TYPE="radio" OnClick="ClickRadio(1)" Language="vbscript" Value="TestRadio"><BR>
+   Test Radio Button 2<INPUT NAME="rdoButton" TYPE="radio" OnClick="ClickRadio(2)" Language="vbscript" Value="NewRadio"><BR>
+   <INPUT TYPE="button" NAME="cmdButton2" Value="Display Radio Button 1 Properties"><P>
+   <INPUT TYPE="text" NAME="txtButtonCaption" Value="">
+   <INPUT TYPE="button" NAME="cmdButton3" Value="Change Radio Button 1 Value"><P>
+   <INPUT TYPE="button" NAME="cmdButton4" Value="Click Radio Button 1"><P>
+   <INPUT TYPE="button" NAME="cmdButton5" Value="Set Radio Button 1 = TRUE"><P>
+   <INPUT TYPE="button" NAME="cmdButton6" Value="Set Radio Button 2 = TRUE"><P>
+   <INPUT TYPE="button" NAME="cmdButton7" Value="Selected Value"><P>
+  </FORM>
+ </BODY>
+</HTML>

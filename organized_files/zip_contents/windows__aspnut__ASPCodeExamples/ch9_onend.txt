@@ -1,0 +1,29 @@
+<SCRIPT LANGUAGE = "VBScript" RUNAT = Server>
+
+Sub Session_OnEnd
+	
+	' Assume that SessionVar1 contains some user preference 
+	' information.
+
+	' It is not important that you understand exactly what is
+	' happening below (you can learn more about File objects
+	' in Chapter XX on the File object). Just suffice it to
+	' say that these lines of code write the value of the
+	' SessionVar1 Session variable to the text file UserPref.txt.
+	Set fs = Server.CreateObject("Scripting.FileSystemObject")
+	Set f = fs.GetFile("d:\UserPref.txt")
+	Set ts = f.OpenAsTextStream(ForAppending, TristateUseDefault)
+	ts.Write Session(SessionVar1)
+	ts.Close
+
+	' Note that more often than not, if you want to save this
+	' information to the server at the end of a user's session, it
+	' may very well be more efficient to store it to a database than
+	' to store it to a text file. However the general principal (of
+	' storing Session variable information in the OnEnd event) is
+	' similar).
+
+End Sub
+
+</SCRIPT>
+

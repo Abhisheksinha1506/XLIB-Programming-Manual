@@ -1,0 +1,18 @@
+#
+# Makefile for Microsoft Visual C++
+#
+CC=cl
+#
+# Flags 
+#	AL -- Compile for large model
+#	Zi -- Enable debugging
+#	W1 -- Turn on warnings
+#
+CFLAGS=/AL /Zi /W1
+all: stest.exe
+
+stest.exe: stest.cpp search.cpp search.h
+	$(CC) $(CFLAGS)  stest.cpp search.cpp
+
+clean:
+	erase stest.exe

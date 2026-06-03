@@ -1,0 +1,30 @@
+<HTML>
+<HEAD>
+<TITLE>TimeValue()</TITLE>
+<SCRIPT LANGUAGE="vbscript">
+<!--
+Sub cmdButton1_OnClick
+Dim dv
+
+ If Not IsDate(Document.frmForm1.inputtime.Value) Then
+     Alert "Not A Valid Time"
+     Exit Sub
+ End If
+
+ tv = TimeValue(Document.frmForm1.inputtime.Value)
+
+ Alert tv
+
+End Sub
+-->
+</SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white">
+<FORM NAME="frmForm1">
+<CENTER>
+Enter a Time <INPUT TYPE="text" NAME="inputtime"><P>
+<INPUT TYPE="button" NAME="cmdButton1" VALUE="Time Value">
+</FORM>
+</CENTER>
+</BODY>
+</HTML>

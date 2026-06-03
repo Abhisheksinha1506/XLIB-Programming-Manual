@@ -1,0 +1,21 @@
+/**
+ * Source code from "Java Distributed Computing", by Jim Farley.
+ *
+ * Interface: BankServer, Transaction
+ * Example: 3-3
+ * Description: A simple example of IDL interfaces.
+ */
+
+module Examples {
+  interface Transaction {
+    double amount();
+    boolean isDebit();
+  };
+
+  interface BankServer {
+    boolean verifyPIN(in long acctNo, in long pin);
+    void getAcctSpecifics(in long acctNo, in string customerName,
+                          out double balance, out boolean isChecking);
+    boolean processTransaction(in Transaction t, in long acctNo);
+  };
+};

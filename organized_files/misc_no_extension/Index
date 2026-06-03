@@ -1,0 +1,35 @@
+These files are for publications from:
+
+        O'Reilly & Associates, Inc.
+        103 Morris Street, Suite A
+        Sebastopol, CA 95472 USA
+        e-mail: nuts@ora.com or uunet!ora.com!nuts
+        phone: (800)998-9938 toll-free in US and Canada
+               +1 707 829-0515 everywhere else
+        fax: +1 707 829-0104
+
+The subdirectories and files in them are listed below.
+The directory names end with a slash (/):
+
+Index             This file
+
+dce/              Example files and programs from
+                  OSF Distributed Computing Environment series
+
+misc/             Example files and programs from miscellaneous books
+
+nutshell/         Example files and programs from Nutshell Handbooks
+
+power_tools/      Example files and programs from Power Tools series
+
+xbook/            Example files and programs from
+                  Definitive Guides to the X Window System
+
+xresource/        Example files and programs from The X Resource
+                  (A Practical Journal of the X Window System)
+
+This directory is mirrored onto the /published/oreilly directory on
+ftp.uu.net.  Other sites closer to you may also mirror ftp.uu.net.
+(NOTE: their files may not be as current.)  Those sites *may* include:
+-> mcsun.eu.net     in /documents/published/oreilly
+-> unix.hensa.ac.uk in /pub/uunet/published/oreilly

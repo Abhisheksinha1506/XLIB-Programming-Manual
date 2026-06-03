@@ -1,0 +1,83 @@
+//*******************************************************************
+//**  GUIDs are generated from guidgen.exe
+//*******************************************************************
+
+//*******************************************************************
+//** Include the specification of the IUnknown interface
+//*******************************************************************
+import "unknwn.idl";
+
+//*******************************************************************
+//**  Interface for IDetails
+//*******************************************************************
+[ object, uuid(3CC346E2-D3CC-11d1-915C-006008052F2D) ]
+interface IDetails : IUnknown
+{
+    HRESULT VoidCall();
+    HRESULT LongCall([in] long lNumber);
+    HRESULT ArrayCall([in] long lSize, 
+                      [in, size_is(lSize)] long *pArrayLong);
+}
+
+struct Zone 
+{
+   short m_sX;
+   short m_sY;
+   short m_sWidth;
+   short m_sHeight;
+};
+
+struct Resolution
+{
+   short m_sX;
+   short m_sY;
+};
+
+struct BinaryData
+{
+   long m_lSize;
+   [ptr, size_is(m_lSize)] byte *m_pBuffer;
+};
+
+//*******************************************************************
+//**  Interface for IMemoryManagement
+//*******************************************************************
+[ object, uuid(693C3050-D582-11d1-915D-006008052F2D) ]
+interface IMemoryManagement : IUnknown
+{
+    HRESULT OcrZoneAndGetImageDimension([in] long lImageSize, 
+                [in, size_is(lImageSize)] byte * pbImage,
+                [in, out] struct Zone *pZoneInputDimensionOutput,
+                [out, string] wchar_t **pwszOcrText);
+    HRESULT Pixels2Inches([in] struct Resolution res,
+                      [in] long lArraySize, 
+                      [in, out, size_is(lArraySize)] struct Zone *pZone);
+
+    HRESULT SetAge([in] short age);
+    HRESULT GetAge([out] short *age);
+    HRESULT ChangeAge([in, out] short *age);
+
+    HRESULT SetBinaryData([in] struct BinaryData Data);
+    HRESULT GetBinaryData([out] struct BinaryData *pData);
+    HRESULT ChangeBinaryData([in, out] struct BinaryData *pData);
+}
+
+
+
+//*******************************************************************
+//**  Spit out the class ID in the generated header file
+//*******************************************************************
+// {3CC346E1-D3CC-11d1-915C-006008052F2D}
+cpp_quote("DEFINE_GUID(CLSID_Details, 0x3cc346e1, 0xd3cc, 0x11d1, 0x91, 0x5c, 0x0, 0x60, 0x8, 0x5, 0x2f, 0x2d);")
+
+//*******************************************************************
+//**  Spit out IID_IDetails in the generated header file
+//*******************************************************************
+// {3CC346E2-D3CC-11d1-915C-006008052F2D}
+cpp_quote("DEFINE_GUID(IID_IDetails,0x3cc346e2, 0xd3cc, 0x11d1, 0x91, 0x5c, 0x0, 0x60, 0x8, 0x5, 0x2f, 0x2d);")
+
+//*******************************************************************
+//**  Spit out IID_IMemoryManagement in the generated header file
+//*******************************************************************
+// {693C3050-D582-11d1-915D-006008052F2D}
+cpp_quote("DEFINE_GUID(IID_IMemoryManagement,0x693c3050, 0xd582, 0x11d1, 0x91, 0x5d, 0x0, 0x60, 0x8, 0x5, 0x2f, 0x2d);")

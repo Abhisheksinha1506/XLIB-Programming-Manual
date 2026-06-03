@@ -1,0 +1,16 @@
+#
+# Makefile for Microsoft Visual C++
+#
+CC=cl
+#
+# Flags 
+#	AL -- Compile for large model
+#	Zi -- Enable debugging
+#	W1 -- Turn on warnings
+#
+CFLAGS=/AL /Zi /W1
+digit.exe: digit.cpp
+	$(CC) $(CFLAGS)  digit.cpp
+
+clean:
+	erase digit.exe

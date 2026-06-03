@@ -1,0 +1,11 @@
+#
+# Makefile for many UNIX compilers using the
+# "standard" command name CC
+#
+CC=CC
+CFLAGS=-g
+scope: scope.cc
+	$(CC) $(CFLAGS) -o scope scope.cc
+
+clean:
+	rm scope

@@ -1,0 +1,19 @@
+<%
+
+' Dimension local variables. 
+Dim fsoObject		' FileSystemObject.
+Dim drvObject		' Drive Object.
+Dim strFileSys		' File system of drive.
+
+' Instantiate the FileSystemObject variable.
+Set fsoObject = Server.CreateObject("Scripting.FileSystemObject")
+' Using the GetDrive method of fsoObject, initialize a Drive object.
+Set drvObject = fsoObject.GetDrive("\\PublicDocs")
+' Retrieve the file system for the drive. This value will contain one
+' of the following strings: NTFS, FAT, or CDFS. 
+strFileSys = drvObject.FileSystem
+.
+.
+.
+
+%>

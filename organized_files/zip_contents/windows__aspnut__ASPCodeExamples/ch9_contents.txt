@@ -1,0 +1,93 @@
+<HTML>
+<HEAD><TITLE>Session Contents Example Page1</TITLE></HEAD>
+<BODY>
+<%
+Dim strVar1
+Dim strVar2
+Dim strVar3
+
+strVar1 = "Session Variable 1"
+strVar2 = "Session Variable 2"
+strVar3 = "Session Variable 3"
+
+' Each of the next three varieties of syntax
+' are equivalent.
+Session.Content.Item("SessionVar1") = strVar1
+Session.Content("SessionVar2") = strVar2
+Session("SessionVar3") = strVar3
+
+Response.Redirect SessionPage2.asp
+%>
+</BODY>
+</HTML>
+
+
+
+<HTML>
+<HEAD><TITLE>Session Contents Example Page2</TITLE></HEAD>
+<BODY>
+<%
+Dim intContentsCount
+Dim strAppStatus
+Dim strKey
+Dim intCounter
+Dim objMyComponent
+Dim arystrNames()
+
+
+intContentsCount = Session.Contents.Count
+strAppStatus = "Open"
+%>
+There are <%= intContentsCount %> items in the 
+Session's Contents collection. <BR>
+<%
+For Each strKey in Session.Contents
+%>
+	The next item in Session's Contents collection<BR>
+	has <%= strKey %> as its key and
+	<%= Session.Contents(strKey) %>
+	as its value.<BR>
+<%
+Next
+
+' Set the AppStatus item in the Contents collection. If this Session 
+' variable has been created before this, this line resets its
+' value. If it has not been created, this line creates it.
+strAppStatus = "Page2…InProcess..."
+Session("AppStatus") = strAppStatus
+
+%>
+The first three elements of the Session's Contents collection are as follows: <BR>
+<%
+' Retrieve the first three elements of the Contents collection.
+For intCounter = 1 to 3
+%>
+	<%= Session.Contents(intCounter) %> <BR>
+<%
+Next
+%>
+A second trip through the first three items.
+<%
+ ' This could just as accurately have been written like this:
+For intCounter = 1 to 3
+%>
+	<%= Session.Contents.Item(intCounter) %> <BR>
+<%
+Next
+
+' Add an object to the Contents collection, then use that
+' object's PrintDoc method through the Contents collection.
+' (NOTE: For more on the Server object, see Chapter 9.)
+
+'************************************************************
+' If you try this script on your own, it will raise an error
+' because of the lack of the server component.
+'************************************************************
+Set objMyComponent = Server.CreateObject("MyComp.clsSpecial")
+Session ("objRef") = objMyComponent 
+
+' Call the object's method through the Contents collection.
+Session ("objRef").PrintDoc
+%>
+</BODY>
+</HTML>

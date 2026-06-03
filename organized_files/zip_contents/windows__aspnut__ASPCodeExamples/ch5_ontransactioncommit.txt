@@ -1,0 +1,17 @@
+<% 
+
+' The following code procedure is processed when the code in 
+' the SetAbort method example above is processed.
+Sub OnTransactionCommit ()
+%>
+	Your book sales transaction was completed.
+	Thank you for your sale.
+
+<%
+	Session("intTotalSales") = Session("intTotalSales") + 1
+
+	' Process any non-transactional code here…
+
+End Sub
+
+%>

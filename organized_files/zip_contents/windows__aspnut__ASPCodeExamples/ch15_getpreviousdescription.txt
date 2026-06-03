@@ -1,0 +1,31 @@
+<HTML>
+<HEAD>
+<TITLE>Document List</TITLE>
+<BODY>
+<%
+
+ ' Dimension local variables.
+Dim objNextLink
+Dim strPrevDesc
+
+' Create an instance of the NextLink object.
+Set objNextLink = Server.CreateObject("MSWC.NextLink") 
+
+' Retrieve a description text for the previous item in the Content
+' Linking list file.
+strPrevDesc = _
+	objNextLink.GetPreviousDescription("/MyContentLinkList.txt")
+
+ ' Display the previous description to the client.
+%>
+
+<%= strPrevDesc%>
+
+<%
+' Free the memory consumed by the NextLink object.
+Set objNextLink = Nothing
+
+%>
+.
+.
+.

@@ -1,0 +1,20 @@
+#!/bin/sh
+#
+# $TOOLS/noblank
+#
+# Removes all blank lines from stdin, writing output to stdout
+#
+# (Called by tabanali and tabanalt)
+#
+# Last Change 02/20/97 by Brian Lomasky
+#
+# See if nawk should be used instead of awk
+#
+(nawk '{ print ; exit }' /etc/passwd) > /dev/null 2>&1
+if [ ${?} -eq 0 ]
+then
+	cmd=nawk
+else
+	cmd=awk
+fi
+$cmd '{ if (length($0) != 0) print $0 }' -

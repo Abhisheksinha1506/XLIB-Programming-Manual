@@ -1,0 +1,23 @@
+#
+# Makefile for Borland's Borland-C++ compiler
+#
+CC=bcc
+#
+# Flags 
+#     	-N  -- Check for stack overflow
+#	-v  -- Enable debugging
+#	-w  -- Turn on all warnings
+#	-ml -- Large model
+#
+CFLAGS=-N -v -w -ml
+all: class.obj con1.exe
+
+con1.exe: con1.cpp
+	$(CC) $(CFLAGS) -econ1 con1.cpp
+
+class.obj: class.cpp
+	@echo "This does not generate a full program"
+	$(CC) $(CFLAGS) -c class.cpp
+
+clean:
+	erase class.obj con1.exe

@@ -1,0 +1,24 @@
+#
+# Makefile for Microsoft Visual C++
+#
+CC=cl
+#
+# Flags 
+#	AL -- Compile for large model
+#	Zi -- Enable debugging
+#	W1 -- Turn on warnings
+#
+CFLAGS=/AL /Zi /W1 /I..\double
+all: mail.exe
+
+mail.exe: mail.obj io.obj
+	$(CC) $(CFLAGS) mail.obj io.obj
+
+mail.obj: mail.cpp mail.h io.h
+	$(CC) $(CFLAGS) -c mail.cpp
+
+io.obj: io.cpp mail.h io.h
+	$(CC) $(CFLAGS) -c io.cpp
+
+clean:
+	erase mail.exe mail.obj io.obj

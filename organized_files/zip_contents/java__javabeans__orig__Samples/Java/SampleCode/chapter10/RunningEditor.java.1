@@ -1,0 +1,63 @@
+// This example is from the book Developing Java Beans by Robert Englander. 
+// Copyright (c) 1997 O'Reilly & Associates.
+// You may study, use, modify, and distribute this example for any purpose.
+// This example is provided WITHOUT WARRANTY either expressed or implied.
+
+// Chapter 10 -- The first version of the RuningEditor class
+
+package BeansBook.Simulator;
+
+import java.beans.*;
+
+public class RunningEditor extends PropertyEditorSupport
+{
+   // the current state of the property
+   protected boolean bRunning;
+   
+   // set the object being edited
+   public void setValue(Object o)
+   {
+      // get the primitive data value from the object version
+      bRunning = ((Boolean)o).booleanValue();
+   }
+   
+   // get the current value of the property
+   public Object getValue()
+   {
+      // return the object version of the primitive type
+      return new Boolean(bRunning);
+   }
+   
+   // get the value of the property as text
+   public String getAsText()
+   {
+      if (bRunning)
+      {
+         // return the text that indicates running
+         return "YES";
+      }
+      else
+      {
+         // return the text that indicates not running
+         return "NO";
+      }
+   }
+   
+   // set the value of the property as text
+   public void setAsText(String s)
+   {
+      if (s.equals("YES"))
+      {
+         // the state is running
+         bRunning = true;
+      }
+      else
+      {
+         // the state is not running
+         bRunning = false;
+      }
+      
+      // let any interested listeners know about the change
+      firePropertyChange();
+   }
+}

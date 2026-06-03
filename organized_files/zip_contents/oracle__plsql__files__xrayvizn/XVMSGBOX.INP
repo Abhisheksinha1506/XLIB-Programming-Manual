@@ -1,0 +1,705 @@
+
+/* Copyright (c) 1988 by the Oracle Corporation */
+
+
+SQL*FORMS_VERSION = 03.00.16.03.04
+TERSE = ON
+
+DEFINE FORM
+
+   NAME = XVMSGBOX
+   TITLE = XRay Vision Message Box
+
+   DEFINE PROCEDURE
+
+      NAME = xray
+      DEFINITION = <<<
+      PROCEDURE xray IS
+      /*
+      || Start up XRay Vision Analyzer Screen
+      */
+         ctr NUMBER; loc1 NUMBER; loc2 NUMBER; loc3 NUMBER;
+         cmd char(24000);
+         char1 VARCHAR2(255);
+         bname char(80);
+         still_looking BOOLEAN := TRUE;
+         okay_field BOOLEAN;
+         /*
+         || Internal procedures for clarity and general utility
+         */
+         PROCEDURE initialize_xray_vars IS
+         BEGIN
+            :GLOBAL.xray_block := 'NOT SET';
+            :GLOBAL.xray_field_ctr := 0;
+            /*
+            || Special SYSTEM GLOBALs: Last Query, Calling FOrm,
+            || List of blocks, error information.
+            ||
+            || Enhance LQ to determine last whole token in string
+            || and work from there instead of from 75 no matter what.
+            || Then we can put this through EXPLAIN PLAN without a
+            || snag.
+            */
+            cmd := :system.last_query;
+            ctr := 1;
+            WHILE still_looking
+            LOOP
+               char1 := SUBSTR(cmd,1,60);
+               still_looking := char1 IS NOT NULL;
+               IF still_looking
+               THEN
+                  IF cmd = char1
+                  THEN
+                     still_looking := FALSE;
+                     COPY (char1, 'GLOBAL.xray_lq'||TO_CHAR(ctr));
+                  ELSE
+                     loc2 := INSTR(char1,' ',-1);
+                     loc3 := INSTR(char1,',',-1);
+                     IF loc3 > loc2 THEN loc2 := loc3; END IF;
+                     COPY (SUBSTR(char1,1,loc2),
+                           'GLOBAL.xray_lq'||TO_CHAR(ctr));
+                     cmd := LTRIM (SUBSTR (cmd, loc2+1));
+                  END IF;             ctr := ctr + 1;
+               END IF;
+            END LOOP;
+            :GLOBAL.xray_lq_ctr := ctr - 1;
+            --
+            :GLOBAL.system_calling_form :=
+                         application_characteristic(calling_form);
+            :GLOBAL.system_error :=
+                error_type || '-' || TO_CHAR(error_code) || ': ' || error_text;
+            --
+            bname := form_characteristic(:system.current_form,first_block);
+            cmd := '|' || bname;
+            LOOP
+               bname := block_characteristic(bname, nextblock);
+               IF bname is NULL THEN exit;
+               else
+                  loc1 := length(cmd);
+                  loc2 := length(bname);
+                  IF loc1 + loc2 > 250 THEN exit;
+                  else cmd := cmd || '|' || bname;
+                  END IF;
+               END IF;
+            END LOOP;
+            :GLOBAL.system_all_blocks := cmd || '|';
+         END;
+         PROCEDURE snapshot_sysvars IS
+         BEGIN
+            /*
+            || Take a snapshot of all system vars
+            */
+            :GLOBAL.system_block_status := :system.block_status;
+            :GLOBAL.system_form_status := :system.form_status;
+            :GLOBAL.system_record_status := :system.record_status;
+            --
+            :GLOBAL.system_current_block := :system.current_block;
+            :GLOBAL.system_current_field  := :system.current_field ;
+            :GLOBAL.system_current_form  := :system.current_form ;
+            :GLOBAL.system_current_value  := :system.current_value ;
+            --
+            :GLOBAL.system_cursor_block := :system.cursor_block;
+            :GLOBAL.system_cursor_field  := :system.cursor_field ;
+            :GLOBAL.system_cursor_record  := :system.cursor_record ;
+            :GLOBAL.system_cursor_value  := :system.cursor_value ;
+            --
+            :GLOBAL.system_last_record := :system.last_record;
+            :GLOBAL.system_message_level := :system.message_level;
+            :GLOBAL.system_record_status := :system.record_status;
+            --
+            :GLOBAL.system_trigger_field  := :system.trigger_field ;
+            :GLOBAL.system_trigger_record  := :system.trigger_record ;
+         END;
+         --
+         PROCEDURE clean_up_xray IS
+         BEGIN
+            --
+            ERASE ('GLOBAL.xray_lq_ctr');
+            for ctr in 1..20 LOOP
+               ERASE ('GLOBAL.xray_lq'||TO_CHAR(ctr));
+            END LOOP;
+            --
+            ERASE ('GLOBAL.xray_action');
+            ERASE ('GLOBAL.xray_block');
+            DEFAULT_VALUE ('0','GLOBAL.xray_field_ctr');
+            for ctr in 1..TO_NUMBER(:GLOBAL.xray_field_ctr) LOOP
+               ERASE ('GLOBAL.xray_value'||TO_CHAR(ctr));
+               ERASE ('GLOBAL.xray_field'||TO_CHAR(ctr));
+            END LOOP;
+            ERASE ('GLOBAL.xray_field_ctr');
+         END;
+         --
+         PROCEDURE get_block_info
+         IS
+           fname char(80) :=
+              block_characteristic(:GLOBAL.xray_block,first_field);
+           cfield VARCHAR2(80);
+           ctr number := 1;
+           characs char(255);
+         BEGIN
+            WHILE fname IS NOT NULL
+            LOOP
+               cfield := :GLOBAL.xray_block||'.'||fname;
+               characs := '[PG ' ||
+                          field_characteristic (cfield, PAGE)
+                          || '] ';
+               COPY (characs || fname,
+                     'GLOBAL.xray_field'||TO_CHAR(ctr));
+               COPY (NAME_IN(cfield),
+                     'GLOBAL.xray_value'||TO_CHAR(ctr));
+               fname := field_characteristic (cfield, NEXTFIELD);
+               ctr := ctr + 1;
+            END LOOP;
+            :GLOBAL.xray_field_ctr := ctr - 1;
+         END;
+      /*
+      || Main Body of XRay procedure
+      */
+      BEGIN
+         --
+         initialize_xray_vars;
+         --
+         :GLOBAL.xray_action := 'XRAY';
+         WHILE :GLOBAL.xray_action != 'EXIT' LOOP
+            --
+            snapshot_sysvars;
+            --
+            DEFAULT_VALUE ('NOT SET', 'GLOBAL.xray_location');
+            IF :GLOBAL.xray_location = 'NOT SET'
+            THEN
+            DECLARE
+               CURSOR get_loc IS SELECT xv_location FROM xv_config;
+               loc VARCHAR2(300);
+            BEGIN
+               OPEN get_loc; FETCH get_loc into loc; CLOSE get_loc;
+               :GLOBAL.xray_location := loc;
+            END;
+            END IF;
+            CALL (:GLOBAL.xray_location||'xvanlyze', NO_HIDE, DO_REPLACE);
+            IF NOT FORM_SUCCESS
+            THEN
+               MESSAGE (' Location "'||:GLOBAL.xray_location||
+                     '" does not correctly point to Xray Vision code.');
+               RAISE FORM_TRIGGER_FAILURE;
+            END IF;
+            /*
+            || Post-XRay: has the doctor ordered a special operation?
+            || And if it is a field operation, is the field valid?
+            */
+            IF :GLOBAL.xray_action IN ('VIEWBLOCK',
+                                       'GETFIELD', 'CHANGEFIELD')
+            THEN
+               IF NOT xv_valid_object (:GLOBAL.xray_block)
+               THEN
+                  MESSAGE ('XRAY Error: "'||:GLOBAL.xray_block||
+                           '" does not name a valid field/block.');
+                  PAUSE;
+                  :GLOBAL.xray_block  := NULL;
+                  :GLOBAL.xray_action := 'XRAY';
+               END IF;
+            END IF;
+            --
+            IF :GLOBAL.xray_action = 'HARDEXIT'
+            THEN exit_form (NO_VALIDATE);
+            --
+            ELSIF :GLOBAL.xray_action = 'HARDSAVE'
+            THEN exit_form (DO_COMMIT);
+            --
+            ELSIF :GLOBAL.xray_action = 'FORMSBREAK'
+            then
+               :GLOBAL.xray_action := 'EXIT';
+               BREAK;
+            --
+            ELSIF :GLOBAL.xray_action = 'GETFIELD'
+            THEN
+               COPY (NAME_IN (:GLOBAL.xray_block),
+                     'GLOBAL.xray_field_value');
+            --
+            ELSIF :GLOBAL.xray_action = 'CHANGEFIELD'
+            then
+               /*
+               || GLOBAL.xray_block is of format BLOCK.FIELD.
+               || GLOBAL.xray_field_value contains the value.
+               */
+               COPY (:GLOBAL.xray_field_value, :GLOBAL.xray_block);
+            --
+            ELSIF :GLOBAL.xray_action = 'VIEWBLOCK'
+            THEN get_block_info;
+            --
+            END IF;
+         END LOOP;
+         /*
+         || What did I learn in kindergarten? Clean up after myself...
+         */
+         clean_up_xray;
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = xv_list_get
+      DEFINITION = <<<
+      PROCEDURE xv_list_get (list_in IN CHAR,
+                          count_out IN OUT NUMBER,
+                          value_out IN OUT CHAR)
+      IS
+         list_int VARCHAR2(80) := 'GLOBAL.xvl_'||list_in;
+         value_int VARCHAR2(260) := UPPER (value_out);
+         list_cur VARCHAR2(80) := NULL;
+         --
+         get_count BOOLEAN := value_out IS NOT NULL;
+         get_value BOOLEAN := count_out IS NOT NULL;
+         --
+         put_value BOOLEAN := count_out < 0;
+         count_int NUMBER  := ABS (count_out);
+         lm_length NUMBER := 0;
+         num1 NUMBER := 0;
+         char1 VARCHAR2(255) := NULL;
+         still_no_match BOOLEAN := TRUE;
+         xv_defval VARCHAR2(20) := '*X*V*UNDEFINED*V*X*';
+         --
+      BEGIN
+      DEFAULT_VALUE ('255', 'GLOBAL.lm_list_length');
+      lm_length := TO_NUMBER(:GLOBAL.lm_list_length);
+      IF NOT get_count AND NOT get_value
+      THEN
+         NULL;
+      --
+      ELSIF get_value AND count_out = 0
+      THEN
+         value_out := NULL;
+      --
+      ELSIF get_value
+      THEN
+         list_cur := list_int || '_' || TO_CHAR(count_int);
+         DEFAULT_VALUE (xv_defval, list_cur);
+         IF NAME_IN (list_cur) = xv_defval
+         THEN
+            ERASE (list_cur);
+            value_out := NULL;
+         --
+         ELSIF put_value
+         THEN
+            COPY (value_out, list_cur);
+         --
+         ELSE
+            value_out := NAME_IN (list_cur);
+         END IF;
+      --
+      ELSIF get_count
+      THEN
+         /*
+         || Loop through the list and find a match.
+         */
+         WHILE still_no_match
+         LOOP
+            num1 := num1 + 1;
+            list_cur := list_int||' '||TO_CHAR(num1);
+            DEFAULT_VALUE (xv_defval, list_cur);
+            char1 := NAME_IN (list_cur);
+            EXIT WHEN char1 = xv_defval;
+            still_no_match := char1 != value_int;
+         END LOOP;
+         IF still_no_match
+         THEN
+            ERASE (list_cur);
+            count_out := 0;
+         ELSE
+            count_out := num1;
+         END IF;
+      END IF;
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = xv_list_mgr
+      DEFINITION = <<<
+      PROCEDURE xv_list_mgr (list_in IN CHAR,
+                          cmd_in IN CHAR,
+                          value_in IN CHAR := NULL,
+                          dup_element_in IN CHAR := 'DUP')
+         IS
+         cmd_int VARCHAR2(20) := UPPER(cmd_in);
+         list_int VARCHAR2(80) := 'GLOBAL.xvl_'||list_in;
+         list_len VARCHAR2(80) := 'GLOBAL.xvll_'||list_in;
+         list_cur VARCHAR2(80) := NULL;
+         list_prev VARCHAR2(80) := NULL;
+         --
+         lm_length NUMBER;
+         num1 NUMBER(5);
+         char1 VARCHAR2(255);
+         shift_down BOOLEAN := FALSE;
+         --
+         BEGIN
+         DEFAULT_VALUE ('0', list_len);
+         num1 := TO_NUMBER (NAME_IN (list_len));
+         IF cmd_int = 'ADD'
+         THEN
+            IF num1 = 0
+            THEN
+               COPY ('1', list_len);
+               COPY (value_in, list_int||'_1');
+            ELSE
+               COPY (TO_CHAR (num1 + 1), list_len);
+               COPY (value_in, list_int || '_' || TO_CHAR (num1 + 1));
+            END IF;
+         --
+         ELSIF cmd_int IN ('REML', 'REMF', 'REMALL')
+         THEN
+            ERASE (list_len);
+            MESSAGE (' List Mgr action '||cmd_int||
+                     ' not currently supported.');
+         --
+         ELSIF cmd_int = 'REM'
+         THEN
+            IF num1 = 0
+            THEN
+               ERASE (list_len);
+            ELSE
+               /*
+               || Loop through all elements of the list. When a match
+               || is found shift down all the other elements of the list.
+               */
+               FOR i IN 1..num1
+               LOOP
+                  list_cur := list_int || '_' || TO_CHAR(i);
+                  char1 := NAME_IN (list_cur);
+                  IF shift_down
+                  THEN
+                     COPY (char1, list_prev);
+                  ELSE
+                     shift_down := char1 = value_in;
+                  END IF;
+                  list_prev := list_cur;
+               END LOOP;
+            END IF;
+         --
+         ELSIF cmd_int = 'CLR'
+         THEN
+            IF num1 > 0
+            THEN
+               FOR i IN 1..num1
+               LOOP
+                  ERASE (list_int||'_'||TO_CHAR(i));
+               END LOOP;
+            END IF;
+            ERASE (list_len);
+         --
+         ELSIF cmd_int = 'INIT'
+         THEN
+            xv_list_mgr (list_int, 'CLR');
+            xv_list_mgr (list_int, 'ADD', value_in);
+         --
+         ELSIF cmd_int = 'DEFVAL'
+         THEN
+            DEFAULT_VALUE (NULL, list_int||'_1');
+         END IF;
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE PROCEDURE
+
+      NAME = xv_valid_object
+      DEFINITION = <<<
+      FUNCTION xv_valid_object (fname_in IN CHAR,
+                             issue_msg_in IN CHAR := 'NOMSG',
+                             sys_allowed_in IN CHAR := 'NOSYS',
+                             system_var_list_in IN CHAR := NULL)
+      RETURN BOOLEAN IS
+      /*
+      || Check validity of block or field. If no "." in the name then
+      || we are doing a block check. Otherwise:
+      || Sweep through all the fields in specified block for a match
+      || of the field name.
+      */
+         num1      NUMBER := INSTR (fname_in, '.');
+         bname     VARCHAR2(80);
+         fname_int VARCHAR2(80) := UPPER (fname_in);
+         fname     VARCHAR2(80);
+         val_object BOOLEAN := FALSE;
+         --
+         system_var_list VARCHAR2(500);
+         notset VARCHAR2(60) := '** XRay Vision Undefined **';
+         --
+      BEGIN
+      IF system_var_list_in IS NULL AND sys_allowed_in = 'SYS'
+      THEN
+         system_var_list :=
+              '|BLOCK_STATUS|FORM_STATUS|RECORD_STATUS|CURRENT_BLOCK'||
+              '|CURRENT_FIELD|CURRENT_FORM|CURRENT_VALUE|CURSOR_BLOCK'||
+              '|CURSOR_FIELD|CURSOR_RECORD|CURSOR_VALUE|LAST_RECORD'||
+              '|MESSAGE_LEVEL|RECORD_STATUS|TRIGGER_BLOCK|TRIGGER_FIELD'||
+              '|TRIGGER_RECORD|';
+      ELSE
+         system_var_list := system_var_list_in;
+      END IF;
+      IF num1 > 0 AND fname_int LIKE 'SYSTEM.%'
+      THEN
+         val_object := sys_allowed_in = 'SYS';
+         IF val_object
+         THEN
+            val_object := INSTR (system_var_list,
+                                 '|' || SUBSTR (fname_int, num1+1) || '|')
+                          > 0;
+         END IF;
+      --
+      ELSIF num1 > 0 AND fname_int LIKE 'GLOBAL.%'
+      THEN
+         DEFAULT_VALUE (notset, fname_int);
+         val_object := NAME_IN (fname_int) != notset;
+         IF NOT val_object THEN ERASE (fname_int); END IF;
+      --
+      ELSIF num1 > 0
+      THEN
+         bname := SUBSTR (fname_in, 1, num1-1);
+         IF xv_valid_object (bname, issue_msg_in)
+         THEN
+            fname_int := UPPER (SUBSTR (fname_in, num1+1));
+            val_object := FALSE;
+            --
+         fname := BLOCK_CHARACTERISTIC (bname, FIRST_FIELD);
+         WHILE NOT val_object AND fname IS NOT NULL
+         LOOP
+            val_object := fname = fname_int;
+            IF NOT val_object
+            THEN
+               fname := FIELD_CHARACTERISTIC (bname||'.'||fname, NEXTFIELD);
+            END IF;
+         END LOOP;
+      END IF;
+      IF issue_msg_in = 'MSG' AND NOT val_object
+      THEN
+            MESSAGE (' Check Field failure! "'||fname_in||
+                     '" is not a valid field name.');
+            RAISE FORM_TRIGGER_FAILURE;
+      END IF;
+      --
+      ELSE
+         bname := :SYSTEM.CURRENT_FORM;
+         fname_int := UPPER (fname_in);
+         val_object := FALSE;
+         --
+         fname := FORM_CHARACTERISTIC (bname, FIRST_BLOCK);
+         WHILE NOT val_object AND fname IS NOT NULL
+         LOOP
+            val_object := fname = fname_int;
+            IF NOT val_object
+            THEN
+               fname := BLOCK_CHARACTERISTIC (fname, NEXTBLOCK);
+            END IF;
+         END LOOP;
+         IF issue_msg_in = 'MSG' AND NOT val_object
+         THEN
+            MESSAGE (' Check Block failure! "'||fname_in||
+                     '" is not a valid block name.');
+            RAISE FORM_TRIGGER_FAILURE;
+         END IF;
+      END IF;
+      RETURN val_object;
+      END;
+      >>>
+
+   ENDDEFINE PROCEDURE
+
+   DEFINE TRIGGER
+
+      NAME = KEY-STARTUP
+      TRIGGER_TYPE = V3
+      TEXT = <<<
+      /*
+      || Take values of globals and stick into lines.
+      */
+      DECLARE loc NUMBER := 1; msg VARCHAR2(76);
+      BEGIN
+         xv_list_get ('xray_msgbox', loc, msg);
+         IF msg IS NULL
+         THEN
+            :msg.msg := '*** No Message Information Available ***';
+         ELSE
+            WHILE msg IS NOT NULL
+            LOOP
+               :msg.msg := msg;
+               DOWN;
+               loc := loc + 1;
+               xv_list_get ('xray_msgbox', loc, msg);
+            END LOOP;
+            MESSAGE (' Message Box contains '||TO_CHAR(loc-1)||
+                     ' line(s) of information.'||
+                     ' Press [ACCEPT] for XRay Vision');
+         END IF;
+         GO_RECORD (1);
+         GO_FIELD ('return.action');
+         --
+         DEFAULT_VALUE ('N', 'global.xray_set_video');
+         IF :global.xray_set_video = 'Y'
+         THEN
+            DISPLAY_FIELD ('return.action',
+                           :global.xray_curr_option_display);
+         END IF;
+      END;
+      >>>
+
+   ENDDEFINE TRIGGER
+
+   DEFINE BLOCK
+
+      NAME = msg
+      ROWS_DISPLAYED = 4
+      BASE_LINE = 2
+      LINES_PER_ROW = 1
+      ARRAY_SIZE = 0
+
+      DEFINE FIELD
+
+         NAME = msg
+         DATATYPE = CHAR
+         LENGTH = 76
+         DISPLAY_LENGTH = 76
+         QUERY_LENGTH = 0
+         BASE_TABLE = OFF
+         PAGE = 1
+         LINE = 1
+         COLUMN = 3
+         HELP = % Use arrow keys to scroll, press any other key to return.
+         UPDATE = OFF
+         QUERY = OFF
+
+      ENDDEFINE FIELD
+
+   ENDDEFINE BLOCK
+
+   DEFINE BLOCK
+
+      NAME = return
+      ROWS_DISPLAYED = 1
+      BASE_LINE = 1
+      LINES_PER_ROW = 0
+      ARRAY_SIZE = 0
+
+      DEFINE FIELD
+
+         NAME = action
+         DATATYPE = CHAR
+         LENGTH = 1
+         DISPLAY_LENGTH = 1
+         QUERY_LENGTH = 1
+         BASE_TABLE = OFF
+         PAGE = 1
+         LINE = 5
+         COLUMN = 79
+         HELP = % Press RETURN to Continue, [ACCEPT] to invoke XRay Vision.
+         ECHO = OFF
+         AUTOHELP = ON
+
+         DEFINE TRIGGER
+
+            NAME = KEY-COMMIT
+            TRIGGER_TYPE = V3
+            DESCRIPTION = XRAY VISION
+            TEXT = <<<
+            :global.xray_msg := 'XRAYVIZN';
+            EXIT_FORM (NO_VALIDATE);
+            >>>
+
+         ENDDEFINE TRIGGER
+
+         DEFINE TRIGGER
+
+            NAME = KEY-DOWN
+            TRIGGER_TYPE = V3
+            DESCRIPTION = DOWN
+            TEXT = <<<
+            GO_BLOCK ('msg');
+            IF :SYSTEM.LAST_RECORD = 'FALSE'
+            THEN
+               DOWN;
+            END IF;
+            GO_BLOCK ('return');
+            >>>
+
+         ENDDEFINE TRIGGER
+
+         DEFINE TRIGGER
+
+            NAME = KEY-NXTFLD
+            TRIGGER_TYPE = V3
+            DESCRIPTION = RETURN
+            TEXT = <<<
+            EXIT_FORM (NO_VALIDATE);
+            >>>
+
+         ENDDEFINE TRIGGER
+
+         DEFINE TRIGGER
+
+            NAME = KEY-OTHERS
+            TRIGGER_TYPE = V3
+            TEXT = <<<
+            EXIT_FORM (NO_VALIDATE);
+            >>>
+
+         ENDDEFINE TRIGGER
+
+         DEFINE TRIGGER
+
+            NAME = KEY-UP
+            TRIGGER_TYPE = V3
+            DESCRIPTION = UP
+            TEXT = <<<
+            GO_BLOCK ('msg');
+            UP;
+            GO_BLOCK ('return');
+            >>>
+
+         ENDDEFINE TRIGGER
+
+      ENDDEFINE FIELD
+
+   ENDDEFINE BLOCK
+
+
+   DEFINE SCREEN
+
+      DEFINE PAGE
+
+         PAGE = 1
+         POPUP = ON
+         PAGE_XS = 0
+         PAGE_YS = 0
+         PAGE_PX0 = 0
+         PAGE_PY0 = 0
+         PAGE_PXS = 80
+         PAGE_PYS = 6
+         PAGE_SX0 = 1
+         PAGE_SY0 = 1
+         MODE = TEXT
+         LINE = 2
+         BOILER = <<<
+          X
+          R
+          A
+          Y
+         >>>
+         MODE = BOX
+         BOILER = <<<
+         p------------------------------------------------------------------------------q
+         |                                                                              |
+         |                                                                              |
+         |                                                                              |
+         |                                                                              |
+         b------------------------------------------------------------------------------d
+         >>>
+
+      ENDDEFINE PAGE
+
+   ENDDEFINE SCREEN
+
+ENDDEFINE FORM
+

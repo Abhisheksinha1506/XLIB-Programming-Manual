@@ -1,0 +1,28 @@
+<HTML>
+ <HEAD>
+ <TITLE>Procedure Level Scope</TITLE>
+ <SCRIPT LANGUAGE="vbscript">
+  
+   Sub cmdButton1_OnClick
+      MY_CONST1 = "Hello"
+      MY_CONST2 = "World"
+      myLocalVar = MY_CONST1 & " " & MY_CONST2
+      Document.Form1.Text1.Value = myLocalVar
+   End Sub
+
+   Sub cmdButton2_onClick
+      Document.Form1.Text1.Value = myLocalVar
+   End Sub
+  </SCRIPT>
+  </HEAD>
+  <BODY BGCOLOR="white">
+  <FORM NAME="Form1">
+  <CENTER>
+  <INPUT TYPE="button" NAME="cmdButton1" VALUE="Click Me">
+  <INPUT TYPE="button" NAME="cmdButton2" VALUE="Click Me">
+  <P>
+  <INPUT TYPE="text" NAME="Text1">
+  <CENTER>
+  </FORM>
+  </BODY>
+</HTML> 

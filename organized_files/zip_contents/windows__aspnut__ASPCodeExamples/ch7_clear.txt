@@ -1,0 +1,35 @@
+<% Response.Buffer = True%>
+<HTML>
+<HEAD><TITLE>Response Clear Method Example</TITLE></HEAD>
+<BODY>
+<%
+On Error Resume Next
+
+[CODE TO DO SOME CALCULATIONS]
+lngFormulaElement1 = 47
+lngFormulaElement2 = lngFormulaElement1 - 47
+lngFormulaElement3 = 23
+
+' This next line results in a Division by zero 
+' error (Error Number 11).
+lngNewCalcTotal = lngFormulaElement3 / lngFormulaElement2
+
+' This next line will still be processed because we said
+' on error resume next.
+If Err <> 0 Then
+	' The following code clears the response buffer, writes an
+	' error message and ends the response, forcing IIS to send
+	' the response to the client. NOTE the Buffer property has
+	' to be set to True for the following code to work properly.
+	Response.Clear
+	Response.Write "You request resulted in the error: " & _
+		Err.Description
+	Response.Write " Error Number: " & Err.Number
+	Response.Write "<BR>Call your web admin at 555-HELP for "
+	Response.Write "more information."
+	Response.End
+End If
+%>
+.
+.
+.

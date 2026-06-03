@@ -1,0 +1,41 @@
+From news.Hawaii.Edu!ames!tulane!darwin.sura.net!sgiblab!adagio.panasonic.com!chorus.mei!oskgate0.mei!wnoc-kyo!sh.wide!sfc-keio-news!s93379tf Fri Jun 18 09:28:05 1993
+Newsgroups: alt.japanese.text
+Path: news.Hawaii.Edu!ames!tulane!darwin.sura.net!sgiblab!adagio.panasonic.com!chorus.mei!oskgate0.mei!wnoc-kyo!sh.wide!sfc-keio-news!s93379tf
+From: s93379tf@sfc.keio.ac.jp (Taiki Fukunaga)
+Subject: Re: Test  JIS
+Message-ID: <1993Jun16.064338.22926@sfc.keio.ac.jp>
+Sender: news@sfc.keio.ac.jp
+Nntp-Posting-Host: v71.sfc.keio.ac.jp
+Organization: Keio University Shonan Fujisawa Campus, Fujisawa Japan
+References: <1993Jun13.205530.7621@hellgate.utah.edu>
+	<S905571.93Jun14160718@black03.educ.info.kanagawa-u.ac.jp>
+	<JIRO.93Jun15153324@shallot.math.keio.ac.jp>
+Date: Wed, 16 Jun 1993 06:43:38 GMT
+Lines: 27
+
+<JIRO.93Jun15153324@shallot.math.keio.ac.jp>の記事において
+jiro@math.keio.ac.jpさんは書きました。
+
+>> In article <S905571.93Jun14160718@black03.educ.info.kanagawa-u.ac.jp>
+>> 	s905571@educ.info.kanagawa-u.ac.jp (Yasunari Momoi) writes:
+>> 
+>>  :私のサイトでは化けて読めません。
+>> 
+>> そういうときには‥‥
+
+と書いてありましたが、初心者なので、それからどうすれば良いのか全く見当
+がつきません。どなたか解説をお願いします。
+
+
+
+
+
+
+ ◆◇◆◇◆◇◆◇◆◇                  ◆◇◆◇◆◇◆◇◆◇◆◇◆◇ 
+◇ Taiki Fukunaga  ◆                  ◇ s93379tf@sfc.keio.ac.jp ◆
+ ◆◇◆◇◆◇◆◇◆◇                  ◆◇◆◇◆◇◆◇◆◇◆◇◆◇
+
+[JIStoJi programmer's note:  One not-a-bug-but-a-(negative)-feature of JIStoJi
+so far:  It doesn't get the right proportions between JIS and ascii for
+graphical mixtures such as the above, where the diamonds should form two
+rectangles.  Low priority for fixing, unless I get complaints.  GBM]

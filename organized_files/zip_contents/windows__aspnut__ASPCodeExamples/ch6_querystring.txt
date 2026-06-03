@@ -1,0 +1,17 @@
+<% 
+
+' The following code iterates through the QueryString
+' collection and fills an array with the values retrieved.
+Dim item
+Dim aryQueryValues()
+Dim intItemCount
+
+intItemCount = 0
+
+For Each item In Request.QueryString
+	ReDim Preserve aryQueryValues(intItemCount + 1)
+	aryQueryValues(intItemCount) = Request.QueryString(item)
+	intItemCount = intItemCount + 1
+Next
+
+%>
