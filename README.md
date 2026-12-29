@@ -2,8 +2,29 @@
 
 A comprehensive archive of O'Reilly publishing examples, documentation, and code scraped from the FTP server at `ftp.st.ryukoku.ac.jp/pub/published/oreilly`. This collection focuses on the XLIB Programming Manual but encompasses a wide range of programming topics from O'Reilly's catalog.
 
-
 ![XLIB-Programming-Manual Architecture](docs/architecture.svg)
+
+<details>
+<summary>Technical Architecture &amp; Audit Flowchart (Mermaid)</summary>
+
+```mermaid
+flowchart TB
+    subgraph Entry["1. Entry & Interface (Java/PostScript)"]
+        UI["sysdep.c, sysdep.c"]
+    end
+    subgraph Core["2. Audited Code Modules"]
+        Logic["organized_files, docs"]
+    end
+    subgraph Data["3. State, Assets & Integrations"]
+        Store["Redis"]
+        Audit["[AUDIT] No CI/CD workflow (.github/workflows)"]
+    end
+    UI -->|"Invokes / Events"| Logic
+    Logic -->|"Reads / Writes"| Store
+    Logic -.->|"Audit Finding"| Audit
+```
+
+</details>
 
 ## 📚 Overview
 
