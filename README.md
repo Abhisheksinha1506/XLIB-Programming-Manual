@@ -2,6 +2,9 @@
 
 A comprehensive archive of O'Reilly publishing examples, documentation, and code scraped from the FTP server at `ftp.st.ryukoku.ac.jp/pub/published/oreilly`. This collection focuses on the XLIB Programming Manual but encompasses a wide range of programming topics from O'Reilly's catalog.
 
+
+![XLIB-Programming-Manual Architecture](docs/architecture.svg)
+
 ## 📚 Overview
 
 This repository contains **19,040 files** organized by type and content category, serving as an educational resource and historical archive of programming examples from O'Reilly books published in the late 1990s and early 2000s.
